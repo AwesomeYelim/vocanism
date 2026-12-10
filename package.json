@@ -15,10 +15,10 @@
     "date-fns": "^2.30.0",
     "franc": "^6.1.0",
     "fs": "^0.0.1-security",
-    "lodash": "^4.17.21",
+    "lodash": "^4.18.0",
     "lodash.throttle": "^4.1.1",
     "medium-zoom": "^1.0.8",
-    "next": "13.4.9",
+    "next": "15.5.29",
     "next-themes": "^0.2.1",
     "react": "^18.3.1",
     "react-dom": "18.2.0",
@@ -39,7 +39,7 @@
     "eslint": "8.44.0",
     "eslint-config-next": "13.4.9",
     "eslint-plugin-simple-import-sort": "^10.0.0",
-    "postcss": "8.4.25",
+    "postcss": "8.5.23",
     "prettier": "^3.0.0",
     "prettier-plugin-tailwindcss": "^0.4.1",
     "rehype-autolink-headings": "^6.1.1",
@@ -51,5 +51,11 @@
     "shiki": "^0.14.3",
     "tailwindcss": "3.3.2",
     "typescript": "5.1.6"
+  },
+  "overrides": {
+    "postcss": "$postcss"
+  },
+  "resolutions": {
+    "postcss": "8.5.23"
   }
 }

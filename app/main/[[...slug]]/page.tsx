@@ -6,9 +6,9 @@ import { geteEtymology } from '~/service/words';
 // import './page.scss';
 
 interface Props {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export type T_Word = {
@@ -20,7 +20,8 @@ export type T_Word = {
   ex: { [key: string]: string };
 };
 
-export default async function WordsPage({ params: { slug } }: Props) {
+export default async function WordsPage({ params }: Props) {
+  const { slug } = await params;
   const res = await geteEtymology(slug);
   if (!slug) {
     redirect('main/A');
