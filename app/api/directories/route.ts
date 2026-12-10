@@ -1,6 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 
+export const dynamic = 'force-static';
+
 export async function GET() {
   const directoryPath = path.join(process.cwd(), 'data'); // data 폴더 경로
   const items = fs.readdirSync(directoryPath);
