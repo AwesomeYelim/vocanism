@@ -57,6 +57,7 @@ app/
   api/words/                  단어장 JSON 반환 (?dir=)
   api/directories/            data/ 아래 단어장 목록 반환
   api/trans/                  MyMemory 번역 API 프록시
+  api/lookup/                 단어 뜻 조회 (?word=, data/ 에서 먼저 찾고 없으면 MyMemory) — 크롬 확장이 사용
 components/                   화면 컴포넌트
 data/
   etymology/A.json ~ Z.json   알파벳별 어근 데이터
