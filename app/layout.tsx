@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { DetectSound } from '~/components/detect-sound';
 import Recoil from '~/components/recoil-comp';
 import siteConfig from '~/libs/site-config';
@@ -19,10 +19,6 @@ export const metadata: Metadata = {
   icons: {
     shortcut: '/favicon.ico',
   },
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#1a1a1a' },
-  ],
   robots: {
     index: true,
     follow: true,
@@ -34,6 +30,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteConfig.url,
   },
+};
+
+// Next 15 부터 themeColor 는 metadata 가 아니라 viewport 에 둡니다
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#1a1a1a' },
+  ],
 };
 
 export default function RootLayout({

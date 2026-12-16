@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { Block } from '~/components/block';
 import { IdiomCard } from '~/components/idiom-card';
 import { TargetwordsCard } from '~/components/targetwords-card';
@@ -25,15 +25,20 @@ export default function MainLayout({ children }: Props) {
         <br />
       </p>
       <Block />
-      <div data-animate data-animate-stage={3} className="mt-12 flex gap-8">
-        <div className="w-80">
+      {/* 넓은 화면은 두 단, 768px 이하는 한 단(오늘의 숙어·목표 단어가 위). md: 는 max-width 기준 */}
+      <div
+        data-animate
+        data-animate-stage={3}
+        className="mt-12 flex gap-8 md:flex-col-reverse"
+      >
+        <div className="w-80 md:w-full">
           <h2 className="mb-4 font-serif text-gray-11">오늘의 어근</h2>
           {children}
           <Link href="/main" className="link inline-block text-gray-11">
             ...
           </Link>
         </div>
-        <div className="w-80">
+        <div className="w-80 md:w-full">
           <IdiomCard list={idiomsData} />
           <TargetwordsCard />
         </div>

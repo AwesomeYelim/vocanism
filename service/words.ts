@@ -21,20 +21,6 @@ export const readDirectories = (basePath: string) => {
   });
 };
 
-export async function geteEtymology(word: string | string[]) {
-  if (word?.length > 1) {
-    const target = readFile('etymology', word[0] || 'A').find(
-      (el: T_Word) => el.rank === +word[1],
-    );
-    return target;
-  }
-  return readFile('etymology', (word as string) || 'A');
-}
-
-export async function getWords(searchText: string) {
-  const word = await geteEtymology([...searchText][0]);
-  const resEn = word.map((el: T_Word) => {
-    const { ex } = el;
-    return Object.keys(ex);
-  });
-}
+// 어근 파일은 data/etymology/A.json ~ Z.json 뿐이라 알파벳 한 글자만 받습니다
+export const getEtymology = (letter: string): T_Word[] | null =>
+  /^[A-Z]$/.test(letter) ? readFile('etymology', letter) : null;

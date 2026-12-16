@@ -1,78 +1,68 @@
 'use client';
 
-// import axios from 'axios';
-import { type ReactNode, useCallback, useEffect } from 'react';
+import { type ReactNode, useEffect } from 'react';
 
 import speak, { detectedLanguage } from '~/libs/sounds';
+
+// 입력칸·선택 상자 안을 누를 때는 읽기·번역을 하지 않습니다
+const isFormTarget = (target: EventTarget | null) =>
+  target instanceof Element &&
+  !!target.closest('input, textarea, select, [role="combobox"], .tooltip');
+
+const showTooltip = async (selection: Selection, text: string) => {
+  const rect = selection.getRangeAt(0).getBoundingClientRect();
+
+  const tooltip = document.createElement('div');
+  tooltip.classList.add('tooltip');
+  Object.assign(tooltip.style, {
+    position: 'absolute',
+    top: `${rect.bottom + window.scrollY}px`,
+    left: `${rect.left + window.scrollX}px`,
+    backgroundColor: 'black',
+    color: '#fff',
+    fontSize: '0.8rem',
+    padding: '3px 7px',
+    borderRadius: '3px',
+  });
+  tooltip.innerText = '…';
+  document.body.appendChild(tooltip);
+
+  /** cors 에러로 서버생성 및 우회해서 요청 보냄 -예림 */
+  try {
+    const res = await fetch('/api/trans', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ selectedText: text }),
+    });
+    const body = await res.json();
+    tooltip.innerText = body.res || '-';
+  } catch {
+    tooltip.innerText = '-';
+  }
+};
 
 export const DetectSound = ({
   children,
 }: {
   children: ReactNode;
 }): JSX.Element => {
-  const tooltipEvent = useCallback(async (e: MouseEvent) => {
-    const root = document.querySelector('body') as HTMLBodyElement;
-
-    const tooltipRoot = document.createElement('div');
-    tooltipRoot.classList.add('tooltip');
-    root.appendChild(tooltipRoot);
-
-    const selectedText = (window.getSelection() as Selection).toString();
-
-    if (
-      selectedText.replace(/\s/g, '') &&
-      detectedLanguage(selectedText) !== 'kor'
-    ) {
-      const range = (window.getSelection() as Selection).getRangeAt(0);
-      const rect = range.getBoundingClientRect();
-
-      tooltipRoot.style.position = 'absolute';
-      tooltipRoot.style.top = `${rect.bottom + window.scrollY}px`;
-      tooltipRoot.style.left = `${rect.left + window.scrollX}px`;
-
-      tooltipRoot.style.backgroundColor = 'black';
-      tooltipRoot.style.color = '#fff';
-      tooltipRoot.style.fontSize = '0.8rem';
-      tooltipRoot.style.padding = '3px 7px';
-      tooltipRoot.style.borderRadius = '3px';
-
-      /** cors 에러로 서버생성 및 우회해서 요청 보냄 -예림 */
-      await fetch('/api/trans', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ selectedText }),
-      }).then(async (res) => {
-        const body = await res.json();
-        tooltipRoot.innerText = body.res || '-';
-      });
-    }
-    const removeTooltip = () => {
-      root.removeChild(tooltipRoot);
-      window.removeEventListener('mouseup', removeTooltip);
-    };
-
-    window.addEventListener('mouseup', removeTooltip);
-    return () => {
-      root.removeChild(tooltipRoot);
-      window.removeEventListener('mouseup', removeTooltip);
-    };
-  }, []);
-
-  const detectEvent = useCallback((e: MouseEvent) => {
-    e.preventDefault();
-    speak({ text: (window.getSelection() as Selection).toString() });
-    tooltipEvent(e);
-  }, []);
-
   useEffect(() => {
-    window.addEventListener('dblclick', detectEvent);
-    window.addEventListener('mouseup', detectEvent);
-    return () => {
-      window.removeEventListener('dblclick', detectEvent);
-      window.removeEventListener('mouseup', detectEvent);
+    // 드래그·더블클릭 모두 마우스를 뗄 때 끝나므로 mouseup 하나로 받습니다
+    const onMouseUp = (e: MouseEvent) => {
+      if (isFormTarget(e.target)) return;
+
+      document.querySelectorAll('.tooltip').forEach((el) => el.remove());
+
+      const selection = window.getSelection();
+      const text = selection?.toString().trim() ?? '';
+      if (!selection || !text || detectedLanguage(text) === 'kor') return;
+
+      speak({ text });
+      showTooltip(selection, text);
     };
+
+    window.addEventListener('mouseup', onMouseUp);
+    return () => window.removeEventListener('mouseup', onMouseUp);
   }, []);
 
   return <>{children}</>;

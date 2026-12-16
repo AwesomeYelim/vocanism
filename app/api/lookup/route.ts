@@ -59,7 +59,10 @@ export async function GET(request: Request) {
     );
     const body = await res.json();
     const translated = body?.responseData?.translatedText;
-    if (!res.ok || !translated) throw new Error(`MyMemory ${res.status}`);
+    // MyMemory 는 오류(한도 초과 등)도 translatedText 에 담아 보내므로 responseStatus 로 거릅니다
+    if (!res.ok || Number(body?.responseStatus) !== 200 || !translated) {
+      throw new Error(`MyMemory ${body?.responseStatus ?? res.status}`);
+    }
 
     return NextResponse.json({
       word,

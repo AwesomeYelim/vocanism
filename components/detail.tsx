@@ -4,7 +4,7 @@ import React from 'react';
 import { type T_Word } from '~/app/main/[[...slug]]/page';
 
 export const Detail = (word: T_Word): JSX.Element => {
-  const { ex, from, meaning, origin, rank, root } = word;
+  const { ex, from, meaning, origin, root } = word;
   const staticScr = [
     { text: '▸ Etymology:', value: root || '-' },
     {

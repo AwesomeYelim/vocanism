@@ -1,13 +1,12 @@
-import Link from 'next/link';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { Detail } from '~/components/detail';
 import { RootList } from '~/components/rootList';
-import { geteEtymology } from '~/service/words';
+import { getEtymology } from '~/service/words';
 // import './page.scss';
 
 interface Props {
   params: Promise<{
-    slug: string;
+    slug?: string[];
   }>;
 }
 
@@ -22,23 +21,33 @@ export type T_Word = {
 
 export default async function WordsPage({ params }: Props) {
   const { slug } = await params;
-  const res = await geteEtymology(slug);
   if (!slug) {
-    redirect('main/A');
+    redirect('/main/A');
   }
 
-  if (typeof slug === 'object' && (slug as string[]).length > 1) {
+  const [letter, rank] = slug;
+  const res = getEtymology(letter.toUpperCase());
+  if (!res || slug.length > 2) {
+    notFound();
+  }
+
+  if (rank) {
+    const word = res.find((el) => el.rank === Number(rank));
+    if (!word) {
+      notFound();
+    }
+
     return (
       <div
         className="flex flex-wrap items-center gap-2"
         data-animate
         data-animate-stage={1}
       >
-        <Detail {...res} />
+        <Detail {...word} />
       </div>
     );
   }
-  const props = { res, slug };
+  const props = { res, slug: letter.toUpperCase() };
 
   return (
     <div

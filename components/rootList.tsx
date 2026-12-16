@@ -1,6 +1,5 @@
 'use client';
 
-import { cloneDeep } from 'lodash';
 import React, { useEffect, useState } from 'react';
 import useSearch from '~/app/libs/hooks/useSearch';
 import { type T_Word } from '~/app/main/[[...slug]]/page';
@@ -17,30 +16,22 @@ export const RootList = (props: Props): JSX.Element => {
   const { searchHandler, searchValue } = useSearch();
   const [list, setList] = useState<T_Word[]>(res);
   /**
-   * - value 값에 반응하여 검색어 입력시 반응되는 list 들
+   * - 검색어가 어근 또는 예시 단어에 들어 있는 항목만 남깁니다 (대소문자 무시)
    */
   useEffect(() => {
-    const filteredExData = cloneDeep(res)
-      .flatMap((item) => Object.keys(item.ex))
-      .filter((item) => item.includes(searchValue));
-
-    const filteredResData = cloneDeep(res).filter((el) => {
-      const exTarget = Object.keys(el.ex).filter((el) =>
-        filteredExData.includes(el),
-      );
-      const exData = filteredExData.find((item) => {
-        return Object.keys(el.ex).includes(item);
-      });
-
-      return !!exTarget?.length || !!exData;
-    });
-
-    setList(filteredResData);
-  }, [searchValue]);
+    const query = searchValue.trim().toLowerCase();
+    setList(
+      res.filter(
+        (el) =>
+          el.root?.toLowerCase().includes(query) ||
+          Object.keys(el.ex).some((ex) => ex.toLowerCase().includes(query)),
+      ),
+    );
+  }, [res, searchValue]);
 
   return (
     <>
-      <SearchInput res={res} onChange={searchHandler} />
+      <SearchInput onChange={searchHandler} />
       {list.map((word: T_Word) => {
         const props = { word, slug };
         return <WordRoot key={JSON.stringify(word)} {...props} />;
