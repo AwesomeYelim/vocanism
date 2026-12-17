@@ -247,3 +247,58 @@ export async function todayStats(db: SQLiteDatabase) {
   );
   return { answered: row?.answered ?? 0, correct: row?.correct ?? 0 };
 }
+
+// 날짜(기기 시간대 기준) "YYYY-MM-DD"
+export const localDay = (date: Date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+// 연속 일수: 오늘(아직 안 했으면 어제)부터 거꾸로, 하루도 안 빠지고 복습한 날 수
+export async function studyStreak(db: SQLiteDatabase) {
+  const since = new Date();
+  since.setDate(since.getDate() - 400);
+  const rows = await db.getAllAsync<{ reviewed_at: string }>(
+    "SELECT reviewed_at FROM review_logs WHERE reviewed_at >= ?",
+    since.toISOString(),
+  );
+  const days = new Set(rows.map((r) => localDay(new Date(r.reviewed_at))));
+  const day = new Date();
+  if (!days.has(localDay(day))) day.setDate(day.getDate() - 1);
+  let streak = 0;
+  while (days.has(localDay(day))) {
+    streak++;
+    day.setDate(day.getDate() - 1);
+  }
+  return { streak, doneToday: days.has(localDay(new Date())) };
+}
+
+// 간격별 기억률: 익힌 카드(복습 단계)를 며칠 만에 다시 봤을 때 처음에 맞힌 비율
+export const RETENTION_BUCKETS = ["1일", "2~7일", "8~30일", "31일 이상"];
+
+export async function retentionByInterval(db: SQLiteDatabase) {
+  const rows = await db.getAllAsync<{ bucket: number; n: number; ok: number }>(
+    `SELECT CASE WHEN prev_scheduled_days <= 1 THEN 0
+                 WHEN prev_scheduled_days <= 7 THEN 1
+                 WHEN prev_scheduled_days <= 30 THEN 2 ELSE 3 END AS bucket,
+            COUNT(*) AS n, SUM(correct) AS ok
+     FROM review_logs WHERE prev_state = ? GROUP BY bucket ORDER BY bucket`,
+    State.Review,
+  );
+  return rows.map((r) => ({
+    label: RETENTION_BUCKETS[r.bucket],
+    total: r.n,
+    rate: Math.round((r.ok / r.n) * 100),
+  }));
+}
+
+// 그 시각까지 복습할 때가 된 카드 수와 아직 안 본 새 카드 수 (알림 문구용)
+export async function dueAt(db: SQLiteDatabase, at: Date) {
+  const row = await db.getFirstAsync<{ due: number; fresh: number }>(
+    `SELECT SUM(CASE WHEN state != ? AND due <= ? THEN 1 ELSE 0 END) AS due,
+            SUM(CASE WHEN state = ? THEN 1 ELSE 0 END) AS fresh
+     FROM cards WHERE deleted_at IS NULL AND needs_check = 0`,
+    State.New,
+    at.toISOString(),
+    State.New,
+  );
+  return { due: row?.due ?? 0, fresh: row?.fresh ?? 0 };
+}

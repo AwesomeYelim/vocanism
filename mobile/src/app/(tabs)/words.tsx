@@ -10,6 +10,7 @@ import {
 } from "react-native";
 
 import { Button } from "@/components/button";
+import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import {
   type Entry,
@@ -92,7 +93,10 @@ export default function Words() {
           contentContainerStyle={styles.list}
           renderItem={({ item: [term, lines] }) => (
             <View style={styles.row}>
-              <Text style={styles.term}>{term}</Text>
+              <View style={styles.termRow}>
+                <Text style={styles.term}>{term}</Text>
+                <SpeakButton text={term} />
+              </View>
               {lines.map((line, i) => (
                 <Text key={i} style={styles.line}>
                   {line}
@@ -136,6 +140,12 @@ const styles = StyleSheet.create({
   status: { marginTop: 32, textAlign: "center", color: colors.muted },
   list: { paddingHorizontal: 16, paddingBottom: 24, gap: 8 },
   row: { backgroundColor: colors.surface, borderRadius: 12, padding: 14, gap: 4 },
-  term: { fontSize: 17, fontWeight: "700", color: colors.text },
+  termRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  term: { flexShrink: 1, fontSize: 17, fontWeight: "700", color: colors.text },
   line: { fontSize: 15, lineHeight: 22, color: colors.muted },
 });

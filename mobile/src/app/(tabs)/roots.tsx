@@ -62,7 +62,10 @@ export default function Roots() {
         {LETTERS.map((l) => (
           <Pressable
             key={l}
-            onPress={() => setLetter(l)}
+            onPress={() => {
+              setLetter(l);
+              setQuery("");
+            }}
             style={[styles.letter, l === letter && styles.letterOn]}
           >
             <Text style={[styles.letterText, l === letter && styles.letterTextOn]}>

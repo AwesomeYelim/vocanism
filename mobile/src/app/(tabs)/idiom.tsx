@@ -9,6 +9,7 @@ import {
 } from "react-native";
 
 import { Button } from "@/components/button";
+import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { type Entry, fetchEntries, indexOfToday } from "@/web-api";
 
@@ -62,7 +63,10 @@ export default function Idiom() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <View style={styles.card}>
-        <Text style={styles.title}>{title}</Text>
+        <View style={styles.titleRow}>
+          <Text style={styles.title}>{title}</Text>
+          <SpeakButton text={title} />
+        </View>
         {lines.map((line, i) => (
           <Text key={i} style={styles.line}>
             {line}
@@ -88,6 +92,13 @@ const styles = StyleSheet.create({
     padding: 18,
     gap: 6,
   },
-  title: { fontSize: 22, fontWeight: "700", color: colors.text, marginBottom: 6 },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+    marginBottom: 6,
+  },
+  title: { flexShrink: 1, fontSize: 22, fontWeight: "700", color: colors.text },
   line: { fontSize: 16, lineHeight: 24, color: colors.text },
 });

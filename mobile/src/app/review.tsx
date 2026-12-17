@@ -11,6 +11,7 @@ import {
 } from "react-native";
 
 import { Button } from "@/components/button";
+import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { recordAnswer } from "@/db/repo";
 import { buildSession, type Question } from "@/review/session";
@@ -91,7 +92,13 @@ export default function Review() {
       <Text style={styles.hint}>
         {q.type === "choose_meaning" ? "뜻을 고르세요" : "영어 표현을 고르세요"}
       </Text>
-      <Text style={styles.prompt}>{q.prompt}</Text>
+      <View style={styles.promptRow}>
+        <Text style={styles.prompt}>{q.prompt}</Text>
+        {/* 뜻 고르기 문제는 문제가 영어라 바로 들을 수 있고, 단어 고르기는 답을 낸 뒤에 */}
+        {(q.type === "choose_meaning" || chosen) && (
+          <SpeakButton text={q.card.term} />
+        )}
+      </View>
 
       <View style={styles.options}>
         {q.options.map((option) => {
@@ -133,7 +140,9 @@ const styles = StyleSheet.create({
   page: { padding: 20, gap: 12 },
   progress: { color: colors.muted, fontSize: 14 },
   hint: { color: colors.muted, fontSize: 15 },
+  promptRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   prompt: {
+    flexShrink: 1,
     fontSize: 26,
     fontWeight: "700",
     color: colors.text,

@@ -5,21 +5,54 @@ import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Button } from "@/components/button";
 import { colors } from "@/components/theme";
-import { type Deck, DAILY_NEW_LIMIT, listDecks, todayStats } from "@/db/repo";
+import {
+  type Deck,
+  DAILY_NEW_LIMIT,
+  listDecks,
+  retentionByInterval,
+  studyStreak,
+  todayStats,
+} from "@/db/repo";
 import { type SyncResult, syncAllNotion } from "@/import/notion-sync";
+import {
+  getReminderHour,
+  remindersSupported,
+  scheduleReminders,
+  setReminderHour,
+} from "@/review/reminder";
 
-// 첫 화면: 오늘 할 양, 복습 시작, 내 단어장 목록
+const REMINDER_HOURS = [7, 9, 12, 18, 21, 23];
+
+// 첫 화면: 오늘 할 양, 복습 시작, 연속 일수·기억률, 알림 시간, 내 단어장 목록
 export default function Home() {
   const db = useSQLiteContext();
   const [decks, setDecks] = useState<Deck[]>([]);
   const [stats, setStats] = useState({ answered: 0, correct: 0 });
   const [refreshing, setRefreshing] = useState(false);
   const [syncNote, setSyncNote] = useState<string | null>(null);
+  const [streak, setStreak] = useState({ streak: 0, doneToday: false });
+  const [retention, setRetention] = useState<
+    { label: string; total: number; rate: number }[]
+  >([]);
+  const [reminderHour, setHour] = useState(getReminderHour);
+  const [reminderNote, setReminderNote] = useState<string | null>(null);
 
   const reload = useCallback(() => {
     listDecks(db).then(setDecks);
     todayStats(db).then(setStats);
+    studyStreak(db).then(setStreak);
+    retentionByInterval(db).then(setRetention);
   }, [db]);
+
+  const chooseHour = async (hour: number | null) => {
+    const ok = await setReminderHour(db, hour);
+    if (ok) {
+      setHour(hour);
+      setReminderNote(null);
+    } else {
+      setReminderNote("설정 앱에서 vocanism(Expo Go) 알림을 허용해 주세요");
+    }
+  };
 
   // Notion 에서 새로 적은 단어 가져오기. force 가 아니면 6시간에 한 번
   const sync = useCallback(
@@ -33,6 +66,8 @@ export default function Home() {
         setSyncNote(e instanceof Error ? e.message : String(e));
       }
       reload();
+      // 복습·가져오기로 바뀐 개수로 알림 문구를 다시 잡습니다
+      scheduleReminders(db).catch(() => undefined);
     },
     [db, reload],
   );
@@ -69,6 +104,12 @@ export default function Home() {
               복습할 단어 {due}개 · 새 단어 최대{" "}
               {Math.min(fresh, DAILY_NEW_LIMIT)}개
             </Text>
+            {streak.streak > 0 && (
+              <Text style={styles.todayLine}>
+                🔥 {streak.streak}일 연속
+                {!streak.doneToday && " · 오늘 복습하면 이어져요"}
+              </Text>
+            )}
             {syncNote && <Text style={styles.muted}>{syncNote}</Text>}
             {stats.answered > 0 && (
               <Text style={styles.muted}>
@@ -82,6 +123,43 @@ export default function Home() {
               style={styles.start}
             />
           </View>
+          {retention.length > 0 && (
+            <View style={styles.box}>
+              <Text style={styles.section}>얼마나 기억하나</Text>
+              <Text style={styles.muted}>
+                익힌 단어를 다시 봤을 때 바로 맞힌 비율 (다시 보기까지 걸린 날)
+              </Text>
+              {retention.map((r) => (
+                <Text key={r.label} style={styles.todayLine}>
+                  {r.label}: {r.rate}% ({r.total}번)
+                </Text>
+              ))}
+            </View>
+          )}
+          {remindersSupported && (
+            <View style={styles.box}>
+              <Text style={styles.section}>매일 알림</Text>
+              <View style={styles.chips}>
+                {[null, ...REMINDER_HOURS].map((hour) => (
+                  <Pressable
+                    key={String(hour)}
+                    onPress={() => chooseHour(hour)}
+                    style={[styles.chip, hour === reminderHour && styles.chipOn]}
+                  >
+                    <Text
+                      style={[
+                        styles.chipText,
+                        hour === reminderHour && styles.chipTextOn,
+                      ]}
+                    >
+                      {hour === null ? "끄기" : `${hour}시`}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+              {reminderNote && <Text style={styles.muted}>{reminderNote}</Text>}
+            </View>
+          )}
           <View style={styles.row}>
             <Text style={styles.section}>내 단어장</Text>
             <Button
@@ -141,6 +219,26 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   pressed: { opacity: 0.6 },
+  box: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 20,
+    gap: 8,
+  },
+  chips: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  chip: {
+    minHeight: 40,
+    minWidth: 52,
+    paddingHorizontal: 12,
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  chipOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+  chipText: { fontSize: 15, fontWeight: "600", color: colors.text },
+  chipTextOn: { color: colors.surface },
   deckTitle: { fontSize: 16, fontWeight: "600", color: colors.text },
   muted: { color: colors.muted, fontSize: 14, lineHeight: 20 },
 });
