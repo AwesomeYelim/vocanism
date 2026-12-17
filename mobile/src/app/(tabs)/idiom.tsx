@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/button";
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
+import { WordText } from "@/components/word-text";
 import { saveCard } from "@/db/repo";
 import { entryToLine } from "@/import/builtin";
 import { type Entry, fetchEntries, indexOfToday } from "@/web-api";
@@ -81,9 +82,7 @@ export default function Idiom() {
           <SpeakButton text={title} />
         </View>
         {lines.map((line, i) => (
-          <Text key={i} style={styles.line}>
-            {line}
-          </Text>
+          <WordText key={i} text={line} style={styles.line} />
         ))}
       </View>
       <Button title="다른 숙어 보기" onPress={showAnother} />

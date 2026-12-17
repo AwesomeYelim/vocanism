@@ -68,3 +68,18 @@ export const lookupMeaning = async (word: string) => {
     return null;
   }
 };
+
+// 고른 문장·구절 번역 (웹의 드래그 번역과 같은 /api/trans). 못 하면 null
+export const translate = async (text: string) => {
+  try {
+    const res = await fetch(`${API}/trans`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ selectedText: text }),
+    });
+    const body = await res.json();
+    return (body.res as string | null) || null;
+  } catch {
+    return null;
+  }
+};

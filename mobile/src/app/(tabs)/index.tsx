@@ -171,10 +171,25 @@ export default function Home() {
         </View>
       }
       ListEmptyComponent={
-        <Text style={styles.muted}>
-          아직 단어장이 없어요. "+ 추가"에서 "단어 뜻" 줄들을 붙여 넣으면
-          단어장이 만들어져요.
-        </Text>
+        <View style={styles.box}>
+          <Text style={styles.section}>단어장을 만들어 볼까요</Text>
+          <Text style={styles.muted}>
+            웹에 게시한 Notion 페이지 링크를 넣으면 토글마다 단어장이 생기고, 이후
+            새로 적은 단어도 자동으로 들어와요. 이 기기(브라우저)에 한 번만
+            가져오면 돼요.
+          </Text>
+          <Button
+            title="Notion 페이지 가져오기"
+            onPress={() =>
+              router.push({ pathname: "/import", params: { mode: "notion" } })
+            }
+          />
+          <Button
+            title="단어 붙여넣기"
+            variant="plain"
+            onPress={() => router.push("/import")}
+          />
+        </View>
       }
       renderItem={({ item }) => (
         <Pressable

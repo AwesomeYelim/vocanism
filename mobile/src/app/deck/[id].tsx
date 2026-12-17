@@ -13,6 +13,7 @@ import {
 
 import { Button } from "@/components/button";
 import { colors } from "@/components/theme";
+import { WordText } from "@/components/word-text";
 import { lookupMeaning } from "@/web-api";
 
 // 뜻을 찾아볼 수 있는 카드: 영어 단어는 있는데 뜻이 빈 것
@@ -146,7 +147,7 @@ export default function DeckScreen() {
             >
               <Text style={styles.term}>{item.term}</Text>
               <Text style={styles.meaning}>{item.meaning || "(뜻 없음)"}</Text>
-              {item.note && <Text style={styles.note}>{item.note}</Text>}
+              {item.note && <WordText text={item.note} style={styles.note} />}
               {item.needs_check === 1 && (
                 <Text style={styles.note}>확인 필요 · 눌러서 고치기</Text>
               )}

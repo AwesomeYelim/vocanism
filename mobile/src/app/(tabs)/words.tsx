@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/button";
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
+import { WordText } from "@/components/word-text";
 import { createDeck, findDeckBySource, saveCard } from "@/db/repo";
 import { entryToLine } from "@/import/builtin";
 import {
@@ -159,9 +160,7 @@ export default function Words() {
                 </Pressable>
               </View>
               {lines.map((line, i) => (
-                <Text key={i} style={styles.line}>
-                  {line}
-                </Text>
+                <WordText key={i} text={line} style={styles.line} />
               ))}
             </View>
           )}

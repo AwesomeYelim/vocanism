@@ -47,12 +47,10 @@ export const DetectSound = ({
   children: ReactNode;
 }): JSX.Element => {
   useEffect(() => {
-    // 드래그·더블클릭 모두 마우스를 뗄 때 끝나므로 mouseup 하나로 받습니다
-    const onMouseUp = (e: MouseEvent) => {
-      if (isFormTarget(e.target)) return;
-
+    const removeTooltips = () =>
       document.querySelectorAll('.tooltip').forEach((el) => el.remove());
 
+    const readSelection = () => {
       const selection = window.getSelection();
       const text = selection?.toString().trim() ?? '';
       if (!selection || !text || detectedLanguage(text) === 'kor') return;
@@ -61,8 +59,29 @@ export const DetectSound = ({
       showTooltip(selection, text);
     };
 
-    window.addEventListener('mouseup', onMouseUp);
-    return () => window.removeEventListener('mouseup', onMouseUp);
+    // 드래그·더블클릭 모두 마우스를 뗄 때 끝나므로 mouseup 하나로 받습니다
+    const onMouseUp = (e: MouseEvent) => {
+      if (isFormTarget(e.target)) return;
+      removeTooltips();
+      readSelection();
+    };
+
+    // 폰(터치)은 길게 눌러 글자를 고를 때 mouseup 이 오지 않아서, 고른 글자가 잠시 그대로면 보여 줍니다
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onSelectionChange = () => {
+      clearTimeout(timer);
+      removeTooltips();
+      timer = setTimeout(readSelection, 700);
+    };
+
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    if (touch) document.addEventListener('selectionchange', onSelectionChange);
+    else window.addEventListener('mouseup', onMouseUp);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('selectionchange', onSelectionChange);
+      window.removeEventListener('mouseup', onMouseUp);
+    };
   }, []);
 
   return <>{children}</>;

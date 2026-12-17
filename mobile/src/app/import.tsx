@@ -1,4 +1,4 @@
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useMemo, useState } from "react";
 import {
@@ -24,7 +24,11 @@ type Mode = "paste" | "notion";
 
 // 단어장 추가: 붙여넣기(한 줄 = 단어 뜻) 또는 웹에 게시한 Notion 페이지 링크
 export default function Import() {
-  const [mode, setMode] = useState<Mode>("paste");
+  // 첫 화면의 "Notion 페이지 가져오기"는 Notion 탭으로 바로 엽니다
+  const params = useLocalSearchParams<{ mode?: Mode }>();
+  const [mode, setMode] = useState<Mode>(
+    params.mode === "notion" ? "notion" : "paste",
+  );
 
   return (
     <KeyboardAvoidingView behavior="padding" style={styles.flex}>

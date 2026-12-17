@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/button";
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
+import { WordText } from "@/components/word-text";
 import { recordAnswer } from "@/db/repo";
 import { buildSession, type Question } from "@/review/session";
 
@@ -126,7 +127,7 @@ export default function Review() {
             {chosen === q.answer ? "맞았어요" : "다시 나와요"} · {q.card.term} ={" "}
             {q.card.meaning}
           </Text>
-          {q.card.note && <Text style={styles.muted}>{q.card.note}</Text>}
+          {q.card.note && <WordText text={q.card.note} style={styles.muted} />}
           <Button title="다음" onPress={next} />
         </View>
       )}
