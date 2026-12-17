@@ -52,3 +52,19 @@ export const indexOfToday = (length: number) => {
   );
   return dayOfYear % length;
 };
+
+// 단어 뜻 찾기: 웹 단어장·어근 사전에서 먼저, 없으면 번역(MyMemory). 못 찾으면 null
+export const lookupMeaning = async (word: string) => {
+  try {
+    const body = await getJson<{ meanings: string[] }>(
+      `/lookup?word=${encodeURIComponent(word)}`,
+    );
+    const meaning = body.meanings?.[0]?.trim();
+    // 번역이 못 하면 단어를 그대로 돌려줄 때가 있어 그건 뜻으로 치지 않습니다
+    return meaning && meaning.toLowerCase() !== word.toLowerCase()
+      ? meaning
+      : null;
+  } catch {
+    return null;
+  }
+};

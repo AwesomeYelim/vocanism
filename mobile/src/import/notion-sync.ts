@@ -115,6 +115,8 @@ async function syncPage(db: SQLiteDatabase, url: string): Promise<SyncResult> {
           result.added++;
         } else if (
           !card.edited_locally &&
+          // Notion 쪽 뜻이 비어 있으면 앱에서 채운 뜻(사전 찾기)을 지우지 않습니다
+          !(!entry.meaning && card.meaning) &&
           (card.meaning !== entry.meaning || card.note !== entry.note)
         ) {
           await db.runAsync(

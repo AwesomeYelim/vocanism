@@ -1,3 +1,4 @@
+import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useEffect, useState } from "react";
 import {
@@ -11,6 +12,8 @@ import {
 import { Button } from "@/components/button";
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
+import { saveCard } from "@/db/repo";
+import { entryToLine } from "@/import/builtin";
 import { type Entry, fetchEntries, indexOfToday } from "@/web-api";
 
 // 고정한 숙어. 웹의 핀(localStorage 'sI')과 같은 역할
@@ -26,6 +29,8 @@ const readPinned = (): Entry | null => {
 
 // 오늘의 숙어: 날마다 하나, 다른 것 보기, 마음에 들면 고정
 export default function Idiom() {
+  const db = useSQLiteContext();
+  const [savedNote, setSavedNote] = useState<string | null>(null);
   const [list, setList] = useState<Entry[]>([]);
   const [current, setCurrent] = useState<Entry | null>(null);
   const [pinned, setPinned] = useState<Entry | null>(readPinned);
@@ -53,8 +58,16 @@ export default function Idiom() {
     }
   };
 
-  const showAnother = () =>
+  const showAnother = () => {
+    setSavedNote(null);
     setCurrent(list[Math.floor(Math.random() * list.length)]);
+  };
+
+  const save = async () => {
+    if (!current) return;
+    const added = await saveCard(db, entryToLine(current));
+    setSavedNote(added ? "\"담은 단어\" 단어장에 담았어요" : "이미 담은 숙어예요");
+  };
 
   if (error) return <Text style={styles.status}>{error}</Text>;
   if (!current) return <ActivityIndicator style={styles.status} />;
@@ -74,6 +87,8 @@ export default function Idiom() {
         ))}
       </View>
       <Button title="다른 숙어 보기" onPress={showAnother} />
+      <Button title="내 단어장에 담기" variant="plain" onPress={save} />
+      {savedNote && <Text style={styles.note}>{savedNote}</Text>}
       <Button
         title={isPinned ? "고정 풀기" : "이 숙어 고정"}
         variant="plain"
@@ -101,4 +116,5 @@ const styles = StyleSheet.create({
   },
   title: { flexShrink: 1, fontSize: 22, fontWeight: "700", color: colors.text },
   line: { fontSize: 16, lineHeight: 24, color: colors.text },
+  note: { textAlign: "center", color: colors.muted },
 });

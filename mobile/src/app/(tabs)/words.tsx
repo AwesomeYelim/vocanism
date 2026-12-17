@@ -1,3 +1,5 @@
+import { router } from "expo-router";
+import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -12,6 +14,8 @@ import {
 import { Button } from "@/components/button";
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
+import { createDeck, findDeckBySource, saveCard } from "@/db/repo";
+import { entryToLine } from "@/import/builtin";
 import {
   type Entry,
   fetchDirectories,
@@ -28,8 +32,13 @@ const pickWords = (entries: Entry[], start: number) =>
     (_, i) => entries[(start + i) % entries.length],
   );
 
-// 오늘의 목표 단어: 단어장 고르기 → 오늘 10개, 다른 10개 보기
+// 오늘의 목표 단어: 단어장 고르기 → 오늘 10개, 다른 10개 보기.
+// 단어 하나는 "담은 단어"에, 단어장 통째로는 내 단어장에 담아 복습합니다
 export default function Words() {
+  const db = useSQLiteContext();
+  const [savedDeckId, setSavedDeckId] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [saved, setSaved] = useState<Set<string>>(new Set());
   const [dirs, setDirs] = useState<string[]>([]);
   const [dir, setDir] = useState<string | null>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -50,6 +59,7 @@ export default function Words() {
     let alive = true;
     setToday([]);
     setError(null);
+    findDeckBySource(db, "builtin", dir).then((id) => alive && setSavedDeckId(id));
     fetchEntries(dir)
       .then((list) => {
         if (!alive) return;
@@ -60,7 +70,28 @@ export default function Words() {
     return () => {
       alive = false;
     };
-  }, [dir]);
+  }, [db, dir]);
+
+  const addDeck = async () => {
+    if (!dir) return;
+    setAdding(true);
+    try {
+      const id = await createDeck(db, {
+        title: dir,
+        sourceType: "builtin",
+        sourceId: dir,
+        lines: entries.map(entryToLine),
+      });
+      setSavedDeckId(id);
+    } finally {
+      setAdding(false);
+    }
+  };
+
+  const saveOne = async (entry: Entry) => {
+    await saveCard(db, entryToLine(entry));
+    setSaved((s) => new Set(s).add(entry[0]));
+  };
 
   return (
     <View style={styles.flex}>
@@ -82,6 +113,26 @@ export default function Words() {
           </Pressable>
         ))}
       </ScrollView>
+      {dir && entries.length > 0 && (
+        <View style={styles.deckBar}>
+          {savedDeckId ? (
+            <Button
+              title={`${dir} 내 단어장에서 보기`}
+              variant="plain"
+              onPress={() =>
+                router.push({ pathname: "/deck/[id]", params: { id: savedDeckId } })
+              }
+            />
+          ) : (
+            <Button
+              title={adding ? "담는 중…" : `${dir} ${entries.length}단어 통째로 담기`}
+              variant="plain"
+              onPress={addDeck}
+              disabled={adding}
+            />
+          )}
+        </View>
+      )}
       {error ? (
         <Text style={styles.status}>{error}</Text>
       ) : !today.length ? (
@@ -96,6 +147,16 @@ export default function Words() {
               <View style={styles.termRow}>
                 <Text style={styles.term}>{term}</Text>
                 <SpeakButton text={term} />
+                <Pressable
+                  onPress={() => saveOne([term, lines])}
+                  disabled={saved.has(term)}
+                  hitSlop={8}
+                  style={styles.save}
+                >
+                  <Text style={styles.saveText}>
+                    {saved.has(term) ? "담음" : "+ 담기"}
+                  </Text>
+                </Pressable>
               </View>
               {lines.map((line, i) => (
                 <Text key={i} style={styles.line}>
@@ -146,6 +207,9 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 8,
   },
-  term: { flexShrink: 1, fontSize: 17, fontWeight: "700", color: colors.text },
+  deckBar: { paddingHorizontal: 16, paddingBottom: 8 },
+  save: { minHeight: 40, justifyContent: "center", paddingHorizontal: 6 },
+  saveText: { fontSize: 14, fontWeight: "600", color: colors.primary },
+  term: { flex: 1, fontSize: 17, fontWeight: "700", color: colors.text },
   line: { fontSize: 15, lineHeight: 22, color: colors.muted },
 });

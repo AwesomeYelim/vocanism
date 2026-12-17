@@ -61,6 +61,8 @@ export async function createDeck(
     title: string;
     sourceType: SourceType;
     sourceUrl?: string | null;
+    // 같은 출처를 두 번 담지 않게 기억하는 키 (기본 단어장은 폴더 이름)
+    sourceId?: string | null;
     lines: ParsedLine[];
   },
 ) {
@@ -68,16 +70,19 @@ export async function createDeck(
   const deckId = randomUUID();
   await db.withTransactionAsync(async () => {
     await db.runAsync(
-      `INSERT INTO decks (id, title, source_type, source_url, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO decks (id, title, source_type, source_url, source_id, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
       deckId,
       input.title,
       input.sourceType,
       input.sourceUrl ?? null,
+      input.sourceId ?? null,
       now,
       now,
     );
-    for (const line of input.lines) {
+    // 새 카드 순서(하루 새 카드 한도가 이 순서로 꺼냄)를 줄 순서대로 맞춥니다
+    const base = Date.now();
+    for (const [index, line] of input.lines.entries()) {
       // 같은 단어장 안 같은 단어는 UNIQUE(deck_id, source_key)로 한 번만
       await db.runAsync(
         `INSERT OR IGNORE INTO cards
@@ -93,12 +98,73 @@ export async function createDeck(
         normalizeTerm(line.term),
         line.needsCheck ? 1 : 0,
         now,
-        now,
+        new Date(base + index).toISOString(),
         now,
       );
     }
   });
   return deckId;
+}
+
+// 지우지 않은 단어장 중 이 출처에서 담은 것
+export async function findDeckBySource(
+  db: SQLiteDatabase,
+  sourceType: SourceType,
+  sourceId: string,
+) {
+  const row = await db.getFirstAsync<{ id: string }>(
+    `SELECT id FROM decks WHERE source_type = ? AND source_id = ? AND deleted_at IS NULL`,
+    sourceType,
+    sourceId,
+  );
+  return row?.id ?? null;
+}
+
+// 목표 단어·숙어 탭에서 하나씩 담는 단어장
+const SAVED = { sourceId: "saved", title: "담은 단어" };
+
+// 하나 담기. 이미 담은 단어면 false
+export async function saveCard(db: SQLiteDatabase, line: ParsedLine) {
+  const deckId =
+    (await findDeckBySource(db, "builtin", SAVED.sourceId)) ??
+    (await createDeck(db, {
+      title: SAVED.title,
+      sourceType: "builtin",
+      sourceId: SAVED.sourceId,
+      lines: [],
+    }));
+  const now = new Date().toISOString();
+  const result = await db.runAsync(
+    `INSERT OR IGNORE INTO cards
+       (id, deck_id, term, meaning, note, source_key, needs_check, due, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    randomUUID(),
+    deckId,
+    line.term,
+    line.meaning,
+    line.note,
+    normalizeTerm(line.term),
+    line.needsCheck ? 1 : 0,
+    now,
+    now,
+    now,
+  );
+  return result.changes > 0;
+}
+
+// 비어 있던 뜻을 사전에서 찾은 뜻으로 채움. 단어까지 있으면 "확인 필요"도 풉니다
+export async function fillMeaning(
+  db: SQLiteDatabase,
+  cardId: string,
+  meaning: string,
+) {
+  await db.runAsync(
+    `UPDATE cards SET meaning = ?, needs_check = CASE WHEN term = '' THEN 1 ELSE 0 END,
+       updated_at = ? WHERE id = ? AND meaning = ''`,
+    meaning,
+    new Date().toISOString(),
+    cardId,
+  );
 }
 
 export async function getDeck(db: SQLiteDatabase, deckId: string) {

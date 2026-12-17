@@ -13,9 +13,15 @@ import {
 
 import { Button } from "@/components/button";
 import { colors } from "@/components/theme";
+import { lookupMeaning } from "@/web-api";
+
+// 뜻을 찾아볼 수 있는 카드: 영어 단어는 있는데 뜻이 빈 것
+const canLookUp = (card: CardRow) =>
+  !card.meaning && !!card.term && !/[가-힣]/.test(card.term);
 import {
   type CardRow,
   deleteDeck,
+  fillMeaning,
   getDeck,
   listCards,
   updateCard,
@@ -29,6 +35,7 @@ export default function DeckScreen() {
   const [cards, setCards] = useState<CardRow[]>([]);
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState({ term: "", meaning: "" });
+  const [filling, setFilling] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const deck = await getDeck(db, id);
@@ -52,6 +59,26 @@ export default function DeckScreen() {
     load();
   };
 
+  // 뜻이 빈 카드를 사전(웹 단어장·어근 사전, 없으면 번역)에서 찾아 채웁니다
+  const fillEmpty = async () => {
+    const targets = cards.filter(canLookUp);
+    let found = 0;
+    for (const [i, card] of targets.entries()) {
+      setFilling(`뜻 찾는 중 ${i + 1}/${targets.length}`);
+      const meaning = await lookupMeaning(card.term);
+      if (meaning) {
+        await fillMeaning(db, card.id, meaning);
+        found++;
+      }
+    }
+    setFilling(
+      `${targets.length}개 중 ${found}개를 채웠어요. 자동으로 찾은 뜻이라 한 번 봐 주세요`,
+    );
+    load();
+  };
+
+  const emptyCount = cards.filter(canLookUp).length;
+
   const confirmDelete = () =>
     Alert.alert("단어장 삭제", `"${title}"을(를) 지울까요?`, [
       { text: "취소", style: "cancel" },
@@ -72,6 +99,21 @@ export default function DeckScreen() {
         contentContainerStyle={styles.page}
         data={cards}
         keyExtractor={(c) => c.id}
+        ListHeaderComponent={
+          emptyCount > 0 || filling ? (
+            <View style={styles.fill}>
+              {emptyCount > 0 && (
+                <Button
+                  title={`빈 뜻 ${emptyCount}개 채우기`}
+                  variant="plain"
+                  onPress={fillEmpty}
+                  disabled={!!filling?.startsWith("뜻 찾는 중")}
+                />
+              )}
+              {filling && <Text style={styles.note}>{filling}</Text>}
+            </View>
+          ) : undefined
+        }
         renderItem={({ item }) =>
           editing === item.id ? (
             <View style={styles.card}>
@@ -147,4 +189,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", gap: 8, marginTop: 4 },
   flex: { flex: 1 },
   delete: { marginTop: 24 },
+  fill: { gap: 6, marginBottom: 4 },
 });
