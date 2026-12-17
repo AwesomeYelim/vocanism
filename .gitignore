@@ -9,6 +9,8 @@
 /coverage
 
 # next.js
+# 모바일 앱 웹 빌드 (배포 때 npm run build:app 으로 만듦)
+/public/app/
 /.next/
 /out/
 

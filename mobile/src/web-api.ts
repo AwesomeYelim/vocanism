@@ -1,9 +1,9 @@
 // 웹(vocanism.vercel.app)에 있는 어근 사전·숙어·단어장 데이터를 받아 옵니다.
-// 브라우저에서는 CORS 때문에 개발 서버(metro.config.js)를 거칩니다
+// 브라우저에서는 앱이 웹과 같은 사이트(/app)에 있어서 /api 를 바로 부릅니다 (개발 중에는 metro.config.js 가 중계)
 const API =
   typeof document === "undefined"
     ? "https://vocanism.vercel.app/api"
-    : "/web-api";
+    : "/api";
 
 export type RootWord = {
   rank: number;

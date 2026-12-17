@@ -8,12 +8,12 @@ if (!config.resolver.assetExts.includes("wasm")) {
   config.resolver.assetExts.push("wasm");
 }
 
-// 브라우저는 CORS 로 Notion·웹 API 를 직접 못 불러서 여기서 대신 불러 줍니다.
-// /notion-api/* → Notion, /web-api/* → 배포된 웹(vocanism.vercel.app/api).
+// 배포에서는 앱(/app)과 웹 API(/api)가 같은 사이트라 브라우저가 /api 를 바로 부릅니다.
+// 개발 서버에는 /api 가 없어서 여기서 대신 불러 줍니다(앞의 것부터 맞춰 봄).
 // User-Agent 가 정확히 "node" 면 Notion 이 403 을 줘서 따로 적습니다
 const RELAYS = {
-  "/notion-api/": "https://www.notion.so/api/v3/",
-  "/web-api/": "https://vocanism.vercel.app/api/",
+  "/api/notion/": "https://www.notion.so/api/v3/",
+  "/api/": "https://vocanism.vercel.app/api/",
 };
 
 async function relay(req, res, prefix) {

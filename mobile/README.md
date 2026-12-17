@@ -5,6 +5,6 @@
 
 ```bash
 npm install
-npx expo start --tunnel   # iPhone: Expo Go 로 열기 / PC 브라우저: http://localhost:8081
+npx expo start --tunnel   # iPhone: Expo Go 로 열기 / PC 브라우저: http://localhost:8081/app
 npx tsc --noEmit          # 타입 검사
 ```

@@ -28,7 +28,8 @@ A web app for learning English vocabulary through word roots (etymology).
 
 ### 모바일 앱 (`mobile/`, 개발 중)
 
-iPhone 용 Expo(React Native) 앱입니다. 단어는 폰 안 SQLite 에 저장되고, 아직 로그인·서버 동기화는 없습니다.
+iPhone 용 Expo(React Native) 앱입니다. 웹으로도 <https://vocanism.vercel.app/app> 에서 열 수 있습니다.
+단어는 기기(브라우저) 안 SQLite 에 저장되고, 아직 로그인·서버 동기화는 없습니다.
 
 - **단어장 만들기**: "단어 뜻" 줄을 붙여 넣거나(첫 한글 앞에서 나눔, 탭 우선), 웹에 게시한 Notion 페이지 링크를 넣습니다. Notion 은 토글 하나가 단어장 하나이고, 토글 안 코드블록 줄과 표(단어 | 뜻 | 예문)를 읽습니다.
 - **Notion 자동 가져오기**: 앱을 열 때 6시간에 한 번, 첫 화면을 당기면 바로 새 단어를 가져옵니다. 앱에서 고친 뜻은 덮어쓰지 않고, 앱에서 지운 단어장은 다시 만들지 않습니다.
@@ -42,10 +43,10 @@ iPhone 용 Expo(React Native) 앱입니다. 단어는 폰 안 SQLite 에 저장�
 cd mobile
 npm install
 npx expo start --tunnel   # iPhone Expo Go 로 QR/주소 열기
-                          # PC 브라우저: http://localhost:8081
+                          # PC 브라우저: http://localhost:8081/app
 ```
 
-브라우저에서는 CORS 때문에 개발 서버(`mobile/metro.config.js`)가 Notion·웹 API 를 대신 부릅니다. 브라우저에 저장되는 단어는 폰과 따로입니다.
+웹 배포: Vercel 이 `npm run build:app`(앱을 `public/app` 으로 내보냄) 뒤 `next build` 를 합니다(`vercel.json`). 앱은 웹과 같은 사이트라 `/api` 를 바로 부르고, 브라우저가 직접 못 부르는 Notion 은 `/api/notion` 이 대신 부릅니다. 개발 서버에서는 `mobile/metro.config.js` 가 같은 일을 합니다. 브라우저에 저장되는 단어는 폰과 따로입니다.
 
 ### 기술 스택
 
@@ -82,6 +83,7 @@ app/
   api/trans/                  MyMemory 번역 API 프록시
   api/lookup/                 단어 뜻 조회 (?word=, data/ 에서 먼저 찾고 없으면 MyMemory) — 크롬 확장이 사용
   api/etymology/              알파벳 하나의 어근 목록 (?letter=A) — 모바일 앱 어근 탭이 사용
+  api/notion/[endpoint]/      공개 Notion 페이지 읽기 중계 (loadPageChunk·syncRecordValues 만) — 웹 앱(/app)이 사용
 components/                   화면 컴포넌트
 data/
   etymology/A.json ~ Z.json   알파벳별 어근 데이터
