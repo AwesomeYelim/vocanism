@@ -3,6 +3,7 @@
 A web app for learning English vocabulary through word roots (etymology).
 
 영어 어근(etymology)별로 단어를 묶어 보여 주고, 오늘의 숙어·목표 단어 카드를 함께 보여 주는 영단어 학습 웹앱입니다.
+`mobile/` 에는 내 단어장을 매일 복습해 오래 기억하게 돕는 모바일 앱(Expo)이 있습니다.
 
 <https://vocanism.vercel.app/>
 
@@ -25,12 +26,32 @@ A web app for learning English vocabulary through word roots (etymology).
 - **오늘의 목표 단어**: `data/` 아래 단어장(SAT, TEPS, TOEIC_TOFLE, idioms, it-startup, meta-discourse, native, niv-bible, programmer) 중 하나를 골라 단어 10개를 보여 줍니다.
 - **드래그 번역·발음**: 화면의 영어 텍스트를 드래그하면 브라우저 음성으로 읽고, MyMemory 번역 API(`/api/trans` 경유)로 받은 한국어 뜻을 툴팁으로 보여 줍니다.
 
+### 모바일 앱 (`mobile/`, 개발 중)
+
+iPhone 용 Expo(React Native) 앱입니다. 단어는 폰 안 SQLite 에 저장되고, 아직 로그인·서버 동기화는 없습니다.
+
+- **단어장 만들기**: "단어 뜻" 줄을 붙여 넣거나(첫 한글 앞에서 나눔, 탭 우선), 웹에 게시한 Notion 페이지 링크를 넣습니다. Notion 은 토글 하나가 단어장 하나이고, 토글 안 코드블록 줄과 표(단어 | 뜻 | 예문)를 읽습니다.
+- **Notion 자동 가져오기**: 앱을 열 때 6시간에 한 번, 첫 화면을 당기면 바로 새 단어를 가져옵니다. 앱에서 고친 뜻은 덮어쓰지 않고, 앱에서 지운 단어장은 다시 만들지 않습니다.
+- **오늘의 복습**: 복습할 때가 된 단어 먼저, 새 단어는 하루 10개. 4지선다(뜻 고르기 / 영어 고르기)이고 틀리면 그 판 끝에 다시 나옵니다. 다음 복습일은 FSRS(ts-fsrs)로 계산합니다.
+- **습관**: 발음 듣기, 연속 일수, 간격별 기억률, 매일 복습 알림(그날 복습할 개수를 문구에 넣음).
+- **탭**: 복습 · 어근 사전 · 오늘의 숙어 · 목표 단어. 어근·숙어·목표 단어 데이터는 배포된 웹 API 에서 받습니다.
+
+```bash
+cd mobile
+npm install
+npx expo start --tunnel   # iPhone Expo Go 로 QR/주소 열기
+                          # PC 브라우저: http://localhost:8081
+```
+
+브라우저에서는 CORS 때문에 개발 서버(`mobile/metro.config.js`)가 Notion·웹 API 를 대신 부릅니다. 브라우저에 저장되는 단어는 폰과 따로입니다.
+
 ### 기술 스택
 
 - Next.js 15 (App Router), React 18, TypeScript
 - Recoil, react-select, lodash
 - Tailwind CSS, Sass
 - 단어 데이터: `data/` 아래 JSON 파일 (DB 없음)
+- 모바일: Expo SDK 58, expo-router, expo-sqlite, ts-fsrs, expo-speech, expo-notifications
 
 ### 시작하기
 
@@ -58,12 +79,19 @@ app/
   api/directories/            data/ 아래 단어장 목록 반환
   api/trans/                  MyMemory 번역 API 프록시
   api/lookup/                 단어 뜻 조회 (?word=, data/ 에서 먼저 찾고 없으면 MyMemory) — 크롬 확장이 사용
+  api/etymology/              알파벳 하나의 어근 목록 (?letter=A) — 모바일 앱 어근 탭이 사용
 components/                   화면 컴포넌트
 data/
   etymology/A.json ~ Z.json   알파벳별 어근 데이터
   <단어장>/data.json          목표 단어·숙어 데이터
 libs/                         음성 합성, localStorage, 랜덤 인덱스
 service/words.ts              data/ JSON 읽기
+mobile/                       모바일 앱 (Expo)
+  src/app/(tabs)/             아래 탭: 복습(첫 화면)·어근·숙어·목표 단어
+  src/app/                    단어장 추가·단어장·오늘의 복습 화면
+  src/db/                     SQLite 표(decks·cards·review_logs)와 조회
+  src/import/                 붙여넣기 줄 나누기, Notion 읽기·합치기
+  src/review/                 FSRS 일정, 한 판 만들기, 매일 알림
 ```
 
 ### 배포
