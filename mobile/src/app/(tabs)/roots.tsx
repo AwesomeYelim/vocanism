@@ -1,0 +1,190 @@
+import { useEffect, useMemo, useState } from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+
+import { colors } from "@/components/theme";
+import { fetchEtymology, type RootWord } from "@/web-api";
+
+const LETTERS = Array.from({ length: 26 }, (_, i) =>
+  String.fromCharCode(65 + i),
+);
+
+// 어근 사전: 글자 고르기 → 어근 목록(검색) → 눌러서 뜻·유래·예시 단어 보기
+export default function Roots() {
+  const [letter, setLetter] = useState("A");
+  const [words, setWords] = useState<RootWord[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState<number | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    setError(null);
+    setOpen(null);
+    fetchEtymology(letter)
+      .then((res) => alive && setWords(res))
+      .catch((e) => alive && setError(String(e.message ?? e)))
+      .finally(() => alive && setLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, [letter]);
+
+  // 웹과 같게 어근이나 예시 단어에 검색어가 들어 있으면 보여 줍니다 (대소문자 무시)
+  const list = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return words;
+    return words.filter(
+      (w) =>
+        w.root?.toLowerCase().includes(q) ||
+        Object.keys(w.ex).some((ex) => ex.toLowerCase().includes(q)),
+    );
+  }, [words, query]);
+
+  return (
+    <View style={styles.flex}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.letters}
+        style={styles.lettersBar}
+      >
+        {LETTERS.map((l) => (
+          <Pressable
+            key={l}
+            onPress={() => setLetter(l)}
+            style={[styles.letter, l === letter && styles.letterOn]}
+          >
+            <Text style={[styles.letterText, l === letter && styles.letterTextOn]}>
+              {l}
+            </Text>
+          </Pressable>
+        ))}
+      </ScrollView>
+      <TextInput
+        style={styles.search}
+        value={query}
+        onChangeText={setQuery}
+        placeholder="어근·단어 검색"
+        autoCapitalize="none"
+        autoCorrect={false}
+      />
+      {loading ? (
+        <ActivityIndicator style={styles.status} />
+      ) : error ? (
+        <Text style={styles.status}>{error}</Text>
+      ) : (
+        <FlatList
+          data={list}
+          keyExtractor={(w) => String(w.rank)}
+          contentContainerStyle={styles.list}
+          keyboardShouldPersistTaps="handled"
+          ListEmptyComponent={<Text style={styles.status}>찾는 어근이 없어요</Text>}
+          renderItem={({ item }) => (
+            <RootRow
+              word={item}
+              open={open === item.rank}
+              onPress={() => setOpen(open === item.rank ? null : item.rank)}
+            />
+          )}
+        />
+      )}
+    </View>
+  );
+}
+
+function RootRow({
+  word,
+  open,
+  onPress,
+}: {
+  word: RootWord;
+  open: boolean;
+  onPress: () => void;
+}) {
+  const meaning = Array.isArray(word.meaning)
+    ? word.meaning.join(", ")
+    : word.meaning;
+
+  return (
+    <Pressable onPress={onPress} style={styles.row}>
+      <Text style={styles.root}>{word.root.replace(/\([^)]*\)/g, "")}</Text>
+      <Text style={styles.meaning}>{meaning || "-"}</Text>
+      {open && (
+        <View style={styles.detail}>
+          <Text style={styles.detailLine}>
+            어근 {word.root} · {word.from || "-"}
+          </Text>
+          <Text style={styles.detailLine}>
+            유래 {word.origin.join(", ") || "-"}
+          </Text>
+          {Object.entries(word.ex).map(([term, mean]) => (
+            <Text key={term} style={styles.example}>
+              <Text style={styles.exampleTerm}>{term}</Text> {mean}
+            </Text>
+          ))}
+        </View>
+      )}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  lettersBar: { flexGrow: 0, flexShrink: 0 },
+  letters: { paddingHorizontal: 12, paddingVertical: 10, gap: 6 },
+  letter: {
+    minWidth: 40,
+    minHeight: 40,
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  letterOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+  letterText: { fontSize: 16, fontWeight: "600", color: colors.text },
+  letterTextOn: { color: colors.surface },
+  search: {
+    marginHorizontal: 16,
+    marginBottom: 8,
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 12,
+    fontSize: 16,
+    color: colors.text,
+  },
+  status: { marginTop: 24, textAlign: "center", color: colors.muted },
+  list: { paddingHorizontal: 16, paddingBottom: 24, gap: 8 },
+  row: {
+    backgroundColor: colors.surface,
+    borderRadius: 12,
+    padding: 14,
+    gap: 4,
+  },
+  root: { fontSize: 17, fontWeight: "700", color: colors.text },
+  meaning: { fontSize: 15, color: colors.muted },
+  detail: {
+    marginTop: 8,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    gap: 4,
+  },
+  detailLine: { fontSize: 14, color: colors.muted },
+  example: { fontSize: 15, color: colors.text, lineHeight: 22 },
+  exampleTerm: { fontWeight: "600" },
+});

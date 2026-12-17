@@ -1,0 +1,93 @@
+import Storage from "expo-sqlite/kv-store";
+import { useEffect, useState } from "react";
+import {
+  ActivityIndicator,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+
+import { Button } from "@/components/button";
+import { colors } from "@/components/theme";
+import { type Entry, fetchEntries, indexOfToday } from "@/web-api";
+
+// 고정한 숙어. 웹의 핀(localStorage 'sI')과 같은 역할
+const PIN_KEY = "pinnedIdiom";
+
+const readPinned = (): Entry | null => {
+  try {
+    return JSON.parse(Storage.getItemSync(PIN_KEY) ?? "null");
+  } catch {
+    return null;
+  }
+};
+
+// 오늘의 숙어: 날마다 하나, 다른 것 보기, 마음에 들면 고정
+export default function Idiom() {
+  const [list, setList] = useState<Entry[]>([]);
+  const [current, setCurrent] = useState<Entry | null>(null);
+  const [pinned, setPinned] = useState<Entry | null>(readPinned);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetchEntries("idioms")
+      .then((entries) => {
+        setList(entries);
+        setCurrent(readPinned() ?? entries[indexOfToday(entries.length)]);
+      })
+      .catch((e) => setError(String(e.message ?? e)));
+  }, []);
+
+  const isPinned = !!current && current[0] === pinned?.[0];
+
+  const togglePin = () => {
+    if (!current) return;
+    if (isPinned) {
+      Storage.removeItemSync(PIN_KEY);
+      setPinned(null);
+    } else {
+      Storage.setItemSync(PIN_KEY, JSON.stringify(current));
+      setPinned(current);
+    }
+  };
+
+  const showAnother = () =>
+    setCurrent(list[Math.floor(Math.random() * list.length)]);
+
+  if (error) return <Text style={styles.status}>{error}</Text>;
+  if (!current) return <ActivityIndicator style={styles.status} />;
+
+  const [title, lines] = current;
+  return (
+    <ScrollView contentContainerStyle={styles.page}>
+      <View style={styles.card}>
+        <Text style={styles.title}>{title}</Text>
+        {lines.map((line, i) => (
+          <Text key={i} style={styles.line}>
+            {line}
+          </Text>
+        ))}
+      </View>
+      <Button title="다른 숙어 보기" onPress={showAnother} />
+      <Button
+        title={isPinned ? "고정 풀기" : "이 숙어 고정"}
+        variant="plain"
+        onPress={togglePin}
+      />
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { padding: 16, gap: 12 },
+  status: { marginTop: 32, textAlign: "center", color: colors.muted },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: 14,
+    padding: 18,
+    gap: 6,
+  },
+  title: { fontSize: 22, fontWeight: "700", color: colors.text, marginBottom: 6 },
+  line: { fontSize: 16, lineHeight: 24, color: colors.text },
+});

@@ -13,7 +13,7 @@ export default function RootLayout() {
           headerBackButtonDisplayMode: "minimal",
         }}
       >
-        <Stack.Screen name="index" options={{ title: "vocanism" }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="import" options={{ title: "단어장 추가" }} />
         <Stack.Screen name="deck/[id]" options={{ title: "단어장" }} />
         <Stack.Screen

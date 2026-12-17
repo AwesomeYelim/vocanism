@@ -2,7 +2,11 @@
 // Notion 의 공개 내부 API(loadPageChunk)를 씁니다. 바뀌면 이 파일만 공식 API 로 갈아 끼웁니다.
 // RN 에 의존하지 않는 순수 함수라 Node 에서도 그대로 돌릴 수 있습니다.
 
-const API = "https://www.notion.so/api/v3";
+// 브라우저(웹)는 CORS 로 Notion 을 직접 못 불러서, 개발 서버(metro.config.js)가 대신 불러 줍니다
+const API =
+  typeof document === "undefined"
+    ? "https://www.notion.so/api/v3"
+    : "/notion-api";
 const HOSTS = /(^|\.)notion\.(so|site|com)$/;
 // 한 번에 묻는 블록 수. 토글마다 따로 부르면 Notion 이 막아서(HTML 응답) 묶어서 부릅니다
 const BATCH = 100;

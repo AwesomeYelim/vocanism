@@ -1,0 +1,54 @@
+// 웹(vocanism.vercel.app)에 있는 어근 사전·숙어·단어장 데이터를 받아 옵니다.
+// 브라우저에서는 CORS 때문에 개발 서버(metro.config.js)를 거칩니다
+const API =
+  typeof document === "undefined"
+    ? "https://vocanism.vercel.app/api"
+    : "/web-api";
+
+export type RootWord = {
+  rank: number;
+  root: string;
+  meaning: string[];
+  origin: string[];
+  from: string;
+  ex: Record<string, string>;
+};
+
+// [단어, 뜻·예문 줄들]
+export type Entry = [string, string[]];
+
+// 파일이 바뀌지 않는 데이터라 앱이 켜져 있는 동안은 한 번만 받습니다
+const cache = new Map<string, Promise<unknown>>();
+
+const getJson = <T>(path: string): Promise<T> => {
+  const hit = cache.get(path);
+  if (hit) return hit as Promise<T>;
+  const request = fetch(`${API}${path}`).then(async (res) => {
+    if (!res.ok) throw new Error(`불러오지 못했어요 (${res.status})`);
+    return res.json();
+  });
+  // 실패한 요청은 다음에 다시 시도하도록 지웁니다
+  request.catch(() => cache.delete(path));
+  cache.set(path, request);
+  return request as Promise<T>;
+};
+
+export const fetchEtymology = async (letter: string) =>
+  (await getJson<{ res: RootWord[] }>(`/etymology?letter=${letter}`)).res;
+
+export const fetchDirectories = () => getJson<string[]>("/directories");
+
+export const fetchEntries = async (dir: string) =>
+  Object.entries(
+    (await getJson<{ res: Record<string, string[]> }>(`/words?dir=${dir}`))
+      .res,
+  ) as Entry[];
+
+// 웹과 같은 규칙: 날짜마다 하나씩 돌아가며 고릅니다
+export const indexOfToday = (length: number) => {
+  const now = new Date();
+  const dayOfYear = Math.floor(
+    (+now - +new Date(now.getFullYear(), 0, 0)) / 86400000,
+  );
+  return dayOfYear % length;
+};
