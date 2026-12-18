@@ -41,10 +41,13 @@ export default function Home() {
   const [cloudNote, setCloudNote] = useState<string | null>(null);
 
   const reload = useCallback(() => {
-    listDecks(db).then(setDecks);
-    todayStats(db).then(setStats);
-    studyStreak(db).then(setStreak);
-    retentionByInterval(db).then(setRetention);
+    // 계정을 바꾸는 순간 앞 계정 저장소가 닫히면 그 조회는 실패하는데, 새 저장소로 화면이 다시 그려지므로 버립니다
+    Promise.all([
+      listDecks(db).then(setDecks),
+      todayStats(db).then(setStats),
+      studyStreak(db).then(setStreak),
+      retentionByInterval(db).then(setRetention),
+    ]).catch(() => undefined);
   }, [db]);
 
   const chooseHour = async (hour: number | null) => {

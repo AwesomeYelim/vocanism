@@ -1,5 +1,4 @@
 import { router } from "expo-router";
-import { useSQLiteContext } from "expo-sqlite";
 import { useState } from "react";
 import {
   KeyboardAvoidingView,
@@ -11,11 +10,10 @@ import {
 
 import { Button } from "@/components/button";
 import { colors } from "@/components/theme";
-import { signIn, signUp, syncNow } from "@/sync/sync";
+import { signIn, signUp } from "@/sync/sync";
 
-// 이메일·비밀번호 로그인. 로그인하면 이 기기의 단어·기록을 올리고 다른 기기 것을 받아 합칩니다
+// 이메일·비밀번호 로그인. 로그인하면 그 계정의 기기 저장소로 바뀌고(_layout), 첫 화면이 서버와 맞춥니다
 export default function Login() {
-  const db = useSQLiteContext();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -28,8 +26,6 @@ export default function Login() {
     setMessage(null);
     try {
       await auth(email.trim(), password);
-      setMessage("로그인했어요. 단어를 맞추는 중…");
-      await syncNow(db);
       router.back();
     } catch (e) {
       setMessage(e instanceof Error ? e.message : String(e));

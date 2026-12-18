@@ -7,6 +7,8 @@ import { Button } from "@/components/button";
 import { SelectionTranslate } from "@/components/selection-translate";
 import { colors } from "@/components/theme";
 import { migrateDbIfNeeded } from "@/db/schema";
+import { startupDatabase, switchAccount } from "@/sync/account-db";
+import { supabase } from "@/sync/supabase";
 
 // 브라우저에서는 단어 저장소(SQLite)를 한 탭만 열 수 있습니다. 나중에 연 탭이 가져가고,
 // 먼저 열려 있던 탭은 저장소를 닫고(새로고침) "여기서 열기" 버튼을 보여 줍니다
@@ -48,8 +50,26 @@ function useOnlyTab() {
   return { mine, yielded, takeHere };
 }
 
+// 로그인한 계정의 저장소 파일 이름. 처음에는 기기에 적어 둔 마지막 계정으로 바로 열고(서버를 기다리지 않음),
+// 로그인·로그아웃하면 바꿔서 저장소를 새로 엽니다
+function useAccountDatabase() {
+  const [file, setFile] = useState<string | null>(null);
+  useEffect(() => {
+    startupDatabase().then((f) => setFile((now) => now ?? f));
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      const userId = session?.user.id;
+      // 로그인 상태를 확인했으면 그 계정으로(이 기능 전부터 로그인해 있던 경우도 여기서 적어 둠)
+      if (userId) switchAccount(userId).then(setFile);
+      else if (event === "SIGNED_OUT") switchAccount(null).then(setFile);
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
+  return file;
+}
+
 export default function RootLayout() {
   const { mine, yielded, takeHere } = useOnlyTab();
+  const databaseName = useAccountDatabase();
   // 저장소를 못 열면 빈 화면 대신 이유를 보여 줍니다(브라우저가 지원하지 않는 경우 등)
   const [dbError, setDbError] = useState<string | null>(null);
   if (dbError)
@@ -68,7 +88,7 @@ export default function RootLayout() {
         <Button title="여기서 열기" onPress={takeHere} />
       </View>
     );
-  if (!mine)
+  if (!mine || !databaseName)
     return (
       <View style={styles.other}>
         <Text style={styles.otherText}>여는 중…</Text>
@@ -77,7 +97,8 @@ export default function RootLayout() {
 
   return (
     <SQLiteProvider
-      databaseName="vocanism.db"
+      key={databaseName}
+      databaseName={databaseName}
       onInit={migrateDbIfNeeded}
       onError={(e) => setDbError(e.message)}
     >

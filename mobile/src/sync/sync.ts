@@ -1,6 +1,7 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 
+import { fileOwner } from "@/sync/account-db";
 import { supabase } from "@/sync/supabase";
 
 // 기기(SQLite)가 주 저장소이고, 로그인하면 Supabase 와 바뀐 줄만 주고받습니다.
@@ -201,6 +202,9 @@ export function syncNow(db: SQLiteDatabase) {
       const { data } = await supabase.auth.getSession();
       const userId = data.session?.user.id;
       if (!userId) return null;
+      // 이 저장소가 지금 계정 것일 때만(계정을 바꾸는 사이 다른 사람 단어를 올리지 않게)
+      const file = db.databasePath.split(/[\\/]/).pop() ?? "";
+      if ((await fileOwner(file)) !== userId) return null;
 
       const startedAt = new Date().toISOString();
       const since = Storage.getItemSync(key(userId, "pushed")) ?? "";
