@@ -3,8 +3,12 @@ import type { SQLiteDatabase } from "expo-sqlite";
 import { type CardRow, distractorPool, todayQueue } from "@/db/repo";
 import { State } from "@/review/scheduler";
 
-// 카드가 익을수록 어려운 문제를 냅니다. M1 은 두 단계(영→한, 한→영 고르기)
-export type ExerciseType = "choose_meaning" | "choose_term";
+// 카드가 익을수록 어려운 문제를 냅니다: 영→한 고르기 → 한→영 고르기 → 한→영 직접 쓰기.
+// 직접 써 내는 쪽이 고르기보다 오래 기억됩니다(생성 효과)
+export type ExerciseType = "choose_meaning" | "choose_term" | "type_term";
+
+// 기억 안정도가 이 일수 이상인 카드는 직접 쓰게 합니다
+const TYPE_FROM_STABILITY = 7;
 
 export type Question = {
   card: CardRow;
@@ -31,10 +35,16 @@ async function buildQuestion(
   card: CardRow,
 ): Promise<Question> {
   const type: ExerciseType =
-    card.state === State.Review ? "choose_term" : "choose_meaning";
+    card.state !== State.Review
+      ? "choose_meaning"
+      : card.stability >= TYPE_FROM_STABILITY
+      ? "type_term"
+      : "choose_term";
   const pick = (c: { term: string; meaning: string }) =>
     type === "choose_meaning" ? c.meaning : c.term;
   const answer = pick(card);
+  const prompt = type === "choose_meaning" ? card.term : card.meaning;
+  if (type === "type_term") return { card, type, prompt, answer, options: [] };
 
   const wrong: string[] = [];
   for (const other of await distractorPool(db, card)) {
@@ -46,15 +56,28 @@ async function buildQuestion(
   return {
     card,
     type,
-    prompt: type === "choose_meaning" ? card.term : card.meaning,
+    prompt,
     answer,
     options: shuffle([answer, ...wrong]),
   };
 }
 
+// 직접 쓴 답 비교: 대소문자·띄어쓰기·문장부호, 괄호 속 설명(sb, sth 등)과 ~ 는 무시합니다
+const normalize = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/\([^)]*\)|~/g, " ")
+    .replace(/[^a-z0-9' -]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+export const isTypedCorrect = (typed: string, answer: string) =>
+  normalize(typed) !== "" && normalize(typed) === normalize(answer);
+
 export async function buildSession(db: SQLiteDatabase) {
   const cards = await todayQueue(db, SESSION_SIZE);
   const questions: Question[] = [];
-  for (const card of shuffle(cards)) questions.push(await buildQuestion(db, card));
+  for (const card of shuffle(cards))
+    questions.push(await buildQuestion(db, card));
   return questions;
 }

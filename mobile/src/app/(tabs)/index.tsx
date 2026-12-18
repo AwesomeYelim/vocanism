@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Button } from "@/components/button";
+import { MasteryRing } from "@/components/mastery-ring";
 import { colors } from "@/components/theme";
 import {
   type Deck,
@@ -12,6 +13,7 @@ import {
   retentionByInterval,
   studyStreak,
   todayStats,
+  xpStats,
 } from "@/db/repo";
 import { type SyncResult, syncAllNotion } from "@/import/notion-sync";
 import { currentEmail, lastSyncAt, signOut, syncNow } from "@/sync/sync";
@@ -32,6 +34,9 @@ export default function Home() {
   const [refreshing, setRefreshing] = useState(false);
   const [syncNote, setSyncNote] = useState<string | null>(null);
   const [streak, setStreak] = useState({ streak: 0, doneToday: false });
+  const [level, setLevel] = useState<Awaited<
+    ReturnType<typeof xpStats>
+  > | null>(null);
   const [retention, setRetention] = useState<
     { label: string; total: number; rate: number }[]
   >([]);
@@ -46,6 +51,7 @@ export default function Home() {
       listDecks(db).then(setDecks),
       todayStats(db).then(setStats),
       studyStreak(db).then(setStreak),
+      xpStats(db).then(setLevel),
       retentionByInterval(db).then(setRetention),
     ]).catch(() => undefined);
   }, [db]);
@@ -66,7 +72,9 @@ export default function Home() {
       try {
         const r: SyncResult = await syncAllNotion(db, force);
         if (r.added || r.updated)
-          setSyncNote(`Notion 에서 새 단어 ${r.added}개 · 바뀐 단어 ${r.updated}개`);
+          setSyncNote(
+            `Notion 에서 새 단어 ${r.added}개 · 바뀐 단어 ${r.updated}개`,
+          );
         else if (force) setSyncNote("Notion 에 새 단어가 없어요");
       } catch (e) {
         setSyncNote(e instanceof Error ? e.message : String(e));
@@ -114,7 +122,24 @@ export default function Home() {
       ListHeaderComponent={
         <View style={styles.header}>
           <View style={styles.today}>
-            <Text style={styles.todayTitle}>오늘</Text>
+            <View style={styles.titleRow}>
+              <Text style={styles.todayTitle}>오늘</Text>
+              {level && (
+                <Text style={styles.levelText}>
+                  Lv {level.level} · {level.xp.toLocaleString()} XP
+                </Text>
+              )}
+            </View>
+            {level && (
+              <View style={styles.levelBar}>
+                <View
+                  style={[
+                    styles.levelFill,
+                    { width: `${level.progress * 100}%` },
+                  ]}
+                />
+              </View>
+            )}
             <Text style={styles.todayLine}>
               복습할 단어 {due}개 · 새 단어 최대{" "}
               {Math.min(fresh, DAILY_NEW_LIMIT)}개
@@ -158,7 +183,9 @@ export default function Home() {
                 <Text style={styles.muted}>
                   {email}
                   {lastSyncAt() &&
-                    ` · 마지막 ${new Date(lastSyncAt() as string).toLocaleString()}`}
+                    ` · 마지막 ${new Date(
+                      lastSyncAt() as string,
+                    ).toLocaleString()}`}
                 </Text>
                 {cloudNote && <Text style={styles.muted}>{cloudNote}</Text>}
                 <Text style={styles.muted}>첫 화면을 당기면 바로 맞춰요</Text>
@@ -194,7 +221,10 @@ export default function Home() {
                   <Pressable
                     key={String(hour)}
                     onPress={() => chooseHour(hour)}
-                    style={[styles.chip, hour === reminderHour && styles.chipOn]}
+                    style={[
+                      styles.chip,
+                      hour === reminderHour && styles.chipOn,
+                    ]}
                   >
                     <Text
                       style={[
@@ -224,8 +254,8 @@ export default function Home() {
         <View style={styles.box}>
           <Text style={styles.section}>단어장을 만들어 볼까요</Text>
           <Text style={styles.muted}>
-            웹에 게시한 Notion 페이지 링크를 넣으면 토글마다 단어장이 생기고, 이후
-            새로 적은 단어도 자동으로 들어와요. 이 기기(브라우저)에 한 번만
+            웹에 게시한 Notion 페이지 링크를 넣으면 토글마다 단어장이 생기고,
+            이후 새로 적은 단어도 자동으로 들어와요. 이 기기(브라우저)에 한 번만
             가져오면 돼요.
           </Text>
           <Button
@@ -248,11 +278,18 @@ export default function Home() {
             router.push({ pathname: "/deck/[id]", params: { id: item.id } })
           }
         >
-          <Text style={styles.deckTitle}>{item.title}</Text>
-          <Text style={styles.muted}>
-            {item.card_count}단어 · 복습 {item.due_count ?? 0} · 새 단어{" "}
-            {item.new_count ?? 0}
-          </Text>
+          <MasteryRing
+            ratio={
+              item.card_count ? (item.mastered_count ?? 0) / item.card_count : 0
+            }
+          />
+          <View style={styles.deckText}>
+            <Text style={styles.deckTitle}>{item.title}</Text>
+            <Text style={styles.muted}>
+              {item.card_count}단어 · 익힘 {item.mastered_count ?? 0} · 복습{" "}
+              {item.due_count ?? 0} · 새 단어 {item.new_count ?? 0}
+            </Text>
+          </View>
         </Pressable>
       )}
     />
@@ -269,6 +306,24 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   todayTitle: { fontSize: 22, fontWeight: "700", color: colors.text },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "baseline",
+    justifyContent: "space-between",
+  },
+  levelText: { fontSize: 15, fontWeight: "700", color: colors.primary },
+  levelBar: {
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: colors.border,
+    overflow: "hidden",
+  },
+  levelFill: {
+    height: "100%",
+    borderRadius: 4,
+    backgroundColor: colors.primary,
+  },
+  deckText: { flex: 1, gap: 2 },
   todayLine: { fontSize: 16, color: colors.text },
   start: { marginTop: 8 },
   row: {
@@ -278,10 +333,12 @@ const styles = StyleSheet.create({
   },
   section: { fontSize: 18, fontWeight: "700", color: colors.text },
   deck: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
     backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
-    gap: 4,
   },
   pressed: { opacity: 0.6 },
   box: {

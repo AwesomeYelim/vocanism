@@ -18,6 +18,7 @@ export type Deck = {
   card_count: number;
   due_count: number;
   new_count: number;
+  mastered_count: number;
 };
 
 export type CardRow = ScheduleColumns & {
@@ -45,15 +46,21 @@ export async function listDecks(db: SQLiteDatabase) {
     `SELECT d.id, d.title, d.source_type,
        COUNT(c.id) AS card_count,
        SUM(CASE WHEN c.state != ? AND c.due <= ? THEN 1 ELSE 0 END) AS due_count,
-       SUM(CASE WHEN c.state = ? THEN 1 ELSE 0 END) AS new_count
+       SUM(CASE WHEN c.state = ? THEN 1 ELSE 0 END) AS new_count,
+       SUM(CASE WHEN c.state = ? AND c.stability >= ? THEN 1 ELSE 0 END) AS mastered_count
      FROM decks d LEFT JOIN cards c ON c.deck_id = d.id AND c.deleted_at IS NULL
      WHERE d.deleted_at IS NULL
      GROUP BY d.id ORDER BY d.created_at DESC`,
     State.New,
     now,
     State.New,
+    State.Review,
+    MASTERED_STABILITY,
   );
 }
+
+// "익힌 단어": 복습 단계이고 기억 안정도가 3주 이상인 카드(덱의 숙련도 링)
+export const MASTERED_STABILITY = 21;
 
 export async function createDeck(
   db: SQLiteDatabase,
@@ -303,6 +310,22 @@ export async function recordAnswer(
       card.id,
     );
   });
+  return next;
+}
+
+// XP 는 떠올려 맞힌 답(복습 기록의 correct)에만 줍니다. 본 횟수로는 주지 않습니다
+export const XP_PER_CORRECT = 10;
+
+// 레벨 n 이 되려면 누적 50·(n-1)² XP. 레벨이 오를수록 조금씩 더 필요합니다
+export async function xpStats(db: SQLiteDatabase) {
+  const row = await db.getFirstAsync<{ correct: number }>(
+    "SELECT COUNT(*) AS correct FROM review_logs WHERE correct = 1",
+  );
+  const xp = (row?.correct ?? 0) * XP_PER_CORRECT;
+  const level = Math.floor(Math.sqrt(xp / 50)) + 1;
+  const from = 50 * (level - 1) ** 2;
+  const to = 50 * level ** 2;
+  return { xp, level, progress: (xp - from) / (to - from), toNext: to - xp };
 }
 
 export async function todayStats(db: SQLiteDatabase) {
@@ -316,7 +339,10 @@ export async function todayStats(db: SQLiteDatabase) {
 
 // 날짜(기기 시간대 기준) "YYYY-MM-DD"
 export const localDay = (date: Date) =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+    2,
+    "0",
+  )}-${String(date.getDate()).padStart(2, "0")}`;
 
 // 연속 일수: 오늘(아직 안 했으면 어제)부터 거꾸로, 하루도 안 빠지고 복습한 날 수
 export async function studyStreak(db: SQLiteDatabase) {
