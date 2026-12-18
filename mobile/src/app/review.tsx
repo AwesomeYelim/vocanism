@@ -11,6 +11,8 @@ import {
   View,
 } from "react-native";
 
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+
 import { Button } from "@/components/button";
 import { FlipCard } from "@/components/flip-card";
 import { SpeakButton } from "@/components/speak-button";
@@ -132,9 +134,10 @@ export default function Review() {
             ]}
           />
         </View>
-        <Text style={[styles.combo, combo < 2 && styles.hidden]}>
-          🔥 {combo} 콤보
-        </Text>
+        <View style={[styles.iconLine, combo < 2 && styles.hidden]}>
+          <MaterialCommunityIcons name="fire" size={18} color="#ea580c" />
+          <Text style={styles.combo}>{combo} 콤보</Text>
+        </View>
       </View>
 
       <FlipCard
@@ -247,7 +250,7 @@ function Finished({
       <View style={styles.statsRow}>
         <Stat value={`+${correct * XP_PER_CORRECT}`} label="XP" />
         <Stat value={`${correct}/${results.length}`} label="한 번에 맞힘" />
-        <Stat value={`🔥 ${bestCombo}`} label="최고 콤보" />
+        <Stat value={`${bestCombo}`} label="최고 콤보" icon="fire" />
       </View>
       {after && (
         <View style={styles.levelBox}>
@@ -266,9 +269,12 @@ function Finished({
         .sort((a, b) => b.due.localeCompare(a.due))
         .map((r, i) => (
           <View key={`${r.term}-${i}`} style={styles.resultRow}>
-            <Text style={[styles.line, styles.flex]}>
-              {r.correct ? "✓" : "✗"} {r.term}
-            </Text>
+            <MaterialCommunityIcons
+              name={r.correct ? "check-bold" : "close-thick"}
+              size={18}
+              color={r.correct ? colors.correct : colors.wrong}
+            />
+            <Text style={[styles.line, styles.flex]}>{r.term}</Text>
             <Text style={styles.up}>{untilText(r.due)}</Text>
           </View>
         ))}
@@ -288,14 +294,26 @@ const untilText = (due: string) => {
   return `${Math.round(minutes / (60 * 24))}일 뒤`;
 };
 
-const Stat = ({ value, label }: { value: string; label: string }) => (
+const Stat = ({
+  value,
+  label,
+  icon,
+}: {
+  value: string;
+  label: string;
+  icon?: keyof typeof MaterialCommunityIcons.glyphMap;
+}) => (
   <View style={styles.stat}>
-    <Text style={styles.statValue}>{value}</Text>
+    <View style={styles.iconLine}>
+      {icon && <MaterialCommunityIcons name={icon} size={22} color="#ea580c" />}
+      <Text style={styles.statValue}>{value}</Text>
+    </View>
     <Text style={styles.muted}>{label}</Text>
   </View>
 );
 
 const styles = StyleSheet.create({
+  iconLine: { flexDirection: "row", alignItems: "center", gap: 6 },
   loading: { marginTop: 40 },
   center: { flex: 1, padding: 24, gap: 12, justifyContent: "center" },
   page: { padding: 20, gap: 14 },

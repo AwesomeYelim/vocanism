@@ -3,6 +3,8 @@ import { useSQLiteContext } from "expo-sqlite";
 import { useCallback, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+
 import { Button } from "@/components/button";
 import { Heatmap } from "@/components/heatmap";
 import { MasteryRing } from "@/components/mastery-ring";
@@ -154,10 +156,13 @@ export default function Home() {
               {Math.min(fresh, DAILY_NEW_LIMIT)}개
             </Text>
             {streak.streak > 0 && (
-              <Text style={styles.todayLine}>
-                🔥 {streak.streak}일 연속
-                {!streak.doneToday && " · 오늘 복습하면 이어져요"}
-              </Text>
+              <View style={styles.iconLine}>
+                <MaterialCommunityIcons name="fire" size={18} color="#ea580c" />
+                <Text style={styles.todayLine}>
+                  {streak.streak}일 연속
+                  {!streak.doneToday && " · 오늘 복습하면 이어져요"}
+                </Text>
+              </View>
             )}
             {syncNote && <Text style={styles.muted}>{syncNote}</Text>}
             {stats.answered > 0 && (
@@ -173,7 +178,8 @@ export default function Home() {
             />
             {leeches > 0 && (
               <Button
-                title={`👾 보스전 · 자주 잊는 단어 ${leeches}개`}
+                title={`보스전 · 자주 잊는 단어 ${leeches}개`}
+                icon="space-invaders"
                 variant="plain"
                 onPress={() => router.push("/boss")}
               />
@@ -314,6 +320,7 @@ export default function Home() {
 }
 
 const styles = StyleSheet.create({
+  iconLine: { flexDirection: "row", alignItems: "center", gap: 6 },
   page: { padding: 16, gap: 10 },
   header: { gap: 20, marginBottom: 4 },
   today: {

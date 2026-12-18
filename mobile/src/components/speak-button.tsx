@@ -1,6 +1,7 @@
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { setAudioModeAsync } from "expo-audio";
 import * as Speech from "expo-speech";
-import { Pressable, StyleSheet, Text } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
 
 import { colors } from "@/components/theme";
 
@@ -26,7 +27,11 @@ export function SpeakButton({ text }: { text: string }) {
       }}
       style={styles.button}
     >
-      <Text style={styles.icon}>🔊</Text>
+      <MaterialCommunityIcons
+        name="volume-high"
+        size={20}
+        color={colors.primary}
+      />
     </Pressable>
   );
 }
@@ -40,5 +45,4 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: colors.background,
   },
-  icon: { fontSize: 18 },
 });

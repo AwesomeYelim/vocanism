@@ -1,3 +1,4 @@
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -18,6 +19,19 @@ import { type Deck, listDecks } from "@/db/repo";
 // 단어장마다 섬 하나. 단어를 익힐수록 새싹(배우는 중) → 나무(익힘)가 늘고,
 // 절반을 익히면 집, 다 익히면 성이 생깁니다. 바다 위에 살짝 떠서 흔들립니다
 const SPOTS = 12;
+type Item = "sprout" | "pine-tree" | "home" | "castle";
+const ITEM_COLORS: Record<Item, string> = {
+  sprout: "#22c55e",
+  "pine-tree": "#15803d",
+  home: "#b45309",
+  castle: "#7c3aed",
+};
+const LEGEND: [Item, string][] = [
+  ["sprout", "배우는 중"],
+  ["pine-tree", "익힘(3주 이상 기억)"],
+  ["home", "절반 익힘"],
+  ["castle", "모두 익힘"],
+];
 // 섬 위 자리(가로·세로 %). 타원 안에 고르게 놓습니다
 const POSITIONS: [number, number][] = [
   [50, 38],
@@ -62,9 +76,18 @@ export default function IslandMap() {
           <Island key={deck.id} deck={deck} delay={i * 300} />
         ))}
       </View>
-      <Text style={styles.legend}>
-        🌱 배우는 중 · 🌳 익힘(3주 이상 기억) · 🏠 절반 익힘 · 🏰 모두 익힘
-      </Text>
+      <View style={styles.legend}>
+        {LEGEND.map(([kind, label]) => (
+          <View key={kind} style={styles.legendItem}>
+            <MaterialCommunityIcons
+              name={kind}
+              size={16}
+              color={ITEM_COLORS[kind]}
+            />
+            <Text style={styles.legendText}>{label}</Text>
+          </View>
+        ))}
+      </View>
     </ScrollView>
   );
 }
@@ -108,10 +131,14 @@ function Island({ deck, delay }: { deck: Deck; delay: number }) {
     SPOTS - trees,
     Math.ceil((SPOTS * learning) / count),
   );
-  const items = [
-    ...(ratio >= 1 ? ["🏰"] : ratio >= 0.5 ? ["🏠"] : []),
-    ...Array(trees).fill("🌳"),
-    ...Array(sprouts).fill("🌱"),
+  const items: Item[] = [
+    ...(ratio >= 1
+      ? ["castle" as const]
+      : ratio >= 0.5
+      ? ["home" as const]
+      : []),
+    ...Array<Item>(trees).fill("pine-tree"),
+    ...Array<Item>(sprouts).fill("sprout"),
   ].slice(0, SPOTS);
 
   return (
@@ -152,15 +179,16 @@ function Island({ deck, delay }: { deck: Deck; delay: number }) {
           />
         </View>
         {items.map((item, i) => (
-          <Text
+          <MaterialCommunityIcons
             key={i}
+            name={item}
+            size={24}
+            color={ITEM_COLORS[item]}
             style={[
               styles.item,
               { left: `${POSITIONS[i][0]}%`, top: `${POSITIONS[i][1]}%` },
             ]}
-          >
-            {item}
-          </Text>
+          />
         ))}
       </Animated.View>
       <Text style={styles.name} numberOfLines={1}>
@@ -215,8 +243,16 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: "#86efac",
   },
-  item: { position: "absolute", fontSize: 20, marginLeft: -12, marginTop: -14 },
+  item: { position: "absolute", marginLeft: -12, marginTop: -12 },
   name: { fontSize: 14, fontWeight: "700", color: "#1e3a8a", maxWidth: "100%" },
   count: { fontSize: 12, color: "#1e40af" },
-  legend: { fontSize: 12, color: "#1e40af", marginTop: 8, textAlign: "center" },
+  legend: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: 12,
+    marginTop: 8,
+  },
+  legendItem: { flexDirection: "row", alignItems: "center", gap: 4 },
+  legendText: { fontSize: 12, color: "#1e40af" },
 });

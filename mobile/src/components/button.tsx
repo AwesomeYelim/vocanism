@@ -1,9 +1,11 @@
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Text, type ViewStyle } from "react-native";
 
 import { colors } from "@/components/theme";
 
 type Props = {
   title: string;
+  icon?: keyof typeof MaterialCommunityIcons.glyphMap;
   onPress: () => void;
   variant?: "primary" | "plain" | "danger";
   disabled?: boolean;
@@ -13,6 +15,7 @@ type Props = {
 // 손가락으로 누르기 쉬운 높이(44pt 이상)의 공통 버튼
 export function Button({
   title,
+  icon,
   onPress,
   variant = "primary",
   disabled,
@@ -29,6 +32,13 @@ export function Button({
         style,
       ]}
     >
+      {icon && (
+        <MaterialCommunityIcons
+          name={icon}
+          size={20}
+          color={variant === "primary" ? "#fff" : colors.text}
+        />
+      )}
       <Text style={[styles.text, variant !== "primary" && styles.textDark]}>
         {title}
       </Text>
@@ -41,6 +51,8 @@ const styles = StyleSheet.create({
     minHeight: 48,
     borderRadius: 12,
     paddingHorizontal: 16,
+    flexDirection: "row",
+    gap: 8,
     alignItems: "center",
     justifyContent: "center",
   },

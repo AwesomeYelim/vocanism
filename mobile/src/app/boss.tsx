@@ -12,6 +12,8 @@ import {
   View,
 } from "react-native";
 
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+
 import { Button } from "@/components/button";
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
@@ -20,6 +22,7 @@ import { answerFeedback } from "@/review/feedback";
 import { isTypedCorrect } from "@/review/session";
 
 const HEARTS = 3;
+const BOSS_SIZE = 96;
 
 // 보스전: 자주 잊는 단어를 뜻만 보고 영어로 써서 보스 HP 를 깎습니다. 틀리면 하트가 줄고 그 단어는 뒤로 갑니다.
 // 연습용이라 복습 일정(FSRS)·복습 기록에는 남기지 않습니다. 이기면 단어마다 나만의 연상을 적어 메모에 남깁니다
@@ -45,7 +48,12 @@ export default function Boss() {
   if (!cards.length)
     return (
       <View style={styles.center}>
-        <Text style={styles.boss}>🕊️</Text>
+        <MaterialCommunityIcons
+          name="bird"
+          size={BOSS_SIZE}
+          color={colors.muted}
+          style={styles.boss}
+        />
         <Text style={styles.big}>보스가 없어요</Text>
         <Text style={styles.muted}>
           두 번 이상 잊은 단어가 생기면 보스가 나타나요.
@@ -59,7 +67,12 @@ export default function Boss() {
   if (hearts === 0)
     return (
       <View style={styles.center}>
-        <Text style={styles.boss}>👾</Text>
+        <MaterialCommunityIcons
+          name="space-invaders"
+          size={BOSS_SIZE}
+          color={colors.muted}
+          style={styles.boss}
+        />
         <Text style={styles.big}>졌어요…</Text>
         <Text style={styles.muted}>
           남은 HP {queue.length}/{cards.length}. 다시 도전하면 기억이 더
@@ -122,10 +135,16 @@ export default function Boss() {
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.hud}>
-        <Text style={styles.hearts}>
-          {"❤️".repeat(hearts)}
-          {"🤍".repeat(HEARTS - hearts)}
-        </Text>
+        <View style={styles.hearts}>
+          {Array.from({ length: HEARTS }, (_, i) => (
+            <MaterialCommunityIcons
+              key={i}
+              name={i < hearts ? "heart" : "heart-outline"}
+              size={26}
+              color={colors.wrong}
+            />
+          ))}
+        </View>
         <Text style={styles.muted}>
           HP {queue.length}/{cards.length}
         </Text>
@@ -134,7 +153,7 @@ export default function Boss() {
         <View style={[styles.hpFill, { width: `${hp * 100}%` }]} />
       </View>
 
-      <Animated.Text
+      <Animated.View
         style={[
           styles.boss,
           {
@@ -159,8 +178,12 @@ export default function Boss() {
           },
         ]}
       >
-        👾
-      </Animated.Text>
+        <MaterialCommunityIcons
+          name="space-invaders"
+          size={BOSS_SIZE}
+          color="#7c3aed"
+        />
+      </Animated.View>
 
       <View style={styles.card}>
         <Text style={styles.muted}>
@@ -227,7 +250,12 @@ function Victory({ cards }: { cards: CardRow[] }) {
       contentContainerStyle={styles.page}
       keyboardShouldPersistTaps="handled"
     >
-      <Text style={styles.boss}>🏆</Text>
+      <MaterialCommunityIcons
+        name="trophy"
+        size={BOSS_SIZE}
+        color="#eab308"
+        style={styles.boss}
+      />
       <Text style={styles.big}>보스를 쓰러뜨렸어요!</Text>
       <Text style={styles.muted}>
         단어마다 떠오르는 연상을 적어 두면 다음에 훨씬 잘 떠올라요. 예) lenient
@@ -283,7 +311,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
   },
-  hearts: { fontSize: 22 },
+  hearts: { flexDirection: "row", gap: 2 },
   hpBar: {
     height: 14,
     borderRadius: 7,
@@ -291,7 +319,7 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   hpFill: { height: "100%", borderRadius: 7, backgroundColor: colors.wrong },
-  boss: { fontSize: 96, textAlign: "center" },
+  boss: { alignSelf: "center" },
   card: {
     backgroundColor: colors.surface,
     borderRadius: 16,
