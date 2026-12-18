@@ -3,32 +3,53 @@ import { SQLiteProvider } from "expo-sqlite";
 import { useEffect, useState } from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
 
+import { Button } from "@/components/button";
 import { SelectionTranslate } from "@/components/selection-translate";
 import { colors } from "@/components/theme";
 import { migrateDbIfNeeded } from "@/db/schema";
 
-// 브라우저에서는 단어 저장소(SQLite)를 한 탭만 열 수 있어서, 다른 탭이 열려 있으면 빈 화면 대신 알려 주고
-// 그 탭이 닫히면 이어서 엽니다
+// 브라우저에서는 단어 저장소(SQLite)를 한 탭만 열 수 있습니다. 나중에 연 탭이 가져가고,
+// 먼저 열려 있던 탭은 저장소를 닫고(새로고침) "여기서 열기" 버튼을 보여 줍니다
 const DB_LOCK = "vocanism-db";
+const CHANNEL = "vocanism-tab";
+const YIELDED = "vocanism-yielded";
 
 function useOnlyTab() {
-  const [mine, setMine] = useState(Platform.OS !== "web");
+  const web = Platform.OS === "web" && typeof navigator !== "undefined" && !!navigator.locks;
+  const [mine, setMine] = useState(!web);
+  const [yielded, setYielded] = useState(
+    web && sessionStorage.getItem(YIELDED) === "1",
+  );
+
   useEffect(() => {
-    if (Platform.OS !== "web" || !navigator.locks) {
-      setMine(true);
-      return;
-    }
-    // 잠금은 탭이 닫힐 때까지 쥐고 있습니다(끝나지 않는 Promise)
+    if (!web || yielded) return;
+    const channel = new BroadcastChannel(CHANNEL);
+    let holding = false;
+    // 다른 탭이 가져가려 하면 이 탭은 물러납니다(새로고침하면 저장소와 잠금이 풀림)
+    channel.onmessage = () => {
+      if (!holding) return;
+      sessionStorage.setItem(YIELDED, "1");
+      location.reload();
+    };
+    channel.postMessage("take");
+    // 잠금은 탭이 닫히거나 물러날 때까지 쥐고 있습니다(끝나지 않는 Promise)
     navigator.locks.request(DB_LOCK, () => {
+      holding = true;
       setMine(true);
       return new Promise(() => undefined);
     });
-  }, []);
-  return mine;
+    return () => channel.close();
+  }, [web, yielded]);
+
+  const takeHere = () => {
+    sessionStorage.removeItem(YIELDED);
+    setYielded(false);
+  };
+  return { mine, yielded, takeHere };
 }
 
 export default function RootLayout() {
-  const mine = useOnlyTab();
+  const { mine, yielded, takeHere } = useOnlyTab();
   // 저장소를 못 열면 빈 화면 대신 이유를 보여 줍니다(브라우저가 지원하지 않는 경우 등)
   const [dbError, setDbError] = useState<string | null>(null);
   if (dbError)
@@ -40,12 +61,17 @@ export default function RootLayout() {
         </Text>
       </View>
     );
+  if (yielded)
+    return (
+      <View style={styles.other}>
+        <Text style={styles.otherText}>vocanism 을 다른 탭에서 열었어요.</Text>
+        <Button title="여기서 열기" onPress={takeHere} />
+      </View>
+    );
   if (!mine)
     return (
       <View style={styles.other}>
-        <Text style={styles.otherText}>
-          vocanism 이 다른 탭에서 열려 있어요.{"\n"}그 탭을 쓰거나 닫으면 여기서 열려요.
-        </Text>
+        <Text style={styles.otherText}>여는 중…</Text>
       </View>
     );
 
@@ -81,6 +107,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     padding: 24,
+    gap: 16,
     backgroundColor: colors.background,
   },
   otherText: { fontSize: 16, lineHeight: 24, color: colors.text, textAlign: "center" },
