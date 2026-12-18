@@ -10,6 +10,23 @@ import { translate } from "@/web-api";
 const HAS_ENGLISH = /[A-Za-z]/;
 const HAS_HANGUL = /[가-힣]/;
 const TOUCH_DELAY_MS = 700;
+// 스피커 아이콘(Material Design Icons 의 volume-high)
+const SPEAKER_SVG =
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z"/></svg>';
+
+const speak = (text: string) => {
+  Speech.stop();
+  Speech.speak(text, { language: "en-US" });
+};
+
+// iPhone Safari 는 손가락 동작 안에서 한 번 읽어 준 뒤에야 나중의 읽기도 소리를 냅니다.
+// 그래서 첫 터치 때 빈 문장을 한 번 읽어 둡니다
+let speechUnlocked = false;
+const unlockSpeech = () => {
+  if (speechUnlocked || !("speechSynthesis" in window)) return;
+  speechUnlocked = true;
+  window.speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+};
 
 const removeTooltips = () =>
   document.querySelectorAll(".vocanism-tooltip").forEach((el) => el.remove());
@@ -18,7 +35,8 @@ const isFormTarget = (target: EventTarget | null) =>
   target instanceof Element &&
   !!target.closest("input, textarea, select, .vocanism-tooltip");
 
-async function showFor(selection: Selection) {
+// touch: 폰 브라우저. 길게 눌렀을 때 뜨는 복사 메뉴에 가리지 않게 아래 탭 위에 띠로 보여 줍니다
+async function showFor(selection: Selection, touch: boolean) {
   const text = selection.toString().trim();
   if (!text || !HAS_ENGLISH.test(text) || HAS_HANGUL.test(text)) return;
   if (!selection.rangeCount) return;
@@ -27,24 +45,55 @@ async function showFor(selection: Selection) {
   const rect = selection.getRangeAt(0).getBoundingClientRect();
   const tooltip = document.createElement("div");
   tooltip.className = "vocanism-tooltip";
-  Object.assign(tooltip.style, {
-    position: "absolute",
-    top: `${rect.bottom + window.scrollY + 4}px`,
-    left: `${Math.max(8, rect.left + window.scrollX)}px`,
-    maxWidth: "280px",
-    zIndex: "1000",
-    backgroundColor: "black",
-    color: "#fff",
-    fontSize: "14px",
-    padding: "4px 8px",
-    borderRadius: "4px",
+  Object.assign(
+    tooltip.style,
+    touch
+      ? {
+          position: "fixed",
+          left: "12px",
+          right: "12px",
+          bottom: "72px",
+          fontSize: "16px",
+          padding: "10px 12px",
+          borderRadius: "10px",
+        }
+      : {
+          position: "absolute",
+          top: `${rect.bottom + window.scrollY + 4}px`,
+          left: `${Math.max(8, rect.left + window.scrollX)}px`,
+          maxWidth: "280px",
+          fontSize: "14px",
+          padding: "4px 8px",
+          borderRadius: "4px",
+        },
+    {
+      zIndex: "1000",
+      backgroundColor: "black",
+      color: "#fff",
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+    },
+  );
+  const meaning = document.createElement("span");
+  meaning.style.flex = "1";
+  meaning.innerText = "…";
+  const again = document.createElement("button");
+  again.setAttribute("aria-label", `${text} 다시 듣기`);
+  again.innerHTML = SPEAKER_SVG;
+  Object.assign(again.style, {
+    background: "transparent",
+    border: "0",
+    padding: "4px",
+    cursor: "pointer",
+    display: "flex",
   });
-  tooltip.innerText = "…";
+  again.addEventListener("click", () => speak(text));
+  tooltip.append(meaning, again);
   document.body.appendChild(tooltip);
 
-  Speech.stop();
-  Speech.speak(text, { language: "en-US" });
-  tooltip.innerText = (await translate(text)) ?? "-";
+  speak(text);
+  meaning.innerText = (await translate(text)) ?? "-";
 }
 
 export function SelectionTranslate() {
@@ -55,7 +104,7 @@ export function SelectionTranslate() {
       if (isFormTarget(e.target)) return;
       removeTooltips();
       const selection = window.getSelection();
-      if (selection) showFor(selection);
+      if (selection) showFor(selection, false);
     };
 
     // 터치 화면은 mouseup 이 오지 않아서, 고른 글자가 잠시 그대로면 보여 줍니다
@@ -63,18 +112,25 @@ export function SelectionTranslate() {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const onSelectionChange = () => {
       clearTimeout(timer);
-      if (!window.getSelection()?.toString().trim()) removeTooltips();
       timer = setTimeout(() => {
         const selection = window.getSelection();
-        if (selection) showFor(selection);
+        if (selection?.toString().trim()) showFor(selection, true);
       }, TOUCH_DELAY_MS);
     };
+    // 띠 밖을 누르면 닫습니다(띠의 다시 듣기 버튼을 누를 때는 그대로)
+    const onTouchStart = (e: TouchEvent) => {
+      unlockSpeech();
+      if (!isFormTarget(e.target)) removeTooltips();
+    };
 
-    if (touch) document.addEventListener("selectionchange", onSelectionChange);
-    else window.addEventListener("mouseup", onMouseUp);
+    if (touch) {
+      document.addEventListener("selectionchange", onSelectionChange);
+      document.addEventListener("touchstart", onTouchStart);
+    } else window.addEventListener("mouseup", onMouseUp);
     return () => {
       clearTimeout(timer);
       document.removeEventListener("selectionchange", onSelectionChange);
+      document.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("mouseup", onMouseUp);
     };
   }, []);
