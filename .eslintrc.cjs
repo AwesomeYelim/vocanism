@@ -16,10 +16,6 @@ module.exports = {
     '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
   },
   settings: {
-    tailwindcss: {
-      callees: ['cn', 'cva'],
-      config: 'tailwind.config.cjs',
-    },
     next: {
       rootDir: ['apps/*/'],
     },

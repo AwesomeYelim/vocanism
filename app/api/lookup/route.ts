@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
-import { type T_Word } from '~/app/main/[[...slug]]/page';
-import { readDirectories, readFile } from '~/service/words';
+import { readDirectories, readFile, type T_Word } from '~/service/words';
 
 type Entry = { meanings: string[]; source: string };
 

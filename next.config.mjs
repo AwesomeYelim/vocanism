@@ -16,7 +16,7 @@ const nextConfig = {
     ];
   },
   // 화면은 앱(/app) 하나로 통일합니다. 예전 웹 화면 주소는 같은 내용이 있는 앱 화면으로 보냅니다
-  // (어근 사전 → 어근 탭). 예전 화면 코드는 남겨 두어 이 목록만 지우면 되돌아갑니다
+  // (어근 사전 → 어근 탭). 예전 화면 코드는 지웠습니다(되돌리려면 그 커밋을 되돌림)
   async redirects() {
     return [
       { source: '/', destination: '/app', permanent: false },

@@ -9,6 +9,4 @@ module.exports = {
   arrowParens: 'always',
   bracketSpacing: true,
 
-  plugins: ['prettier-plugin-tailwindcss'],
-  tailwindFunctions: ['cn', 'cva'],
 };

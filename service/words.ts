@@ -1,6 +1,15 @@
 import path from 'path';
 import fs from 'fs';
-import { type T_Word } from '~/app/main/[[...slug]]/page';
+
+// 어근 한 개(data/etymology/<알파벳>.json 의 항목)
+export type T_Word = {
+  rank: number;
+  root: string;
+  meaning: string[];
+  origin: string[];
+  from: string;
+  ex: { [key: string]: string };
+};
 
 export const readFile = (...arg: string[]) => {
   if (arg.length > 1) {

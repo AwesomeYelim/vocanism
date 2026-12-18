@@ -83,6 +83,7 @@ async function adoptServerId(db: SQLiteDatabase, table: Table, row: Row) {
     if (mine) {
       await db.runAsync("UPDATE decks SET id = ? WHERE id = ?", row.id as string, mine.id);
       await db.runAsync("UPDATE cards SET deck_id = ? WHERE deck_id = ?", row.id as string, mine.id);
+      return true;
     }
   }
   if (table === "cards") {
@@ -99,8 +100,34 @@ async function adoptServerId(db: SQLiteDatabase, table: Table, row: Row) {
         row.id as string,
         mine.id,
       );
+      return true;
     }
   }
+  return false;
+}
+
+// 따로 가져온 두 벌을 합칠 때는 고친 시각이 아니라 복습을 더 한 쪽을 남깁니다.
+// (나중에 가져온 쪽이 updated_at 은 더 늦어서, 시각으로 고르면 복습 기록이 사라짐)
+// 이 기기 것이 이기면 updated_at 을 지금으로 올려 서버로 올라가게 합니다
+async function keepMoreReviewed(db: SQLiteDatabase, row: Row) {
+  const local = await db.getFirstAsync<{ reps: number; last_review: string | null }>(
+    "SELECT reps, last_review FROM cards WHERE id = ?",
+    row.id as string,
+  );
+  if (!local) return;
+  const pulledReview = row.last_review
+    ? new Date(row.last_review as string).toISOString()
+    : "";
+  const pulledWins =
+    (row.reps as number) > local.reps ||
+    ((row.reps as number) === local.reps && pulledReview > (local.last_review ?? ""));
+  if (pulledWins) await replaceRow(db, "cards", row);
+  else
+    await db.runAsync(
+      "UPDATE cards SET updated_at = ? WHERE id = ?",
+      new Date().toISOString(),
+      row.id as string,
+    );
 }
 
 async function applyPulled(db: SQLiteDatabase, table: Table, row: Row) {
@@ -110,8 +137,8 @@ async function applyPulled(db: SQLiteDatabase, table: Table, row: Row) {
     `SELECT updated_at FROM ${table} WHERE id = ?`,
     row.id as string,
   );
-  if (!local) {
-    await adoptServerId(db, table, row);
+  if (!local && (await adoptServerId(db, table, row))) {
+    if (table === "cards") return keepMoreReviewed(db, row);
     local = await db.getFirstAsync<{ updated_at: string }>(
       `SELECT updated_at FROM ${table} WHERE id = ?`,
       row.id as string,
