@@ -6,10 +6,12 @@ const nextConfig = {
   async headers() {
     return [
       {
-        // 앱의 브라우저 SQLite 가 SharedArrayBuffer 를 쓰려면 이 두 헤더가 있어야 합니다
+        // 앱의 브라우저 SQLite 가 SharedArrayBuffer 를 쓰려면 이 두 헤더가 있어야 합니다.
+        // Safari(iPhone)는 credentialless 를 몰라 빈 화면이 되므로 require-corp 를 씁니다
+        // (앱이 다른 사이트에서 받는 것은 Supabase API 호출뿐이고, CORS 요청이라 괜찮습니다)
         source: '/app/:path*',
         headers: [
-          { key: 'Cross-Origin-Embedder-Policy', value: 'credentialless' },
+          { key: 'Cross-Origin-Embedder-Policy', value: 'require-corp' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
         ],
       },

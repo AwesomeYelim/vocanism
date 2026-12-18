@@ -50,7 +50,7 @@ config.server.enhanceMiddleware = (middleware, metroServer) => {
     : middleware;
   return (req, res, next) => {
     // 브라우저 SQLite 가 SharedArrayBuffer 를 쓰려면 이 두 헤더가 있어야 합니다
-    res.setHeader("Cross-Origin-Embedder-Policy", "credentialless");
+    res.setHeader("Cross-Origin-Embedder-Policy", "require-corp"); // Safari 는 credentialless 를 모름
     res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
     const prefix = Object.keys(RELAYS).find((p) => req.url.startsWith(p));
     if (prefix) return relay(req, res, prefix);

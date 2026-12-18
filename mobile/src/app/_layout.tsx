@@ -29,6 +29,17 @@ function useOnlyTab() {
 
 export default function RootLayout() {
   const mine = useOnlyTab();
+  // 저장소를 못 열면 빈 화면 대신 이유를 보여 줍니다(브라우저가 지원하지 않는 경우 등)
+  const [dbError, setDbError] = useState<string | null>(null);
+  if (dbError)
+    return (
+      <View style={styles.other}>
+        <Text style={styles.otherText}>
+          이 브라우저에서 단어 저장소를 열지 못했어요.{"\n"}
+          {dbError}
+        </Text>
+      </View>
+    );
   if (!mine)
     return (
       <View style={styles.other}>
@@ -39,7 +50,11 @@ export default function RootLayout() {
     );
 
   return (
-    <SQLiteProvider databaseName="vocanism.db" onInit={migrateDbIfNeeded}>
+    <SQLiteProvider
+      databaseName="vocanism.db"
+      onInit={migrateDbIfNeeded}
+      onError={(e) => setDbError(e.message)}
+    >
       <SelectionTranslate />
       <Stack
         screenOptions={{
