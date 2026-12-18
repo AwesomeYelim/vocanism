@@ -1,5 +1,9 @@
+import * as Linking from "expo-linking";
+import { router } from "expo-router";
 import type { SQLiteDatabase } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
+import * as WebBrowser from "expo-web-browser";
+import { Platform } from "react-native";
 
 import { fileOwner } from "@/sync/account-db";
 import { supabase } from "@/sync/supabase";
@@ -240,6 +244,53 @@ export async function signUp(email: string, password: string) {
   if (error) throw new Error(error.message);
   if (!data.session)
     throw new Error("가입 확인 메일의 링크를 누른 뒤 다시 로그인해 주세요");
+}
+
+// Google 로그인. 웹은 Google 화면으로 갔다가 /app?code=… 로 돌아와 finishGoogleRedirect 가 마무리하고,
+// 폰 앱은 앱 안 브라우저로 열어 돌아온 code 로 바로 로그인합니다. 폰 앱에서 로그인했으면 true
+export async function signInWithGoogle() {
+  if (Platform.OS === "web") {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/app` },
+    });
+    if (error) throw new Error(error.message);
+    return false;
+  }
+  const redirectTo = Linking.createURL("login");
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo, skipBrowserRedirect: true },
+  });
+  if (error || !data.url)
+    throw new Error(error?.message ?? "Google 로그인 주소를 받지 못했어요");
+  const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+  if (result.type !== "success") return false;
+  await exchangeCode(new URL(result.url).searchParams);
+  return true;
+}
+
+// 웹: Google 로그인에서 돌아온 주소(?code= 또는 ?error_description=)를 로그인으로 바꾸고,
+// 다시 열 때 또 시도하지 않게 주소에서 지웁니다(화면 이동기가 처음 주소를 다시 쓰므로 이동기로 지움).
+// 돌아오는 곳이 첫 화면이라 첫 화면이 부릅니다. 로그인되면 _layout 의 구독이 그 계정 저장소로 바꿉니다
+export async function finishGoogleRedirect() {
+  if (Platform.OS !== "web") return;
+  const params = new URLSearchParams(window.location.search);
+  if (!params.has("code") && !params.has("error_description")) return;
+  try {
+    await exchangeCode(params);
+  } finally {
+    router.setParams({ code: undefined, error: undefined, error_description: undefined });
+  }
+}
+
+async function exchangeCode(params: URLSearchParams) {
+  const failure = params.get("error_description");
+  if (failure) throw new Error(failure);
+  const code = params.get("code");
+  if (!code) throw new Error("Google 로그인 결과를 받지 못했어요");
+  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  if (error) throw new Error(error.message);
 }
 
 export async function currentEmail() {

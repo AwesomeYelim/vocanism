@@ -10,7 +10,7 @@ import {
 
 import { Button } from "@/components/button";
 import { colors } from "@/components/theme";
-import { signIn, signUp } from "@/sync/sync";
+import { signIn, signInWithGoogle, signUp } from "@/sync/sync";
 
 // 이메일·비밀번호 로그인. 로그인하면 그 계정의 기기 저장소로 바뀌고(_layout), 첫 화면이 서버와 맞춥니다
 export default function Login() {
@@ -34,6 +34,19 @@ export default function Login() {
     }
   };
 
+  const google = async () => {
+    setBusy(true);
+    setMessage(null);
+    try {
+      // 웹은 여기서 Google 화면으로 넘어가고, 돌아오면 첫 화면에서 로그인이 끝납니다
+      if (await signInWithGoogle()) router.back();
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <KeyboardAvoidingView behavior="padding" style={styles.flex}>
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
@@ -41,6 +54,14 @@ export default function Login() {
           로그인하면 iPhone 과 웹(vocanism.vercel.app/app)이 같은 단어장·복습 기록을
           써요. 로그인하지 않아도 이 기기에서는 지금처럼 쓸 수 있어요.
         </Text>
+        <Button
+          title="Google 로 계속하기"
+          icon="google"
+          variant="plain"
+          onPress={google}
+          disabled={busy}
+        />
+        <Text style={styles.or}>또는 이메일로</Text>
         <Text style={styles.label}>이메일</Text>
         <TextInput
           style={styles.input}
@@ -92,6 +113,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.text,
   },
+  or: { color: colors.muted, fontSize: 13, textAlign: "center", marginTop: 6 },
   muted: { color: colors.muted, fontSize: 14, lineHeight: 20 },
   message: { fontSize: 15, color: colors.text, marginTop: 6 },
 });

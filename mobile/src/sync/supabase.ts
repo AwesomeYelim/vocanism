@@ -16,6 +16,8 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
+    // Google 로그인은 돌아온 주소의 code 를 로그인으로 바꾸는 방식(PKCE)입니다(sync.ts 의 Google 로그인)
+    flowType: "pkce",
   },
 });
 

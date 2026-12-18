@@ -23,7 +23,7 @@ iPhone 용 Expo(React Native) 앱입니다. 웹으로도 <https://vocanism.verce
 - **담기**: 목표 단어 탭에서 단어장을 통째로(예: TEPS 223단어) 또는 단어 하나씩, 숙어 탭에서 오늘의 숙어를 내 단어장("담은 단어")에 담아 복습합니다.
 - **뜻·발음 바로 보기**: 웹(`/app`)에서는 웹 사이트처럼 영어를 드래그하면 읽어 주고 뜻을 툴팁으로 보여 줍니다. 폰 브라우저는 길게 눌러 고르면 아래 탭 위에 뜻 띠가 나오고(복사 메뉴에 가리지 않게), 띠의 스피커로 다시 들을 수 있습니다. iPhone Safari 는 화면을 한 번 만진 뒤부터 소리가 납니다. iPhone 앱에서는 예문 속 영어 단어를 누르면 읽어 주고 뜻을 아래에 보여 줍니다.
 - **빈 뜻 채우기**: 뜻 없이 넣은 단어는 단어장 화면에서 `/api/lookup`(웹 단어장·어근 사전, 없으면 번역)으로 뜻을 찾아 채웁니다. 못 찾은 단어는 "확인 필요"로 남습니다.
-- **기기 간 맞추기(로그인)**: 이메일·비밀번호로 로그인하면 iPhone 과 웹(`/app`)이 같은 단어장·복습 기록을 씁니다. 기기 안 SQLite 가 주 저장소이고, 앱을 열거나 첫 화면을 당길 때 Supabase 와 바뀐 줄만 주고받습니다(나중에 고친 쪽이 이김, 지운 것은 지움 표시로 전달, 복습 기록은 더하기만). 두 기기가 같은 Notion 토글을 따로 가져왔으면 하나로 합칩니다. 로그인하지 않아도 그 기기에서는 그대로 쓸 수 있습니다. 기기 안 저장소는 계정마다 따로라서(`mobile/src/sync/account-db.ts`), 한 기기에서 계정을 바꿔도 단어가 섞이지 않습니다. 로그인 전에 모은 단어는 처음 로그인한 계정으로 넘어갑니다. 서버 표와 "내 것만" 규칙은 `supabase/migrations/001_init.sql`(Supabase SQL Editor 에서 실행).
+- **기기 간 맞추기(로그인)**: Google 계정이나 이메일·비밀번호로 로그인하면 iPhone 과 웹(`/app`)이 같은 단어장·복습 기록을 씁니다. 기기 안 SQLite 가 주 저장소이고, 앱을 열거나 첫 화면을 당길 때 Supabase 와 바뀐 줄만 주고받습니다(나중에 고친 쪽이 이김, 지운 것은 지움 표시로 전달, 복습 기록은 더하기만). 두 기기가 같은 Notion 토글을 따로 가져왔으면 하나로 합칩니다. 로그인하지 않아도 그 기기에서는 그대로 쓸 수 있습니다. 기기 안 저장소는 계정마다 따로라서(`mobile/src/sync/account-db.ts`), 한 기기에서 계정을 바꿔도 단어가 섞이지 않습니다. 로그인 전에 모은 단어는 처음 로그인한 계정으로 넘어갑니다. 서버 표와 "내 것만" 규칙은 `supabase/migrations/001_init.sql`(Supabase SQL Editor 에서 실행). Google 로그인은 Supabase 의 Google 공급자(Authentication → Sign In / Providers → Google 에 Google Cloud OAuth 클라이언트 ID·비밀)와 허용 주소(Authentication → URL Configuration 의 Redirect URLs 에 `https://vocanism.vercel.app/app`)를 켜야 동작합니다. 웹은 Google 화면에 갔다가 `/app?code=` 로 돌아와 첫 화면이 로그인을 마무리하고(PKCE), 폰 앱은 앱 안 브라우저로 엽니다.
 
 ```bash
 cd mobile
@@ -77,7 +77,7 @@ mobile/                       모바일 앱 (Expo)
   src/app/                    단어장 추가·단어장·오늘의 복습·보스전·로그인 화면
   src/db/                     SQLite 표(decks·cards·review_logs)와 조회
   src/import/                 붙여넣기 줄 나누기, Notion 읽기·합치기, 웹 단어장 항목 → 카드
-  src/sync/                   Supabase 로그인(이메일·비밀번호)·기기 간 맞추기·계정별 기기 저장소
+  src/sync/                   Supabase 로그인(Google·이메일·비밀번호)·기기 간 맞추기·계정별 기기 저장소
   src/review/                 FSRS 일정, 한 판 만들기, 매일 알림
   assets/images/              앱 아이콘·파비콘·첫 화면(스플래시)·머리 로고 (루트 public/favicon.svg 로고에서 만듦)
   public/index.html           웹(/app) 머리 태그: iPhone 홈 화면 아이콘(apple-touch-icon)·설명

@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -21,7 +21,13 @@ import {
   xpStats,
 } from "@/db/repo";
 import { type SyncResult, syncAllNotion } from "@/import/notion-sync";
-import { currentEmail, lastSyncAt, signOut, syncNow } from "@/sync/sync";
+import {
+  currentEmail,
+  finishGoogleRedirect,
+  lastSyncAt,
+  signOut,
+  syncNow,
+} from "@/sync/sync";
 import {
   getReminderHour,
   remindersSupported,
@@ -40,6 +46,13 @@ export default function Home() {
   const [stats, setStats] = useState({ answered: 0, correct: 0 });
   const [refreshing, setRefreshing] = useState(false);
   const [syncNote, setSyncNote] = useState<string | null>(null);
+
+  // Google 로그인에서 돌아왔으면 마무리하고, 실패하면 이유를 보여 줍니다
+  useEffect(() => {
+    finishGoogleRedirect().catch((e) =>
+      setSyncNote(`Google 로그인에 실패했어요: ${e instanceof Error ? e.message : e}`),
+    );
+  }, []);
   const [streak, setStreak] = useState({ streak: 0, doneToday: false });
   const [level, setLevel] = useState<Awaited<
     ReturnType<typeof xpStats>
