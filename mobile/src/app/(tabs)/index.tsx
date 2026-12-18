@@ -14,6 +14,7 @@ import {
   todayStats,
 } from "@/db/repo";
 import { type SyncResult, syncAllNotion } from "@/import/notion-sync";
+import { currentEmail, lastSyncAt, signOut, syncNow } from "@/sync/sync";
 import {
   getReminderHour,
   remindersSupported,
@@ -36,6 +37,8 @@ export default function Home() {
   >([]);
   const [reminderHour, setHour] = useState(getReminderHour);
   const [reminderNote, setReminderNote] = useState<string | null>(null);
+  const [email, setEmail] = useState<string | null>(null);
+  const [cloudNote, setCloudNote] = useState<string | null>(null);
 
   const reload = useCallback(() => {
     listDecks(db).then(setDecks);
@@ -64,6 +67,15 @@ export default function Home() {
         else if (force) setSyncNote("Notion 에 새 단어가 없어요");
       } catch (e) {
         setSyncNote(e instanceof Error ? e.message : String(e));
+      }
+      // 로그인했으면 다른 기기와 맞춥니다(바뀐 줄만)
+      try {
+        setEmail(await currentEmail());
+        const r = await syncNow(db);
+        if (r && (r.pulled || force))
+          setCloudNote(`맞췄어요 · 받음 ${r.pulled} · 올림 ${r.pushed}`);
+      } catch (e) {
+        setCloudNote(e instanceof Error ? e.message : String(e));
       }
       reload();
       // 복습·가져오기로 바뀐 개수로 알림 문구를 다시 잡습니다
@@ -136,6 +148,41 @@ export default function Home() {
               ))}
             </View>
           )}
+          <View style={styles.box}>
+            <Text style={styles.section}>다른 기기와 맞추기</Text>
+            {email ? (
+              <>
+                <Text style={styles.muted}>
+                  {email}
+                  {lastSyncAt() &&
+                    ` · 마지막 ${new Date(lastSyncAt() as string).toLocaleString()}`}
+                </Text>
+                {cloudNote && <Text style={styles.muted}>{cloudNote}</Text>}
+                <Text style={styles.muted}>첫 화면을 당기면 바로 맞춰요</Text>
+                <Button
+                  title="로그아웃"
+                  variant="plain"
+                  onPress={async () => {
+                    await signOut();
+                    setEmail(null);
+                    setCloudNote(null);
+                  }}
+                />
+              </>
+            ) : (
+              <>
+                <Text style={styles.muted}>
+                  로그인하면 iPhone 과 웹이 같은 단어장·복습 기록을 써요
+                </Text>
+                {cloudNote && <Text style={styles.muted}>{cloudNote}</Text>}
+                <Button
+                  title="로그인"
+                  variant="plain"
+                  onPress={() => router.push("/login")}
+                />
+              </>
+            )}
+          </View>
           {remindersSupported && (
             <View style={styles.box}>
               <Text style={styles.section}>매일 알림</Text>
