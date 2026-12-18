@@ -1,5 +1,6 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Tabs } from "expo-router/js-tabs";
+import { Image, StyleSheet, Text, View } from "react-native";
 
 import { colors } from "@/components/theme";
 
@@ -22,6 +23,19 @@ const TABS = [
   },
 ] as const;
 
+function LogoTitle() {
+  return (
+    <View style={styles.logoRow}>
+      <Image
+        source={require("../../../assets/images/logo.png")}
+        style={styles.logo}
+        accessibilityIgnoresInvertColors
+      />
+      <Text style={styles.logoText}>vocanism</Text>
+    </View>
+  );
+}
+
 export default function TabsLayout() {
   return (
     <Tabs
@@ -37,6 +51,8 @@ export default function TabsLayout() {
           name={tab.name}
           options={{
             title: tab.title,
+            // 첫 화면 머리에는 로고를 함께 보여 줍니다
+            ...(tab.name === "index" && { headerTitle: () => <LogoTitle /> }),
             tabBarLabel: tab.label,
             tabBarIcon: ({ color }) => (
               <MaterialCommunityIcons
@@ -51,3 +67,9 @@ export default function TabsLayout() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  logoRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  logo: { width: 28, height: 28, borderRadius: 7 },
+  logoText: { fontSize: 20, fontWeight: "800", color: colors.text },
+});

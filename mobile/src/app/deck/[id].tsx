@@ -1,9 +1,11 @@
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useCallback, useEffect, useState } from "react";
 import {
   Alert,
   FlatList,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -80,22 +82,45 @@ export default function DeckScreen() {
 
   const emptyCount = cards.filter(canLookUp).length;
 
-  const confirmDelete = () =>
-    Alert.alert("단어장 삭제", `"${title}"을(를) 지울까요?`, [
+  const remove = async () => {
+    await deleteDeck(db, id);
+    router.back();
+  };
+
+  // 웹의 Alert 는 버튼을 띄우지 못해 브라우저 확인 창을 씁니다
+  const confirmDelete = () => {
+    const message = `"${title}"을(를) 지울까요? 안의 단어도 함께 지워집니다.`;
+    if (Platform.OS === "web") {
+      if (window.confirm(message)) remove();
+      return;
+    }
+    Alert.alert("단어장 삭제", message, [
       { text: "취소", style: "cancel" },
-      {
-        text: "삭제",
-        style: "destructive",
-        onPress: async () => {
-          await deleteDeck(db, id);
-          router.back();
-        },
-      },
+      { text: "삭제", style: "destructive", onPress: remove },
     ]);
+  };
 
   return (
     <>
-      <Stack.Screen options={{ title: title || "단어장" }} />
+      <Stack.Screen
+        options={{
+          title: title || "단어장",
+          headerRight: () => (
+            <Pressable
+              onPress={confirmDelete}
+              accessibilityLabel="단어장 삭제"
+              hitSlop={10}
+              style={styles.trash}
+            >
+              <MaterialCommunityIcons
+                name="trash-can-outline"
+                size={22}
+                color={colors.wrong}
+              />
+            </Pressable>
+          ),
+        }}
+      />
       <FlatList
         contentContainerStyle={styles.page}
         data={cards}
@@ -168,6 +193,7 @@ export default function DeckScreen() {
 }
 
 const styles = StyleSheet.create({
+  trash: { paddingHorizontal: 12 },
   page: { padding: 16, gap: 8 },
   card: {
     backgroundColor: colors.surface,
