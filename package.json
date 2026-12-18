@@ -28,7 +28,7 @@
     "typescript": "5.1.6"
   },
   "overrides": {
-    "postcss": "$postcss",
+    "postcss": "8.5.23",
     "file-entry-cache": "^8.0.0"
   },
   "resolutions": {
