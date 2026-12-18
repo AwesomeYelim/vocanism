@@ -204,6 +204,55 @@ export async function updateCard(
   );
 }
 
+// 자주 잊는 단어(보스전): 두 번 이상 잊은 카드, 많이 잊은 순
+export const LEECH_LAPSES = 2;
+export async function leechCards(db: SQLiteDatabase, limit = 8) {
+  return db.getAllAsync<CardRow>(
+    `SELECT * FROM cards
+     WHERE deleted_at IS NULL AND lapses >= ? AND meaning != '' AND term != ''
+     ORDER BY lapses DESC, last_review DESC LIMIT ?`,
+    LEECH_LAPSES,
+    limit,
+  );
+}
+
+// 내가 만든 연상을 메모 끝에 붙입니다. 앱에서 고친 카드로 표시해 Notion 동기화가 메모를 덮어쓰지 않게 합니다
+export async function addMnemonic(
+  db: SQLiteDatabase,
+  card: CardRow,
+  text: string,
+) {
+  const line = `연상: ${text.trim()}`;
+  await db.runAsync(
+    "UPDATE cards SET note = ?, edited_locally = 1, updated_at = ? WHERE id = ?",
+    card.note ? `${card.note}\n${line}` : line,
+    new Date().toISOString(),
+    card.id,
+  );
+}
+
+// 최근 days 일의 날짜(기기 시간대)별 복습 수(히트맵)
+export async function dailyCounts(db: SQLiteDatabase, days: number) {
+  const since = new Date();
+  since.setHours(0, 0, 0, 0);
+  since.setDate(since.getDate() - (days - 1));
+  const rows = await db.getAllAsync<{ reviewed_at: string }>(
+    "SELECT reviewed_at FROM review_logs WHERE reviewed_at >= ?",
+    since.toISOString(),
+  );
+  const counts = new Map<string, number>();
+  for (const { reviewed_at } of rows) {
+    const day = localDay(new Date(reviewed_at));
+    counts.set(day, (counts.get(day) ?? 0) + 1);
+  }
+  return Array.from({ length: days }, (_, i) => {
+    const date = new Date(since);
+    date.setDate(since.getDate() + i);
+    const day = localDay(date);
+    return { day, count: counts.get(day) ?? 0 };
+  });
+}
+
 export async function deleteDeck(db: SQLiteDatabase, deckId: string) {
   const now = new Date().toISOString();
   await db.withTransactionAsync(async () => {

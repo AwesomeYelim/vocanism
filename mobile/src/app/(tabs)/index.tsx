@@ -4,11 +4,14 @@ import { useCallback, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Button } from "@/components/button";
+import { Heatmap } from "@/components/heatmap";
 import { MasteryRing } from "@/components/mastery-ring";
 import { colors } from "@/components/theme";
 import {
   type Deck,
   DAILY_NEW_LIMIT,
+  dailyCounts,
+  leechCards,
   listDecks,
   retentionByInterval,
   studyStreak,
@@ -25,6 +28,8 @@ import {
 } from "@/review/reminder";
 
 const REMINDER_HOURS = [7, 9, 12, 18, 21, 23];
+// 히트맵에 보여 줄 기간(약 4달)
+const HEATMAP_DAYS = 18 * 7;
 
 // 첫 화면: 오늘 할 양, 복습 시작, 연속 일수·기억률, 알림 시간, 내 단어장 목록
 export default function Home() {
@@ -37,6 +42,8 @@ export default function Home() {
   const [level, setLevel] = useState<Awaited<
     ReturnType<typeof xpStats>
   > | null>(null);
+  const [days, setDays] = useState<{ day: string; count: number }[]>([]);
+  const [leeches, setLeeches] = useState(0);
   const [retention, setRetention] = useState<
     { label: string; total: number; rate: number }[]
   >([]);
@@ -52,6 +59,8 @@ export default function Home() {
       todayStats(db).then(setStats),
       studyStreak(db).then(setStreak),
       xpStats(db).then(setLevel),
+      dailyCounts(db, HEATMAP_DAYS).then(setDays),
+      leechCards(db).then((c) => setLeeches(c.length)),
       retentionByInterval(db).then(setRetention),
     ]).catch(() => undefined);
   }, [db]);
@@ -162,6 +171,14 @@ export default function Home() {
               disabled={!hasCards}
               style={styles.start}
             />
+            {leeches > 0 && (
+              <Button
+                title={`👾 보스전 · 자주 잊는 단어 ${leeches}개`}
+                variant="plain"
+                onPress={() => router.push("/boss")}
+              />
+            )}
+            <Heatmap days={days} />
           </View>
           {retention.length > 0 && (
             <View style={styles.box}>

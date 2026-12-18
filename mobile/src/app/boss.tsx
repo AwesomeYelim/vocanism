@@ -1,0 +1,338 @@
+import { router } from "expo-router";
+import { useSQLiteContext } from "expo-sqlite";
+import { useEffect, useRef, useState } from "react";
+import {
+  ActivityIndicator,
+  Animated,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+
+import { Button } from "@/components/button";
+import { SpeakButton } from "@/components/speak-button";
+import { colors } from "@/components/theme";
+import { addMnemonic, type CardRow, leechCards } from "@/db/repo";
+import { answerFeedback } from "@/review/feedback";
+import { isTypedCorrect } from "@/review/session";
+
+const HEARTS = 3;
+
+// 보스전: 자주 잊는 단어를 뜻만 보고 영어로 써서 보스 HP 를 깎습니다. 틀리면 하트가 줄고 그 단어는 뒤로 갑니다.
+// 연습용이라 복습 일정(FSRS)·복습 기록에는 남기지 않습니다. 이기면 단어마다 나만의 연상을 적어 메모에 남깁니다
+export default function Boss() {
+  const db = useSQLiteContext();
+  const [cards, setCards] = useState<CardRow[] | null>(null);
+  const [queue, setQueue] = useState<CardRow[]>([]);
+  const [hearts, setHearts] = useState(HEARTS);
+  const [typed, setTyped] = useState("");
+  const [missed, setMissed] = useState<CardRow | null>(null);
+  const [round, setRound] = useState(0);
+  const hit = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    leechCards(db).then((found) => {
+      setCards(found);
+      setQueue(found);
+    });
+  }, [db, round]);
+
+  if (!cards) return <ActivityIndicator style={styles.loading} />;
+
+  if (!cards.length)
+    return (
+      <View style={styles.center}>
+        <Text style={styles.boss}>🕊️</Text>
+        <Text style={styles.big}>보스가 없어요</Text>
+        <Text style={styles.muted}>
+          두 번 이상 잊은 단어가 생기면 보스가 나타나요.
+        </Text>
+        <Button title="처음으로" onPress={() => router.back()} />
+      </View>
+    );
+
+  if (!queue.length) return <Victory cards={cards} />;
+
+  if (hearts === 0)
+    return (
+      <View style={styles.center}>
+        <Text style={styles.boss}>👾</Text>
+        <Text style={styles.big}>졌어요…</Text>
+        <Text style={styles.muted}>
+          남은 HP {queue.length}/{cards.length}. 다시 도전하면 기억이 더
+          단단해져요.
+        </Text>
+        <Button
+          title="다시 도전"
+          onPress={() => {
+            setHearts(HEARTS);
+            setMissed(null);
+            setRound((r) => r + 1);
+          }}
+        />
+        <Button
+          title="처음으로"
+          variant="plain"
+          onPress={() => router.back()}
+        />
+      </View>
+    );
+
+  const card = queue[0];
+  const native = Platform.OS !== "web";
+
+  const submit = (given: string) => {
+    if (missed) return;
+    const correct = isTypedCorrect(given, card.term);
+    answerFeedback(correct);
+    setTyped("");
+    if (correct) {
+      Animated.sequence([
+        Animated.timing(hit, {
+          toValue: 1,
+          duration: 90,
+          useNativeDriver: native,
+        }),
+        Animated.spring(hit, {
+          toValue: 0,
+          friction: 4,
+          useNativeDriver: native,
+        }),
+      ]).start();
+      setQueue(queue.slice(1));
+    } else {
+      setHearts(hearts - 1);
+      setMissed(card);
+    }
+  };
+
+  const nextAfterMiss = () => {
+    setQueue([...queue.slice(1), card]);
+    setMissed(null);
+  };
+
+  const hp = queue.length / cards.length;
+
+  return (
+    <ScrollView
+      contentContainerStyle={styles.page}
+      keyboardShouldPersistTaps="handled"
+    >
+      <View style={styles.hud}>
+        <Text style={styles.hearts}>
+          {"❤️".repeat(hearts)}
+          {"🤍".repeat(HEARTS - hearts)}
+        </Text>
+        <Text style={styles.muted}>
+          HP {queue.length}/{cards.length}
+        </Text>
+      </View>
+      <View style={styles.hpBar}>
+        <View style={[styles.hpFill, { width: `${hp * 100}%` }]} />
+      </View>
+
+      <Animated.Text
+        style={[
+          styles.boss,
+          {
+            transform: [
+              {
+                scale: hit.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [1, 0.8],
+                }),
+              },
+              {
+                rotate: hit.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: ["0deg", "-12deg"],
+                }),
+              },
+            ],
+            opacity: hit.interpolate({
+              inputRange: [0, 1],
+              outputRange: [1, 0.5],
+            }),
+          },
+        ]}
+      >
+        👾
+      </Animated.Text>
+
+      <View style={styles.card}>
+        <Text style={styles.muted}>
+          이 뜻의 영어를 써서 공격하세요 · {card.lapses}번 잊은 단어
+        </Text>
+        <Text style={styles.prompt}>{card.meaning}</Text>
+      </View>
+
+      {missed ? (
+        <View style={styles.missBox}>
+          <View style={styles.row}>
+            <Text style={styles.answer}>{missed.term}</Text>
+            <SpeakButton text={missed.term} />
+          </View>
+          <Text style={styles.muted}>
+            하트 하나를 잃었어요. 이 단어는 뒤에 다시 나와요.
+          </Text>
+          <Button title="계속" onPress={nextAfterMiss} />
+        </View>
+      ) : (
+        <>
+          <TextInput
+            style={styles.input}
+            value={typed}
+            onChangeText={setTyped}
+            onSubmitEditing={() => typed.trim() && submit(typed)}
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoFocus
+            placeholder="영어로 쓰고 Enter"
+          />
+          <Button
+            title="공격"
+            onPress={() => submit(typed)}
+            disabled={!typed.trim()}
+          />
+          <Button
+            title="모르겠어요"
+            variant="plain"
+            onPress={() => submit("")}
+          />
+        </>
+      )}
+    </ScrollView>
+  );
+}
+
+// 승리: 단어마다 나만의 연상(소리·장면)을 적으면 메모에 남습니다. 직접 만든 연상이 오래 갑니다
+function Victory({ cards }: { cards: CardRow[] }) {
+  const db = useSQLiteContext();
+  const [notes, setNotes] = useState<Record<string, string>>({});
+  const [saved, setSaved] = useState(false);
+
+  const save = async () => {
+    for (const card of cards) {
+      const text = notes[card.id]?.trim();
+      if (text) await addMnemonic(db, card, text);
+    }
+    setSaved(true);
+  };
+
+  return (
+    <ScrollView
+      contentContainerStyle={styles.page}
+      keyboardShouldPersistTaps="handled"
+    >
+      <Text style={styles.boss}>🏆</Text>
+      <Text style={styles.big}>보스를 쓰러뜨렸어요!</Text>
+      <Text style={styles.muted}>
+        단어마다 떠오르는 연상을 적어 두면 다음에 훨씬 잘 떠올라요. 예) lenient
+        — "리니언트 → 늘 인정 많은 사람"
+      </Text>
+      {cards.map((card) => (
+        <View key={card.id} style={styles.noteRow}>
+          <Text style={styles.line}>
+            {card.term} · {card.meaning}
+          </Text>
+          <TextInput
+            style={styles.noteInput}
+            value={notes[card.id] ?? ""}
+            onChangeText={(t) => setNotes((n) => ({ ...n, [card.id]: t }))}
+            placeholder="나만의 연상 (비워 둬도 돼요)"
+            editable={!saved}
+          />
+        </View>
+      ))}
+      {saved ? (
+        <>
+          <Text style={styles.line}>
+            메모에 저장했어요. 복습할 때 답 아래에 보여요.
+          </Text>
+          <Button title="처음으로" onPress={() => router.back()} />
+        </>
+      ) : (
+        <>
+          <Button title="연상 저장" onPress={save} />
+          <Button
+            title="처음으로"
+            variant="plain"
+            onPress={() => router.back()}
+          />
+        </>
+      )}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  loading: { marginTop: 40 },
+  center: {
+    flex: 1,
+    padding: 24,
+    gap: 12,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  page: { padding: 20, gap: 14 },
+  hud: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  hearts: { fontSize: 22 },
+  hpBar: {
+    height: 14,
+    borderRadius: 7,
+    backgroundColor: colors.border,
+    overflow: "hidden",
+  },
+  hpFill: { height: "100%", borderRadius: 7, backgroundColor: colors.wrong },
+  boss: { fontSize: 96, textAlign: "center" },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 18,
+    gap: 6,
+    alignItems: "center",
+  },
+  prompt: {
+    fontSize: 22,
+    fontWeight: "700",
+    color: colors.text,
+    textAlign: "center",
+  },
+  input: {
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
+    borderWidth: 2,
+    borderRadius: 12,
+    padding: 14,
+    fontSize: 18,
+    color: colors.text,
+  },
+  missBox: { gap: 10, alignItems: "center" },
+  row: { flexDirection: "row", alignItems: "center", gap: 8 },
+  answer: { fontSize: 24, fontWeight: "800", color: colors.wrong },
+  big: {
+    fontSize: 26,
+    fontWeight: "800",
+    color: colors.text,
+    textAlign: "center",
+  },
+  noteRow: { gap: 6 },
+  noteInput: {
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 12,
+    fontSize: 15,
+    color: colors.text,
+  },
+  line: { fontSize: 16, color: colors.text },
+  muted: { fontSize: 14, color: colors.muted, textAlign: "center" },
+});

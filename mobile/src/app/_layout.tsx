@@ -17,7 +17,10 @@ const CHANNEL = "vocanism-tab";
 const YIELDED = "vocanism-yielded";
 
 function useOnlyTab() {
-  const web = Platform.OS === "web" && typeof navigator !== "undefined" && !!navigator.locks;
+  const web =
+    Platform.OS === "web" &&
+    typeof navigator !== "undefined" &&
+    !!navigator.locks;
   const [mine, setMine] = useState(!web);
   const [yielded, setYielded] = useState(
     web && sessionStorage.getItem(YIELDED) === "1",
@@ -112,6 +115,10 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="import" options={{ title: "단어장 추가" }} />
         <Stack.Screen name="login" options={{ title: "로그인" }} />
+        <Stack.Screen
+          name="boss"
+          options={{ title: "보스전", gestureEnabled: false }}
+        />
         <Stack.Screen name="deck/[id]" options={{ title: "단어장" }} />
         <Stack.Screen
           name="review"
@@ -131,5 +138,10 @@ const styles = StyleSheet.create({
     gap: 16,
     backgroundColor: colors.background,
   },
-  otherText: { fontSize: 16, lineHeight: 24, color: colors.text, textAlign: "center" },
+  otherText: {
+    fontSize: 16,
+    lineHeight: 24,
+    color: colors.text,
+    textAlign: "center",
+  },
 });
