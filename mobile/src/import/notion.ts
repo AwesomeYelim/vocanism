@@ -9,8 +9,11 @@ const API =
     ? "https://www.notion.so/api/v3"
     : "/api/notion";
 const HOSTS = /(^|\.)notion\.(so|site|com)$/;
-// 한 번에 묻는 블록 수. 토글마다 따로 부르면 Notion 이 막아서(HTML 응답) 묶어서 부릅니다
-const BATCH = 100;
+// 한 번에 묻는 블록 수. 짧은 사이에 많이 부르면 Notion 이 429 로 1분쯤 막아서 크게 묶어 부릅니다
+// (1,400개를 한 번에 물어도 응답 1.2MB 로 받아 줌, 2026-12 확인)
+const BATCH = 500;
+// 429 를 받으면 이만큼 기다렸다 다시 부릅니다
+const RETRY_WAIT_MS = [5_000, 15_000, 30_000];
 
 export type NotionDeck = {
   // 토글 블록 id. 다시 가져올 때 같은 단어장을 찾는 열쇠
@@ -53,11 +56,20 @@ const textOf = (block: Block, key = "title") =>
   (block.properties?.[key] ?? []).map((seg) => String(seg[0] ?? "")).join("");
 
 async function post(endpoint: string, payload: unknown) {
-  const res = await fetch(`${API}/${endpoint}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
+  const send = () =>
+    fetch(`${API}/${endpoint}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  let res = await send();
+  for (const wait of RETRY_WAIT_MS) {
+    if (res.status !== 429) break;
+    await new Promise((resolve) => setTimeout(resolve, wait));
+    res = await send();
+  }
+  if (res.status === 429)
+    throw new Error("Notion 이 잠시 막았어요(429). 1분쯤 뒤 다시 해 주세요");
   const text = await res.text();
   // 막히면 200 이어도 HTML 이 옵니다
   if (!res.ok || !text.startsWith("{"))
