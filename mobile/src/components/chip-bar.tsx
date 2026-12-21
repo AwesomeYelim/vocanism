@@ -8,7 +8,7 @@ type Props = {
 };
 
 // 옆으로 넘기는 칩 줄. 폰은 손가락으로 밀고,
-// PC 웹은 마우스로 끌거나 휠(위아래)을 굴려 옆으로 옮기고, 아래에 스크롤 막대를 보여 줍니다
+// PC 웹은 마우스로 끌거나 휠(위아래)을 굴려 옆으로 옮깁니다(스크롤 막대는 숨김)
 export function ChipBar({ children, style, contentContainerStyle }: Props) {
   const ref = useRef<ComponentRef<typeof ScrollView>>(null);
   const web = Platform.OS === "web";
@@ -67,7 +67,7 @@ export function ChipBar({ children, style, contentContainerStyle }: Props) {
     <ScrollView
       ref={ref}
       horizontal
-      showsHorizontalScrollIndicator={web}
+      showsHorizontalScrollIndicator={false}
       style={style}
       contentContainerStyle={contentContainerStyle}
     >

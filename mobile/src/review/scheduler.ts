@@ -39,10 +39,16 @@ const toColumns = (card: Card): ScheduleColumns => ({
   last_review: card.last_review ? card.last_review.toISOString() : null,
 });
 
-// 자기평가 버튼 없이 정답 여부와 걸린 시간으로 등급을 정합니다
+// 답하기 전에 고른 확신도. 고르지 않은 문제(짝 맞추기)는 걸린 시간으로 등급을 정합니다
+export type Confidence = "sure" | "unsure";
 const SLOW_MS = 8000;
-export const gradeAnswer = (correct: boolean, durationMs: number) => {
+export const gradeAnswer = (
+  correct: boolean,
+  durationMs: number,
+  confidence?: Confidence,
+) => {
   if (!correct) return Rating.Again;
+  if (confidence) return confidence === "sure" ? Rating.Good : Rating.Hard;
   return durationMs > SLOW_MS ? Rating.Hard : Rating.Good;
 };
 

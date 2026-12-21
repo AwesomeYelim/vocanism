@@ -4,6 +4,7 @@ import Storage from "expo-sqlite/kv-store";
 
 import { normalizeTerm, type ParsedLine } from "@/import/parse-lines";
 import {
+  type Confidence,
   gradeAnswer,
   nextSchedule,
   type ScheduleColumns,
@@ -68,6 +69,20 @@ export async function listDecks(db: SQLiteDatabase) {
 
 // "익힌 단어": 복습 단계이고 기억 안정도가 3주 이상인 카드(덱의 숙련도 링)
 export const MASTERED_STABILITY = 21;
+
+// 단어장 숫자와 같은 기준: 새 단어 · 배우는 중 · 익힘
+export const masteryOf = (card: Pick<CardRow, "state" | "stability">) =>
+  card.state === State.New
+    ? "새 단어"
+    : card.state === State.Review && card.stability >= MASTERED_STABILITY
+    ? "익힘"
+    : "배우는 중";
+
+// 어근이 같은 내 단어를 찾을 때 쓰는 모든 카드(지운 것 빼고)
+export const listAllCards = (db: SQLiteDatabase) =>
+  db.getAllAsync<CardRow>(
+    "SELECT * FROM cards WHERE deleted_at IS NULL ORDER BY created_at",
+  );
 
 export async function createDeck(
   db: SQLiteDatabase,
@@ -328,10 +343,19 @@ export async function distractorPool(db: SQLiteDatabase, card: CardRow) {
 export async function recordAnswer(
   db: SQLiteDatabase,
   card: CardRow,
-  answer: { exerciseType: string; correct: boolean; durationMs: number },
+  answer: {
+    exerciseType: string;
+    correct: boolean;
+    durationMs: number;
+    confidence?: Confidence;
+  },
 ) {
   const now = new Date();
-  const rating = gradeAnswer(answer.correct, answer.durationMs);
+  const rating = gradeAnswer(
+    answer.correct,
+    answer.durationMs,
+    answer.confidence,
+  );
   const next = nextSchedule(card, rating, now);
   await db.withTransactionAsync(async () => {
     await db.runAsync(

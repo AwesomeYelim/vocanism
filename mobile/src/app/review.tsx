@@ -13,19 +13,25 @@ import {
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
+import { Burst } from "@/components/burst";
 import { Button } from "@/components/button";
 import { FlipCard } from "@/components/flip-card";
+import { RootChips } from "@/components/root-chip";
 import { speak, SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import {
   getDailyGoal,
+  listAllCards,
   recordAnswer,
+  saveCard,
   todayStats,
   XP_PER_CORRECT,
   xpStats,
 } from "@/db/repo";
 import { answerFeedback } from "@/review/feedback";
+import { loadRootIndex } from "@/review/roots";
+import { type Confidence } from "@/review/scheduler";
 import { type CardRow } from "@/db/repo";
 import {
   buildSession,
@@ -36,7 +42,12 @@ import {
 
 type Level = Awaited<ReturnType<typeof xpStats>>;
 // due 가 null 이면 연습으로 푼 카드(복습 일정·XP 에 안 들어감)
-type Result = { term: string; correct: boolean; due: string | null };
+type Result = {
+  term: string;
+  correct: boolean;
+  due: string | null;
+  confidence?: Confidence;
+};
 
 const HINTS: Record<Question["type"], string> = {
   choose_meaning: "뜻을 고르세요",
@@ -51,7 +62,9 @@ const LISTEN = new Set<Question["type"]>(["listen_meaning", "listen_type"]);
 const TYPED = new Set<Question["type"]>(["type_term", "listen_type"]);
 
 // 한 판(최대 15문제, 레슨이면 그 레슨 10단어). 틀린 문제는 판 끝에 다시 나오고, 복습 일정에는 첫 답만 반영합니다.
-// 답을 내면 카드가 뒤집혀 정답을 보여 주고, 연속으로 맞히면 콤보가 쌓입니다
+// 답을 내면 카드가 뒤집혀 정답을 보여 주고, 연속으로 맞히면 콤보가 쌓입니다.
+// 답하기 전에 확신도(확실/애매/몰라요)를 고르고, 확신하고 맞히면 별이 터집니다.
+// 답을 낸 뒤에는 어근 칩으로 같은 어근의 내 단어를 이어 봅니다
 export default function Review() {
   const db = useSQLiteContext();
   const { deck, lesson } = useLocalSearchParams<{
@@ -61,6 +74,11 @@ export default function Review() {
   const [queue, setQueue] = useState<Question[] | null>(null);
   const [pos, setPos] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
+  const [sure, setSure] = useState<Confidence | null>(null);
+  const [rootIndex, setRootIndex] = useState<Awaited<
+    ReturnType<typeof loadRootIndex>
+  > | null>(null);
+  const [myCards, setMyCards] = useState<CardRow[]>([]);
   const [typed, setTyped] = useState("");
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
@@ -78,6 +96,14 @@ export default function Review() {
     ).then(setQueue);
     xpStats(db).then((before) => setLevels({ before }));
   }, [db, deck, lesson]);
+
+  // 어근 사전을 못 받으면(오프라인 등) 어근 칩만 안 보입니다
+  useEffect(() => {
+    loadRootIndex()
+      .then(setRootIndex)
+      .catch(() => undefined);
+    listAllCards(db).then(setMyCards);
+  }, [db]);
 
   const current = queue?.[pos];
   useEffect(() => {
@@ -141,34 +167,42 @@ export default function Review() {
   };
 
   // 카드마다 첫 답만 복습 일정에 넣습니다
-  const record = (card: CardRow, correct: boolean) => {
+  const record = (card: CardRow, correct: boolean, confidence?: Confidence) => {
     if (answered.current.has(card.id)) return;
     answered.current.add(card.id);
     if (!countsForReview(card)) {
-      setResults((r) => [...r, { term: card.term, correct, due: null }]);
+      setResults((r) => [
+        ...r,
+        { term: card.term, correct, due: null, confidence },
+      ]);
       return;
     }
     recordAnswer(db, card, {
       exerciseType: q.type,
       correct,
       durationMs: Date.now() - shownAt.current,
+      confidence,
     }).then((next) =>
-      setResults((r) => [...r, { term: card.term, correct, due: next.due }]),
+      setResults((r) => [
+        ...r,
+        { term: card.term, correct, due: next.due, confidence },
+      ]),
     );
   };
 
-  const answer = (given: string) => {
+  const answer = (given: string, confidence = sure ?? undefined) => {
     if (chosen !== null) return;
     setChosen(given);
     const correct = correctOf(q, given);
     score(correct);
-    record(q.card, correct);
+    record(q.card, correct, confidence);
     // 틀리면 같은 문제를 판 끝에 다시 넣어 맞힐 때까지 봅니다
     if (!correct) setQueue([...queue, q]);
   };
 
   const next = () => {
     setChosen(null);
+    setSure(null);
     setTyped("");
     setPos(pos + 1);
   };
@@ -209,42 +243,75 @@ export default function Review() {
           onDone={() => setChosen("")}
         />
       ) : (
-        <FlipCard
-          result={result}
-          front={
-            <>
-              <Text style={styles.hint}>{HINTS[q.type]}</Text>
-              {LISTEN.has(q.type) ? (
-                <SpeakButton text={q.card.term} size={40} label="다시 듣기" />
-              ) : (
-                <Text
-                  style={[styles.prompt, q.type === "cloze" && styles.sentence]}
-                >
-                  {q.prompt}
+        <View>
+          {result === "correct" && sure === "sure" && (
+            <Burst key={pos} label="적중!" />
+          )}
+          <FlipCard
+            result={result}
+            strong={result === "wrong" && sure === "sure"}
+            front={
+              <>
+                <Text style={styles.hint}>{HINTS[q.type]}</Text>
+                {LISTEN.has(q.type) ? (
+                  <SpeakButton text={q.card.term} size={40} label="다시 듣기" />
+                ) : (
+                  <Text
+                    style={[
+                      styles.prompt,
+                      q.type === "cloze" && styles.sentence,
+                    ]}
+                  >
+                    {q.prompt}
+                  </Text>
+                )}
+                {/* 뜻 고르기는 문제가 영어라 바로 들을 수 있고, 나머지는 답을 낸 뒤 뒷면에서 */}
+                {q.type === "choose_meaning" && (
+                  <SpeakButton text={q.card.term} />
+                )}
+              </>
+            }
+            back={
+              <>
+                <Text style={styles.hint}>
+                  {result === "correct"
+                    ? "맞았어요"
+                    : sure === "sure"
+                    ? "확신했는데 틀렸어요! 이런 단어가 오래 남아요"
+                    : "다시 나와요"}
                 </Text>
-              )}
-              {/* 뜻 고르기는 문제가 영어라 바로 들을 수 있고, 나머지는 답을 낸 뒤 뒷면에서 */}
-              {q.type === "choose_meaning" && (
-                <SpeakButton text={q.card.term} />
-              )}
-            </>
-          }
-          back={
-            <>
-              <Text style={styles.hint}>
-                {result === "correct" ? "맞았어요" : "다시 나와요"}
-              </Text>
-              <View style={styles.row}>
-                <Text style={styles.prompt}>{q.card.term}</Text>
-                <SpeakButton text={q.card.term} />
-              </View>
-              <Text style={styles.line}>{q.card.meaning}</Text>
-            </>
-          }
-        />
+                <View style={styles.row}>
+                  <Text style={styles.prompt}>{q.card.term}</Text>
+                  <SpeakButton text={q.card.term} />
+                </View>
+                <Text style={styles.line}>{q.card.meaning}</Text>
+              </>
+            }
+          />
+        </View>
       )}
 
-      {q.type === "match" ? null : TYPED.has(q.type) ? (
+      {q.type === "match" ? null : chosen === null && sure === null ? (
+        <View style={styles.options}>
+          <Text style={styles.hint}>먼저 얼마나 확신하는지 골라 주세요</Text>
+          <View style={styles.sureRow}>
+            <Button
+              title="확실해요"
+              icon="target"
+              style={styles.flex}
+              onPress={() => setSure("sure")}
+            />
+            <Button
+              title="애매해요"
+              icon="help-circle-outline"
+              variant="plain"
+              style={styles.flex}
+              onPress={() => setSure("unsure")}
+            />
+          </View>
+          <Button title="몰라요" variant="plain" onPress={() => answer("")} />
+        </View>
+      ) : TYPED.has(q.type) ? (
         <View style={styles.options}>
           <TextInput
             style={[styles.input, result && styles[result]]}
@@ -258,18 +325,11 @@ export default function Review() {
             placeholder="영어로 쓰고 Enter"
           />
           {chosen === null && (
-            <>
-              <Button
-                title="확인"
-                onPress={() => answer(typed)}
-                disabled={!typed.trim()}
-              />
-              <Button
-                title="모르겠어요"
-                variant="plain"
-                onPress={() => answer("")}
-              />
-            </>
+            <Button
+              title="확인"
+              onPress={() => answer(typed)}
+              disabled={!typed.trim()}
+            />
           )}
         </View>
       ) : (
@@ -299,6 +359,24 @@ export default function Review() {
         <View style={styles.feedback}>
           {q.type !== "match" && q.card.note && (
             <WordText text={q.card.note} style={styles.muted} />
+          )}
+          {q.type !== "match" && (
+            <RootChips
+              key={pos}
+              card={q.card}
+              index={rootIndex}
+              myCards={myCards}
+              onSave={async (term, meaning) => {
+                await saveCard(db, {
+                  term,
+                  meaning,
+                  note: null,
+                  needsCheck: false,
+                  raw: `${term} ${meaning}`,
+                });
+                setMyCards(await listAllCards(db));
+              }}
+            />
           )}
           <Button title="다음" onPress={next} />
         </View>
@@ -404,6 +482,8 @@ function Finished({
 }) {
   const correct = results.filter((r) => r.correct).length;
   const earned = results.filter((r) => r.correct && r.due).length;
+  const sureHit = results.filter((r) => r.confidence === "sure" && r.correct);
+  const sureMiss = results.filter((r) => r.confidence === "sure" && !r.correct);
   const goal = getDailyGoal();
   const levelUp = before && after && after.level > before.level;
   return (
@@ -416,6 +496,19 @@ function Finished({
         <Stat value={`${correct}/${results.length}`} label="한 번에 맞힘" />
         <Stat value={`${bestCombo}`} label="최고 콤보" icon="fire" />
       </View>
+      {sureHit.length + sureMiss.length > 0 && (
+        <View style={styles.row}>
+          <MaterialCommunityIcons name="target" size={18} color="#f59e0b" />
+          <Text style={styles.line}>
+            확신 적중 {sureHit.length}
+            {sureMiss.length
+              ? ` · 확신했는데 틀림 ${sureMiss.length}(${sureMiss
+                  .map((r) => r.term)
+                  .join(", ")})`
+              : ""}
+          </Text>
+        </View>
+      )}
       {after && (
         <View style={styles.levelBox}>
           <Text style={styles.line}>
@@ -559,6 +652,7 @@ const styles = StyleSheet.create({
   wrong: { backgroundColor: colors.wrongSoft, borderColor: colors.wrong },
   optionText: { fontSize: 16, color: colors.text },
   feedback: { gap: 10 },
+  sureRow: { flexDirection: "row", gap: 10 },
   big: {
     fontSize: 28,
     fontWeight: "800",
