@@ -120,6 +120,7 @@ export default function RootLayout() {
           options={{ title: "보스전", gestureEnabled: false }}
         />
         <Stack.Screen name="deck/[id]" options={{ title: "단어장" }} />
+        <Stack.Screen name="path/[id]" options={{ title: "레슨" }} />
         <Stack.Screen
           name="review"
           options={{ title: "오늘의 복습", gestureEnabled: false }}

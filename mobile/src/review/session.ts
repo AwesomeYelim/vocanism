@@ -1,6 +1,11 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 
-import { type CardRow, distractorPool, todayQueue } from "@/db/repo";
+import {
+  type CardRow,
+  deckLessons,
+  distractorPool,
+  todayQueue,
+} from "@/db/repo";
 import { State } from "@/review/scheduler";
 
 // 카드가 익을수록 어려운 문제를 냅니다: 영→한 고르기 → 한→영 고르기 → 한→영 직접 쓰기.
@@ -74,10 +79,21 @@ const normalize = (text: string) =>
 export const isTypedCorrect = (typed: string, answer: string) =>
   normalize(typed) !== "" && normalize(typed) === normalize(answer);
 
-export async function buildSession(db: SQLiteDatabase) {
-  const cards = await todayQueue(db, SESSION_SIZE);
+// 오늘의 복습(lesson 없음) 또는 단어장의 레슨 하나
+export async function buildSession(
+  db: SQLiteDatabase,
+  lesson?: { deckId: string; index: number },
+) {
+  const cards = lesson
+    ? (await deckLessons(db, lesson.deckId))[lesson.index]?.cards ?? []
+    : await todayQueue(db, SESSION_SIZE);
   const questions: Question[] = [];
   for (const card of shuffle(cards))
     questions.push(await buildQuestion(db, card));
   return questions;
 }
+
+// 레슨에서 복습할 때가 아직 안 된 카드는 연습으로만 풉니다.
+// 복습 일정과 XP 에 넣지 않아야 쉬운 레슨을 되풀이해 XP 를 쌓는 일이 없습니다
+export const countsForReview = (card: CardRow) =>
+  card.state === State.New || card.due <= new Date().toISOString();

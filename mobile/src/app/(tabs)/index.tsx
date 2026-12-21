@@ -11,13 +11,17 @@ import { MasteryRing } from "@/components/mastery-ring";
 import { colors } from "@/components/theme";
 import {
   type Deck,
+  DAILY_GOALS,
   DAILY_NEW_LIMIT,
   dailyCounts,
+  getDailyGoal,
   leechCards,
   listDecks,
   retentionByInterval,
+  setDailyGoal,
   studyStreak,
   todayStats,
+  XP_PER_CORRECT,
   xpStats,
 } from "@/db/repo";
 import { type SyncResult, syncAllNotion } from "@/import/notion-sync";
@@ -53,7 +57,10 @@ export default function Home() {
       setSyncNote(`Google 로그인에 실패했어요: ${e instanceof Error ? e.message : e}`),
     );
   }, []);
-  const [streak, setStreak] = useState({ streak: 0, doneToday: false });
+  const [streak, setStreak] = useState<Awaited<
+    ReturnType<typeof studyStreak>
+  > | null>(null);
+  const [goal, setGoal] = useState(getDailyGoal);
   const [level, setLevel] = useState<Awaited<
     ReturnType<typeof xpStats>
   > | null>(null);
@@ -168,12 +175,27 @@ export default function Home() {
               복습할 단어 {due}개 · 새 단어 최대{" "}
               {Math.min(fresh, DAILY_NEW_LIMIT)}개
             </Text>
-            {streak.streak > 0 && (
+            <GoalBar xp={stats.correct * XP_PER_CORRECT} goal={goal} />
+            {!!streak?.streak && (
               <View style={styles.iconLine}>
                 <MaterialCommunityIcons name="fire" size={18} color="#ea580c" />
                 <Text style={styles.todayLine}>
                   {streak.streak}일 연속
                   {!streak.doneToday && " · 오늘 복습하면 이어져요"}
+                </Text>
+              </View>
+            )}
+            {!!streak && (streak.freezes || streak.frozenDays.length) > 0 && (
+              <View style={styles.iconLine}>
+                <MaterialCommunityIcons
+                  name="snowflake"
+                  size={18}
+                  color="#0ea5e9"
+                />
+                <Text style={styles.muted}>
+                  연속 보호권 {streak.freezes}개
+                  {streak.frozenDays.length > 0 &&
+                    ` · 빠진 ${streak.frozenDays.length}일을 보호권으로 이었어요`}
                 </Text>
               </View>
             )}
@@ -249,6 +271,31 @@ export default function Home() {
               </>
             )}
           </View>
+          <View style={styles.box}>
+            <Text style={styles.section}>하루 목표</Text>
+            <Text style={styles.muted}>
+              맞힌 문제마다 {XP_PER_CORRECT} XP. 공부한 날 7일마다 연속 보호권이
+              1개 생겨요(최대 2개)
+            </Text>
+            <View style={styles.chips}>
+              {DAILY_GOALS.map((xp) => (
+                <Pressable
+                  key={xp}
+                  onPress={() => {
+                    setDailyGoal(xp);
+                    setGoal(xp);
+                  }}
+                  style={[styles.chip, xp === goal && styles.chipOn]}
+                >
+                  <Text
+                    style={[styles.chipText, xp === goal && styles.chipTextOn]}
+                  >
+                    {xp} XP
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
           {remindersSupported && (
             <View style={styles.box}>
               <Text style={styles.section}>매일 알림</Text>
@@ -311,7 +358,7 @@ export default function Home() {
         <Pressable
           style={({ pressed }) => [styles.deck, pressed && styles.pressed]}
           onPress={() =>
-            router.push({ pathname: "/deck/[id]", params: { id: item.id } })
+            router.push({ pathname: "/path/[id]", params: { id: item.id } })
           }
         >
           <MasteryRing
@@ -332,7 +379,37 @@ export default function Home() {
   );
 }
 
+// 오늘 얻은 XP 와 하루 목표
+function GoalBar({ xp, goal }: { xp: number; goal: number }) {
+  const reached = xp >= goal;
+  return (
+    <View style={styles.goal}>
+      <View style={styles.iconLine}>
+        <MaterialCommunityIcons
+          name={reached ? "flag-checkered" : "flag-outline"}
+          size={18}
+          color={reached ? colors.correct : colors.text}
+        />
+        <Text style={styles.todayLine}>
+          {reached ? "오늘 목표 달성!" : "오늘 목표"} {xp}/{goal} XP
+        </Text>
+      </View>
+      <View style={styles.levelBar}>
+        <View
+          style={[
+            styles.levelFill,
+            reached && styles.goalFill,
+            { width: `${Math.min(1, xp / goal) * 100}%` },
+          ]}
+        />
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  goal: { gap: 6 },
+  goalFill: { backgroundColor: colors.correct },
   iconLine: { flexDirection: "row", alignItems: "center", gap: 6 },
   page: { padding: 16, gap: 10 },
   header: { gap: 20, marginBottom: 4 },

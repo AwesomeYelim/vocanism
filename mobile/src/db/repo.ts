@@ -1,5 +1,6 @@
 import { randomUUID } from "expo-crypto";
 import type { SQLiteDatabase } from "expo-sqlite";
+import Storage from "expo-sqlite/kv-store";
 
 import { normalizeTerm, type ParsedLine } from "@/import/parse-lines";
 import {
@@ -393,7 +394,12 @@ export const localDay = (date: Date) =>
     "0",
   )}-${String(date.getDate()).padStart(2, "0")}`;
 
-// 연속 일수: 오늘(아직 안 했으면 어제)부터 거꾸로, 하루도 안 빠지고 복습한 날 수
+// 연속 보호권: 공부한 날 7일마다 1개(최대 2개). 빠진 하루를 1개로 메워 연속을 잇습니다.
+// 따로 저장하지 않고 복습 기록에서 매번 계산하므로 다른 기기와도 같은 값이 나옵니다
+const FREEZE_EVERY_DAYS = 7;
+const MAX_FREEZES = 2;
+
+// 연속 일수: 처음 공부한 날부터 오늘까지 하루씩 따라가며 셉니다. 보호권으로 메운 날은 세지 않습니다
 export async function studyStreak(db: SQLiteDatabase) {
   const since = new Date();
   since.setDate(since.getDate() - 400);
@@ -401,15 +407,90 @@ export async function studyStreak(db: SQLiteDatabase) {
     "SELECT reviewed_at FROM review_logs WHERE reviewed_at >= ?",
     since.toISOString(),
   );
-  const days = new Set(rows.map((r) => localDay(new Date(r.reviewed_at))));
-  const day = new Date();
-  if (!days.has(localDay(day))) day.setDate(day.getDate() - 1);
+  return streakFromDays(
+    new Set(rows.map((r) => localDay(new Date(r.reviewed_at)))),
+    new Date(),
+  );
+}
+
+// 공부한 날짜("YYYY-MM-DD") 모음으로 오늘 기준 연속 일수와 남은 보호권을 셉니다
+export function streakFromDays(days: Set<string>, now: Date) {
+  const today = localDay(now);
   let streak = 0;
-  while (days.has(localDay(day))) {
-    streak++;
-    day.setDate(day.getDate() - 1);
+  let freezes = 0;
+  let towardFreeze = 0;
+  let frozenDays: string[] = [];
+  const first = [...days].sort()[0];
+  if (first) {
+    const [y, m, d] = first.split("-").map(Number);
+    const day = new Date(y, m - 1, d);
+    for (; localDay(day) <= today; day.setDate(day.getDate() + 1)) {
+      const key = localDay(day);
+      if (days.has(key)) {
+        streak++;
+        if (++towardFreeze === FREEZE_EVERY_DAYS) {
+          freezes = Math.min(MAX_FREEZES, freezes + 1);
+          towardFreeze = 0;
+        }
+      } else if (key === today) {
+        // 오늘은 아직 끝나지 않았으니 빠진 날로 치지 않습니다
+      } else if (streak > 0 && freezes > 0) {
+        freezes--;
+        frozenDays.push(key);
+      } else {
+        streak = 0;
+        towardFreeze = 0;
+        frozenDays = [];
+      }
+    }
   }
-  return { streak, doneToday: days.has(localDay(new Date())) };
+  return { streak, doneToday: days.has(today), freezes, frozenDays };
+}
+
+// 하루 목표 XP(이 기기에 저장)
+export const DAILY_GOALS = [50, 100, 200];
+const GOAL_KEY = "dailyGoalXp";
+export const getDailyGoal = () =>
+  Number(Storage.getItemSync(GOAL_KEY)) || DAILY_GOALS[0];
+export const setDailyGoal = (xp: number) =>
+  Storage.setItemSync(GOAL_KEY, String(xp));
+
+// 레슨: 단어장을 넣은 순서대로 10단어씩 나눈 것. 앞 레슨을 다 봐야 다음 레슨이 열립니다
+export const LESSON_SIZE = 10;
+
+export type Lesson = {
+  index: number;
+  cards: CardRow[];
+  // 왕관 0~3: 다 봄 → 다 복습 단계 → 다 익힘(3주 이상 기억)
+  crowns: number;
+  locked: boolean;
+};
+
+export async function deckLessons(db: SQLiteDatabase, deckId: string) {
+  const cards = await db.getAllAsync<CardRow>(
+    `SELECT * FROM cards WHERE deck_id = ? AND deleted_at IS NULL AND needs_check = 0
+     ORDER BY created_at`,
+    deckId,
+  );
+  const lessons: Lesson[] = [];
+  for (let i = 0; i < cards.length; i += LESSON_SIZE) {
+    const part = cards.slice(i, i + LESSON_SIZE);
+    const crowns = part.every((c) => c.state !== State.New)
+      ? part.every((c) => c.state === State.Review)
+        ? part.every((c) => c.stability >= MASTERED_STABILITY)
+          ? 3
+          : 2
+        : 1
+      : 0;
+    const prev = lessons[lessons.length - 1];
+    lessons.push({
+      index: lessons.length,
+      cards: part,
+      crowns,
+      locked: !!prev && (prev.locked || prev.crowns === 0),
+    });
+  }
+  return lessons;
 }
 
 // 간격별 기억률: 익힌 카드(복습 단계)를 며칠 만에 다시 봤을 때 처음에 맞힌 비율

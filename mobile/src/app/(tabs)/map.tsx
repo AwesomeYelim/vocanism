@@ -145,7 +145,7 @@ function Island({ deck, delay }: { deck: Deck; delay: number }) {
     <Pressable
       style={({ pressed }) => [styles.island, pressed && styles.pressed]}
       onPress={() =>
-        router.push({ pathname: "/deck/[id]", params: { id: deck.id } })
+        router.push({ pathname: "/path/[id]", params: { id: deck.id } })
       }
     >
       <Animated.View
