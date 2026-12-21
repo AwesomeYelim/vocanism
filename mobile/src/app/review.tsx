@@ -3,6 +3,8 @@ import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Animated,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -34,10 +36,13 @@ import { loadRootIndex } from "@/review/roots";
 import { type Confidence } from "@/review/scheduler";
 import { type CardRow } from "@/db/repo";
 import {
+  buildQuestion,
   buildSession,
   countsForReview,
+  harderType,
   isTypedCorrect,
   type Question,
+  stepOf,
 } from "@/review/session";
 
 type Level = Awaited<ReturnType<typeof xpStats>>;
@@ -60,6 +65,11 @@ const HINTS: Record<Question["type"], string> = {
 };
 const LISTEN = new Set<Question["type"]>(["listen_meaning", "listen_type"]);
 const TYPED = new Set<Question["type"]>(["type_term", "listen_type"]);
+// 연달아 이만큼 맞힐 때마다 다음 문제를 한 칸 어렵게(최대 MAX_BOOST 칸). 틀리면 콤보와 함께 0
+const BOOST_EVERY = 3;
+const MAX_BOOST = 2;
+// 이보다 긴 문제 글(긴 뜻)은 카드에 들어가게 작은 글씨로
+const LONG_PROMPT = 20;
 
 // 한 판(최대 15문제, 레슨이면 그 레슨 10단어). 틀린 문제는 판 끝에 다시 나오고, 복습 일정에는 첫 답만 반영합니다.
 // 답을 내면 카드가 뒤집혀 정답을 보여 주고, 연속으로 맞히면 콤보가 쌓입니다.
@@ -87,6 +97,7 @@ export default function Review() {
     null,
   );
   const answered = useRef(new Set<string>());
+  const moving = useRef(false);
   const shownAt = useRef(Date.now());
 
   useEffect(() => {
@@ -197,14 +208,41 @@ export default function Review() {
     score(correct);
     record(q.card, correct, confidence);
     // 틀리면 같은 문제를 판 끝에 다시 넣어 맞힐 때까지 봅니다
-    if (!correct) setQueue([...queue, q]);
+    // 다시 낼 때는 콤보 배지를 떼어 둡니다
+    if (!correct) setQueue([...queue, { ...q, boosted: undefined }]);
   };
 
-  const next = () => {
+  // 콤보가 쌓였으면 다음 문제를 더 어려운 종류로 바꿉니다. 다시 나온 문제와 짝 맞추기는 그대로
+  const next = async () => {
+    if (moving.current) return;
+    moving.current = true;
+    const boost = Math.min(MAX_BOOST, Math.floor(combo / BOOST_EVERY));
+    const upcoming = queue[pos + 1];
+    if (
+      boost > 0 &&
+      upcoming &&
+      upcoming.type !== "match" &&
+      !answered.current.has(upcoming.card.id)
+    ) {
+      const type = harderType(upcoming.card, upcoming.type, boost);
+      if (type) {
+        const harder = await buildQuestion(db, upcoming.card, type);
+        setQueue(
+          (list) =>
+            list &&
+            list.map((item, i) =>
+              i === pos + 1
+                ? { ...harder, boosted: stepOf(type) - stepOf(upcoming.type) }
+                : item,
+            ),
+        );
+      }
+    }
     setChosen(null);
     setSure(null);
     setTyped("");
     setPos(pos + 1);
+    moving.current = false;
   };
 
   return (
@@ -227,6 +265,7 @@ export default function Review() {
           <Text style={styles.combo}>{combo} 콤보</Text>
         </View>
       </View>
+      {!!q.boosted && <BoostBadge key={pos} steps={q.boosted} />}
 
       {q.type === "match" ? (
         <MatchBoard
@@ -259,7 +298,8 @@ export default function Review() {
                   <Text
                     style={[
                       styles.prompt,
-                      q.type === "cloze" && styles.sentence,
+                      (q.type === "cloze" || q.prompt.length > LONG_PROMPT) &&
+                        styles.sentence,
                     ]}
                   >
                     {q.prompt}
@@ -382,6 +422,27 @@ export default function Review() {
         </View>
       )}
     </ScrollView>
+  );
+}
+
+// 콤보로 문제가 어려워졌을 때 카드 위에 튀어나오는 표시
+function BoostBadge({ steps }: { steps: number }) {
+  const pop = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.spring(pop, {
+      toValue: 1,
+      friction: 4,
+      tension: 90,
+      useNativeDriver: Platform.OS !== "web",
+    }).start();
+  }, [pop]);
+  return (
+    <Animated.View
+      style={[styles.boost, { opacity: pop, transform: [{ scale: pop }] }]}
+    >
+      <MaterialCommunityIcons name="trending-up" size={18} color="#fff" />
+      <Text style={styles.boostText}>콤보 보너스 · 난이도 +{steps}</Text>
+    </Animated.View>
   );
 }
 
@@ -614,6 +675,17 @@ const styles = StyleSheet.create({
   },
   barFill: { height: "100%", borderRadius: 5, backgroundColor: colors.correct },
   combo: { fontSize: 15, fontWeight: "700", color: "#ea580c" },
+  boost: {
+    alignSelf: "center",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 16,
+    backgroundColor: "#ea580c",
+  },
+  boostText: { fontSize: 14, fontWeight: "800", color: "#fff" },
   hidden: { opacity: 0 },
   hint: { color: colors.muted, fontSize: 15 },
   row: { flexDirection: "row", alignItems: "center", gap: 8 },

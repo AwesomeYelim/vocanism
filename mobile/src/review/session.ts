@@ -31,6 +31,8 @@ export type Question = {
   options: string[];
   // 짝 맞추기에 묶인 카드들(card 는 그 첫 장)
   cards?: CardRow[];
+  // 연달아 맞혀 원래보다 올린 칸 수
+  boosted?: number;
 };
 
 export const SESSION_SIZE = 15;
@@ -78,11 +80,46 @@ function exerciseFor(card: CardRow): ExerciseType {
   );
 }
 
-async function buildQuestion(
+// 한 판 안에서 연달아 맞히면 다음 문제를 이 사다리로 한두 칸 올립니다.
+// 아직 복습 단계가 아닌 단어는 고르기까지만 올립니다(처음부터 쓰게 하면 철자를 오히려 덜 기억함).
+// exerciseFor 처럼 한 번도 안 본 단어에는 듣기를 내지 않습니다
+const LADDER: ExerciseType[][] = [
+  ["choose_meaning"],
+  ["listen_meaning", "choose_term"],
+  ["cloze"],
+  ["type_term"],
+  ["listen_type"],
+];
+const CHOICE_MAX_STEP = 1;
+export const stepOf = (type: ExerciseType) =>
+  LADDER.findIndex((types) => types.includes(type));
+
+// type 보다 steps 칸 어려운 문제 종류. 그 칸을 못 내면(예문이 없어 빈칸 불가 등) 한 칸씩 내려 봅니다.
+// 더 올릴 수 없으면 null
+export function harderType(
+  card: CardRow,
+  type: ExerciseType,
+  steps: number,
+): ExerciseType | null {
+  const from = stepOf(type);
+  if (from < 0 || steps <= 0) return null;
+  const max = card.state === State.Review ? LADDER.length - 1 : CHOICE_MAX_STEP;
+  for (let step = Math.min(from + steps, max); step > from; step--) {
+    const types = LADDER[step].filter(
+      (t) =>
+        (t !== "cloze" || clozeOf(card)) &&
+        (t !== "listen_meaning" || card.reps > 0),
+    );
+    if (types.length) return pickOne(types);
+  }
+  return null;
+}
+
+export async function buildQuestion(
   db: SQLiteDatabase,
   card: CardRow,
+  type: ExerciseType = exerciseFor(card),
 ): Promise<Question> {
-  const type = exerciseFor(card);
   const toMeaning = type === "choose_meaning" || type === "listen_meaning";
   const pick = (c: { term: string; meaning: string }) =>
     toMeaning ? c.meaning : c.term;
