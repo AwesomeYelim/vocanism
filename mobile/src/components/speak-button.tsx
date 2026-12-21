@@ -14,22 +14,36 @@ export const prepareAudio = () =>
     interruptionMode: "duckOthers",
   }).catch(() => undefined));
 
-// 영어 발음 듣기 (기기 음성 합성, 인터넷 필요 없음)
-export function SpeakButton({ text }: { text: string }) {
+// 영어 발음 읽기 (기기 음성 합성, 인터넷 필요 없음)
+export const speak = async (text: string) => {
+  await prepareAudio();
+  Speech.stop();
+  Speech.speak(text, { language: "en-US" });
+};
+
+// 영어 발음 듣기 단추. 듣기 문제에서는 크게(size) 씁니다
+export function SpeakButton({
+  text,
+  size = 20,
+  label = `${text} 발음 듣기`,
+}: {
+  text: string;
+  size?: number;
+  label?: string;
+}) {
   return (
     <Pressable
-      accessibilityLabel={`${text} 발음 듣기`}
+      accessibilityLabel={label}
       hitSlop={8}
-      onPress={async () => {
-        await prepareAudio();
-        Speech.stop();
-        Speech.speak(text, { language: "en-US" });
-      }}
-      style={styles.button}
+      onPress={() => speak(text)}
+      style={[
+        styles.button,
+        size > 20 && { width: size * 2, height: size * 2, borderRadius: size },
+      ]}
     >
       <MaterialCommunityIcons
         name="volume-high"
-        size={20}
+        size={size}
         color={colors.primary}
       />
     </Pressable>

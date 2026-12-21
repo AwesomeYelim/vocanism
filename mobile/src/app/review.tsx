@@ -15,7 +15,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import { Button } from "@/components/button";
 import { FlipCard } from "@/components/flip-card";
-import { SpeakButton } from "@/components/speak-button";
+import { speak, SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import {
@@ -26,6 +26,7 @@ import {
   xpStats,
 } from "@/db/repo";
 import { answerFeedback } from "@/review/feedback";
+import { type CardRow } from "@/db/repo";
 import {
   buildSession,
   countsForReview,
@@ -39,9 +40,15 @@ type Result = { term: string; correct: boolean; due: string | null };
 
 const HINTS: Record<Question["type"], string> = {
   choose_meaning: "뜻을 고르세요",
+  listen_meaning: "듣고 뜻을 고르세요",
   choose_term: "영어 표현을 고르세요",
+  cloze: "빈칸에 들어갈 표현을 고르세요",
+  match: "영어와 뜻을 짝지어 보세요",
   type_term: "영어로 직접 써 보세요",
+  listen_type: "듣고 영어로 써 보세요",
 };
+const LISTEN = new Set<Question["type"]>(["listen_meaning", "listen_type"]);
+const TYPED = new Set<Question["type"]>(["type_term", "listen_type"]);
 
 // 한 판(최대 15문제, 레슨이면 그 레슨 10단어). 틀린 문제는 판 끝에 다시 나오고, 복습 일정에는 첫 답만 반영합니다.
 // 답을 내면 카드가 뒤집혀 정답을 보여 주고, 연속으로 맞히면 콤보가 쌓입니다
@@ -72,9 +79,13 @@ export default function Review() {
     xpStats(db).then((before) => setLevels({ before }));
   }, [db, deck, lesson]);
 
+  const current = queue?.[pos];
   useEffect(() => {
     shownAt.current = Date.now();
-  }, [pos]);
+    // 듣기 문제는 나오자마자 읽어 줍니다
+    if (current && LISTEN.has(current.type))
+      speak(current.card.term).catch(() => undefined);
+  }, [current]);
 
   const finished = !!queue && queue.length > 0 && pos >= queue.length;
   const [todayXp, setTodayXp] = useState<number | null>(null);
@@ -105,10 +116,10 @@ export default function Review() {
       <>
         {header}
         <Finished
-        results={results}
-        bestCombo={bestCombo}
-        before={levels?.before}
-        after={levels?.after}
+          results={results}
+          bestCombo={bestCombo}
+          before={levels?.before}
+          after={levels?.after}
           todayXp={todayXp}
         />
       </>
@@ -116,33 +127,42 @@ export default function Review() {
 
   const q = queue[pos];
   const result =
-    chosen === null ? null : correctOf(q, chosen) ? "correct" : "wrong";
+    chosen === null || q.type === "match"
+      ? null
+      : correctOf(q, chosen)
+      ? "correct"
+      : "wrong";
+
+  const score = (correct: boolean) => {
+    answerFeedback(correct);
+    const nextCombo = correct ? combo + 1 : 0;
+    setCombo((c) => (correct ? c + 1 : 0));
+    setBestCombo((b) => Math.max(b, nextCombo));
+  };
+
+  // 카드마다 첫 답만 복습 일정에 넣습니다
+  const record = (card: CardRow, correct: boolean) => {
+    if (answered.current.has(card.id)) return;
+    answered.current.add(card.id);
+    if (!countsForReview(card)) {
+      setResults((r) => [...r, { term: card.term, correct, due: null }]);
+      return;
+    }
+    recordAnswer(db, card, {
+      exerciseType: q.type,
+      correct,
+      durationMs: Date.now() - shownAt.current,
+    }).then((next) =>
+      setResults((r) => [...r, { term: card.term, correct, due: next.due }]),
+    );
+  };
 
   const answer = (given: string) => {
     if (chosen !== null) return;
     setChosen(given);
     const correct = correctOf(q, given);
-    answerFeedback(correct);
-    const nextCombo = correct ? combo + 1 : 0;
-    setCombo(nextCombo);
-    setBestCombo((b) => Math.max(b, nextCombo));
-
-    if (!answered.current.has(q.card.id)) {
-      answered.current.add(q.card.id);
-      if (!countsForReview(q.card))
-        setResults((r) => [...r, { term: q.card.term, correct, due: null }]);
-      else
-        recordAnswer(db, q.card, {
-        exerciseType: q.type,
-        correct,
-          durationMs: Date.now() - shownAt.current,
-        }).then((next) =>
-          setResults((r) => [
-            ...r,
-            { term: q.card.term, correct, due: next.due },
-          ]),
-        );
-    }
+    score(correct);
+    record(q.card, correct);
     // 틀리면 같은 문제를 판 끝에 다시 넣어 맞힐 때까지 봅니다
     if (!correct) setQueue([...queue, q]);
   };
@@ -174,31 +194,57 @@ export default function Review() {
         </View>
       </View>
 
-      <FlipCard
-        result={result}
-        front={
-          <>
-            <Text style={styles.hint}>{HINTS[q.type]}</Text>
-            <Text style={styles.prompt}>{q.prompt}</Text>
-            {/* 뜻 고르기는 문제가 영어라 바로 들을 수 있고, 나머지는 답을 낸 뒤 뒷면에서 */}
-            {q.type === "choose_meaning" && <SpeakButton text={q.card.term} />}
-          </>
-        }
-        back={
-          <>
-            <Text style={styles.hint}>
-              {result === "correct" ? "맞았어요" : "다시 나와요"}
-            </Text>
-            <View style={styles.row}>
-              <Text style={styles.prompt}>{q.card.term}</Text>
-              <SpeakButton text={q.card.term} />
-            </View>
-            <Text style={styles.line}>{q.card.meaning}</Text>
-          </>
-        }
-      />
+      {q.type === "match" ? (
+        <MatchBoard
+          key={pos}
+          question={q}
+          onHit={(card) => {
+            score(true);
+            record(card, true);
+          }}
+          onMiss={(card) => {
+            score(false);
+            record(card, false);
+          }}
+          onDone={() => setChosen("")}
+        />
+      ) : (
+        <FlipCard
+          result={result}
+          front={
+            <>
+              <Text style={styles.hint}>{HINTS[q.type]}</Text>
+              {LISTEN.has(q.type) ? (
+                <SpeakButton text={q.card.term} size={40} label="다시 듣기" />
+              ) : (
+                <Text
+                  style={[styles.prompt, q.type === "cloze" && styles.sentence]}
+                >
+                  {q.prompt}
+                </Text>
+              )}
+              {/* 뜻 고르기는 문제가 영어라 바로 들을 수 있고, 나머지는 답을 낸 뒤 뒷면에서 */}
+              {q.type === "choose_meaning" && (
+                <SpeakButton text={q.card.term} />
+              )}
+            </>
+          }
+          back={
+            <>
+              <Text style={styles.hint}>
+                {result === "correct" ? "맞았어요" : "다시 나와요"}
+              </Text>
+              <View style={styles.row}>
+                <Text style={styles.prompt}>{q.card.term}</Text>
+                <SpeakButton text={q.card.term} />
+              </View>
+              <Text style={styles.line}>{q.card.meaning}</Text>
+            </>
+          }
+        />
+      )}
 
-      {q.type === "type_term" ? (
+      {q.type === "match" ? null : TYPED.has(q.type) ? (
         <View style={styles.options}>
           <TextInput
             style={[styles.input, result && styles[result]]}
@@ -251,7 +297,9 @@ export default function Review() {
 
       {chosen !== null && (
         <View style={styles.feedback}>
-          {q.card.note && <WordText text={q.card.note} style={styles.muted} />}
+          {q.type !== "match" && q.card.note && (
+            <WordText text={q.card.note} style={styles.muted} />
+          )}
           <Button title="다음" onPress={next} />
         </View>
       )}
@@ -260,7 +308,85 @@ export default function Review() {
 }
 
 const correctOf = (q: Question, given: string) =>
-  q.type === "type_term" ? isTypedCorrect(given, q.answer) : given === q.answer;
+  TYPED.has(q.type) ? isTypedCorrect(given, q.answer) : given === q.answer;
+
+// 짝 맞추기: 왼쪽 영어 하나를 고른 뒤 오른쪽 뜻을 누릅니다.
+// 복습 일정에는 카드마다 첫 답만 들어가므로, 틀린 짝을 먼저 고른 영어는 나중에 맞혀도 틀린 것으로 남습니다
+function MatchBoard({
+  question,
+  onHit,
+  onMiss,
+  onDone,
+}: {
+  question: Question;
+  onHit: (card: CardRow) => void;
+  onMiss: (card: CardRow) => void;
+  onDone: () => void;
+}) {
+  const cards = question.cards ?? [];
+  const [picked, setPicked] = useState<CardRow | null>(null);
+  const [matched, setMatched] = useState<string[]>([]);
+  const [flash, setFlash] = useState<string | null>(null);
+
+  const chooseMeaning = (meaning: string) => {
+    if (!picked) return;
+    if (picked.meaning !== meaning) {
+      setFlash(meaning);
+      setTimeout(() => setFlash(null), 400);
+      onMiss(picked);
+      return;
+    }
+    speak(picked.term).catch(() => undefined);
+    onHit(picked);
+    const next = [...matched, picked.id];
+    setMatched(next);
+    setPicked(null);
+    if (next.length === cards.length) onDone();
+  };
+
+  const isDone = (meaning: string) =>
+    cards.some((c) => c.meaning === meaning && matched.includes(c.id));
+
+  return (
+    <View style={styles.options}>
+      <Text style={styles.hint}>{HINTS.match}</Text>
+      <View style={styles.matchRow}>
+        <View style={styles.matchColumn}>
+          {cards.map((card) => (
+            <Pressable
+              key={card.id}
+              disabled={matched.includes(card.id)}
+              onPress={() => setPicked(card)}
+              style={[
+                styles.option,
+                picked?.id === card.id && styles.picked,
+                matched.includes(card.id) && styles.correct,
+              ]}
+            >
+              <Text style={styles.optionText}>{card.term}</Text>
+            </Pressable>
+          ))}
+        </View>
+        <View style={styles.matchColumn}>
+          {question.options.map((meaning) => (
+            <Pressable
+              key={meaning}
+              disabled={isDone(meaning)}
+              onPress={() => chooseMeaning(meaning)}
+              style={[
+                styles.option,
+                isDone(meaning) && styles.correct,
+                flash === meaning && styles.wrong,
+              ]}
+            >
+              <Text style={styles.optionText}>{meaning}</Text>
+            </Pressable>
+          ))}
+        </View>
+      </View>
+    </View>
+  );
+}
 
 // 판 끝: 얻은 XP·레벨 진행, 하루 목표, 최고 콤보, 단어마다 다음 복습까지 며칠 늘었는지
 function Finished({
@@ -406,6 +532,10 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   options: { gap: 10 },
+  sentence: { fontSize: 20, fontWeight: "600", lineHeight: 30 },
+  matchRow: { flexDirection: "row", gap: 10 },
+  matchColumn: { flex: 1, gap: 10 },
+  picked: { borderColor: colors.primary, borderWidth: 2 },
   option: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
