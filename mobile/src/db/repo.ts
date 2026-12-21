@@ -20,6 +20,8 @@ export type Deck = {
   due_count: number;
   new_count: number;
   mastered_count: number;
+  // 새 단어도 익힘도 아닌 배우는 중 (새 + 배우는 중 + 익힘 = card_count)
+  learning_count: number;
 };
 
 export type CardRow = ScheduleColumns & {
@@ -48,12 +50,16 @@ export async function listDecks(db: SQLiteDatabase) {
        COUNT(c.id) AS card_count,
        SUM(CASE WHEN c.state != ? AND c.due <= ? THEN 1 ELSE 0 END) AS due_count,
        SUM(CASE WHEN c.state = ? THEN 1 ELSE 0 END) AS new_count,
-       SUM(CASE WHEN c.state = ? AND c.stability >= ? THEN 1 ELSE 0 END) AS mastered_count
+       SUM(CASE WHEN c.state = ? AND c.stability >= ? THEN 1 ELSE 0 END) AS mastered_count,
+       SUM(CASE WHEN c.state != ? AND NOT (c.state = ? AND c.stability >= ?) THEN 1 ELSE 0 END) AS learning_count
      FROM decks d LEFT JOIN cards c ON c.deck_id = d.id AND c.deleted_at IS NULL
      WHERE d.deleted_at IS NULL
      GROUP BY d.id ORDER BY d.created_at DESC`,
     State.New,
     now,
+    State.New,
+    State.Review,
+    MASTERED_STABILITY,
     State.New,
     State.Review,
     MASTERED_STABILITY,

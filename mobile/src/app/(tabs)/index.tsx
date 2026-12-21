@@ -369,8 +369,9 @@ export default function Home() {
           <View style={styles.deckText}>
             <Text style={styles.deckTitle}>{item.title}</Text>
             <Text style={styles.muted}>
-              {item.card_count}단어 · 익힘 {item.mastered_count ?? 0} · 복습{" "}
-              {item.due_count ?? 0} · 새 단어 {item.new_count ?? 0}
+              {item.card_count}단어 · 새 {item.new_count ?? 0} · 배우는 중{" "}
+              {item.learning_count ?? 0} · 익힘 {item.mastered_count ?? 0}
+              {item.due_count ? ` · 오늘 복습 ${item.due_count}` : ""}
             </Text>
           </View>
         </Pressable>

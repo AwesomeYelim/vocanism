@@ -121,10 +121,7 @@ function Island({ deck, delay }: { deck: Deck; delay: number }) {
 
   const count = deck.card_count || 1;
   const masteredCount = deck.mastered_count ?? 0;
-  const learning = Math.max(
-    0,
-    deck.card_count - (deck.new_count ?? 0) - masteredCount,
-  );
+  const learning = deck.learning_count ?? 0;
   const ratio = masteredCount / count;
   const trees = Math.round((SPOTS * masteredCount) / count);
   const sprouts = Math.min(
@@ -195,7 +192,7 @@ function Island({ deck, delay }: { deck: Deck; delay: number }) {
         {deck.title}
       </Text>
       <Text style={styles.count}>
-        {masteredCount}/{deck.card_count} 익힘
+        배우는 중 {learning} · 익힘 {masteredCount}/{deck.card_count}
       </Text>
     </Pressable>
   );

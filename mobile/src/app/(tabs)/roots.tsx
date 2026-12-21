@@ -3,13 +3,13 @@ import {
   ActivityIndicator,
   FlatList,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from "react-native";
 
+import { ChipBar } from "@/components/chip-bar";
 import { colors } from "@/components/theme";
 import { fetchEtymology, type RootWord } from "@/web-api";
 
@@ -53,9 +53,7 @@ export default function Roots() {
 
   return (
     <View style={styles.flex}>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
+      <ChipBar
         contentContainerStyle={styles.letters}
         style={styles.lettersBar}
       >
@@ -73,7 +71,7 @@ export default function Roots() {
             </Text>
           </Pressable>
         ))}
-      </ScrollView>
+      </ChipBar>
       <TextInput
         style={styles.search}
         value={query}

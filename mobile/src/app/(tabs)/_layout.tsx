@@ -5,22 +5,13 @@ import { Image, StyleSheet, Text, View } from "react-native";
 import { colors } from "@/components/theme";
 
 // 아래 탭: 내 복습·섬 지도 + 웹에 있던 어근 사전·오늘의 숙어·목표 단어
+// 탭은 아이콘만 보여 주고, 화면 읽기용 이름은 title 을 씁니다
 const TABS = [
-  { name: "index", title: "vocanism", label: "복습", icon: "check-all" },
-  { name: "map", title: "섬 지도", label: "섬", icon: "island" },
-  { name: "roots", title: "어근 사전", label: "어근", icon: "source-branch" },
-  {
-    name: "idiom",
-    title: "오늘의 숙어",
-    label: "숙어",
-    icon: "format-quote-open",
-  },
-  {
-    name: "words",
-    title: "오늘의 목표 단어",
-    label: "목표 단어",
-    icon: "target",
-  },
+  { name: "index", title: "vocanism", icon: "check-all" },
+  { name: "map", title: "섬 지도", icon: "island" },
+  { name: "roots", title: "어근 사전", icon: "source-branch" },
+  { name: "idiom", title: "오늘의 숙어", icon: "format-quote-open" },
+  { name: "words", title: "오늘의 목표 단어", icon: "target" },
 ] as const;
 
 function LogoTitle() {
@@ -42,6 +33,7 @@ export default function TabsLayout() {
       screenOptions={{
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
+        tabBarShowLabel: false,
         sceneStyle: { backgroundColor: colors.background },
       }}
     >
@@ -53,11 +45,10 @@ export default function TabsLayout() {
             title: tab.title,
             // 첫 화면 머리에는 로고를 함께 보여 줍니다
             ...(tab.name === "index" && { headerTitle: () => <LogoTitle /> }),
-            tabBarLabel: tab.label,
             tabBarIcon: ({ color }) => (
               <MaterialCommunityIcons
                 name={tab.icon}
-                size={22}
+                size={26}
                 color={color as string}
               />
             ),

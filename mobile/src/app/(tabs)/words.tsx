@@ -5,13 +5,13 @@ import {
   ActivityIndicator,
   FlatList,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
 
 import { Button } from "@/components/button";
+import { ChipBar } from "@/components/chip-bar";
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { WordText } from "@/components/word-text";
@@ -96,9 +96,7 @@ export default function Words() {
 
   return (
     <View style={styles.flex}>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
+      <ChipBar
         style={styles.dirsBar}
         contentContainerStyle={styles.dirs}
       >
@@ -113,7 +111,7 @@ export default function Words() {
             </Text>
           </Pressable>
         ))}
-      </ScrollView>
+      </ChipBar>
       {dir && entries.length > 0 && (
         <View style={styles.deckBar}>
           {savedDeckId ? (
