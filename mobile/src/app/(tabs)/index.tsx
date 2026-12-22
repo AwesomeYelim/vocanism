@@ -213,6 +213,13 @@ export default function Home() {
               disabled={!hasCards}
               style={styles.start}
             />
+            <Button
+              title="건너기 게임 (시험판)"
+              icon="rabbit"
+              variant="plain"
+              onPress={() => router.push("/hop")}
+              disabled={!hasCards}
+            />
             {leeches > 0 && (
               <Button
                 title={`보스전 · 자주 잊는 단어 ${leeches}개`}
