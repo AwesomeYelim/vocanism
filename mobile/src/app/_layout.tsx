@@ -25,8 +25,25 @@ const STUCK_MS = 5000;
 // 놓을 때까지 1초마다 다시 엽니다(iPhone Safari: "The object is in an invalid state")
 const OPEN_TRIES = 15;
 
+// 원인을 iPhone 화면만 보고 알 수 있게, 실패하면 단계·시도 횟수·잠금·들어온 방법을 오류 아래 적습니다
+const trace = { step: "open", tries: 0 };
+async function describeFailure(e: unknown) {
+  const error = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+  if (!multiTab) return error;
+  const locks = await navigator.locks.query().catch(() => null);
+  const count = (list?: { name?: string }[]) =>
+    list?.filter((l) => l.name === DB_LOCK).length ?? "?";
+  const nav = performance.getEntriesByType("navigation")[0] as
+    | PerformanceNavigationTiming
+    | undefined;
+  return `${error}\n[${trace.step} · 시도 ${trace.tries} · 잠금 ${count(
+    locks?.held,
+  )}/${count(locks?.pending)} · ${nav?.type ?? "?"}]`;
+}
+
 async function openWhenFree(file: string, gone: () => boolean) {
   for (let i = 1; ; i++) {
+    trace.tries = i;
     try {
       return await openDatabaseAsync(file);
     } catch (e) {
@@ -103,16 +120,18 @@ export default function RootLayout() {
     let opened: SQLiteDatabase | undefined;
     let host: ReturnType<typeof serveDatabase> | undefined;
     let gone = false;
+    trace.step = "open";
     openWhenFree(ownFile, () => gone)
       .then(async (db) => {
         opened = db;
         if (gone) return db.closeAsync();
+        trace.step = "migrate";
         await migrateDbIfNeeded(db);
         if (gone) return;
         host = serveDatabase(db, ownFile);
         shared.use(host.db);
       })
-      .catch((e) => setDbError(e instanceof Error ? e.message : String(e)));
+      .catch(async (e) => setDbError(await describeFailure(e)));
     return () => {
       gone = true;
       shared.use(null);
