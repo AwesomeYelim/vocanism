@@ -1,6 +1,5 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { useSQLiteContext } from "expo-sqlite";
 import { useCallback, useEffect, useState } from "react";
 import {
   Alert,
@@ -29,11 +28,12 @@ import {
   listCards,
   updateCard,
 } from "@/db/repo";
+import { useDb } from "@/db/shared-db";
 
 // 단어장 안 카드 목록. "확인 필요" 카드는 위에 모아 두고 눌러서 고칩니다
 export default function DeckScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const db = useSQLiteContext();
+  const db = useDb();
   const [title, setTitle] = useState("");
   const [cards, setCards] = useState<CardRow[]>([]);
   const [editing, setEditing] = useState<string | null>(null);

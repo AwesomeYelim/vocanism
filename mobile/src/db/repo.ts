@@ -1,8 +1,8 @@
 import { randomUUID } from "expo-crypto";
 import type { SQLiteDatabase } from "expo-sqlite";
-import Storage from "expo-sqlite/kv-store";
 
 import { normalizeTerm, type ParsedLine } from "@/import/parse-lines";
+import { getSetting, setSetting } from "@/settings";
 import {
   gradeAnswer,
   nextSchedule,
@@ -475,9 +475,8 @@ export function streakFromDays(days: Set<string>, now: Date) {
 export const DAILY_GOALS = [50, 100, 200];
 const GOAL_KEY = "dailyGoalXp";
 export const getDailyGoal = () =>
-  Number(Storage.getItemSync(GOAL_KEY)) || DAILY_GOALS[0];
-export const setDailyGoal = (xp: number) =>
-  Storage.setItemSync(GOAL_KEY, String(xp));
+  Number(getSetting(GOAL_KEY)) || DAILY_GOALS[0];
+export const setDailyGoal = (xp: number) => setSetting(GOAL_KEY, String(xp));
 
 // 레슨: 단어장을 넣은 순서대로 10단어씩 나눈 것. 앞 레슨을 다 봐야 다음 레슨이 열립니다
 export const LESSON_SIZE = 10;

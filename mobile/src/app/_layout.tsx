@@ -1,65 +1,66 @@
 import { Stack } from "expo-router";
-import { SQLiteProvider } from "expo-sqlite";
-import { useEffect, useState } from "react";
-import { Platform, StyleSheet, Text, View } from "react-native";
+import { openDatabaseAsync, type SQLiteDatabase } from "expo-sqlite";
+import { useEffect, useMemo, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
-import { Button } from "@/components/button";
 import { SelectionTranslate } from "@/components/selection-translate";
 import { colors } from "@/components/theme";
 import { migrateDbIfNeeded } from "@/db/schema";
+import {
+  DB_LOCK,
+  DbProvider,
+  multiTab,
+  type Owner,
+  remoteDatabase,
+  serveDatabase,
+  switchableDatabase,
+  watchOwner,
+} from "@/db/shared-db";
 import { startupDatabase, switchAccount } from "@/sync/account-db";
 import { supabase } from "@/sync/supabase";
 
-// 브라우저에서는 단어 저장소(SQLite)를 한 탭만 열 수 있습니다. 나중에 연 탭이 가져가고,
-// 먼저 열려 있던 탭은 저장소를 닫고(새로고침) "여기서 열기" 버튼을 보여 줍니다
-const DB_LOCK = "vocanism-db";
-const CHANNEL = "vocanism-tab";
-const YIELDED = "vocanism-yielded";
+// 주인이 이 시간 안에 안 보이면(잠든 창 등) 기다리는 이유를 보여 줍니다
+const STUCK_MS = 5000;
 
-function useOnlyTab() {
-  const web =
-    Platform.OS === "web" &&
-    typeof navigator !== "undefined" &&
-    !!navigator.locks;
-  const [mine, setMine] = useState(!web);
-  const [yielded, setYielded] = useState(
-    web && sessionStorage.getItem(YIELDED) === "1",
-  );
-
+// 브라우저에서는 처음 연 탭이 저장소 주인이고, 나중에 연 탭은 주인이 알려 준 저장소를 빌려 씁니다(db/shared-db.ts).
+// 주인 탭을 닫으면 기다리던 탭이 잠금을 받아 주인이 됩니다. 폰 앱은 늘 주인입니다
+function useTabRole() {
+  const [owner, setOwner] = useState(!multiTab);
+  const [borrowed, setBorrowed] = useState<Owner | null>(null);
+  const [stuck, setStuck] = useState(false);
   useEffect(() => {
-    if (!web || yielded) return;
-    const channel = new BroadcastChannel(CHANNEL);
-    let holding = false;
-    // 다른 탭이 가져가려 하면 이 탭은 물러납니다(새로고침하면 저장소와 잠금이 풀림)
-    channel.onmessage = () => {
-      if (!holding) return;
-      sessionStorage.setItem(YIELDED, "1");
-      location.reload();
-    };
-    channel.postMessage("take");
-    // 잠금은 탭이 닫히거나 물러날 때까지 쥐고 있습니다(끝나지 않는 Promise)
+    if (!multiTab) return;
+    // 예전 판(한 탭만 쓰던 판)이 열려 있으면 새로고침시켜 새 판으로 바꿉니다(그 탭이 잠금을 놓게)
+    const legacy = new BroadcastChannel("vocanism-tab");
+    legacy.postMessage("take");
+    legacy.close();
+    // 새 탭이 인사할 때마다 주인이 다시 알리므로, 주인·저장소가 그대로면 무시합니다
+    const stop = watchOwner((next) =>
+      setBorrowed((now) =>
+        now?.tab === next.tab && now.file === next.file ? now : next,
+      ),
+    );
+    const timer = setTimeout(() => setStuck(true), STUCK_MS);
+    // 잠금은 탭이 닫힐 때까지 쥡니다(끝나지 않는 Promise)
     navigator.locks.request(DB_LOCK, () => {
-      holding = true;
-      setMine(true);
+      stop();
+      setOwner(true);
       return new Promise(() => undefined);
     });
-    return () => channel.close();
-  }, [web, yielded]);
-
-  const takeHere = () => {
-    sessionStorage.removeItem(YIELDED);
-    setYielded(false);
-  };
-  return { mine, yielded, takeHere };
+    return () => {
+      stop();
+      clearTimeout(timer);
+    };
+  }, []);
+  return { owner, borrowed, stuck };
 }
 
 // 로그인한 계정의 저장소 파일 이름. 처음에는 기기에 적어 둔 마지막 계정으로 바로 열고(서버를 기다리지 않음),
-// 로그인·로그아웃하면 바꿔서 저장소를 새로 엽니다.
-// 설정 저장소(kv-store)도 한 탭만 열 수 있어서, 이 탭이 잠금을 쥔 뒤에만 읽습니다(물러난 탭이 쥐고 있으면 새 탭이 "여는 중…"에서 멈춤)
-function useAccountDatabase(mine: boolean) {
+// 로그인·로그아웃하면 바꿔서 저장소를 새로 엽니다. 주인 탭만 정합니다
+function useAccountDatabase(owner: boolean) {
   const [file, setFile] = useState<string | null>(null);
   useEffect(() => {
-    if (!mine) return;
+    if (!owner) return;
     startupDatabase().then((f) => setFile((now) => now ?? f));
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       const userId = session?.user.id;
@@ -68,15 +69,54 @@ function useAccountDatabase(mine: boolean) {
       else if (event === "SIGNED_OUT") switchAccount(null).then(setFile);
     });
     return () => data.subscription.unsubscribe();
-  }, [mine]);
+  }, [owner]);
   return file;
 }
 
 export default function RootLayout() {
-  const { mine, yielded, takeHere } = useOnlyTab();
-  const databaseName = useAccountDatabase(mine);
+  const { owner, borrowed, stuck } = useTabRole();
+  const ownFile = useAccountDatabase(owner);
+  // 주인이 막 된 탭은 제 파일 이름을 정할 때까지 빌려 쓰던 이름을 그대로 둡니다(화면이 다시 그려지지 않게)
+  const file = (owner ? ownFile : null) ?? borrowed?.file ?? null;
   // 저장소를 못 열면 빈 화면 대신 이유를 보여 줍니다(브라우저가 지원하지 않는 경우 등)
   const [dbError, setDbError] = useState<string | null>(null);
+  // 파일(계정)이 바뀌면 화면을 새로 그립니다
+  const shared = useMemo(() => (file ? switchableDatabase() : null), [file]);
+
+  // 주인: 저장소를 열어 이 탭 화면과 다른 탭에 내어 줍니다
+  useEffect(() => {
+    if (!shared || !owner || !ownFile || ownFile !== file) return;
+    let opened: SQLiteDatabase | undefined;
+    let host: ReturnType<typeof serveDatabase> | undefined;
+    let gone = false;
+    openDatabaseAsync(ownFile)
+      .then(async (db) => {
+        opened = db;
+        await migrateDbIfNeeded(db);
+        if (gone) return;
+        host = serveDatabase(db, ownFile);
+        shared.use(host.db);
+      })
+      .catch((e) => setDbError(e instanceof Error ? e.message : String(e)));
+    return () => {
+      gone = true;
+      shared.use(null);
+      host?.close();
+      opened?.closeAsync().catch(() => undefined);
+    };
+  }, [shared, owner, ownFile, file]);
+
+  // 빌려 쓰는 탭: 주인이 바뀌면 새로 연결합니다
+  useEffect(() => {
+    if (!shared || owner || !borrowed) return;
+    const remote = remoteDatabase(borrowed.path);
+    shared.use(remote);
+    return () => {
+      shared.use(null);
+      remote.closeAsync();
+    };
+  }, [shared, owner, borrowed]);
+
   if (dbError)
     return (
       <View style={styles.other}>
@@ -86,27 +126,19 @@ export default function RootLayout() {
         </Text>
       </View>
     );
-  if (yielded)
+  if (!shared)
     return (
       <View style={styles.other}>
-        <Text style={styles.otherText}>vocanism 을 다른 탭에서 열었어요.</Text>
-        <Button title="여기서 열기" onPress={takeHere} />
-      </View>
-    );
-  if (!mine || !databaseName)
-    return (
-      <View style={styles.other}>
-        <Text style={styles.otherText}>여는 중…</Text>
+        <Text style={styles.otherText}>
+          {stuck
+            ? "다른 창에 열린 vocanism 이 답하지 않아요.\n그 창으로 돌아가거나 닫으면 여기서 열려요."
+            : "여는 중…"}
+        </Text>
       </View>
     );
 
   return (
-    <SQLiteProvider
-      key={databaseName}
-      databaseName={databaseName}
-      onInit={migrateDbIfNeeded}
-      onError={(e) => setDbError(e.message)}
-    >
+    <DbProvider key={file} value={shared.db}>
       <SelectionTranslate />
       <Stack
         screenOptions={{
@@ -128,7 +160,7 @@ export default function RootLayout() {
           options={{ title: "오늘의 복습", gestureEnabled: false }}
         />
       </Stack>
-    </SQLiteProvider>
+    </DbProvider>
   );
 }
 

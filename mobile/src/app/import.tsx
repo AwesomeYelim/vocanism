@@ -1,5 +1,4 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useSQLiteContext } from "expo-sqlite";
 import { useMemo, useState } from "react";
 import {
   KeyboardAvoidingView,
@@ -14,6 +13,7 @@ import {
 import { Button } from "@/components/button";
 import { colors } from "@/components/theme";
 import { createDeck } from "@/db/repo";
+import { useDb } from "@/db/shared-db";
 import { parseNotionUrl } from "@/import/notion";
 import { syncNotionPage } from "@/import/notion-sync";
 import { parseLines } from "@/import/parse-lines";
@@ -59,7 +59,7 @@ export default function Import() {
 }
 
 function PasteForm() {
-  const db = useSQLiteContext();
+  const db = useDb();
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
   const [saving, setSaving] = useState(false);
@@ -112,7 +112,7 @@ function PasteForm() {
 }
 
 function NotionForm() {
-  const db = useSQLiteContext();
+  const db = useDb();
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);

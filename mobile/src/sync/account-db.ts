@@ -1,4 +1,9 @@
-import Storage from "expo-sqlite/kv-store";
+import {
+  getSetting,
+  moveOldSettings,
+  removeSetting,
+  setSetting,
+} from "@/settings";
 
 // 계정마다 기기 안 단어 저장소(SQLite 파일)를 따로 씁니다.
 // - 로그인 안 함: 손님 파일. 처음 로그인하면 그 손님 파일을 그 계정 것으로 넘깁니다(지금까지 모은 단어 유지)
@@ -12,25 +17,24 @@ const ACTIVE = "db:activeUser";
 const userKey = (userId: string) => `db:user:${userId}`;
 const ownerKey = (file: string) => `db:owner:${file}`;
 
-// 브라우저에서는 저장소 일꾼이 뜨기 전에 동기 읽기를 하면 오류가 나서, 앱 시작 때 쓰는 이 파일은 비동기로 읽습니다
-export const fileOwner = (file: string) => Storage.getItemAsync(ownerKey(file));
+export const fileOwner = (file: string) => getSetting(ownerKey(file));
 
-async function guestFile() {
-  const current = (await Storage.getItemAsync(GUEST)) ?? FIRST_FILE;
-  if (!(await fileOwner(current))) return current;
+function guestFile() {
+  const current = getSetting(GUEST) ?? FIRST_FILE;
+  if (!fileOwner(current)) return current;
   // 손님 파일이 계정 것이 됐으면 새 손님 파일
   const next = `vocanism-guest-${Date.now()}.db`;
-  await Storage.setItemAsync(GUEST, next);
+  setSetting(GUEST, next);
   return next;
 }
 
-async function userFile(userId: string) {
-  const saved = await Storage.getItemAsync(userKey(userId));
+function userFile(userId: string) {
+  const saved = getSetting(userKey(userId));
   if (saved) return saved;
   // 이 계정 파일이 없으면 지금 손님 파일(로그인 전에 모은 단어)을 넘겨받습니다
-  const file = await guestFile();
-  await Storage.setItemAsync(userKey(userId), file);
-  await Storage.setItemAsync(ownerKey(file), userId);
+  const file = guestFile();
+  setSetting(userKey(userId), file);
+  setSetting(ownerKey(file), userId);
   return file;
 }
 
@@ -38,13 +42,15 @@ async function userFile(userId: string) {
 const databaseFor = (userId: string | null) =>
   userId ? userFile(userId) : guestFile();
 
-// 앱 시작: 마지막으로 로그인한 계정의 파일
-export const startupDatabase = async () =>
-  databaseFor(await Storage.getItemAsync(ACTIVE));
+// 앱 시작: 마지막으로 로그인한 계정의 파일(브라우저는 예전 설정을 먼저 옮겨 옴)
+export async function startupDatabase() {
+  await moveOldSettings();
+  return databaseFor(getSetting(ACTIVE));
+}
 
 // 로그인·로그아웃 때 부릅니다. 그 계정(없으면 손님)이 쓸 저장소 파일 이름을 돌려줍니다
 export async function switchAccount(userId: string | null) {
-  if (userId) await Storage.setItemAsync(ACTIVE, userId);
-  else await Storage.removeItemAsync(ACTIVE);
+  if (userId) setSetting(ACTIVE, userId);
+  else removeSetting(ACTIVE);
   return databaseFor(userId);
 }

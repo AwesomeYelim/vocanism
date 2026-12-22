@@ -1,5 +1,4 @@
 import { router } from "expo-router";
-import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -16,6 +15,7 @@ import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import { createDeck, findDeckBySource, saveCard } from "@/db/repo";
+import { useDb } from "@/db/shared-db";
 import { entryToLine } from "@/import/builtin";
 import {
   type Entry,
@@ -36,7 +36,7 @@ const pickWords = (entries: Entry[], start: number) =>
 // 오늘의 목표 단어: 단어장 고르기 → 오늘 10개, 다른 10개 보기.
 // 단어 하나는 "담은 단어"에, 단어장 통째로는 내 단어장에 담아 복습합니다
 export default function Words() {
-  const db = useSQLiteContext();
+  const db = useDb();
   const [savedDeckId, setSavedDeckId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [saved, setSaved] = useState<Set<string>>(new Set());

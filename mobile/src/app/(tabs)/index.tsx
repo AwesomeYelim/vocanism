@@ -1,5 +1,4 @@
 import { router, useFocusEffect } from "expo-router";
-import { useSQLiteContext } from "expo-sqlite";
 import { useCallback, useEffect, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -24,6 +23,7 @@ import {
   XP_PER_CORRECT,
   xpStats,
 } from "@/db/repo";
+import { useDb, useOtherTabWrites } from "@/db/shared-db";
 import { type SyncResult, syncAllNotion } from "@/import/notion-sync";
 import {
   currentEmail,
@@ -45,7 +45,7 @@ const HEATMAP_DAYS = 18 * 7;
 
 // 첫 화면: 오늘 할 양, 복습 시작, 연속 일수·기억률, 알림 시간, 내 단어장 목록
 export default function Home() {
-  const db = useSQLiteContext();
+  const db = useDb();
   const [decks, setDecks] = useState<Deck[]>([]);
   const [stats, setStats] = useState({ answered: 0, correct: 0 });
   const [refreshing, setRefreshing] = useState(false);
@@ -86,6 +86,8 @@ export default function Home() {
       retentionByInterval(db).then(setRetention),
     ]).catch(() => undefined);
   }, [db]);
+  // 다른 탭에서 복습·가져오기를 했으면 이 탭으로 돌아올 때 숫자를 다시 읽습니다
+  useOtherTabWrites(reload);
 
   const chooseHour = async (hour: number | null) => {
     const ok = await setReminderHour(db, hour);

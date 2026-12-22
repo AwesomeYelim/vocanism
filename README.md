@@ -11,7 +11,7 @@ A web app for learning English vocabulary through word roots (etymology).
 ### 모바일 앱 (`mobile/`, 개발 중)
 
 iPhone 용 Expo(React Native) 앱입니다. 웹으로도 <https://vocanism.vercel.app/app> 에서 열 수 있습니다.
-단어는 기기(브라우저) 안 SQLite 에 저장되고, 로그인하면 Supabase 로 기기끼리 맞춥니다. 브라우저에서는 한 탭만 열 수 있어서 다른 탭이 열려 있으면 안내를 보여 줍니다.
+단어는 기기(브라우저) 안 SQLite 에 저장되고, 로그인하면 Supabase 로 기기끼리 맞춥니다. 브라우저는 저장소를 한 탭만 열 수 있어서, 처음 연 탭이 저장소를 열고 다른 탭은 그 탭에 SQL 을 보내 같이 씁니다(`mobile/src/db/shared-db.ts`, 그 탭을 닫으면 다른 탭이 이어받음). 설정(하루 목표·계정별 저장소 이름 등)은 브라우저에서는 localStorage, 폰 앱은 kv-store 에 둡니다(`mobile/src/settings.ts`).
 
 - **단어장 만들기**: "단어 뜻" 줄을 붙여 넣거나(첫 한글 앞에서 나눔, 탭 우선), 웹에 게시한 Notion 페이지 링크를 넣습니다. Notion 은 토글 하나가 단어장 하나이고, 토글 안 코드블록 줄과 표(단어 | 뜻 | 예문)를 읽습니다. 단어장 화면 오른쪽 위 휴지통(또는 맨 아래 버튼)으로 단어장을 지웁니다(웹은 브라우저 확인 창).
 - **Notion 자동 가져오기**: 앱을 열 때 6시간에 한 번, 첫 화면을 당기면 바로 새 단어를 가져옵니다. 앱에서 고친 뜻은 덮어쓰지 않고, 앱에서 지운 단어장은 다시 만들지 않습니다.

@@ -1,12 +1,13 @@
 import * as Linking from "expo-linking";
 import { router } from "expo-router";
 import type { SQLiteDatabase } from "expo-sqlite";
-import Storage from "expo-sqlite/kv-store";
 import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
 
+import { oneTabAtATime } from "@/db/shared-db";
 import { fileOwner } from "@/sync/account-db";
 import { supabase } from "@/sync/supabase";
+import { getSetting, removeSetting, setSetting } from "@/settings";
 
 // 기기(SQLite)가 주 저장소이고, 로그인하면 Supabase 와 바뀐 줄만 주고받습니다.
 // 1) 받기: 서버에서 마지막으로 받은 뒤 바뀐 줄(server_updated_at)을 받아, 더 나중에 고친 쪽(updated_at)을 남김
@@ -155,7 +156,7 @@ async function applyPulled(db: SQLiteDatabase, table: Table, row: Row) {
 }
 
 async function pull(db: SQLiteDatabase, userId: string, table: Table) {
-  let since = Storage.getItemSync(key(userId, `pulled:${table}`)) ?? "1970-01-01T00:00:00Z";
+  let since = getSetting(key(userId, `pulled:${table}`)) ?? "1970-01-01T00:00:00Z";
   let count = 0;
   for (;;) {
     const { data, error } = await supabase
@@ -171,7 +172,7 @@ async function pull(db: SQLiteDatabase, userId: string, table: Table) {
     });
     count += data.length;
     since = data[data.length - 1].server_updated_at;
-    Storage.setItemSync(key(userId, `pulled:${table}`), since);
+    setSetting(key(userId, `pulled:${table}`), since);
     if (data.length < PAGE) break;
   }
   return count;
@@ -199,19 +200,19 @@ export type SyncSummary = { pulled: number; pushed: number; at: string };
 
 let running: Promise<SyncSummary | null> | null = null;
 
-// 로그인 안 했으면 null. 한 번에 하나만 돕니다
+// 로그인 안 했으면 null. 한 번에 하나만 돕니다(브라우저 탭 여러 개여도 차례로)
 export function syncNow(db: SQLiteDatabase) {
-  running ??= (async () => {
+  running ??= oneTabAtATime("sync", async () => {
     try {
       const { data } = await supabase.auth.getSession();
       const userId = data.session?.user.id;
       if (!userId) return null;
       // 이 저장소가 지금 계정 것일 때만(계정을 바꾸는 사이 다른 사람 단어를 올리지 않게)
       const file = db.databasePath.split(/[\\/]/).pop() ?? "";
-      if ((await fileOwner(file)) !== userId) return null;
+      if (fileOwner(file) !== userId) return null;
 
       const startedAt = new Date().toISOString();
-      const since = Storage.getItemSync(key(userId, "pushed")) ?? "";
+      const since = getSetting(key(userId, "pushed")) ?? "";
       let pulled = 0;
       let pushed = 0;
       // 받기를 먼저 해야 같은 단어의 id 가 서버 것으로 맞춰진 뒤 올라갑니다.
@@ -220,17 +221,17 @@ export function syncNow(db: SQLiteDatabase) {
         pulled += await pull(db, userId, table);
       for (const table of ["decks", "cards", "review_logs"] as const)
         pushed += await push(db, userId, table, since);
-      Storage.setItemSync(key(userId, "pushed"), startedAt);
-      Storage.setItemSync("sync:lastAt", startedAt);
+      setSetting(key(userId, "pushed"), startedAt);
+      setSetting("sync:lastAt", startedAt);
       return { pulled, pushed, at: startedAt };
     } finally {
       running = null;
     }
-  })();
+  });
   return running;
 }
 
-export const lastSyncAt = () => Storage.getItemSync("sync:lastAt");
+export const lastSyncAt = () => getSetting("sync:lastAt");
 
 // 이메일·비밀번호 로그인. Supabase 기본 메일은 템플릿을 못 고쳐(자체 SMTP 필요) 코드 방식 대신 씁니다
 export async function signIn(email: string, password: string) {
@@ -301,5 +302,5 @@ export async function currentEmail() {
 // 로그아웃해도 이 기기의 단어·기록은 그대로 둡니다
 export async function signOut() {
   await supabase.auth.signOut();
-  Storage.removeItemSync("sync:lastAt");
+  removeSetting("sync:lastAt");
 }

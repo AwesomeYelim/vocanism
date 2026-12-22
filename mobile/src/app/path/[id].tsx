@@ -5,12 +5,12 @@ import {
   useFocusEffect,
   useLocalSearchParams,
 } from "expo-router";
-import { useSQLiteContext } from "expo-sqlite";
 import { useCallback, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { colors } from "@/components/theme";
 import { deckLessons, getDeck, type Lesson } from "@/db/repo";
+import { useDb } from "@/db/shared-db";
 
 // 레슨 동그라미를 좌우로 굽이치게 놓는 거리(px)
 const SWAY = 70;
@@ -20,7 +20,7 @@ const CROWN_COLOR = "#f59e0b";
 // 끝낸 레슨은 다시 눌러 연습할 수 있고, 왕관(최대 3개)은 그 레슨 단어를 얼마나 익혔는지입니다
 export default function LessonPath() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const db = useSQLiteContext();
+  const db = useDb();
   const [title, setTitle] = useState("");
   const [lessons, setLessons] = useState<Lesson[]>([]);
 

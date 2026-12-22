@@ -1,5 +1,4 @@
 import { router } from "expo-router";
-import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -18,6 +17,7 @@ import { Button } from "@/components/button";
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { addMnemonic, type CardRow, leechCards } from "@/db/repo";
+import { useDb } from "@/db/shared-db";
 import { answerFeedback } from "@/review/feedback";
 import { isTypedCorrect } from "@/review/session";
 
@@ -27,7 +27,7 @@ const BOSS_SIZE = 96;
 // 보스전: 자주 잊는 단어를 뜻만 보고 영어로 써서 보스 HP 를 깎습니다. 틀리면 하트가 줄고 그 단어는 뒤로 갑니다.
 // 연습용이라 복습 일정(FSRS)·복습 기록에는 남기지 않습니다. 이기면 단어마다 나만의 연상을 적어 메모에 남깁니다
 export default function Boss() {
-  const db = useSQLiteContext();
+  const db = useDb();
   const [cards, setCards] = useState<CardRow[] | null>(null);
   const [queue, setQueue] = useState<CardRow[]>([]);
   const [hearts, setHearts] = useState(HEARTS);
@@ -233,7 +233,7 @@ export default function Boss() {
 
 // 승리: 단어마다 나만의 연상(소리·장면)을 적으면 메모에 남습니다. 직접 만든 연상이 오래 갑니다
 function Victory({ cards }: { cards: CardRow[] }) {
-  const db = useSQLiteContext();
+  const db = useDb();
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(false);
 

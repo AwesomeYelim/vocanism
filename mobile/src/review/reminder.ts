@@ -1,9 +1,9 @@
 import * as Notifications from "expo-notifications";
 import type { SQLiteDatabase } from "expo-sqlite";
-import Storage from "expo-sqlite/kv-store";
 import { Platform } from "react-native";
 
 import { DAILY_NEW_LIMIT, dueAt } from "@/db/repo";
+import { getSetting, removeSetting, setSetting } from "@/settings";
 
 // 매일 복습 알림. 앱을 열 때마다 앞으로 7일 치를 다시 잡고,
 // 날마다 그날 복습할 때가 된 단어 수를 문구에 넣습니다(앱을 안 열어도 7일까지는 옵니다)
@@ -26,7 +26,7 @@ if (remindersSupported) {
 }
 
 export const getReminderHour = (): number | null => {
-  const saved = Storage.getItemSync(HOUR_KEY);
+  const saved = getSetting(HOUR_KEY);
   return saved === null ? null : Number(saved);
 };
 
@@ -35,9 +35,9 @@ export async function setReminderHour(db: SQLiteDatabase, hour: number | null) {
   if (hour !== null) {
     const { granted } = await Notifications.requestPermissionsAsync();
     if (!granted) return false;
-    Storage.setItemSync(HOUR_KEY, String(hour));
+    setSetting(HOUR_KEY, String(hour));
   } else {
-    Storage.removeItemSync(HOUR_KEY);
+    removeSetting(HOUR_KEY);
   }
   await scheduleReminders(db);
   return true;

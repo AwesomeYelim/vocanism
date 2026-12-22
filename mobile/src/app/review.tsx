@@ -1,5 +1,4 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -30,6 +29,7 @@ import {
   XP_PER_CORRECT,
   xpStats,
 } from "@/db/repo";
+import { useDb } from "@/db/shared-db";
 import { answerFeedback } from "@/review/feedback";
 import { loadRootIndex } from "@/review/roots";
 import { type CardRow } from "@/db/repo";
@@ -73,7 +73,7 @@ const LONG_PROMPT = 20;
 // 답하기 전에 확신도(확실/애매/몰라요)를 고르고, 확신하고 맞히면 별이 터집니다.
 // 답을 낸 뒤에는 어근 칩으로 같은 어근의 내 단어를 이어 봅니다
 export default function Review() {
-  const db = useSQLiteContext();
+  const db = useDb();
   const { deck, lesson } = useLocalSearchParams<{
     deck?: string;
     lesson?: string;

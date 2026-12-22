@@ -1,6 +1,5 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
-import { useSQLiteContext } from "expo-sqlite";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Animated,
@@ -15,6 +14,7 @@ import {
 
 import { colors } from "@/components/theme";
 import { type Deck, listDecks } from "@/db/repo";
+import { useDb, useOtherTabWrites } from "@/db/shared-db";
 
 // 단어장마다 섬 하나. 단어를 익힐수록 새싹(배우는 중) → 나무(익힘)가 늘고,
 // 절반을 익히면 집, 다 익히면 성이 생깁니다. 바다 위에 살짝 떠서 흔들립니다
@@ -49,16 +49,16 @@ const POSITIONS: [number, number][] = [
 ];
 
 export default function IslandMap() {
-  const db = useSQLiteContext();
+  const db = useDb();
   const [decks, setDecks] = useState<Deck[]>([]);
 
-  useFocusEffect(
-    useCallback(() => {
-      listDecks(db)
-        .then(setDecks)
-        .catch(() => undefined);
-    }, [db]),
-  );
+  const reload = useCallback(() => {
+    listDecks(db)
+      .then(setDecks)
+      .catch(() => undefined);
+  }, [db]);
+  useFocusEffect(reload);
+  useOtherTabWrites(reload);
 
   const total = decks.reduce((n, d) => n + d.card_count, 0);
   const mastered = decks.reduce((n, d) => n + (d.mastered_count ?? 0), 0);

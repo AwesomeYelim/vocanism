@@ -1,5 +1,3 @@
-import { useSQLiteContext } from "expo-sqlite";
-import Storage from "expo-sqlite/kv-store";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -14,7 +12,9 @@ import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import { saveCard } from "@/db/repo";
+import { useDb } from "@/db/shared-db";
 import { entryToLine } from "@/import/builtin";
+import { getSetting, removeSetting, setSetting } from "@/settings";
 import { type Entry, fetchEntries, indexOfToday } from "@/web-api";
 
 // 고정한 숙어. 웹의 핀(localStorage 'sI')과 같은 역할
@@ -22,7 +22,7 @@ const PIN_KEY = "pinnedIdiom";
 
 const readPinned = (): Entry | null => {
   try {
-    return JSON.parse(Storage.getItemSync(PIN_KEY) ?? "null");
+    return JSON.parse(getSetting(PIN_KEY) ?? "null");
   } catch {
     return null;
   }
@@ -30,7 +30,7 @@ const readPinned = (): Entry | null => {
 
 // 오늘의 숙어: 날마다 하나, 다른 것 보기, 마음에 들면 고정
 export default function Idiom() {
-  const db = useSQLiteContext();
+  const db = useDb();
   const [savedNote, setSavedNote] = useState<string | null>(null);
   const [list, setList] = useState<Entry[]>([]);
   const [current, setCurrent] = useState<Entry | null>(null);
@@ -51,10 +51,10 @@ export default function Idiom() {
   const togglePin = () => {
     if (!current) return;
     if (isPinned) {
-      Storage.removeItemSync(PIN_KEY);
+      removeSetting(PIN_KEY);
       setPinned(null);
     } else {
-      Storage.setItemSync(PIN_KEY, JSON.stringify(current));
+      setSetting(PIN_KEY, JSON.stringify(current));
       setPinned(current);
     }
   };

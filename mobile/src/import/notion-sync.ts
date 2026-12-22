@@ -1,6 +1,7 @@
 import { randomUUID } from "expo-crypto";
 import type { SQLiteDatabase } from "expo-sqlite";
 
+import { oneTabAtATime } from "@/db/shared-db";
 import { fetchNotionPage } from "@/import/notion";
 import { normalizeTerm, parseEntries } from "@/import/parse-lines";
 
@@ -143,16 +144,18 @@ export async function notionSources(db: SQLiteDatabase) {
   );
 }
 
-// force 가 아니면 마지막으로 가져온 지 6시간이 지난 페이지만
-export async function syncAllNotion(db: SQLiteDatabase, force = false) {
-  const total: SyncResult = { decks: 0, added: 0, updated: 0 };
-  for (const source of await notionSources(db)) {
-    const age = Date.now() - new Date(source.last_synced_at).getTime();
-    if (!force && age < AUTO_SYNC_MS) continue;
-    const r = await syncNotionPage(db, source.url);
-    total.decks += r.decks;
-    total.added += r.added;
-    total.updated += r.updated;
-  }
-  return total;
+// force 가 아니면 마지막으로 가져온 지 6시간이 지난 페이지만. 브라우저 탭 여러 개면 차례로(같은 단어를 두 번 넣지 않게)
+export function syncAllNotion(db: SQLiteDatabase, force = false) {
+  return oneTabAtATime("notion", async () => {
+    const total: SyncResult = { decks: 0, added: 0, updated: 0 };
+    for (const source of await notionSources(db)) {
+      const age = Date.now() - new Date(source.last_synced_at).getTime();
+      if (!force && age < AUTO_SYNC_MS) continue;
+      const r = await syncNotionPage(db, source.url);
+      total.decks += r.decks;
+      total.added += r.added;
+      total.updated += r.updated;
+    }
+    return total;
+  });
 }
