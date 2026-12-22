@@ -9,13 +9,10 @@ export function FlipCard({
   front,
   back,
   result,
-  strong,
 }: {
   front: ReactNode;
   back: ReactNode;
   result: "correct" | "wrong" | null;
-  // 확신했는데 틀렸을 때 더 크게 흔듭니다
-  strong?: boolean;
 }) {
   const turn = useRef(new Animated.Value(0)).current;
   const shake = useRef(new Animated.Value(0)).current;
@@ -30,7 +27,7 @@ export function FlipCard({
     }).start();
     if (result === "wrong")
       Animated.sequence(
-        (strong ? [20, -20, 16, -16, 10, -10, 0] : [8, -8, 6, -6, 0]).map((x) =>
+        [8, -8, 6, -6, 0].map((x) =>
           Animated.timing(shake, {
             toValue: x,
             duration: 50,
@@ -38,7 +35,7 @@ export function FlipCard({
           }),
         ),
       ).start();
-  }, [result, strong, turn, shake, native]);
+  }, [result, turn, shake, native]);
 
   const face = (from: string, to: string) => ({
     transform: [

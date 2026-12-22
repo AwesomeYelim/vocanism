@@ -54,10 +54,12 @@ function useOnlyTab() {
 }
 
 // 로그인한 계정의 저장소 파일 이름. 처음에는 기기에 적어 둔 마지막 계정으로 바로 열고(서버를 기다리지 않음),
-// 로그인·로그아웃하면 바꿔서 저장소를 새로 엽니다
-function useAccountDatabase() {
+// 로그인·로그아웃하면 바꿔서 저장소를 새로 엽니다.
+// 설정 저장소(kv-store)도 한 탭만 열 수 있어서, 이 탭이 잠금을 쥔 뒤에만 읽습니다(물러난 탭이 쥐고 있으면 새 탭이 "여는 중…"에서 멈춤)
+function useAccountDatabase(mine: boolean) {
   const [file, setFile] = useState<string | null>(null);
   useEffect(() => {
+    if (!mine) return;
     startupDatabase().then((f) => setFile((now) => now ?? f));
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       const userId = session?.user.id;
@@ -66,13 +68,13 @@ function useAccountDatabase() {
       else if (event === "SIGNED_OUT") switchAccount(null).then(setFile);
     });
     return () => data.subscription.unsubscribe();
-  }, []);
+  }, [mine]);
   return file;
 }
 
 export default function RootLayout() {
   const { mine, yielded, takeHere } = useOnlyTab();
-  const databaseName = useAccountDatabase();
+  const databaseName = useAccountDatabase(mine);
   // 저장소를 못 열면 빈 화면 대신 이유를 보여 줍니다(브라우저가 지원하지 않는 경우 등)
   const [dbError, setDbError] = useState<string | null>(null);
   if (dbError)

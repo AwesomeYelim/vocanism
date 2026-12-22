@@ -4,7 +4,6 @@ import Storage from "expo-sqlite/kv-store";
 
 import { normalizeTerm, type ParsedLine } from "@/import/parse-lines";
 import {
-  type Confidence,
   gradeAnswer,
   nextSchedule,
   type ScheduleColumns,
@@ -347,15 +346,10 @@ export async function recordAnswer(
     exerciseType: string;
     correct: boolean;
     durationMs: number;
-    confidence?: Confidence;
   },
 ) {
   const now = new Date();
-  const rating = gradeAnswer(
-    answer.correct,
-    answer.durationMs,
-    answer.confidence,
-  );
+  const rating = gradeAnswer(answer.correct, answer.durationMs);
   const next = nextSchedule(card, rating, now);
   await db.withTransactionAsync(async () => {
     await db.runAsync(

@@ -15,7 +15,6 @@ import {
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
-import { Burst } from "@/components/burst";
 import { Button } from "@/components/button";
 import { FlipCard } from "@/components/flip-card";
 import { RootChips } from "@/components/root-chip";
@@ -33,7 +32,6 @@ import {
 } from "@/db/repo";
 import { answerFeedback } from "@/review/feedback";
 import { loadRootIndex } from "@/review/roots";
-import { type Confidence } from "@/review/scheduler";
 import { type CardRow } from "@/db/repo";
 import {
   buildQuestion,
@@ -51,7 +49,6 @@ type Result = {
   term: string;
   correct: boolean;
   due: string | null;
-  confidence?: Confidence;
 };
 
 const HINTS: Record<Question["type"], string> = {
@@ -84,7 +81,6 @@ export default function Review() {
   const [queue, setQueue] = useState<Question[] | null>(null);
   const [pos, setPos] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
-  const [sure, setSure] = useState<Confidence | null>(null);
   const [rootIndex, setRootIndex] = useState<Awaited<
     ReturnType<typeof loadRootIndex>
   > | null>(null);
@@ -178,35 +174,28 @@ export default function Review() {
   };
 
   // 카드마다 첫 답만 복습 일정에 넣습니다
-  const record = (card: CardRow, correct: boolean, confidence?: Confidence) => {
+  const record = (card: CardRow, correct: boolean) => {
     if (answered.current.has(card.id)) return;
     answered.current.add(card.id);
     if (!countsForReview(card)) {
-      setResults((r) => [
-        ...r,
-        { term: card.term, correct, due: null, confidence },
-      ]);
+      setResults((r) => [...r, { term: card.term, correct, due: null }]);
       return;
     }
     recordAnswer(db, card, {
       exerciseType: q.type,
       correct,
       durationMs: Date.now() - shownAt.current,
-      confidence,
     }).then((next) =>
-      setResults((r) => [
-        ...r,
-        { term: card.term, correct, due: next.due, confidence },
-      ]),
+      setResults((r) => [...r, { term: card.term, correct, due: next.due }]),
     );
   };
 
-  const answer = (given: string, confidence = sure ?? undefined) => {
+  const answer = (given: string) => {
     if (chosen !== null) return;
     setChosen(given);
     const correct = correctOf(q, given);
     score(correct);
-    record(q.card, correct, confidence);
+    record(q.card, correct);
     // 틀리면 같은 문제를 판 끝에 다시 넣어 맞힐 때까지 봅니다
     // 다시 낼 때는 콤보 배지를 떼어 둡니다
     if (!correct) setQueue([...queue, { ...q, boosted: undefined }]);
@@ -239,7 +228,6 @@ export default function Review() {
       }
     }
     setChosen(null);
-    setSure(null);
     setTyped("");
     setPos(pos + 1);
     moving.current = false;
@@ -283,12 +271,8 @@ export default function Review() {
         />
       ) : (
         <View>
-          {result === "correct" && sure === "sure" && (
-            <Burst key={pos} label="적중!" />
-          )}
           <FlipCard
             result={result}
-            strong={result === "wrong" && sure === "sure"}
             front={
               <>
                 <Text style={styles.hint}>{HINTS[q.type]}</Text>
@@ -314,11 +298,7 @@ export default function Review() {
             back={
               <>
                 <Text style={styles.hint}>
-                  {result === "correct"
-                    ? "맞았어요"
-                    : sure === "sure"
-                    ? "확신했는데 틀렸어요! 이런 단어가 오래 남아요"
-                    : "다시 나와요"}
+                  {result === "correct" ? "맞았어요" : "다시 나와요"}
                 </Text>
                 <View style={styles.row}>
                   <Text style={styles.prompt}>{q.card.term}</Text>
@@ -331,27 +311,7 @@ export default function Review() {
         </View>
       )}
 
-      {q.type === "match" ? null : chosen === null && sure === null ? (
-        <View style={styles.options}>
-          <Text style={styles.hint}>먼저 얼마나 확신하는지 골라 주세요</Text>
-          <View style={styles.sureRow}>
-            <Button
-              title="확실해요"
-              icon="target"
-              style={styles.flex}
-              onPress={() => setSure("sure")}
-            />
-            <Button
-              title="애매해요"
-              icon="help-circle-outline"
-              variant="plain"
-              style={styles.flex}
-              onPress={() => setSure("unsure")}
-            />
-          </View>
-          <Button title="몰라요" variant="plain" onPress={() => answer("")} />
-        </View>
-      ) : TYPED.has(q.type) ? (
+      {q.type === "match" ? null : TYPED.has(q.type) ? (
         <View style={styles.options}>
           <TextInput
             style={[styles.input, result && styles[result]]}
@@ -365,11 +325,18 @@ export default function Review() {
             placeholder="영어로 쓰고 Enter"
           />
           {chosen === null && (
-            <Button
-              title="확인"
-              onPress={() => answer(typed)}
-              disabled={!typed.trim()}
-            />
+            <>
+              <Button
+                title="확인"
+                onPress={() => answer(typed)}
+                disabled={!typed.trim()}
+              />
+              <Button
+                title="모르겠어요"
+                variant="plain"
+                onPress={() => answer("")}
+              />
+            </>
           )}
         </View>
       ) : (
@@ -543,8 +510,6 @@ function Finished({
 }) {
   const correct = results.filter((r) => r.correct).length;
   const earned = results.filter((r) => r.correct && r.due).length;
-  const sureHit = results.filter((r) => r.confidence === "sure" && r.correct);
-  const sureMiss = results.filter((r) => r.confidence === "sure" && !r.correct);
   const goal = getDailyGoal();
   const levelUp = before && after && after.level > before.level;
   return (
@@ -557,19 +522,6 @@ function Finished({
         <Stat value={`${correct}/${results.length}`} label="한 번에 맞힘" />
         <Stat value={`${bestCombo}`} label="최고 콤보" icon="fire" />
       </View>
-      {sureHit.length + sureMiss.length > 0 && (
-        <View style={styles.row}>
-          <MaterialCommunityIcons name="target" size={18} color="#f59e0b" />
-          <Text style={styles.line}>
-            확신 적중 {sureHit.length}
-            {sureMiss.length
-              ? ` · 확신했는데 틀림 ${sureMiss.length}(${sureMiss
-                  .map((r) => r.term)
-                  .join(", ")})`
-              : ""}
-          </Text>
-        </View>
-      )}
       {after && (
         <View style={styles.levelBox}>
           <Text style={styles.line}>
@@ -724,7 +676,6 @@ const styles = StyleSheet.create({
   wrong: { backgroundColor: colors.wrongSoft, borderColor: colors.wrong },
   optionText: { fontSize: 16, color: colors.text },
   feedback: { gap: 10 },
-  sureRow: { flexDirection: "row", gap: 10 },
   big: {
     fontSize: 28,
     fontWeight: "800",
