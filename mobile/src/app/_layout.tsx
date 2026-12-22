@@ -1,7 +1,7 @@
 import { Stack } from "expo-router";
 import { openDatabaseAsync, type SQLiteDatabase } from "expo-sqlite";
 import { useEffect, useMemo, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { SelectionTranslate } from "@/components/selection-translate";
 import { colors } from "@/components/theme";
@@ -21,6 +21,20 @@ import { supabase } from "@/sync/supabase";
 
 // 주인이 이 시간 안에 안 보이면(잠든 창 등) 기다리는 이유를 보여 줍니다
 const STUCK_MS = 5000;
+// 방금 닫힌 화면(로그인 다녀오기 전 화면 등)이 저장소 파일을 아직 쥐고 있으면 열기가 실패하므로,
+// 놓을 때까지 1초마다 다시 엽니다(iPhone Safari: "The object is in an invalid state")
+const OPEN_TRIES = 15;
+
+async function openWhenFree(file: string, gone: () => boolean) {
+  for (let i = 1; ; i++) {
+    try {
+      return await openDatabaseAsync(file);
+    } catch (e) {
+      if (i >= OPEN_TRIES || gone()) throw e;
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+  }
+}
 
 // 브라우저에서는 처음 연 탭이 저장소 주인이고, 나중에 연 탭은 주인이 알려 준 저장소를 빌려 씁니다(db/shared-db.ts).
 // 주인 탭을 닫으면 기다리던 탭이 잠금을 받아 주인이 됩니다. 폰 앱은 늘 주인입니다
@@ -89,9 +103,10 @@ export default function RootLayout() {
     let opened: SQLiteDatabase | undefined;
     let host: ReturnType<typeof serveDatabase> | undefined;
     let gone = false;
-    openDatabaseAsync(ownFile)
+    openWhenFree(ownFile, () => gone)
       .then(async (db) => {
         opened = db;
+        if (gone) return db.closeAsync();
         await migrateDbIfNeeded(db);
         if (gone) return;
         host = serveDatabase(db, ownFile);
@@ -123,7 +138,17 @@ export default function RootLayout() {
         <Text style={styles.otherText}>
           이 브라우저에서 단어 저장소를 열지 못했어요.{"\n"}
           {dbError}
+          {multiTab &&
+            "\n\nSafari 의 다른 vocanism 탭을 닫고 다시 시도해 주세요."}
         </Text>
+        {multiTab && (
+          <Pressable
+            style={styles.retry}
+            onPress={() => window.location.reload()}
+          >
+            <Text style={styles.retryText}>다시 시도</Text>
+          </Pressable>
+        )}
       </View>
     );
   if (!shared)
@@ -179,4 +204,11 @@ const styles = StyleSheet.create({
     color: colors.text,
     textAlign: "center",
   },
+  retry: {
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 999,
+    backgroundColor: colors.primary,
+  },
+  retryText: { fontSize: 16, fontWeight: "600", color: "#fff" },
 });
