@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 import { openDatabaseAsync, type SQLiteDatabase } from "expo-sqlite";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { SelectionTranslate } from "@/components/selection-translate";
@@ -26,19 +26,24 @@ const STUCK_MS = 5000;
 const OPEN_TRIES = 15;
 
 // 원인을 iPhone 화면만 보고 알 수 있게, 실패하면 단계·시도 횟수·잠금·들어온 방법을 오류 아래 적습니다
-const trace = { step: "open", tries: 0 };
-async function describeFailure(e: unknown) {
-  const error = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
-  if (!multiTab) return error;
+// BUILD 는 화면에 보이는 판 표시(예전 판이 캐시로 남아 있는지 가리려고). 열기 흐름을 고칠 때 올립니다
+const BUILD = "1222e";
+const trace = { step: "lock", tries: 0 };
+async function describeState() {
+  if (!multiTab) return `[${BUILD} · ${trace.step} · 한 탭 방식]`;
   const locks = await navigator.locks.query().catch(() => null);
   const count = (list?: { name?: string }[]) =>
     list?.filter((l) => l.name === DB_LOCK).length ?? "?";
   const nav = performance.getEntriesByType("navigation")[0] as
     | PerformanceNavigationTiming
     | undefined;
-  return `${error}\n[${trace.step} · 시도 ${trace.tries} · 잠금 ${count(
+  return `[${BUILD} · ${trace.step} · 시도 ${trace.tries} · 잠금 ${count(
     locks?.held,
   )}/${count(locks?.pending)} · ${nav?.type ?? "?"}]`;
+}
+async function describeFailure(e: unknown) {
+  const error = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+  return `${error}\n${await describeState()}`;
 }
 
 async function openWhenFree(file: string, gone: () => boolean) {
@@ -58,9 +63,11 @@ async function openWhenFree(file: string, gone: () => boolean) {
 function useTabRole() {
   const [owner, setOwner] = useState(!multiTab);
   const [borrowed, setBorrowed] = useState<Owner | null>(null);
-  const [stuck, setStuck] = useState(false);
+  // 오래 기다리면 무엇을 기다리는지(단계·잠금) 화면에 적습니다
+  const [stuck, setStuck] = useState<string | null>(null);
   useEffect(() => {
-    if (!multiTab) return;
+    const timer = setTimeout(() => describeState().then(setStuck), STUCK_MS);
+    if (!multiTab) return () => clearTimeout(timer);
     // 예전 판(한 탭만 쓰던 판)이 열려 있으면 새로고침시켜 새 판으로 바꿉니다(그 탭이 잠금을 놓게)
     const legacy = new BroadcastChannel("vocanism-tab");
     legacy.postMessage("take");
@@ -71,10 +78,10 @@ function useTabRole() {
         now?.tab === next.tab && now.file === next.file ? now : next,
       ),
     );
-    const timer = setTimeout(() => setStuck(true), STUCK_MS);
     // 잠금은 탭이 닫힐 때까지 쥡니다(끝나지 않는 Promise)
     navigator.locks.request(DB_LOCK, () => {
       stop();
+      trace.step = "settings";
       setOwner(true);
       return new Promise(() => undefined);
     });
@@ -88,11 +95,13 @@ function useTabRole() {
 
 // 로그인한 계정의 저장소 파일 이름. 처음에는 기기에 적어 둔 마지막 계정으로 바로 열고(서버를 기다리지 않음),
 // 로그인·로그아웃하면 바꿔서 저장소를 새로 엽니다. 주인 탭만 정합니다
-function useAccountDatabase(owner: boolean) {
+function useAccountDatabase(owner: boolean, onError: (e: unknown) => void) {
   const [file, setFile] = useState<string | null>(null);
   useEffect(() => {
     if (!owner) return;
-    startupDatabase().then((f) => setFile((now) => now ?? f));
+    startupDatabase()
+      .then((f) => setFile((now) => now ?? f))
+      .catch(onError);
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       const userId = session?.user.id;
       // 로그인 상태를 확인했으면 그 계정으로(이 기능 전부터 로그인해 있던 경우도 여기서 적어 둠)
@@ -100,17 +109,21 @@ function useAccountDatabase(owner: boolean) {
       else if (event === "SIGNED_OUT") switchAccount(null).then(setFile);
     });
     return () => data.subscription.unsubscribe();
-  }, [owner]);
+  }, [owner, onError]);
   return file;
 }
 
 export default function RootLayout() {
   const { owner, borrowed, stuck } = useTabRole();
-  const ownFile = useAccountDatabase(owner);
-  // 주인이 막 된 탭은 제 파일 이름을 정할 때까지 빌려 쓰던 이름을 그대로 둡니다(화면이 다시 그려지지 않게)
-  const file = (owner ? ownFile : null) ?? borrowed?.file ?? null;
   // 저장소를 못 열면 빈 화면 대신 이유를 보여 줍니다(브라우저가 지원하지 않는 경우 등)
   const [dbError, setDbError] = useState<string | null>(null);
+  const fail = useCallback(
+    (e: unknown) => describeFailure(e).then(setDbError),
+    [],
+  );
+  const ownFile = useAccountDatabase(owner, fail);
+  // 주인이 막 된 탭은 제 파일 이름을 정할 때까지 빌려 쓰던 이름을 그대로 둡니다(화면이 다시 그려지지 않게)
+  const file = (owner ? ownFile : null) ?? borrowed?.file ?? null;
   // 파일(계정)이 바뀌면 화면을 새로 그립니다
   const shared = useMemo(() => (file ? switchableDatabase() : null), [file]);
 
@@ -131,14 +144,14 @@ export default function RootLayout() {
         host = serveDatabase(db, ownFile);
         shared.use(host.db);
       })
-      .catch(async (e) => setDbError(await describeFailure(e)));
+      .catch(fail);
     return () => {
       gone = true;
       shared.use(null);
       host?.close();
       opened?.closeAsync().catch(() => undefined);
     };
-  }, [shared, owner, ownFile, file]);
+  }, [shared, owner, ownFile, file, fail]);
 
   // 빌려 쓰는 탭: 주인이 바뀌면 새로 연결합니다
   useEffect(() => {
@@ -174,9 +187,11 @@ export default function RootLayout() {
     return (
       <View style={styles.other}>
         <Text style={styles.otherText}>
-          {stuck
-            ? "다른 창에 열린 vocanism 이 답하지 않아요.\n그 창으로 돌아가거나 닫으면 여기서 열려요."
-            : "여는 중…"}
+          {!stuck
+            ? "여는 중…"
+            : owner
+            ? `저장소를 여는 데 오래 걸려요.\n${stuck}`
+            : `다른 창에 열린 vocanism 이 답하지 않아요.\n그 창으로 돌아가거나 닫으면 여기서 열려요.\n${stuck}`}
         </Text>
       </View>
     );
