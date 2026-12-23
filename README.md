@@ -1,17 +1,97 @@
-## 영단어 학습 서비스
+<p align="center">
+  <img src="docs/images/logo.webp" width="88" alt="vocanism 아이콘">
+</p>
 
-A web app for learning English vocabulary through word roots (etymology).
+<h1 align="center">vocanism</h1>
+
+<p align="center">
+  <b>영단어 학습 서비스</b> · 어근으로 엮고, 3D 강을 건너며 외우는 영단어 앱<br>
+  <sub>A web app for learning English vocabulary through word roots (etymology).</sub>
+</p>
+
+<p align="center">
+  <a href="https://vocanism.vercel.app/app"><b>웹에서 열기 → vocanism.vercel.app/app</b></a><br>
+  <sub>iPhone 은 Safari 로 열어 공유 → 홈 화면에 추가하면 앱처럼 씁니다</sub>
+</p>
+
+<p align="center">
+  <img src="docs/images/hero.webp" width="860" alt="오늘의 복습 3D 화면: 문제, 맞혀서 건너가는 장면, 틀려서 물에 빠진 장면">
+</p>
+<p align="center"><sub>문제가 나오면 보기와 같은 색 발판으로 건너갑니다. 맞히면 다음 줄로, 틀리면 첨벙.</sub></p>
 
 영어 어근(etymology)별 사전, 오늘의 숙어·목표 단어, 그리고 내 단어장(Notion 연동)을 매일 복습해 오래 기억하게 돕는 영단어 앱입니다.
-화면은 `mobile/` 의 Expo 앱 하나이고, iPhone(Expo Go)과 웹(<https://vocanism.vercel.app/app>)에서 같은 화면으로 씁니다.
-루트의 Next.js 는 앱이 쓰는 `/api` 와, 웹으로 내보낸 앱(`public/app`)을 서비스합니다. 사이트 주소(`/`)는 `/app` 으로, 예전 웹 화면 주소(`/main/...`)는 앱의 어근 탭(`/app/roots`)으로 보냅니다(`next.config.mjs` 의 `redirects`).
 
-<https://vocanism.vercel.app/>
+## 한눈에 보기
 
-### 모바일 앱 (`mobile/`, 개발 중)
+### 🎮 오늘의 복습: 3D 강 건너기 (웹)
+
+- 복습할 때가 된 단어 먼저, 새 단어는 하루 10개. 다음 복습일은 FSRS 로 정합니다.
+- 카드가 익을수록 뜻 고르기 → 영어 고르기 → 예문 빈칸·듣기 → 직접 쓰기로 어려워집니다. 3번 연달아 맞히면 다음 문제가 한 칸 어려워집니다(콤보 보너스).
+- 판이 끝나면 얻은 XP·최고 콤보·레벨 진행과, 단어마다 다음 복습까지 남은 시간을 보여 줍니다.
+- 두 번 이상 잊은 단어가 생기면 보스전이 열립니다. 뜻을 보고 영어를 써서 보스 HP 를 깎습니다.
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><img src="docs/images/review-finish.webp" width="340" alt="판 끝 화면"><br><sub>판 끝: XP · 한 번에 맞힘 · 최고 콤보 · 다음 복습</sub></td>
+    <td align="center" valign="top" width="50%"><img src="docs/images/boss.webp" width="340" alt="보스전 화면"><br><sub>보스전: 자주 잊는 단어를 써서 공격</sub></td>
+  </tr>
+</table>
+</div>
+
+### 🌱 어근으로 엮기
+
+- 답을 내면 그 단어의 어근 칩(예: `struct · 세움`)이 튀어나옵니다. 누르면 어근 뜻·유래, 내 단어장의 같은 어근 단어, 어근 사전의 다른 단어(+ 담기)를 펼칩니다.
+- 어근 사전 탭은 알파벳별 어근과 예시 단어를 보여 주고, 어근이나 단어로 찾을 수 있습니다.
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><img src="docs/images/review-root.webp" width="340" alt="복습 중 어근 칩을 펼친 화면"><br><sub>복습 중 어근 칩: 같은 어근 단어를 바로 담기</sub></td>
+    <td align="center" valign="top" width="50%"><img src="docs/images/roots.webp" width="340" alt="어근 사전 탭"><br><sub>어근 사전: tract(끌다) 로 엮인 단어들</sub></td>
+  </tr>
+</table>
+</div>
+
+### 🔥 매일 하게 만드는 것들
+
+- 첫 화면에 레벨·XP, 하루 목표, 연속 일수와 연속 보호권, 최근 18주 복습 히트맵이 있습니다. 매일 복습 알림도 보냅니다.
+- 섬 지도는 단어장마다 섬 하나입니다. 배우는 단어는 새싹, 익힌 단어는 나무, 절반을 익히면 집, 다 익히면 성이 생깁니다.
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><img src="docs/images/home.webp" width="340" alt="첫 화면"><br><sub>첫 화면: 레벨 · 하루 목표 · 연속 일수 · 히트맵</sub></td>
+    <td align="center" valign="top" width="50%"><img src="docs/images/map.webp" width="340" alt="섬 지도"><br><sub>섬 지도: 익힐수록 숲 → 집 → 성</sub></td>
+  </tr>
+</table>
+</div>
+
+### 📚 내 단어장과 레슨 길
+
+- "단어 뜻" 줄을 붙여 넣거나, 웹에 게시한 Notion 페이지 링크를 넣어 단어장을 만듭니다. Notion 은 앱을 열 때 6시간에 한 번 새 단어를 가져옵니다.
+- 목표 단어 탭(예: TEPS 223단어)과 숙어 탭에서 내 단어장으로 담아 복습할 수도 있습니다.
+- 레슨 길은 넣은 순서대로 10단어씩 한 레슨입니다. 왕관 3개는 차례로 "다 봄 → 다 복습 단계 → 다 익힘".
+- 로그인(Google · 이메일)하면 iPhone 과 웹이 같은 단어장·복습 기록을 씁니다. 로그인하지 않아도 그 기기에서는 그대로 쓸 수 있습니다.
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><img src="docs/images/decks.webp" width="340" alt="내 단어장 목록"><br><sub>내 단어장: 숙련도 링과 새 · 배우는 중 · 익힘</sub></td>
+    <td align="center" valign="top" width="50%"><img src="docs/images/path.webp" width="340" alt="레슨 길"><br><sub>레슨 길: 앞 레슨을 다 보면 다음 레슨이 열림</sub></td>
+  </tr>
+</table>
+</div>
+
+<sub>사진은 데모 단어를 넣은 웹(`/app`) 화면입니다.</sub>
+
+## 자세한 동작
 
 iPhone 용 Expo(React Native) 앱입니다. 웹으로도 <https://vocanism.vercel.app/app> 에서 열 수 있습니다.
 단어는 기기(브라우저) 안 SQLite 에 저장되고, 로그인하면 Supabase 로 기기끼리 맞춥니다. 브라우저는 저장소를 한 탭만 열 수 있어서, 처음 연 탭이 저장소를 열고 다른 탭은 그 탭에 SQL 을 보내 같이 씁니다(`mobile/src/db/shared-db.ts`, 그 탭을 닫으면 다른 탭이 이어받음). 설정(하루 목표·계정별 저장소 이름 등)은 브라우저에서는 localStorage, 폰 앱은 kv-store 에 둡니다(`mobile/src/settings.ts`).
+
+<details>
+<summary><b>기능별 자세한 동작 펼치기</b></summary>
 
 - **단어장 만들기**: "단어 뜻" 줄을 붙여 넣거나(첫 한글 앞에서 나눔, 탭 우선), 웹에 게시한 Notion 페이지 링크를 넣습니다. Notion 은 토글 하나가 단어장 하나이고, 토글 안 코드블록 줄과 표(단어 | 뜻 | 예문)를 읽습니다. 단어장 화면 오른쪽 위 휴지통(또는 맨 아래 버튼)으로 단어장을 지웁니다(웹은 브라우저 확인 창).
 - **Notion 자동 가져오기**: 앱을 열 때 6시간에 한 번, 첫 화면을 당기면 바로 새 단어를 가져옵니다. 앱에서 고친 뜻은 덮어쓰지 않고, 앱에서 지운 단어장은 다시 만들지 않습니다. 로그인했으면 다른 기기와 먼저 맞춘 뒤 가져와서, 다른 기기에서 지운 단어장도 되살리지 않습니다(가져온 단어는 바로 올림).
@@ -27,6 +107,15 @@ iPhone 용 Expo(React Native) 앱입니다. 웹으로도 <https://vocanism.verce
 - **뜻·발음 바로 보기**: 웹(`/app`)에서는 웹 사이트처럼 영어를 드래그하면 읽어 주고 뜻을 툴팁으로 보여 줍니다. 폰 브라우저는 길게 눌러 고르면 아래 탭 위에 뜻 띠가 나오고(복사 메뉴에 가리지 않게), 띠의 스피커로 다시 들을 수 있습니다. 입력 칸 안에서 고른 글자(쓴 답, 이메일)는 읽거나 번역하지 않습니다. iPhone Safari 는 화면을 한 번 만진 뒤부터 소리가 납니다. iPhone 앱에서는 예문 속 영어 단어를 누르면 읽어 주고 뜻을 아래에 보여 줍니다.
 - **빈 뜻 채우기**: 뜻 없이 넣은 단어는 단어장 화면에서 `/api/lookup`(웹 단어장·어근 사전, 없으면 번역)으로 뜻을 찾아 채웁니다. 못 찾은 단어는 "확인 필요"로 남습니다. "확인 필요" 단어는 복습에 나오지 않으므로 첫 화면·단어장의 복습·새 단어 수에도 넣지 않습니다.
 - **기기 간 맞추기(로그인)**: Google 계정이나 이메일·비밀번호로 로그인하면 iPhone 과 웹(`/app`)이 같은 단어장·복습 기록을 씁니다. 기기 안 SQLite 가 주 저장소이고, 앱을 열거나 첫 화면을 당길 때 Supabase 와 바뀐 줄만 주고받습니다(나중에 고친 쪽이 이김, 지운 것은 지움 표시로 전달, 복습 기록은 더하기만). 두 기기가 같은 Notion 토글을 따로 가져왔으면 하나로 합칩니다. 로그인하지 않아도 그 기기에서는 그대로 쓸 수 있습니다. 기기 안 저장소는 계정마다 따로라서(`mobile/src/sync/account-db.ts`), 한 기기에서 계정을 바꿔도 단어가 섞이지 않습니다. 로그인 전에 모은 단어는 처음 로그인한 계정으로 넘어갑니다. 로그아웃은 그 기기만 합니다(다른 기기의 로그인은 그대로). 서버 표와 "내 것만" 규칙은 `supabase/migrations/001_init.sql`(Supabase SQL Editor 에서 실행). Google 로그인은 Supabase 의 Google 공급자(Authentication → Sign In / Providers → Google 에 Google Cloud OAuth 클라이언트 ID·비밀)와 허용 주소(Authentication → URL Configuration 의 Redirect URLs 에 `https://vocanism.vercel.app/app`)를 켜야 동작합니다. 웹은 Google 화면에 갔다가 `/app?code=` 로 돌아와 첫 화면이 로그인을 마무리하고(PKCE), 폰 앱은 앱 안 브라우저로 엽니다.
+
+</details>
+
+## 개발
+
+화면은 `mobile/` 의 Expo 앱 하나이고, iPhone(Expo Go)과 웹(<https://vocanism.vercel.app/app>)에서 같은 화면으로 씁니다.
+루트의 Next.js 는 앱이 쓰는 `/api` 와, 웹으로 내보낸 앱(`public/app`)을 서비스합니다. 사이트 주소(`/`)는 `/app` 으로, 예전 웹 화면 주소(`/main/...`)는 앱의 어근 탭(`/app/roots`)으로 보냅니다(`next.config.mjs` 의 `redirects`).
+
+### 모바일 앱 실행 (`mobile/`)
 
 ```bash
 cd mobile
@@ -85,8 +174,14 @@ mobile/                       모바일 앱 (Expo)
   assets/images/              앱 아이콘·파비콘·첫 화면(스플래시)·머리 로고 (루트 public/favicon.svg 로고에서 만듦)
   public/index.html           웹(/app) 머리 태그: iPhone 홈 화면 아이콘(apple-touch-icon)·설명
 supabase/migrations/          Supabase 표·"내 것만" 규칙·권한 SQL
+docs/images/                  README 사진 (데모 단어로 찍은 웹 화면, 사이트에는 안 올라감)
 ```
 
 ### 배포
 
 Vercel: <https://vocanism.vercel.app/>
+
+### 만든 재료
+
+- 캐릭터: Kenney Cube Pets (CC0)
+- 효과음: 핸드벨 InspectorJ (freesound.org) CC BY 4.0, 그 밖은 Kenney · ezwa 등 CC0
