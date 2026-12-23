@@ -48,8 +48,8 @@ export async function listDecks(db: SQLiteDatabase) {
   return db.getAllAsync<Deck>(
     `SELECT d.id, d.title, d.source_type,
        COUNT(c.id) AS card_count,
-       SUM(CASE WHEN c.state != ? AND c.due <= ? THEN 1 ELSE 0 END) AS due_count,
-       SUM(CASE WHEN c.state = ? THEN 1 ELSE 0 END) AS new_count,
+       SUM(CASE WHEN c.state != ? AND c.due <= ? AND c.needs_check = 0 THEN 1 ELSE 0 END) AS due_count,
+       SUM(CASE WHEN c.state = ? AND c.needs_check = 0 THEN 1 ELSE 0 END) AS new_count,
        SUM(CASE WHEN c.state = ? AND c.stability >= ? THEN 1 ELSE 0 END) AS mastered_count,
        SUM(CASE WHEN c.state != ? AND NOT (c.state = ? AND c.stability >= ?) THEN 1 ELSE 0 END) AS learning_count
      FROM decks d LEFT JOIN cards c ON c.deck_id = d.id AND c.deleted_at IS NULL

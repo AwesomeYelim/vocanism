@@ -84,6 +84,8 @@ export default function Review() {
     deck?: string;
     lesson?: string;
   }>();
+  // 주소에 단어장만 있고 레슨 번호가 없으면 첫 레슨
+  const lessonIndex = Number(lesson ?? 0);
   const [queue, setQueue] = useState<Question[] | null>(null);
   const [pos, setPos] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
@@ -116,10 +118,10 @@ export default function Review() {
     if (GAME) hopSound.load();
     buildSession(
       db,
-      deck ? { deckId: deck, index: Number(lesson) } : undefined,
+      deck ? { deckId: deck, index: lessonIndex } : undefined,
     ).then(setQueue);
     xpStats(db).then((before) => setLevels({ before }));
-  }, [db, deck, lesson]);
+  }, [db, deck, lessonIndex]);
 
   // 어근 사전을 못 받으면(오프라인 등) 어근 칩만 안 보입니다
   useEffect(() => {
@@ -150,7 +152,7 @@ export default function Review() {
 
   // 레슨이면 머리 제목을 레슨 번호로
   const header = deck ? (
-    <Stack.Screen options={{ title: `레슨 ${Number(lesson) + 1}` }} />
+    <Stack.Screen options={{ title: `레슨 ${lessonIndex + 1}` }} />
   ) : null;
 
   if (!queue) return <ActivityIndicator style={styles.loading} />;
@@ -336,7 +338,9 @@ export default function Review() {
     />
   );
   const cardPart = (
+    // 문제마다 새 카드로(앞 카드가 뒤집힌 채 돌아오는 동안 다음 문제의 정답이 비치지 않게)
     <FlipCard
+      key={pos}
       result={result}
       front={
         <>

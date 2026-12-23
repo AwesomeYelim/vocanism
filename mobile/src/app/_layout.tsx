@@ -129,6 +129,9 @@ function useAccountDatabase(owner: boolean, onError: (e: unknown) => void) {
   return file;
 }
 
+// 화면을 주소로 바로 열거나 새로고침해도 그 아래에 첫 화면(탭)을 깔아 둡니다("처음으로"·뒤로 가기가 첫 화면으로)
+export const unstable_settings = { anchor: "(tabs)" };
+
 export default function RootLayout() {
   const { owner, borrowed, stuck } = useTabRole();
   // 저장소를 못 열면 빈 화면 대신 이유를 보여 줍니다(브라우저가 지원하지 않는 경우 등)
@@ -160,7 +163,10 @@ export default function RootLayout() {
         host = serveDatabase(db, ownFile);
         shared.use(host.db);
       })
-      .catch(fail);
+      // 그사이 다른 파일(계정)로 넘어갔으면 버린 시도의 실패로 오류 화면을 띄우지 않습니다
+      .catch((e) => {
+        if (!gone) fail(e);
+      });
     return () => {
       gone = true;
       shared.use(null);

@@ -102,6 +102,11 @@ export function serveDatabase(db: SQLiteDatabase, file: string) {
     clearTimeout(held.timer);
     try {
       await db.execAsync(sql);
+    } catch (e) {
+      // COMMIT 이 실패하면 거래가 열린 채 남아 다른 탭의 쓰기가 그 안에 쌓이므로 되돌립니다
+      // (이 탭의 withTransactionAsync 는 expo-sqlite 가 같은 일을 함)
+      if (sql === "COMMIT") await db.execAsync("ROLLBACK").catch(() => undefined);
+      throw e;
     } finally {
       remoteTx = null;
       held.release();

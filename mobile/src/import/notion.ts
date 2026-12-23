@@ -46,7 +46,9 @@ export const parseNotionUrl = (input: string) => {
     return null;
   }
   if (!HOSTS.test(url.hostname)) return null;
-  const hex = url.pathname.replace(/-/g, "").match(/[0-9a-f]{32}(?!.*[0-9a-f]{32})/i);
+  // 페이지 id 는 주소 마지막 조각의 끝 32글자(제목-id). 제목이 0-9·a-f 로 끝나도(Voca-, TOEIC-) id 로 섞이지 않게 끝에서 셉니다
+  const last = url.pathname.split("/").filter(Boolean).pop() ?? "";
+  const hex = last.replace(/-/g, "").match(/[0-9a-f]{32}$/i);
   if (!hex) return null;
   const h = hex[0].toLowerCase();
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;

@@ -113,6 +113,8 @@ export function SelectionTranslate() {
     const onSelectionChange = () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
+        // 입력 칸 안에서 고른 글자(쓴 답, 이메일)는 읽거나 번역 서버로 보내지 않습니다
+        if (isFormTarget(document.activeElement)) return;
         const selection = window.getSelection();
         if (selection?.toString().trim()) showFor(selection, true);
       }, TOUCH_DELAY_MS);
