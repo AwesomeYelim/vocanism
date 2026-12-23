@@ -1,3 +1,5 @@
+import type { SQLiteDatabase } from "expo-sqlite";
+
 import {
   getSetting,
   moveOldSettings,
@@ -18,6 +20,10 @@ const userKey = (userId: string) => `db:user:${userId}`;
 const ownerKey = (file: string) => `db:owner:${file}`;
 
 export const fileOwner = (file: string) => getSetting(ownerKey(file));
+
+// 열린 저장소를 가진 계정(손님 파일이면 null). 계정을 바꾸는 사이 앞 계정 저장소로 올리지 않게 확인할 때 씁니다
+export const dbOwner = (db: SQLiteDatabase) =>
+  fileOwner(db.databasePath.split(/[\\/]/).pop() ?? "");
 
 function guestFile() {
   const current = getSetting(GUEST) ?? FIRST_FILE;

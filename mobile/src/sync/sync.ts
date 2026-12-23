@@ -5,7 +5,8 @@ import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
 
 import { oneTabAtATime } from "@/db/shared-db";
-import { fileOwner } from "@/sync/account-db";
+import { beforeSignOut } from "@/review/reminder";
+import { dbOwner } from "@/sync/account-db";
 import { supabase } from "@/sync/supabase";
 import { getSetting, removeSetting, setSetting } from "@/settings";
 
@@ -214,8 +215,7 @@ export function syncNow(db: SQLiteDatabase) {
       const userId = data.session?.user.id;
       if (!userId) return null;
       // 이 저장소가 지금 계정 것일 때만(계정을 바꾸는 사이 다른 사람 단어를 올리지 않게)
-      const file = db.databasePath.split(/[\\/]/).pop() ?? "";
-      if (fileOwner(file) !== userId) return null;
+      if (dbOwner(db) !== userId) return null;
 
       const startedAt = new Date().toISOString();
       const since = getSetting(key(userId, "pushed")) ?? "";
@@ -312,6 +312,8 @@ export async function currentEmail() {
 // 이 기기만 로그아웃합니다(기본값은 같은 계정의 모든 기기라, 다른 기기가 한 시간 안에 빈 저장소로 바뀜).
 // local 은 서버에 닿지 않아도 이 기기 세션을 먼저 지웁니다
 export async function signOut() {
+  // 웹은 이 기기 매일 알림도 끕니다(로그인한 계정 것이라). 못 꺼도 로그아웃은 합니다
+  await beforeSignOut().catch(() => undefined);
   await supabase.auth.signOut({ scope: "local" });
   removeSetting("sync:lastAt");
 }

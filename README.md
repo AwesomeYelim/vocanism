@@ -55,7 +55,7 @@
 
 ### 🔥 매일 하게 만드는 것들
 
-- 첫 화면에 레벨·XP, 하루 목표, 연속 일수와 연속 보호권, 최근 18주 복습 히트맵이 있습니다. 매일 복습 알림은 폰 앱에서 보내고, 웹(iPhone 홈 화면 아이콘 포함)은 시험 중입니다.
+- 첫 화면에 레벨·XP, 하루 목표, 연속 일수와 연속 보호권, 최근 18주 복습 히트맵이 있습니다. 매일 복습 알림은 폰 앱과 웹 모두 보냅니다(웹은 로그인해야 켜지고, iPhone 은 홈 화면 아이콘으로 연 앱만).
 - 섬 지도는 단어장마다 섬 하나입니다. 배우는 단어는 새싹, 익힌 단어는 나무, 절반을 익히면 집, 다 익히면 성이 생깁니다.
 
 <div align="center">
@@ -101,7 +101,7 @@ iPhone 용 Expo(React Native) 앱입니다. 웹으로도 <https://vocanism.verce
 - **콤보 난이도·어근 칩**: 복습 등급은 정답 여부와 걸린 시간으로 정합니다(오답 Again, 8초 넘게 걸린 정답 Hard, 나머지 Good). 한 판 안에서 3번 연달아 맞힐 때마다 다음 문제를 한 칸 어렵게(뜻 고르기 → 듣기·영어 고르기 → 예문 빈칸 → 쓰기 → 듣고 쓰기, 최대 2칸, 처음 보는 단어는 고르기까지) 바꾸고 "콤보 보너스 · 난이도 +N"을 띄웁니다. 틀리면 콤보와 함께 원래 난이도로 돌아갑니다. 답을 낸 뒤에는 단어의 어근 칩(예: `tract · 끌다`)이 튀어나오고, 누르면 어근 뜻·유래, 내 단어장에서 같은 어근인 단어(새 단어·배우는 중·익힘), 어근 사전의 다른 단어(+ 담기)를 펼칩니다. 어근은 어근 사전 예시 단어에 그대로(또는 -s·-ed·-ing·-ly 를 뗀 꼴로) 있을 때만 잇습니다(`mobile/src/review/roots.ts`).
 - **3D 건너기 화면(웹)**: 웹의 오늘의 복습·레슨은 3D 강이 화면을 채우고, 문제 카드는 위에, 보기 버튼은 아래에 떠 있습니다(쓰기 문제의 입력 칸은 키보드에 가리지 않게 문제 바로 아래). 문제 하나가 강 한 줄이고, 고르기 문제는 보기와 같은 색 발판으로, 쓰기·짝 맞추기 문제는 다리로 건넙니다(발판을 직접 눌러도 됨). 맞히면 "다음" 없이 캐릭터가 건너가 바로 다음 문제가 나오고, 방금 맞힌 단어의 어근 칩은 다음 문제 위에 남습니다. 틀리면 발판과 함께 물에 빠지고 정답 발판이 초록으로 보이며, 정답·메모·어근 칩과 "다음"이 나옵니다. 문제 순서·난이도·기록은 기존 복습 그대로입니다. 캐릭터는 판마다 하나를 고릅니다(Kenney Cube Pets, CC0, `mobile/public/pets`). 효과음은 실제 녹음입니다: 뛰기는 발소리, 맞히면 핸드벨(콤보가 쌓일수록 한 음씩 높게), 틀리면 물 첨벙, 판 끝은 풍경 소리(`mobile/src/game/hop-sound.web.ts`, 녹음은 `mobile/public/sfx`. 공용 효과음 라이브러리 `~/.claude/gtools/sfx` 의 복사본이라 고칠 때는 라이브러리를 고치고 다시 복사). 출처: 핸드벨 InspectorJ(freesound.org) CC BY 4.0, 그 밖은 Kenney·ezwa 등 CC0(판 끝 화면 아래에 표기). 3D 는 three·React Three Fiber(`mobile/src/components/hop-scene.web.tsx`)이고, 폰 앱은 아직 3D 없이 기존 화면입니다. 웹에서도 3D 를 그리지 못하면(WebGL 없음, 캐릭터 모델을 못 받음) 그 판은 3D 없는 기존 화면으로 이어 갑니다.
 - **레슨 길**: 첫 화면 단어장이나 섬을 누르면 그 단어장의 레슨 길이 열립니다. 넣은 순서대로 10단어씩 한 레슨이고, 앞 레슨을 다 봐야 다음 레슨이 열립니다. 왕관 3개는 차례로 "다 봄 → 다 복습 단계 → 다 익힘"입니다. 끝낸 레슨을 다시 풀면 복습할 때가 안 된 단어는 연습으로만 쳐서 XP·복습 일정에 넣지 않습니다. 단어 목록은 레슨 길 오른쪽 위 버튼으로 엽니다.
-- **습관**: 발음 듣기, 연속 일수, 하루 목표 XP(50·100·200, 이 기기에 저장), 연속 보호권(공부한 날 7일마다 1개·최대 2개, 빠진 하루를 메움. 복습 기록에서 계산해 기기 간에도 같음), 간격별 기억률, 매일 복습 알림(폰 앱, 그날 복습할 개수를 문구에 넣음). 웹 알림은 웹 푸시로 시험 중입니다: 첫 화면 "매일 알림"에서 시각을 누르면 이 기기가 알림을 받을 수 있는지 확인하고 시험 알림 하나를 띄웁니다(iPhone 은 홈 화면 아이콘으로 연 앱만, `mobile/src/review/reminder.web.ts`·`mobile/public/sw.js`). 구독을 서버에 저장해 매일 보내는 것은 아직입니다.
+- **습관**: 발음 듣기, 연속 일수, 하루 목표 XP(50·100·200, 이 기기에 저장), 연속 보호권(공부한 날 7일마다 1개·최대 2개, 빠진 하루를 메움. 복습 기록에서 계산해 기기 간에도 같음), 간격별 기억률, 매일 복습 알림(그날 복습할 개수를 문구에 넣음, 문구는 `mobile/src/review/reminder-text.ts`). 폰 앱은 기기 안에 7일 치를 예약하고, 웹은 웹 푸시로 보냅니다: 로그인한 상태에서 첫 화면 "매일 알림"의 시각을 누르면 이 기기 구독과 앞으로 7일 치 문구를 Supabase 에 올리고(앱을 열 때마다 새로 올림), 서버가 매일 그 시각(한국 시간, 그 1시간 안)에 보냅니다. 켠 직후 서버에서 시험 알림 하나를 바로 보내고, 로그아웃하면 그 기기 웹 알림은 꺼집니다. iPhone 은 홈 화면 아이콘으로 연 앱만 받습니다(`mobile/src/review/reminder.web.ts`·`mobile/public/sw.js`·`app/api/push/`).
 - **탭**: 복습 · 섬 · 어근 사전 · 오늘의 숙어 · 목표 단어(아래 탭은 아이콘만). 어근·숙어·목표 단어 데이터는 배포된 웹 API 에서 받습니다. 단어장·알파벳 칩 줄은 폰은 밀어서, PC 웹은 마우스로 끌거나 휠로 옆으로 옮깁니다(스크롤 막대는 숨김). 첫 화면과 섬은 단어장마다 같은 숫자(새 · 배우는 중 · 익힘, 더하면 전체)를 보여 줍니다.
 - **담기**: 목표 단어 탭에서 단어장을 통째로(예: TEPS 223단어) 또는 단어 하나씩, 숙어 탭에서 오늘의 숙어를 내 단어장("담은 단어")에 담아 복습합니다.
 - **뜻·발음 바로 보기**: 웹(`/app`)에서는 웹 사이트처럼 영어를 드래그하면 읽어 주고 뜻을 툴팁으로 보여 줍니다. 폰 브라우저는 길게 눌러 고르면 아래 탭 위에 뜻 띠가 나오고(복사 메뉴에 가리지 않게), 띠의 스피커로 다시 들을 수 있습니다. 입력 칸 안에서 고른 글자(쓴 답, 이메일)는 읽거나 번역하지 않습니다. iPhone Safari 는 단추를 한 번 누른 뒤부터 소리가 납니다(복습의 듣기 문제가 나오자마자 읽어 주는 것도 같음). iPhone 앱에서는 예문 속 영어 단어를 누르면 읽어 주고 뜻을 아래에 보여 줍니다.
@@ -124,17 +124,17 @@ npx expo start --tunnel   # iPhone Expo Go 로 QR/주소 열기
                           # PC 브라우저: http://localhost:8081/app
 ```
 
-웹 배포: Vercel 이 `npm run build:app`(앱 타입 검사 `tsc --noEmit` 뒤 앱을 `public/app` 으로 내보냄, 타입 오류가 있으면 배포가 멈춤) 뒤 `next build` 를 합니다(`vercel.json`). 앱은 웹과 같은 사이트라 `/api` 를 바로 부르고, 브라우저가 직접 못 부르는 Notion 은 `/api/notion` 이 대신 부릅니다. 개발 서버에서는 `mobile/metro.config.js` 가 같은 일을 합니다. 화면 주소(`/app/review` 등)는 `index.html` 로 열고, 점이 든 주소(스크립트·모델·소리 파일)는 없으면 404 입니다(`next.config.mjs`). 배포 전에 열어 둔 앱이 지워진 옛 화면 스크립트를 못 받으면 한 번 새로고침해 새 판을 받습니다(`mobile/src/app/_layout.tsx`). 로그인하지 않으면 브라우저에 저장되는 단어는 폰과 따로입니다.
+웹 배포: Vercel 이 `npm run build:app`(앱 타입 검사 `tsc --noEmit` 뒤 앱을 `public/app` 으로 내보냄, 타입 오류가 있으면 배포가 멈춤) 뒤 `next build` 를 합니다(`vercel.json`). 앱은 웹과 같은 사이트라 `/api` 를 바로 부르고, 브라우저가 직접 못 부르는 Notion 은 `/api/notion` 이 대신 부릅니다. 개발 서버에서는 `mobile/metro.config.js` 가 같은 일을 합니다. 화면 주소(`/app/review` 등)는 `index.html` 로 열고, 점이 든 주소(스크립트·모델·소리 파일)는 없으면 404 입니다(`next.config.mjs`). 배포 전에 열어 둔 앱이 지워진 옛 화면 스크립트를 못 받으면 한 번 새로고침해 새 판을 받습니다(`mobile/src/app/_layout.tsx`). 로그인하지 않으면 브라우저에 저장되는 단어는 폰과 따로입니다. 웹 매일 알림은 Vercel 예약 작업(`vercel.json` 의 crons, 한국 7·9·12·18·21·23시)이 `/api/push/tick` 을 부르면 보냅니다(무료 요금제라 그 시각 1시간 안 아무 때나 불림).
 
 ### 기술 스택
 
 - 앱: Expo SDK 58, expo-router, expo-sqlite, ts-fsrs, expo-speech, expo-notifications, Supabase(로그인·기기 간 맞추기)
-- API: Next.js 15 (App Router 의 route handler 만), TypeScript
+- API: Next.js 15 (App Router 의 route handler 만), TypeScript, web-push(웹 매일 알림)
 - 사전 데이터: `data/` 아래 JSON 파일
 
 ### 시작하기
 
-Node.js 22 가 필요합니다(`package.json` 의 `engines`). 필요한 환경변수는 없습니다.
+Node.js 22 가 필요합니다(`package.json` 의 `engines`). 개발에는 환경변수가 필요 없습니다. 배포(Vercel)에는 웹 매일 알림용으로 `VAPID_PRIVATE_KEY`(푸시 서명 개인 키, 공개 키는 `libs/push.ts`·`mobile/src/review/reminder.web.ts`)와 `CRON_SECRET`(예약 작업 비밀값)을 Production·Sensitive 로 넣고, `CRON_SECRET` 의 sha256 을 Supabase 표 `push_secret` 에 넣습니다(`supabase/migrations/003_push.sql`). 서버는 Supabase 비밀 키 없이 공개 키로만 부릅니다.
 
 ```bash
 npm install
@@ -159,10 +159,13 @@ app/
   api/lookup/                 단어 뜻 조회 (?word=, data/ 에서 먼저 찾고 없으면 MyMemory) — 크롬 확장이 사용
   api/etymology/              알파벳 하나의 어근 목록 (?letter=A) — 모바일 앱 어근 탭이 사용
   api/notion/[endpoint]/      공개 Notion 페이지 읽기 중계 (loadPageChunk·syncRecordValues 만) — 웹 앱(/app)이 사용
+  api/push/tick/              웹 매일 알림 보내기 — Vercel 예약 작업이 CRON_SECRET 을 붙여 부름
+  api/push/hello/             웹 알림을 켠 직후 시험 알림 한 번 (로그인 토큰으로 내 기기 줄만 읽음)
 data/
   etymology/A.json ~ Z.json   알파벳별 어근 데이터
   <단어장>/data.json          목표 단어·숙어 데이터
 libs/site-config.ts           사이트 주소 (robots·canonical)
+libs/push.ts                  웹 푸시 보내기(web-push)와 Supabase 부르기 (공개 키)
 service/words.ts              data/ JSON 읽기, 어근 타입(T_Word)
 mobile/                       모바일 앱 (Expo)
   src/app/(tabs)/             아래 탭: 복습(첫 화면)·섬 지도·어근·숙어·목표 단어
@@ -170,12 +173,12 @@ mobile/                       모바일 앱 (Expo)
   src/db/                     SQLite 표(decks·cards·review_logs)와 조회
   src/import/                 붙여넣기 줄 나누기, Notion 읽기·합치기, 웹 단어장 항목 → 카드
   src/sync/                   Supabase 로그인(Google·이메일·비밀번호)·기기 간 맞추기·계정별 기기 저장소
-  src/review/                 FSRS 일정, 한 판 만들기, 매일 알림(폰 앱 reminder.ts, 웹 reminder.web.ts)
+  src/review/                 FSRS 일정, 한 판 만들기, 매일 알림(폰 앱 reminder.ts, 웹 reminder.web.ts, 문구 reminder-text.ts)
   assets/images/              앱 아이콘·파비콘·첫 화면(스플래시)·머리 로고 (루트 public/favicon.svg 로고에서 만듦)
   public/index.html           웹(/app) 머리 태그: iPhone 홈 화면 아이콘(apple-touch-icon)·설명
   public/manifest.json        홈 화면에 추가하면 웹 앱(standalone)으로 열리게
   public/sw.js                웹 알림만 받는 서비스 워커 (화면 파일 요청은 가로채지 않음)
-supabase/migrations/          Supabase 표·"내 것만" 규칙·권한 SQL
+supabase/migrations/          Supabase 표·"내 것만" 규칙·권한 SQL (003 은 웹 알림 구독·보낼 곳 함수)
 docs/images/                  README 사진 (데모 단어로 찍은 웹 화면, 사이트에는 안 올라감)
 ```
 

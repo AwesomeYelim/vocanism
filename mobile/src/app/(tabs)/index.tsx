@@ -265,6 +265,9 @@ export default function Home() {
                     await signOut();
                     setEmail(null);
                     setCloudNote(null);
+                    // 웹 매일 알림은 로그아웃하면 꺼집니다
+                    setHour(getReminderHour());
+                    setReminderNote(reminderHint);
                   }}
                 />
               </>

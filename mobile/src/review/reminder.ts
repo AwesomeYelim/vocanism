@@ -1,7 +1,7 @@
 import * as Notifications from "expo-notifications";
 import type { SQLiteDatabase } from "expo-sqlite";
 
-import { DAILY_NEW_LIMIT, dueAt } from "@/db/repo";
+import { reminderText } from "@/review/reminder-text";
 import { getSetting, removeSetting, setSetting } from "@/settings";
 
 // 폰 앱의 매일 복습 알림(웹은 reminder.web.ts 의 웹 푸시). 앱을 열 때마다 앞으로 7일 치를 다시 잡고,
@@ -47,6 +47,9 @@ export async function setReminderHour(
   return { ok: true };
 }
 
+// 로그아웃 전에 부릅니다. 폰 앱 알림은 로그인과 상관없이 기기 안에서 울려서 할 일이 없습니다(웹은 끔)
+export async function beforeSignOut() {}
+
 export async function scheduleReminders(db: SQLiteDatabase) {
   await Notifications.cancelAllScheduledNotificationsAsync();
   const hour = getReminderHour();
@@ -59,16 +62,10 @@ export async function scheduleReminders(db: SQLiteDatabase) {
     at.setHours(hour, 0, 0, 0);
     if (at <= now) continue;
 
-    const { due, fresh } = await dueAt(db, at);
-    const newToday = Math.min(fresh, DAILY_NEW_LIMIT);
-    if (!due && !newToday) continue;
+    const body = await reminderText(db, at);
+    if (!body) continue;
     await Notifications.scheduleNotificationAsync({
-      content: {
-        title: "오늘의 복습",
-        body: due
-          ? `복습할 단어 ${due}개가 기다려요${newToday ? ` · 새 단어 ${newToday}개` : ""}`
-          : `새 단어 ${newToday}개를 만나 볼까요`,
-      },
+      content: { title: "오늘의 복습", body },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at },
     });
   }
