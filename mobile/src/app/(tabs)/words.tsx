@@ -58,6 +58,9 @@ export default function Words() {
   useEffect(() => {
     if (!dir) return;
     let alive = true;
+    // 앞 단어장의 단어·담은 단어장이 남아 있으면 받는 동안 "통째로 담기"가 앞 단어를 새 이름으로 담으므로 비웁니다
+    setEntries([]);
+    setSavedDeckId(null);
     setToday([]);
     setError(null);
     findDeckBySource(db, "builtin", dir).then((id) => alive && setSavedDeckId(id));

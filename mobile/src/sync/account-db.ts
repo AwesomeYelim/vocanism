@@ -44,7 +44,9 @@ const databaseFor = (userId: string | null) =>
 
 // 앱 시작: 마지막으로 로그인한 계정의 파일(브라우저는 예전 설정을 먼저 옮겨 옴)
 export async function startupDatabase() {
-  await moveOldSettings();
+  // 옮기기에 실패해도(새 브라우저가 예전 설정 저장소를 못 엶 등) 시작은 막지 않습니다.
+  // 옮겼다는 표시를 남기지 않으므로 다음 시작 때 다시 옮겨 봅니다
+  await moveOldSettings().catch(() => undefined);
   return databaseFor(getSetting(ACTIVE));
 }
 

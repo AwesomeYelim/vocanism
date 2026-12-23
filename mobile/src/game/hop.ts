@@ -39,4 +39,6 @@ export type HopSceneProps = {
   // 맞혀서 다음 풀밭에 내려섰을 때. 틀리면 부르지 않고, lane 이 바뀔 때 다음 풀밭에 다시 나옵니다
   onArrive: () => void;
   onPickPad: (pad: number) => void;
+  // 3D 를 그리지 못했을 때(WebGL 없음, 캐릭터 모델을 못 받음). 복습 화면은 장면 없는 화면으로 바꿉니다
+  onFail: () => void;
 };

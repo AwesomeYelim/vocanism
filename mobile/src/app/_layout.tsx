@@ -1,7 +1,7 @@
 import { Stack } from "expo-router";
 import { openDatabaseAsync, type SQLiteDatabase } from "expo-sqlite";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { SelectionTranslate } from "@/components/selection-translate";
 import { colors } from "@/components/theme";
@@ -25,9 +25,25 @@ const STUCK_MS = 5000;
 // 놓을 때까지 1초마다 다시 엽니다(iPhone Safari: "The object is in an invalid state")
 const OPEN_TRIES = 15;
 
+// 배포 전에 열어 둔 앱이 지워진 옛 화면 스크립트를 못 받으면 화면 전체가 비므로, 새 판을 받게 한 번 새로고침합니다.
+// 1분 안에 또 못 받으면(새 판에서도 실패) 되풀이하지 않습니다. 캐릭터 모델·소리 파일은 스크립트가 아니라 해당 없음
+const RELOADED_AT = "app:reloadedForScript";
+if (Platform.OS === "web")
+  window.addEventListener(
+    "error",
+    (e) => {
+      if (!(e.target instanceof HTMLScriptElement)) return;
+      const last = Number(sessionStorage.getItem(RELOADED_AT) ?? 0);
+      if (Date.now() - last < 60_000) return;
+      sessionStorage.setItem(RELOADED_AT, String(Date.now()));
+      window.location.reload();
+    },
+    true,
+  );
+
 // 원인을 iPhone 화면만 보고 알 수 있게, 실패하면 단계·시도 횟수·잠금·들어온 방법을 오류 아래 적습니다
 // BUILD 는 화면에 보이는 판 표시(예전 판이 캐시로 남아 있는지 가리려고). 열기 흐름을 고칠 때 올립니다
-const BUILD = "1222e";
+const BUILD = "1223a";
 const trace = { step: "lock", tries: 0 };
 async function describeState() {
   if (!multiTab) return `[${BUILD} · ${trace.step} · 한 탭 방식]`;

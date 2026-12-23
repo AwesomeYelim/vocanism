@@ -80,8 +80,9 @@ async function replaceRow(db: SQLiteDatabase, table: Table, row: Row) {
 async function adoptServerId(db: SQLiteDatabase, table: Table, row: Row) {
   await db.execAsync("PRAGMA defer_foreign_keys = ON");
   if (table === "decks" && row.source_id) {
+    // 지운 단어장과는 합치지 않습니다(지운 뒤 다시 담은 단어장이 옛 단어장에 합쳐져 지워진 카드 쪽이 이기지 않게)
     const mine = await db.getFirstAsync<{ id: string }>(
-      "SELECT id FROM decks WHERE source_type = ? AND source_id = ? AND id != ?",
+      "SELECT id FROM decks WHERE source_type = ? AND source_id = ? AND id != ? AND deleted_at IS NULL",
       row.source_type as string,
       row.source_id as string,
       row.id as string,
@@ -198,6 +199,11 @@ async function push(db: SQLiteDatabase, userId: string, table: Table, since: str
 
 export type SyncSummary = { pulled: number; pushed: number; at: string };
 
+// 다음 올리기는 이번 시작보다 이만큼 앞 시각부터 바뀐 줄을 다시 봅니다.
+// 시각을 먼저 찍고 저장은 나중에 끝나는 쓰기(큰 단어장 담기, Notion 가져오기)가 올리기와 겹치면
+// 그 줄이 기준보다 이른 시각으로 남아 영영 안 올라가기 때문입니다. 이미 올린 줄은 서버가 같은 시각이면 무시합니다
+const PUSH_OVERLAP_MS = 10 * 60_000;
+
 let running: Promise<SyncSummary | null> | null = null;
 
 // 로그인 안 했으면 null. 한 번에 하나만 돕니다(브라우저 탭 여러 개여도 차례로)
@@ -221,7 +227,10 @@ export function syncNow(db: SQLiteDatabase) {
         pulled += await pull(db, userId, table);
       for (const table of ["decks", "cards", "review_logs"] as const)
         pushed += await push(db, userId, table, since);
-      setSetting(key(userId, "pushed"), startedAt);
+      setSetting(
+        key(userId, "pushed"),
+        new Date(Date.parse(startedAt) - PUSH_OVERLAP_MS).toISOString(),
+      );
       setSetting("sync:lastAt", startedAt);
       return { pulled, pushed, at: startedAt };
     } finally {
@@ -299,8 +308,10 @@ export async function currentEmail() {
   return data.session?.user.email ?? null;
 }
 
-// 로그아웃해도 이 기기의 단어·기록은 그대로 둡니다
+// 로그아웃해도 이 기기의 단어·기록은 그대로 둡니다.
+// 이 기기만 로그아웃합니다(기본값은 같은 계정의 모든 기기라, 다른 기기가 한 시간 안에 빈 저장소로 바뀜).
+// local 은 서버에 닿지 않아도 이 기기 세션을 먼저 지웁니다
 export async function signOut() {
-  await supabase.auth.signOut();
+  await supabase.auth.signOut({ scope: "local" });
   removeSetting("sync:lastAt");
 }

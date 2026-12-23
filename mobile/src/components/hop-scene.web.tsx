@@ -1,5 +1,13 @@
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import { memo, Suspense, useEffect, useMemo, useRef } from "react";
+import {
+  Component,
+  memo,
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+} from "react";
 import {
   AnimationMixer,
   type Group,
@@ -372,15 +380,34 @@ function World({
   );
 }
 
+// 장면 안의 오류(WebGL 을 못 씀, 캐릭터 모델을 못 받음)가 복습 화면 전체를 지우지 않게 여기서 멈추고 알립니다
+class SceneBoundary extends Component<
+  { onFail: () => void; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onFail();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 export function HopScene(props: HopSceneProps) {
   return (
-    <Canvas
-      orthographic
-      camera={{ position: [1.8, 7, 3.2], near: -50, far: 100 }}
-      onCreated={({ camera }) => camera.lookAt(0, 0, -2.8)}
-      style={{ background: "linear-gradient(#7dd3fc, #e0f2fe)" }}
-    >
-      <World {...props} />
-    </Canvas>
+    <SceneBoundary onFail={props.onFail}>
+      <Canvas
+        orthographic
+        camera={{ position: [1.8, 7, 3.2], near: -50, far: 100 }}
+        onCreated={({ camera }) => camera.lookAt(0, 0, -2.8)}
+        style={{ background: "linear-gradient(#7dd3fc, #e0f2fe)" }}
+      >
+        <World {...props} />
+      </Canvas>
+    </SceneBoundary>
   );
 }

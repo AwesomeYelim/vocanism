@@ -33,8 +33,18 @@ const getJson = <T>(path: string): Promise<T> => {
   return request as Promise<T>;
 };
 
+// 사전 파일에는 뜻·유래가 목록이 아니라 글자 하나이거나 비어 있는 어근이 있어(1,248개 중 110개) 목록으로 맞춥니다
+const asList = (value: unknown) =>
+  Array.isArray(value) ? value.map(String) : value ? [String(value)] : [];
+
 export const fetchEtymology = async (letter: string) =>
-  (await getJson<{ res: RootWord[] }>(`/etymology?letter=${letter}`)).res;
+  (await getJson<{ res: RootWord[] }>(`/etymology?letter=${letter}`)).res.map(
+    (root) => ({
+      ...root,
+      meaning: asList(root.meaning),
+      origin: asList(root.origin),
+    }),
+  );
 
 export const fetchDirectories = () => getJson<string[]>("/directories");
 

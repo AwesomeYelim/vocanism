@@ -108,6 +108,9 @@ export default function Review() {
   const [pet] = useState(() => PETS[Math.floor(Math.random() * PETS.length)]);
   const [lastCorrect, setLastCorrect] = useState<CardRow | null>(null);
   const shownAt = useRef(Date.now());
+  // 3D 장면을 못 그렸으면(WebGL 없음, 캐릭터 모델을 못 받음) 폰 앱과 같은 장면 없는 화면으로 이어 갑니다
+  const [sceneFailed, setSceneFailed] = useState(false);
+  const game = GAME && !sceneFailed;
 
   useEffect(() => {
     if (GAME) hopSound.load();
@@ -186,7 +189,7 @@ export default function Review() {
   // hop: 캐릭터가 발판으로 뛰는 답(짝 맞추기의 짝 하나하나는 뛰지 않음)
   const score = (correct: boolean, hop = true) => {
     const nextCombo = correct ? combo + 1 : 0;
-    if (GAME) hopSound.answer(correct, nextCombo, hop);
+    if (game) hopSound.answer(correct, nextCombo, hop);
     else answerFeedback(correct);
     setCombo((c) => (correct ? c + 1 : 0));
     setBestCombo((b) => Math.max(b, nextCombo));
@@ -215,7 +218,7 @@ export default function Review() {
     const correct = correctOf(q, given);
     score(correct);
     record(q.card, correct);
-    if (GAME) {
+    if (game) {
       const typedIn = TYPED.has(q.type);
       setMove({
         id: ++moveId.current,
@@ -265,7 +268,7 @@ export default function Review() {
 
   const choice = q.type !== "match" && !TYPED.has(q.type);
   // 웹에서는 틀렸을 때만 정답·메모·"다음"을 보여 줍니다(맞히면 캐릭터가 건너가며 바로 다음 문제)
-  const showFeedback = GAME ? result === "wrong" : chosen !== null;
+  const showFeedback = game ? result === "wrong" : chosen !== null;
   const saveRoot = async (term: string, meaning: string) => {
     await saveCard(db, {
       term,
@@ -297,7 +300,7 @@ export default function Review() {
       </View>
       {!!q.boosted && <BoostBadge key={pos} steps={q.boosted} />}
       {/* 방금 맞힌 단어의 어근 칩(맞히면 바로 넘어가므로 다음 문제 위에 남깁니다) */}
-      {GAME && chosen === null && lastCorrect && (
+      {game && chosen === null && lastCorrect && (
         <RootChips
           key={lastCorrect.id}
           card={lastCorrect}
@@ -322,7 +325,7 @@ export default function Review() {
       }}
       onDone={() => {
         setChosen("");
-        if (GAME)
+        if (game)
           setMove({
             id: ++moveId.current,
             pad: 0,
@@ -399,7 +402,7 @@ export default function Review() {
     </View>
   );
   const optionsPart = (
-    <View style={GAME ? styles.padOptions : styles.options}>
+    <View style={game ? styles.padOptions : styles.options}>
       {q.options.map((option, pad) => {
         const isAnswer = option === q.answer;
         const picked = option === chosen;
@@ -409,19 +412,19 @@ export default function Review() {
             onPress={() => answer(option)}
             style={({ pressed }) => [
               styles.option,
-              GAME && styles.padOption,
-              GAME && { borderColor: PAD_COLORS[pad] },
+              game && styles.padOption,
+              game && { borderColor: PAD_COLORS[pad] },
               pressed && styles.pressed,
               chosen !== null && isAnswer && styles.correct,
               picked && !isAnswer && styles.wrong,
             ]}
           >
-            {GAME && (
+            {game && (
               <View
                 style={[styles.dot, { backgroundColor: PAD_COLORS[pad] }]}
               />
             )}
-            <Text style={[styles.optionText, GAME && styles.padText]}>
+            <Text style={[styles.optionText, game && styles.padText]}>
               {option}
             </Text>
           </Pressable>
@@ -430,7 +433,7 @@ export default function Review() {
     </View>
   );
   const feedbackPart = showFeedback && (
-    <View style={[styles.feedback, GAME && styles.panel]}>
+    <View style={[styles.feedback, game && styles.panel]}>
       {q.type !== "match" && q.card.note && (
         <WordText text={q.card.note} style={styles.muted} />
       )}
@@ -447,8 +450,8 @@ export default function Review() {
     </View>
   );
 
-  // 폰 앱: 3D 없이 위에서 아래로 한 줄
-  if (!GAME)
+  // 폰 앱(웹에서 3D 를 못 그렸을 때도): 3D 없이 위에서 아래로 한 줄
+  if (!game)
     return (
       <View style={styles.screen}>
         {header}
@@ -481,6 +484,7 @@ export default function Review() {
           move={move}
           onArrive={next}
           onPickPad={(pad) => choice && answer(q.options[pad])}
+          onFail={() => setSceneFailed(true)}
         />
       </View>
       <View style={styles.stage} pointerEvents="box-none">

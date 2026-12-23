@@ -27,10 +27,12 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    // 앱은 index.html 하나짜리라 /app/review 같은 주소도 index.html 로 엽니다(있는 파일이 먼저)
+    // 앱은 index.html 하나짜리라 /app/review 같은 주소도 index.html 로 엽니다(있는 파일이 먼저).
+    // 점이 든 주소(스크립트·캐릭터 모델·소리 파일)는 없으면 404 로 둡니다. index.html 로 답하면
+    // 배포 전에 열어 둔 앱이 지워진 옛 스크립트를 받으려다 오류 대신 엉뚱한 내용을 받습니다
     return [
       { source: '/app', destination: '/app/index.html' },
-      { source: '/app/:path*', destination: '/app/index.html' },
+      { source: '/app/:path([^.]*)', destination: '/app/index.html' },
     ];
   },
 };

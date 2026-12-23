@@ -113,9 +113,7 @@ function RootRow({
   open: boolean;
   onPress: () => void;
 }) {
-  const meaning = Array.isArray(word.meaning)
-    ? word.meaning.join(", ")
-    : word.meaning;
+  const meaning = word.meaning.join(", ");
 
   return (
     <Pressable onPress={onPress} style={styles.row}>

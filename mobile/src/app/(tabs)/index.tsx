@@ -99,20 +99,9 @@ export default function Home() {
     }
   };
 
-  // Notion 에서 새로 적은 단어 가져오기. force 가 아니면 6시간에 한 번
-  const sync = useCallback(
+  // 로그인했으면 다른 기기와 맞춥니다(바뀐 줄만)
+  const cloud = useCallback(
     async (force: boolean) => {
-      try {
-        const r: SyncResult = await syncAllNotion(db, force);
-        if (r.added || r.updated)
-          setSyncNote(
-            `Notion 에서 새 단어 ${r.added}개 · 바뀐 단어 ${r.updated}개`,
-          );
-        else if (force) setSyncNote("Notion 에 새 단어가 없어요");
-      } catch (e) {
-        setSyncNote(e instanceof Error ? e.message : String(e));
-      }
-      // 로그인했으면 다른 기기와 맞춥니다(바뀐 줄만)
       try {
         setEmail(await currentEmail());
         const r = await syncNow(db);
@@ -121,11 +110,33 @@ export default function Home() {
       } catch (e) {
         setCloudNote(e instanceof Error ? e.message : String(e));
       }
+    },
+    [db],
+  );
+
+  // 다른 기기와 먼저 맞춘 뒤 Notion 에서 새로 적은 단어를 가져옵니다(force 가 아니면 6시간에 한 번).
+  // 먼저 맞춰야 다른 기기에서 지운 Notion 단어장을 가져오기가 되살리지 않습니다. 가져온 단어는 바로 올립니다
+  const sync = useCallback(
+    async (force: boolean) => {
+      await cloud(force);
+      let imported = false;
+      try {
+        const r: SyncResult = await syncAllNotion(db, force);
+        imported = r.added + r.updated > 0;
+        if (imported)
+          setSyncNote(
+            `Notion 에서 새 단어 ${r.added}개 · 바뀐 단어 ${r.updated}개`,
+          );
+        else if (force) setSyncNote("Notion 에 새 단어가 없어요");
+      } catch (e) {
+        setSyncNote(e instanceof Error ? e.message : String(e));
+      }
+      if (imported) await cloud(false);
       reload();
       // 복습·가져오기로 바뀐 개수로 알림 문구를 다시 잡습니다
       scheduleReminders(db).catch(() => undefined);
     },
-    [db, reload],
+    [db, reload, cloud],
   );
 
   useFocusEffect(
