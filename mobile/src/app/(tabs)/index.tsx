@@ -131,6 +131,8 @@ export default function Home() {
   useFocusEffect(
     useCallback(() => {
       reload();
+      // 로그인 상태는 Notion 가져오기를 기다리지 않고 바로 보여 줍니다(기다리는 동안 "로그인" 버튼으로 보이지 않게)
+      currentEmail().then(setEmail);
       sync(false);
     }, [reload, sync]),
   );
