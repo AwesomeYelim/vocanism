@@ -100,6 +100,9 @@ export default function Home() {
     async (force: boolean) => {
       try {
         setEmail(await currentEmail());
+        // 저장소가 열린 뒤에 맞춥니다. 열리는 중(로그인하고 돌아온 직후 등)에는 저장소 이름이 비어 있어
+        // syncNow 가 이 계정 저장소가 아니라고 보고 그냥 건너뛰었습니다
+        await db.getFirstAsync("SELECT 1");
         const r = await syncNow(db);
         if (r && (r.pulled || force))
           setCloudNote(`맞췄어요 · 받음 ${r.pulled} · 올림 ${r.pushed}`);
