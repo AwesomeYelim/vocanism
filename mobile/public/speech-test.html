@@ -1,0 +1,231 @@
+<!doctype html>
+<!--
+  듣기 문제 자동 읽기가 iPhone 에서 소리가 안 나는 까닭을 가리는 시험 화면(/app/speech-test.html). 원인을 찾으면 지웁니다.
+  앱과 같은 순서로 읽고 일어난 일을 화면에 적습니다:
+  첫 클릭 때 빈 문장으로 잠금 풀기(selection-translate.tsx), cancel 뒤 speak(speak-button.tsx),
+  게임에서 답을 누르면 Web Audio 로 발소리·종소리를 내고 0.45초 뒤 다음 문제를 읽기(hop-sound.web.ts, review.tsx)
+-->
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>발음 자동 읽기 시험</title>
+    <style>
+      body {
+        font-family: -apple-system, system-ui, sans-serif;
+        margin: 16px;
+        line-height: 1.5;
+      }
+      button {
+        font-size: 20px;
+        padding: 12px 28px;
+        border: 0;
+        border-radius: 12px;
+        background: #2f6fed;
+        color: #fff;
+      }
+      button:disabled {
+        background: #aaa;
+      }
+      #now {
+        font-size: 22px;
+        font-weight: 600;
+        min-height: 1.6em;
+        margin: 12px 0;
+      }
+      #log {
+        font:
+          12px/1.45 ui-monospace,
+          Menlo,
+          monospace;
+        white-space: pre-wrap;
+        background: #f3f3f3;
+        padding: 8px;
+        border-radius: 8px;
+      }
+      small {
+        color: #777;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>발음 자동 읽기 시험</h3>
+    <ol>
+      <li>소리 크기를 올리고, 무음 스위치는 평소대로 두세요.</li>
+      <li><b>시작</b>을 한 번 누르고 15초 동안 화면을 그대로 두세요.</li>
+      <li>
+        영어 숫자(one ~ five)와 종소리가 차례로 나옵니다. 들린 숫자와 종소리가
+        들렸는지 알려 주세요. 아래 기록을 찍어 보내 주셔도 됩니다.
+      </li>
+    </ol>
+    <button id="start" disabled>시작</button>
+    <button id="again" hidden>다시 하기</button>
+    <div id="now"></div>
+    <div id="log"></div>
+    <p>
+      <small>효과음: InspectorJ (freesound.org) CC BY 4.0, Kenney CC0</small>
+    </p>
+    <script>
+      const synth = window.speechSynthesis;
+      const logEl = document.getElementById("log");
+      const nowEl = document.getElementById("now");
+      const startEl = document.getElementById("start");
+      const t0 = performance.now();
+      const log = (msg) => {
+        const s = ((performance.now() - t0) / 1000).toFixed(2);
+        logEl.textContent += `${s}s ${msg}\n`;
+      };
+      // 누른 동작 안인지(Safari 16.4 부터 있음)
+      const pressing = () =>
+        navigator.userActivation
+          ? navigator.userActivation.isActive
+            ? "누름 안"
+            : "누름 밖"
+          : "-";
+
+      log(`기기: ${navigator.userAgent.replace(/^Mozilla\/5\.0 /, "")}`);
+      log(
+        `audioSession: ${
+          navigator.audioSession ? navigator.audioSession.type : "없음"
+        }`,
+      );
+      if (!synth) log("이 브라우저에는 speechSynthesis 가 없어요");
+      else {
+        log(`목소리 ${synth.getVoices().length}개`);
+        synth.addEventListener("voiceschanged", () =>
+          log(`목소리 ${synth.getVoices().length}개(다시 받음)`),
+        );
+      }
+
+      // 앱과 같은 소리 장치: 화면을 열 때 만들고 누를 때 켭니다. 녹음도 앱과 같은 파일
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new Ctx();
+      const out = ctx.createGain();
+      out.gain.value = 0.3;
+      out.connect(ctx.destination);
+      const buf = {};
+      for (const [name, file] of [
+        ["bell", "handbell-g6.mp3"],
+        ["step", "footstep-1.mp3"],
+        ["thud", "soft-thud.mp3"],
+      ])
+        fetch(`sfx/${file}`)
+          .then((r) => r.arrayBuffer())
+          .then((a) => new Promise((ok, no) => ctx.decodeAudioData(a, ok, no)))
+          .then((b) => (buf[name] = b))
+          .catch((e) => log(`녹음 ${file} 못 받음: ${e}`));
+
+      function play(name, t, { vol = 1, rate = 1, dur = 0, fade = 0.12 } = {}) {
+        const b = buf[name];
+        if (!b) return log(`녹음 ${name} 이 아직 없음`);
+        const s = ctx.createBufferSource();
+        const g = ctx.createGain();
+        s.buffer = b;
+        s.playbackRate.value = rate;
+        s.connect(g);
+        g.connect(out);
+        const len = dur || b.duration / rate;
+        g.gain.setValueAtTime(vol, t);
+        g.gain.setValueAtTime(vol, t + Math.max(0, len - fade));
+        g.gain.linearRampToValueAtTime(0, t + len);
+        s.start(t);
+        s.stop(t + len + 0.02);
+      }
+
+      // 앱에서 첫 정답을 낸 순간의 효과음: 발소리 → 0.22초 뒤 쿵과 종소리 0.9초 → 0.44초 뒤 발소리
+      function answerSfx() {
+        const t = ctx.currentTime + 0.01;
+        play("step", t, { vol: 0.5 });
+        play("thud", t + 0.22, { vol: 0.25 });
+        play("bell", t + 0.22, {
+          vol: 0.35,
+          rate: 1174.66 / 1571,
+          dur: 0.9,
+          fade: 0.45,
+        });
+        play("step", t + 0.44, { vol: 0.4 });
+        log(`효과음(발소리·종소리) 냄, 소리 장치 ${ctx.state}`);
+      }
+
+      const listen = (u, word) => {
+        const at = performance.now();
+        const ms = () => `${Math.round(performance.now() - at)}ms`;
+        u.onstart = () => log(`  ${word}: 시작 +${ms()}`);
+        u.onend = () => log(`  ${word}: 끝 +${ms()}`);
+        u.onerror = (e) => log(`  ${word}: 오류 ${e.error} +${ms()}`);
+      };
+
+      // 앱의 speak 처럼 읽고, 바로 뒤 상태를 적습니다(막히면 speaking·pending 이 둘 다 false)
+      function say(word, { cancel = true } = {}) {
+        if (!synth) return;
+        if (cancel) synth.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = "en-US";
+        listen(u, word);
+        synth.speak(u);
+        nowEl.textContent = `지금: ${word}`;
+        log(
+          `${word} 읽기 (${
+            cancel ? "cancel 뒤" : "cancel 없이"
+          }, ${pressing()}) → speaking ${synth.speaking}, pending ${
+            synth.pending
+          }, 소리 장치 ${ctx.state}`,
+        );
+      }
+
+      // 누르기 전: 누르지 않고 읽으면 막혀야 정상
+      setTimeout(() => {
+        say("zero");
+        startEl.disabled = false;
+      }, 1000);
+
+      // 앱과 같이 첫 클릭 때 빈 문장을 한 번 읽어 잠금을 풉니다(capture 라 단추보다 먼저)
+      let unlocked = false;
+      document.addEventListener(
+        "click",
+        () => {
+          if (unlocked || !synth) return;
+          unlocked = true;
+          const u = new SpeechSynthesisUtterance("");
+          listen(u, "빈 문장");
+          synth.speak(u);
+          log(
+            `빈 문장으로 잠금 풀기 (${pressing()}) → speaking ${
+              synth.speaking
+            }, pending ${synth.pending}`,
+          );
+        },
+        true,
+      );
+
+      startEl.addEventListener("click", () => {
+        startEl.disabled = true;
+        log("--- 시작 누름 ---");
+        ctx.resume().then(() => log(`소리 장치 켬: ${ctx.state}`));
+        const steps = [
+          [1500, () => say("one")], // 첫 듣기 문제(효과음 없음)
+          [4000, answerSfx], // 답을 누른 순간
+          [4450, () => say("two")], // 종소리가 울리는 중 다음 문제
+          [7500, () => say("three")], // 종소리가 끝난 뒤(소리 장치는 켜진 채)
+          [
+            10000,
+            () => ctx.suspend().then(() => log(`소리 장치 멈춤: ${ctx.state}`)),
+          ],
+          [10500, () => say("four")], // 소리 장치를 멈춘 뒤
+          [13000, () => say("five", { cancel: false })], // cancel 없이
+          [
+            15500,
+            () => {
+              nowEl.textContent = "끝. 들린 숫자를 알려 주세요";
+              document.getElementById("again").hidden = false;
+            },
+          ],
+        ];
+        for (const [ms, step] of steps) setTimeout(step, ms);
+      });
+      document
+        .getElementById("again")
+        .addEventListener("click", () => location.reload());
+    </script>
+  </body>
+</html>
