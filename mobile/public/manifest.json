@@ -1,0 +1,18 @@
+{
+  "name": "vocanism",
+  "short_name": "vocanism",
+  "description": "외우고 싶은 단어로 매일 복습하는 단어장",
+  "lang": "ko",
+  "start_url": "/app",
+  "scope": "/app",
+  "display": "standalone",
+  "background_color": "#f7f7f8",
+  "theme_color": "#f7f7f8",
+  "icons": [
+    {
+      "src": "/app/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

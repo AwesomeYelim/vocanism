@@ -34,7 +34,7 @@ import {
 } from "@/sync/sync";
 import {
   getReminderHour,
-  remindersSupported,
+  reminderHint,
   scheduleReminders,
   setReminderHour,
 } from "@/review/reminder";
@@ -70,7 +70,7 @@ export default function Home() {
     { label: string; total: number; rate: number }[]
   >([]);
   const [reminderHour, setHour] = useState(getReminderHour);
-  const [reminderNote, setReminderNote] = useState<string | null>(null);
+  const [reminderNote, setReminderNote] = useState(reminderHint);
   const [email, setEmail] = useState<string | null>(null);
   const [cloudNote, setCloudNote] = useState<string | null>(null);
 
@@ -90,13 +90,9 @@ export default function Home() {
   useOtherTabWrites(reload);
 
   const chooseHour = async (hour: number | null) => {
-    const ok = await setReminderHour(db, hour);
-    if (ok) {
-      setHour(hour);
-      setReminderNote(null);
-    } else {
-      setReminderNote("설정 앱에서 vocanism(Expo Go) 알림을 허용해 주세요");
-    }
+    const { ok, note } = await setReminderHour(db, hour);
+    if (ok) setHour(hour);
+    setReminderNote(note ?? reminderHint);
   };
 
   // 로그인했으면 다른 기기와 맞춥니다(바뀐 줄만)
@@ -311,33 +307,28 @@ export default function Home() {
               ))}
             </View>
           </View>
-          {remindersSupported && (
-            <View style={styles.box}>
-              <Text style={styles.section}>매일 알림</Text>
-              <View style={styles.chips}>
-                {[null, ...REMINDER_HOURS].map((hour) => (
-                  <Pressable
-                    key={String(hour)}
-                    onPress={() => chooseHour(hour)}
+          <View style={styles.box}>
+            <Text style={styles.section}>매일 알림</Text>
+            <View style={styles.chips}>
+              {[null, ...REMINDER_HOURS].map((hour) => (
+                <Pressable
+                  key={String(hour)}
+                  onPress={() => chooseHour(hour)}
+                  style={[styles.chip, hour === reminderHour && styles.chipOn]}
+                >
+                  <Text
                     style={[
-                      styles.chip,
-                      hour === reminderHour && styles.chipOn,
+                      styles.chipText,
+                      hour === reminderHour && styles.chipTextOn,
                     ]}
                   >
-                    <Text
-                      style={[
-                        styles.chipText,
-                        hour === reminderHour && styles.chipTextOn,
-                      ]}
-                    >
-                      {hour === null ? "끄기" : `${hour}시`}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-              {reminderNote && <Text style={styles.muted}>{reminderNote}</Text>}
+                    {hour === null ? "끄기" : `${hour}시`}
+                  </Text>
+                </Pressable>
+              ))}
             </View>
-          )}
+            {reminderNote && <Text style={styles.muted}>{reminderNote}</Text>}
+          </View>
           <View style={styles.row}>
             <Text style={styles.section}>내 단어장</Text>
             <Button
