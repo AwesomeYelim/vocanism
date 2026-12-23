@@ -19,8 +19,8 @@ const speak = (text: string) => {
   Speech.speak(text, { language: "en-US" });
 };
 
-// iPhone Safari 는 손가락 동작 안에서 한 번 읽어 준 뒤에야 나중의 읽기도 소리를 냅니다.
-// 그래서 첫 터치 때 빈 문장을 한 번 읽어 둡니다
+// iPhone Safari 는 누른 동작 안에서 한 번 읽어 준 뒤에야, 누르지 않고 읽는 것(듣기 문제가 나오자마자 읽기,
+// 고른 글자 읽기)도 소리를 냅니다. 누르기 시작(touchstart)은 누른 동작으로 치지 않아서 첫 클릭 때 빈 문장을 한 번 읽어 둡니다
 let speechUnlocked = false;
 const unlockSpeech = () => {
   if (speechUnlocked || !("speechSynthesis" in window)) return;
@@ -121,16 +121,18 @@ export function SelectionTranslate() {
     };
     // 띠 밖을 누르면 닫습니다(띠의 다시 듣기 버튼을 누를 때는 그대로)
     const onTouchStart = (e: TouchEvent) => {
-      unlockSpeech();
       if (!isFormTarget(e.target)) removeTooltips();
     };
 
+    // 단추(Pressable)는 클릭을 위로 넘기지 않아서 capture 로 먼저 받습니다
+    document.addEventListener("click", unlockSpeech, true);
     if (touch) {
       document.addEventListener("selectionchange", onSelectionChange);
       document.addEventListener("touchstart", onTouchStart);
     } else window.addEventListener("mouseup", onMouseUp);
     return () => {
       clearTimeout(timer);
+      document.removeEventListener("click", unlockSpeech, true);
       document.removeEventListener("selectionchange", onSelectionChange);
       document.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("mouseup", onMouseUp);
