@@ -9,6 +9,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
 } from "react-native";
 
@@ -16,6 +17,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import { Button } from "@/components/button";
 import { FlipCard } from "@/components/flip-card";
+import { HopScene } from "@/components/hop-scene";
 import { RootChips } from "@/components/root-chip";
 import { speak, SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
@@ -30,6 +32,8 @@ import {
   xpStats,
 } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
+import { type HopMove, PAD_COLORS, PETS } from "@/game/hop";
+import { hopSound } from "@/game/hop-sound";
 import { answerFeedback } from "@/review/feedback";
 import { loadRootIndex } from "@/review/roots";
 import { type CardRow } from "@/db/repo";
@@ -67,11 +71,14 @@ const BOOST_EVERY = 3;
 const MAX_BOOST = 2;
 // 이보다 긴 문제 글(긴 뜻)은 카드에 들어가게 작은 글씨로
 const LONG_PROMPT = 20;
+// 웹에서는 화면 위쪽에 3D 건너기 장면을 둡니다(components/hop-scene.web.tsx). 폰 앱은 아직 장면이 없습니다
+const GAME = Platform.OS === "web";
 
 // 한 판(최대 15문제, 레슨이면 그 레슨 10단어). 틀린 문제는 판 끝에 다시 나오고, 복습 일정에는 첫 답만 반영합니다.
 // 답을 내면 카드가 뒤집혀 정답을 보여 주고, 연속으로 맞히면 콤보가 쌓입니다.
-// 답하기 전에 확신도(확실/애매/몰라요)를 고르고, 확신하고 맞히면 별이 터집니다.
-// 답을 낸 뒤에는 어근 칩으로 같은 어근의 내 단어를 이어 봅니다
+// 답을 낸 뒤에는 어근 칩으로 같은 어근의 내 단어를 이어 봅니다.
+// 웹: 문제 하나가 강 한 줄입니다. 고르기 문제는 보기와 같은 색 발판으로, 쓰기·짝 맞추기는 다리로 건넙니다.
+// 맞히면 "다음" 없이 바로 건너가고(방금 맞힌 단어의 어근 칩은 다음 문제 아래에 남음), 틀리면 물에 빠져 정답을 보여 줍니다
 export default function Review() {
   const db = useDb();
   const { deck, lesson } = useLocalSearchParams<{
@@ -94,9 +101,18 @@ export default function Review() {
   );
   const answered = useRef(new Set<string>());
   const moving = useRef(false);
+  // 3D 장면에 시키는 뛰기, 이번 판 캐릭터, 방금 맞힌 단어(어근 칩을 다음 문제 아래에 남김)
+  const [move, setMove] = useState<HopMove | null>(null);
+  const moveId = useRef(0);
+  // 마지막 답의 기록이 끝난 뒤에 판 끝 숫자(XP·레벨)를 읽습니다
+  const saving = useRef<Promise<unknown>>(Promise.resolve());
+  const [pet] = useState(() => PETS[Math.floor(Math.random() * PETS.length)]);
+  const [lastCorrect, setLastCorrect] = useState<CardRow | null>(null);
+  const { height } = useWindowDimensions();
   const shownAt = useRef(Date.now());
 
   useEffect(() => {
+    if (GAME) hopSound.load();
     buildSession(
       db,
       deck ? { deckId: deck, index: Number(lesson) } : undefined,
@@ -124,8 +140,11 @@ export default function Review() {
   const [todayXp, setTodayXp] = useState<number | null>(null);
   useEffect(() => {
     if (!finished) return;
-    xpStats(db).then((after) => setLevels((l) => l && { ...l, after }));
-    todayStats(db).then((t) => setTodayXp(t.correct * XP_PER_CORRECT));
+    if (GAME) hopSound.finish();
+    saving.current.then(() => {
+      xpStats(db).then((after) => setLevels((l) => l && { ...l, after }));
+      todayStats(db).then((t) => setTodayXp(t.correct * XP_PER_CORRECT));
+    });
   }, [finished, db]);
 
   // 레슨이면 머리 제목을 레슨 번호로
@@ -166,9 +185,11 @@ export default function Review() {
       ? "correct"
       : "wrong";
 
-  const score = (correct: boolean) => {
-    answerFeedback(correct);
+  // hop: 캐릭터가 발판으로 뛰는 답(짝 맞추기의 짝 하나하나는 뛰지 않음)
+  const score = (correct: boolean, hop = true) => {
     const nextCombo = correct ? combo + 1 : 0;
+    if (GAME) hopSound.answer(correct, nextCombo, hop);
+    else answerFeedback(correct);
     setCombo((c) => (correct ? c + 1 : 0));
     setBestCombo((b) => Math.max(b, nextCombo));
   };
@@ -181,7 +202,7 @@ export default function Review() {
       setResults((r) => [...r, { term: card.term, correct, due: null }]);
       return;
     }
-    recordAnswer(db, card, {
+    saving.current = recordAnswer(db, card, {
       exerciseType: q.type,
       correct,
       durationMs: Date.now() - shownAt.current,
@@ -196,6 +217,16 @@ export default function Review() {
     const correct = correctOf(q, given);
     score(correct);
     record(q.card, correct);
+    if (GAME) {
+      const typedIn = TYPED.has(q.type);
+      setMove({
+        id: ++moveId.current,
+        pad: typedIn ? 0 : Math.max(0, q.options.indexOf(given)),
+        correct,
+        answerPad: typedIn ? (correct ? 0 : -1) : q.options.indexOf(q.answer),
+      });
+      setLastCorrect(correct ? q.card : null);
+    }
     // 틀리면 같은 문제를 판 끝에 다시 넣어 맞힐 때까지 봅니다
     // 다시 낼 때는 콤보 배지를 떼어 둡니다
     if (!correct) setQueue([...queue, { ...q, boosted: undefined }]);
@@ -229,166 +260,222 @@ export default function Review() {
     }
     setChosen(null);
     setTyped("");
+    setMove(null);
     setPos(pos + 1);
     moving.current = false;
   };
 
+  const choice = q.type !== "match" && !TYPED.has(q.type);
+  // 웹에서는 틀렸을 때만 정답·메모·"다음"을 보여 줍니다(맞히면 캐릭터가 건너가며 바로 다음 문제)
+  const showFeedback = GAME ? result === "wrong" : chosen !== null;
+  const saveRoot = async (term: string, meaning: string) => {
+    await saveCard(db, {
+      term,
+      meaning,
+      note: null,
+      needsCheck: false,
+      raw: `${term} ${meaning}`,
+    });
+    setMyCards(await listAllCards(db));
+  };
+
   return (
-    <ScrollView
-      contentContainerStyle={styles.page}
-      keyboardShouldPersistTaps="handled"
-    >
+    <View style={styles.screen}>
       {header}
-      <View style={styles.top}>
-        <View style={styles.bar}>
-          <View
-            style={[
-              styles.barFill,
-              { width: `${(pos / queue.length) * 100}%` },
-            ]}
-          />
-        </View>
-        <View style={[styles.iconLine, combo < 2 && styles.hidden]}>
-          <MaterialCommunityIcons name="fire" size={18} color="#ea580c" />
-          <Text style={styles.combo}>{combo} 콤보</Text>
-        </View>
-      </View>
-      {!!q.boosted && <BoostBadge key={pos} steps={q.boosted} />}
-
-      {q.type === "match" ? (
-        <MatchBoard
-          key={pos}
-          question={q}
-          onHit={(card) => {
-            score(true);
-            record(card, true);
-          }}
-          onMiss={(card) => {
-            score(false);
-            record(card, false);
-          }}
-          onDone={() => setChosen("")}
-        />
-      ) : (
-        <View>
-          <FlipCard
-            result={result}
-            front={
-              <>
-                <Text style={styles.hint}>{HINTS[q.type]}</Text>
-                {LISTEN.has(q.type) ? (
-                  <SpeakButton text={q.card.term} size={40} label="다시 듣기" />
-                ) : (
-                  <Text
-                    style={[
-                      styles.prompt,
-                      (q.type === "cloze" || q.prompt.length > LONG_PROMPT) &&
-                        styles.sentence,
-                    ]}
-                  >
-                    {q.prompt}
-                  </Text>
-                )}
-                {/* 뜻 고르기는 문제가 영어라 바로 들을 수 있고, 나머지는 답을 낸 뒤 뒷면에서 */}
-                {q.type === "choose_meaning" && (
-                  <SpeakButton text={q.card.term} />
-                )}
-              </>
-            }
-            back={
-              <>
-                <Text style={styles.hint}>
-                  {result === "correct" ? "맞았어요" : "다시 나와요"}
-                </Text>
-                <View style={styles.row}>
-                  <Text style={styles.prompt}>{q.card.term}</Text>
-                  <SpeakButton text={q.card.term} />
-                </View>
-                <Text style={styles.line}>{q.card.meaning}</Text>
-              </>
-            }
+      {GAME && (
+        <View style={{ height: Math.max(150, height * (choice ? 0.3 : 0.2)) }}>
+          <HopScene
+            pet={pet}
+            lane={pos}
+            padCounts={queue.map((item) =>
+              item.type === "match" || TYPED.has(item.type)
+                ? 1
+                : item.options.length,
+            )}
+            move={move}
+            onArrive={next}
+            onPickPad={(pad) => choice && answer(q.options[pad])}
           />
         </View>
       )}
-
-      {q.type === "match" ? null : TYPED.has(q.type) ? (
-        <View style={styles.options}>
-          <TextInput
-            style={[styles.input, result && styles[result]]}
-            value={chosen ?? typed}
-            onChangeText={setTyped}
-            onSubmitEditing={() => typed.trim() && answer(typed)}
-            editable={chosen === null}
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoFocus
-            placeholder="영어로 쓰고 Enter"
-          />
-          {chosen === null && (
-            <>
-              <Button
-                title="확인"
-                onPress={() => answer(typed)}
-                disabled={!typed.trim()}
-              />
-              <Button
-                title="모르겠어요"
-                variant="plain"
-                onPress={() => answer("")}
-              />
-            </>
-          )}
-        </View>
-      ) : (
-        <View style={styles.options}>
-          {q.options.map((option) => {
-            const isAnswer = option === q.answer;
-            const picked = option === chosen;
-            return (
-              <Pressable
-                key={option}
-                onPress={() => answer(option)}
-                style={({ pressed }) => [
-                  styles.option,
-                  pressed && styles.pressed,
-                  chosen !== null && isAnswer && styles.correct,
-                  picked && !isAnswer && styles.wrong,
-                ]}
-              >
-                <Text style={styles.optionText}>{option}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      )}
-
-      {chosen !== null && (
-        <View style={styles.feedback}>
-          {q.type !== "match" && q.card.note && (
-            <WordText text={q.card.note} style={styles.muted} />
-          )}
-          {q.type !== "match" && (
-            <RootChips
-              key={pos}
-              card={q.card}
-              index={rootIndex}
-              myCards={myCards}
-              onSave={async (term, meaning) => {
-                await saveCard(db, {
-                  term,
-                  meaning,
-                  note: null,
-                  needsCheck: false,
-                  raw: `${term} ${meaning}`,
-                });
-                setMyCards(await listAllCards(db));
-              }}
+      <ScrollView
+        contentContainerStyle={styles.page}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={styles.top}>
+          <View style={styles.bar}>
+            <View
+              style={[
+                styles.barFill,
+                { width: `${(pos / queue.length) * 100}%` },
+              ]}
             />
-          )}
-          <Button title="다음" onPress={next} />
+          </View>
+          <View style={[styles.iconLine, combo < 2 && styles.hidden]}>
+            <MaterialCommunityIcons name="fire" size={18} color="#ea580c" />
+            <Text style={styles.combo}>{combo} 콤보</Text>
+          </View>
         </View>
-      )}
-    </ScrollView>
+        {!!q.boosted && <BoostBadge key={pos} steps={q.boosted} />}
+        {/* 방금 맞힌 단어의 어근 칩(맞히면 바로 넘어가므로 다음 문제 위에 남깁니다) */}
+        {GAME && chosen === null && lastCorrect && (
+          <RootChips
+            key={lastCorrect.id}
+            card={lastCorrect}
+            index={rootIndex}
+            myCards={myCards}
+            onSave={saveRoot}
+          />
+        )}
+
+        {q.type === "match" ? (
+          <MatchBoard
+            key={pos}
+            question={q}
+            onHit={(card) => {
+              score(true, false);
+              record(card, true);
+            }}
+            onMiss={(card) => {
+              score(false, false);
+              record(card, false);
+            }}
+            onDone={() => {
+              setChosen("");
+              if (GAME)
+                setMove({
+                  id: ++moveId.current,
+                  pad: 0,
+                  correct: true,
+                  answerPad: 0,
+                });
+            }}
+          />
+        ) : (
+          <View>
+            <FlipCard
+              result={result}
+              front={
+                <>
+                  <Text style={styles.hint}>{HINTS[q.type]}</Text>
+                  {LISTEN.has(q.type) ? (
+                    <SpeakButton
+                      text={q.card.term}
+                      size={40}
+                      label="다시 듣기"
+                    />
+                  ) : (
+                    <Text
+                      style={[
+                        styles.prompt,
+                        (q.type === "cloze" || q.prompt.length > LONG_PROMPT) &&
+                          styles.sentence,
+                      ]}
+                    >
+                      {q.prompt}
+                    </Text>
+                  )}
+                  {/* 뜻 고르기는 문제가 영어라 바로 들을 수 있고, 나머지는 답을 낸 뒤 뒷면에서 */}
+                  {q.type === "choose_meaning" && (
+                    <SpeakButton text={q.card.term} />
+                  )}
+                </>
+              }
+              back={
+                <>
+                  <Text style={styles.hint}>
+                    {result === "correct" ? "맞았어요" : "다시 나와요"}
+                  </Text>
+                  <View style={styles.row}>
+                    <Text style={styles.prompt}>{q.card.term}</Text>
+                    <SpeakButton text={q.card.term} />
+                  </View>
+                  <Text style={styles.line}>{q.card.meaning}</Text>
+                </>
+              }
+            />
+          </View>
+        )}
+
+        {q.type === "match" ? null : TYPED.has(q.type) ? (
+          <View style={styles.options}>
+            <TextInput
+              style={[styles.input, result && styles[result]]}
+              value={chosen ?? typed}
+              onChangeText={setTyped}
+              onSubmitEditing={() => typed.trim() && answer(typed)}
+              editable={chosen === null}
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoFocus
+              placeholder="영어로 쓰고 Enter"
+            />
+            {chosen === null && (
+              <>
+                <Button
+                  title="확인"
+                  onPress={() => answer(typed)}
+                  disabled={!typed.trim()}
+                />
+                <Button
+                  title="모르겠어요"
+                  variant="plain"
+                  onPress={() => answer("")}
+                />
+              </>
+            )}
+          </View>
+        ) : (
+          <View style={styles.options}>
+            {q.options.map((option, pad) => {
+              const isAnswer = option === q.answer;
+              const picked = option === chosen;
+              return (
+                <Pressable
+                  key={option}
+                  onPress={() => answer(option)}
+                  style={({ pressed }) => [
+                    styles.option,
+                    GAME && styles.padOption,
+                    GAME && { borderColor: PAD_COLORS[pad] },
+                    pressed && styles.pressed,
+                    chosen !== null && isAnswer && styles.correct,
+                    picked && !isAnswer && styles.wrong,
+                  ]}
+                >
+                  {GAME && (
+                    <View
+                      style={[styles.dot, { backgroundColor: PAD_COLORS[pad] }]}
+                    />
+                  )}
+                  <Text style={[styles.optionText, GAME && styles.padText]}>
+                    {option}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        )}
+
+        {showFeedback && (
+          <View style={styles.feedback}>
+            {q.type !== "match" && q.card.note && (
+              <WordText text={q.card.note} style={styles.muted} />
+            )}
+            {q.type !== "match" && (
+              <RootChips
+                key={pos}
+                card={q.card}
+                index={rootIndex}
+                myCards={myCards}
+                onSave={saveRoot}
+              />
+            )}
+            <Button title="다음" onPress={next} />
+          </View>
+        )}
+      </ScrollView>
+    </View>
   );
 }
 
@@ -573,6 +660,13 @@ function Finished({
           </View>
         ))}
       <Button title="처음으로" onPress={() => router.back()} />
+      {/* 핸드벨 녹음이 CC BY 라 출처를 적습니다 */}
+      {GAME && (
+        <Text style={styles.credit}>
+          효과음: InspectorJ (freesound.org) CC BY 4.0, Kenney·ezwa CC0 ·
+          캐릭터: Kenney CC0
+        </Text>
+      )}
     </ScrollView>
   );
 }
@@ -607,6 +701,16 @@ const Stat = ({
 );
 
 const styles = StyleSheet.create({
+  credit: { fontSize: 11, color: colors.muted, textAlign: "center" },
+  screen: { flex: 1 },
+  padOption: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    borderWidth: 2,
+  },
+  padText: { flex: 1 },
+  dot: { width: 14, height: 14, borderRadius: 7 },
   iconLine: { flexDirection: "row", alignItems: "center", gap: 6 },
   loading: { marginTop: 40 },
   center: { flex: 1, padding: 24, gap: 12, justifyContent: "center" },
