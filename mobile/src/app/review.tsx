@@ -9,7 +9,6 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  useWindowDimensions,
   View,
 } from "react-native";
 
@@ -71,7 +70,7 @@ const BOOST_EVERY = 3;
 const MAX_BOOST = 2;
 // 이보다 긴 문제 글(긴 뜻)은 카드에 들어가게 작은 글씨로
 const LONG_PROMPT = 20;
-// 웹에서는 화면 위쪽에 3D 건너기 장면을 둡니다(components/hop-scene.web.tsx). 폰 앱은 아직 장면이 없습니다
+// 웹에서는 3D 건너기 장면이 화면을 채우고 문제·보기가 그 위에 뜹니다(components/hop-scene.web.tsx). 폰 앱은 아직 장면이 없습니다
 const GAME = Platform.OS === "web";
 
 // 한 판(최대 15문제, 레슨이면 그 레슨 10단어). 틀린 문제는 판 끝에 다시 나오고, 복습 일정에는 첫 답만 반영합니다.
@@ -108,7 +107,6 @@ export default function Review() {
   const saving = useRef<Promise<unknown>>(Promise.resolve());
   const [pet] = useState(() => PETS[Math.floor(Math.random() * PETS.length)]);
   const [lastCorrect, setLastCorrect] = useState<CardRow | null>(null);
-  const { height } = useWindowDimensions();
   const shownAt = useRef(Date.now());
 
   useEffect(() => {
@@ -279,202 +277,231 @@ export default function Review() {
     setMyCards(await listAllCards(db));
   };
 
+  const isMatch = q.type === "match";
+  const isTyped = TYPED.has(q.type);
+  const topPart = (
+    <>
+      <View style={styles.top}>
+        <View style={styles.bar}>
+          <View
+            style={[
+              styles.barFill,
+              { width: `${(pos / queue.length) * 100}%` },
+            ]}
+          />
+        </View>
+        <View style={[styles.iconLine, combo < 2 && styles.hidden]}>
+          <MaterialCommunityIcons name="fire" size={18} color="#ea580c" />
+          <Text style={styles.combo}>{combo} 콤보</Text>
+        </View>
+      </View>
+      {!!q.boosted && <BoostBadge key={pos} steps={q.boosted} />}
+      {/* 방금 맞힌 단어의 어근 칩(맞히면 바로 넘어가므로 다음 문제 위에 남깁니다) */}
+      {GAME && chosen === null && lastCorrect && (
+        <RootChips
+          key={lastCorrect.id}
+          card={lastCorrect}
+          index={rootIndex}
+          myCards={myCards}
+          onSave={saveRoot}
+        />
+      )}
+    </>
+  );
+  const matchPart = (
+    <MatchBoard
+      key={pos}
+      question={q}
+      onHit={(card) => {
+        score(true, false);
+        record(card, true);
+      }}
+      onMiss={(card) => {
+        score(false, false);
+        record(card, false);
+      }}
+      onDone={() => {
+        setChosen("");
+        if (GAME)
+          setMove({
+            id: ++moveId.current,
+            pad: 0,
+            correct: true,
+            answerPad: 0,
+          });
+      }}
+    />
+  );
+  const cardPart = (
+    <FlipCard
+      result={result}
+      front={
+        <>
+          <Text style={styles.hint}>{HINTS[q.type]}</Text>
+          {LISTEN.has(q.type) ? (
+            <SpeakButton text={q.card.term} size={40} label="다시 듣기" />
+          ) : (
+            <Text
+              style={[
+                styles.prompt,
+                (q.type === "cloze" || q.prompt.length > LONG_PROMPT) &&
+                  styles.sentence,
+              ]}
+            >
+              {q.prompt}
+            </Text>
+          )}
+          {/* 뜻 고르기는 문제가 영어라 바로 들을 수 있고, 나머지는 답을 낸 뒤 뒷면에서 */}
+          {q.type === "choose_meaning" && <SpeakButton text={q.card.term} />}
+        </>
+      }
+      back={
+        <>
+          <Text style={styles.hint}>
+            {result === "correct" ? "맞았어요" : "다시 나와요"}
+          </Text>
+          <View style={styles.row}>
+            <Text style={styles.prompt}>{q.card.term}</Text>
+            <SpeakButton text={q.card.term} />
+          </View>
+          <Text style={styles.line}>{q.card.meaning}</Text>
+        </>
+      }
+    />
+  );
+  const typedPart = (
+    <View style={styles.options}>
+      <TextInput
+        style={[styles.input, result && styles[result]]}
+        value={chosen ?? typed}
+        onChangeText={setTyped}
+        onSubmitEditing={() => typed.trim() && answer(typed)}
+        editable={chosen === null}
+        autoCapitalize="none"
+        autoCorrect={false}
+        autoFocus
+        placeholder="영어로 쓰고 Enter"
+      />
+      {chosen === null && (
+        <>
+          <Button
+            title="확인"
+            onPress={() => answer(typed)}
+            disabled={!typed.trim()}
+          />
+          <Button
+            title="모르겠어요"
+            variant="plain"
+            onPress={() => answer("")}
+          />
+        </>
+      )}
+    </View>
+  );
+  const optionsPart = (
+    <View style={GAME ? styles.padOptions : styles.options}>
+      {q.options.map((option, pad) => {
+        const isAnswer = option === q.answer;
+        const picked = option === chosen;
+        return (
+          <Pressable
+            key={option}
+            onPress={() => answer(option)}
+            style={({ pressed }) => [
+              styles.option,
+              GAME && styles.padOption,
+              GAME && { borderColor: PAD_COLORS[pad] },
+              pressed && styles.pressed,
+              chosen !== null && isAnswer && styles.correct,
+              picked && !isAnswer && styles.wrong,
+            ]}
+          >
+            {GAME && (
+              <View
+                style={[styles.dot, { backgroundColor: PAD_COLORS[pad] }]}
+              />
+            )}
+            <Text style={[styles.optionText, GAME && styles.padText]}>
+              {option}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+  const feedbackPart = showFeedback && (
+    <View style={[styles.feedback, GAME && styles.panel]}>
+      {q.type !== "match" && q.card.note && (
+        <WordText text={q.card.note} style={styles.muted} />
+      )}
+      {q.type !== "match" && (
+        <RootChips
+          key={pos}
+          card={q.card}
+          index={rootIndex}
+          myCards={myCards}
+          onSave={saveRoot}
+        />
+      )}
+      <Button title="다음" onPress={next} />
+    </View>
+  );
+
+  // 폰 앱: 3D 없이 위에서 아래로 한 줄
+  if (!GAME)
+    return (
+      <View style={styles.screen}>
+        {header}
+        <ScrollView
+          contentContainerStyle={styles.page}
+          keyboardShouldPersistTaps="handled"
+        >
+          {topPart}
+          {isMatch ? matchPart : cardPart}
+          {isMatch ? null : isTyped ? typedPart : optionsPart}
+          {feedbackPart}
+        </ScrollView>
+      </View>
+    );
+
+  // 웹: 3D 장면이 화면을 채우고, 문제는 위에, 보기는 아래에 띄웁니다.
+  // 쓰기 문제의 입력 칸은 키보드에 가리지 않게 위쪽 문제 아래에 둡니다
   return (
     <View style={styles.screen}>
       {header}
-      {GAME && (
-        <View style={{ height: Math.max(150, height * (choice ? 0.3 : 0.2)) }}>
-          <HopScene
-            pet={pet}
-            lane={pos}
-            padCounts={queue.map((item) =>
-              item.type === "match" || TYPED.has(item.type)
-                ? 1
-                : item.options.length,
-            )}
-            move={move}
-            onArrive={next}
-            onPickPad={(pad) => choice && answer(q.options[pad])}
-          />
+      <View style={StyleSheet.absoluteFill}>
+        <HopScene
+          pet={pet}
+          lane={pos}
+          padCounts={queue.map((item) =>
+            item.type === "match" || TYPED.has(item.type)
+              ? 1
+              : item.options.length,
+          )}
+          move={move}
+          onArrive={next}
+          onPickPad={(pad) => choice && answer(q.options[pad])}
+        />
+      </View>
+      <View style={styles.stage} pointerEvents="box-none">
+        <View style={styles.float}>
+          {topPart}
+          {!isMatch && cardPart}
+          {isTyped && typedPart}
         </View>
-      )}
-      <ScrollView
-        contentContainerStyle={styles.page}
-        keyboardShouldPersistTaps="handled"
-      >
-        <View style={styles.top}>
-          <View style={styles.bar}>
-            <View
-              style={[
-                styles.barFill,
-                { width: `${(pos / queue.length) * 100}%` },
-              ]}
-            />
-          </View>
-          <View style={[styles.iconLine, combo < 2 && styles.hidden]}>
-            <MaterialCommunityIcons name="fire" size={18} color="#ea580c" />
-            <Text style={styles.combo}>{combo} 콤보</Text>
-          </View>
-        </View>
-        {!!q.boosted && <BoostBadge key={pos} steps={q.boosted} />}
-        {/* 방금 맞힌 단어의 어근 칩(맞히면 바로 넘어가므로 다음 문제 위에 남깁니다) */}
-        {GAME && chosen === null && lastCorrect && (
-          <RootChips
-            key={lastCorrect.id}
-            card={lastCorrect}
-            index={rootIndex}
-            myCards={myCards}
-            onSave={saveRoot}
-          />
-        )}
-
-        {q.type === "match" ? (
-          <MatchBoard
-            key={pos}
-            question={q}
-            onHit={(card) => {
-              score(true, false);
-              record(card, true);
-            }}
-            onMiss={(card) => {
-              score(false, false);
-              record(card, false);
-            }}
-            onDone={() => {
-              setChosen("");
-              if (GAME)
-                setMove({
-                  id: ++moveId.current,
-                  pad: 0,
-                  correct: true,
-                  answerPad: 0,
-                });
-            }}
-          />
-        ) : (
-          <View>
-            <FlipCard
-              result={result}
-              front={
-                <>
-                  <Text style={styles.hint}>{HINTS[q.type]}</Text>
-                  {LISTEN.has(q.type) ? (
-                    <SpeakButton
-                      text={q.card.term}
-                      size={40}
-                      label="다시 듣기"
-                    />
-                  ) : (
-                    <Text
-                      style={[
-                        styles.prompt,
-                        (q.type === "cloze" || q.prompt.length > LONG_PROMPT) &&
-                          styles.sentence,
-                      ]}
-                    >
-                      {q.prompt}
-                    </Text>
-                  )}
-                  {/* 뜻 고르기는 문제가 영어라 바로 들을 수 있고, 나머지는 답을 낸 뒤 뒷면에서 */}
-                  {q.type === "choose_meaning" && (
-                    <SpeakButton text={q.card.term} />
-                  )}
-                </>
-              }
-              back={
-                <>
-                  <Text style={styles.hint}>
-                    {result === "correct" ? "맞았어요" : "다시 나와요"}
-                  </Text>
-                  <View style={styles.row}>
-                    <Text style={styles.prompt}>{q.card.term}</Text>
-                    <SpeakButton text={q.card.term} />
-                  </View>
-                  <Text style={styles.line}>{q.card.meaning}</Text>
-                </>
-              }
-            />
-          </View>
-        )}
-
-        {q.type === "match" ? null : TYPED.has(q.type) ? (
-          <View style={styles.options}>
-            <TextInput
-              style={[styles.input, result && styles[result]]}
-              value={chosen ?? typed}
-              onChangeText={setTyped}
-              onSubmitEditing={() => typed.trim() && answer(typed)}
-              editable={chosen === null}
-              autoCapitalize="none"
-              autoCorrect={false}
-              autoFocus
-              placeholder="영어로 쓰고 Enter"
-            />
-            {chosen === null && (
-              <>
-                <Button
-                  title="확인"
-                  onPress={() => answer(typed)}
-                  disabled={!typed.trim()}
-                />
-                <Button
-                  title="모르겠어요"
-                  variant="plain"
-                  onPress={() => answer("")}
-                />
-              </>
-            )}
-          </View>
-        ) : (
-          <View style={styles.options}>
-            {q.options.map((option, pad) => {
-              const isAnswer = option === q.answer;
-              const picked = option === chosen;
-              return (
-                <Pressable
-                  key={option}
-                  onPress={() => answer(option)}
-                  style={({ pressed }) => [
-                    styles.option,
-                    GAME && styles.padOption,
-                    GAME && { borderColor: PAD_COLORS[pad] },
-                    pressed && styles.pressed,
-                    chosen !== null && isAnswer && styles.correct,
-                    picked && !isAnswer && styles.wrong,
-                  ]}
-                >
-                  {GAME && (
-                    <View
-                      style={[styles.dot, { backgroundColor: PAD_COLORS[pad] }]}
-                    />
-                  )}
-                  <Text style={[styles.optionText, GAME && styles.padText]}>
-                    {option}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        )}
-
-        {showFeedback && (
-          <View style={styles.feedback}>
-            {q.type !== "match" && q.card.note && (
-              <WordText text={q.card.note} style={styles.muted} />
-            )}
-            {q.type !== "match" && (
-              <RootChips
-                key={pos}
-                card={q.card}
-                index={rootIndex}
-                myCards={myCards}
-                onSave={saveRoot}
-              />
-            )}
-            <Button title="다음" onPress={next} />
-          </View>
-        )}
-      </ScrollView>
+        <ScrollView
+          style={styles.dock}
+          contentContainerStyle={styles.dockPage}
+          keyboardShouldPersistTaps="handled"
+        >
+          {isMatch ? (
+            <View style={styles.panel}>{matchPart}</View>
+          ) : (
+            !isTyped && optionsPart
+          )}
+          {feedbackPart}
+        </ScrollView>
+      </View>
     </View>
   );
 }
@@ -703,7 +730,25 @@ const Stat = ({
 const styles = StyleSheet.create({
   credit: { fontSize: 11, color: colors.muted, textAlign: "center" },
   screen: { flex: 1 },
+  stage: {
+    flex: 1,
+    width: "100%",
+    maxWidth: 520,
+    alignSelf: "center",
+    justifyContent: "space-between",
+  },
+  float: { padding: 12, gap: 8 },
+  dock: { flexGrow: 0, maxHeight: "55%" },
+  dockPage: { padding: 12, gap: 8 },
+  panel: {
+    backgroundColor: "rgba(255,255,255,0.94)",
+    borderRadius: 14,
+    padding: 12,
+  },
+  padOptions: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   padOption: {
+    flexGrow: 1,
+    flexBasis: "46%",
     flexDirection: "row",
     alignItems: "center",
     gap: 10,

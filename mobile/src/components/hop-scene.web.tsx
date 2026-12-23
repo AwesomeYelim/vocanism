@@ -227,9 +227,9 @@ function World({
   pickPad.current = onPickPad;
   const { camera, size, clock } = useThree();
 
-  // 화면 폭에 발판 네 개가 다 들어오게 맞춥니다
+  // 화면 폭에 발판 네 개가 다 들어오게 맞춥니다. 가로로 넓은 화면에서는 높이에 맞춰 앞뒤 줄이 보이게 합니다
   useEffect(() => {
-    camera.zoom = Math.min(size.width / 7.6, size.height / 4.6);
+    camera.zoom = Math.min(size.width / 7.6, size.height / 11);
     camera.updateProjectionMatrix();
   }, [camera, size]);
 
@@ -330,7 +330,7 @@ function World({
       s.scale.setScalar(Math.max(0.4, 1 - b.position.y * 0.5));
     }
     // 카메라는 캐릭터가 선 줄을 부드럽게 따라갑니다(방향은 그대로, 위치만)
-    const z = grassZ(laneNow.current) + 3.2;
+    const z = grassZ(laneNow.current) + 4.5;
     camera.position.z += (z - camera.position.z) * Math.min(1, dt * 4);
   });
 
@@ -339,14 +339,14 @@ function World({
   }).current;
 
   const lanes = [];
-  for (let l = Math.max(0, lane - 3); l <= lane + 7; l++) lanes.push(l);
+  for (let l = Math.max(0, lane - 5); l <= lane + 10; l++) lanes.push(l);
   return (
     <>
       <hemisphereLight args={["#ffffff", "#7dd3a0", 1.5]} />
       <directionalLight position={[4, 8, 3]} intensity={1.6} />
       {/* 출발 줄 뒤쪽 풀밭 */}
-      <mesh position={[0, -0.25, 2.5]}>
-        <boxGeometry args={[18, 0.5, 4]} />
+      <mesh position={[0, -0.25, 8.5]}>
+        <boxGeometry args={[18, 0.5, 16]} />
         <meshLambertMaterial color="#86cf5f" />
       </mesh>
       {lanes.map((l) => (
