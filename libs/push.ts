@@ -13,6 +13,21 @@ const VAPID_PUBLIC_KEY =
 // 기기가 꺼져 있으면 푸시 서버가 이만큼만 들고 있다가 버립니다(늦은 밤에 한참 지난 알림이 오지 않게)
 const TTL_SECONDS = 4 * 3600;
 
+// 구독 주소는 기기가 올린 값이라 그대로 믿지 않고, 브라우저 회사의 푸시 서비스로만 보냅니다
+// (아무 주소나 받으면 로그인한 누군가 이 서버가 엉뚱한 곳으로 요청을 보내게 할 수 있음).
+// Chrome 계열 fcm.googleapis.com(시험용 jmt17.google.com), Firefox updates.push.services.mozilla.com·*.mozaws.net,
+// Safari·iPhone *.push.apple.com, Edge *.notify.windows.com
+const PUSH_HOSTS = [
+  'fcm.googleapis.com',
+  'jmt17.google.com',
+  'updates.push.services.mozilla.com',
+];
+const PUSH_HOST_ENDINGS = [
+  '.push.apple.com',
+  '.notify.windows.com',
+  '.mozaws.net',
+];
+
 export type Target = { endpoint: string; p256dh: string; auth: string };
 type Message = { title: string; body: string; tag: string };
 
@@ -36,13 +51,41 @@ export async function supabase<T>(
   return (text ? JSON.parse(text) : null) as T;
 }
 
+// 보내도 되는 주소(https, 기본 포트, 계정 정보 없음, 푸시 서비스 호스트)면 다시 적은 주소를 돌려주고, 아니면 오류를 냅니다.
+// web-push 는 주소를 옛 방식(url.parse)으로 읽으므로, 여기서 읽은 대로 다시 적어 넘겨 둘이 다르게 읽는 틈이 없게 합니다
+function pushUrl(endpoint: string) {
+  let url: URL | undefined;
+  try {
+    url = new URL(endpoint);
+  } catch {
+    // 주소가 아니면 아래에서 같이 거절합니다
+  }
+  const host = url?.hostname ?? '';
+  if (
+    !url ||
+    url.protocol !== 'https:' ||
+    url.username ||
+    url.password ||
+    url.port ||
+    !(
+      PUSH_HOSTS.includes(host) ||
+      PUSH_HOST_ENDINGS.some((end) => host.endsWith(end))
+    )
+  ) {
+    // 주소 전체는 그 기기로 알림을 보낼 수 있는 값이라 적지 않고 호스트만 적습니다
+    throw new Error(`푸시 서비스가 아닌 주소예요: ${host || '읽을 수 없음'}`);
+  }
+  return url.href;
+}
+
 // 알림 하나를 보냅니다. 받는 곳이 없어졌으면(404·410: 알림을 껐거나 아이콘을 지움) 'gone'
 export async function sendPush(to: Target, message: Message) {
   const privateKey = process.env.VAPID_PRIVATE_KEY;
   if (!privateKey) throw new Error('VAPID_PRIVATE_KEY 가 없어요');
+  const endpoint = pushUrl(to.endpoint);
   try {
     await webpush.sendNotification(
-      { endpoint: to.endpoint, keys: { p256dh: to.p256dh, auth: to.auth } },
+      { endpoint, keys: { p256dh: to.p256dh, auth: to.auth } },
       JSON.stringify(message),
       {
         vapidDetails: {
