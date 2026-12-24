@@ -34,6 +34,7 @@ import { useDb } from "@/db/shared-db";
 import { type HopMove, PAD_COLORS, PETS } from "@/game/hop";
 import { hopSound } from "@/game/hop-sound";
 import { answerFeedback } from "@/review/feedback";
+import { scheduleReminders } from "@/review/reminder";
 import { loadRootIndex } from "@/review/roots";
 import { type CardRow } from "@/db/repo";
 import {
@@ -147,6 +148,8 @@ export default function Review() {
     saving.current.then(() => {
       xpStats(db).then((after) => setLevels((l) => l && { ...l, after }));
       todayStats(db).then((t) => setTodayXp(t.correct * XP_PER_CORRECT));
+      // 이 화면에서 앱을 닫아도 다음 알림이 방금 한 복습을 반영하게 알림 문구를 다시 잡습니다
+      scheduleReminders(db).catch(() => undefined);
     });
   }, [finished, db]);
 

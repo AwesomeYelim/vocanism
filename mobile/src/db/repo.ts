@@ -293,7 +293,7 @@ export async function deleteDeck(db: SQLiteDatabase, deckId: string) {
 }
 
 // 오늘 처음 본 새 카드 수 (복습 기록 중 직전 상태가 New 인 것)
-async function newCardsSeenToday(db: SQLiteDatabase) {
+export async function newCardsSeenToday(db: SQLiteDatabase) {
   const row = await db.getFirstAsync<{ n: number }>(
     "SELECT COUNT(*) AS n FROM review_logs WHERE reviewed_at >= ? AND prev_state = ?",
     startOfToday(),

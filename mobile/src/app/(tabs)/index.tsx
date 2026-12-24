@@ -32,18 +32,12 @@ import {
   signOut,
   syncNow,
 } from "@/sync/sync";
-import {
-  getReminderHour,
-  reminderHint,
-  scheduleReminders,
-  setReminderHour,
-} from "@/review/reminder";
+import { scheduleReminders } from "@/review/reminder";
 
-const REMINDER_HOURS = [7, 9, 12, 18, 21, 23];
 // 히트맵에 보여 줄 기간(약 4달)
 const HEATMAP_DAYS = 18 * 7;
 
-// 첫 화면: 오늘 할 양, 복습 시작, 연속 일수·기억률, 알림 시간, 내 단어장 목록
+// 첫 화면: 오늘 할 양, 복습 시작, 연속 일수·기억률, 내 단어장 목록
 export default function Home() {
   const db = useDb();
   const [decks, setDecks] = useState<Deck[]>([]);
@@ -69,8 +63,6 @@ export default function Home() {
   const [retention, setRetention] = useState<
     { label: string; total: number; rate: number }[]
   >([]);
-  const [reminderHour, setHour] = useState(getReminderHour);
-  const [reminderNote, setReminderNote] = useState(reminderHint);
   const [email, setEmail] = useState<string | null>(null);
   const [cloudNote, setCloudNote] = useState<string | null>(null);
 
@@ -88,12 +80,6 @@ export default function Home() {
   }, [db]);
   // 다른 탭에서 복습·가져오기를 했으면 이 탭으로 돌아올 때 숫자를 다시 읽습니다
   useOtherTabWrites(reload);
-
-  const chooseHour = async (hour: number | null) => {
-    const { ok, note } = await setReminderHour(db, hour);
-    if (ok) setHour(hour);
-    setReminderNote(note ?? reminderHint);
-  };
 
   // 로그인했으면 다른 기기와 맞춥니다(바뀐 줄만)
   const cloud = useCallback(
@@ -268,9 +254,6 @@ export default function Home() {
                     await signOut();
                     setEmail(null);
                     setCloudNote(null);
-                    // 웹 매일 알림은 로그아웃하면 꺼집니다
-                    setHour(getReminderHour());
-                    setReminderNote(reminderHint);
                   }}
                 />
               </>
@@ -312,28 +295,6 @@ export default function Home() {
                 </Pressable>
               ))}
             </View>
-          </View>
-          <View style={styles.box}>
-            <Text style={styles.section}>매일 알림</Text>
-            <View style={styles.chips}>
-              {[null, ...REMINDER_HOURS].map((hour) => (
-                <Pressable
-                  key={String(hour)}
-                  onPress={() => chooseHour(hour)}
-                  style={[styles.chip, hour === reminderHour && styles.chipOn]}
-                >
-                  <Text
-                    style={[
-                      styles.chipText,
-                      hour === reminderHour && styles.chipTextOn,
-                    ]}
-                  >
-                    {hour === null ? "끄기" : `${hour}시`}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-            {reminderNote && <Text style={styles.muted}>{reminderNote}</Text>}
           </View>
           <View style={styles.row}>
             <Text style={styles.section}>내 단어장</Text>

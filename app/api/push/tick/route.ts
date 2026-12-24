@@ -2,12 +2,12 @@ import { NextResponse } from 'next/server';
 
 import { sendPush, supabase, type Target } from '~/libs/push';
 
-// 오늘 문구가 없을 때(앱을 7일 넘게 안 열어 올려 둔 문구가 다 지남)
+// 이 시각 문구가 없을 때(앱을 7일 넘게 안 열어 올려 둔 문구가 다 지남)
 const FALLBACK = '오늘 복습할 단어를 확인해 볼까요';
 
-// 매일 알림 보내기. Vercel 예약 작업(vercel.json 의 crons)이 알림 시각(한국 7·9·12·18·21·23시)마다
+// 매일 알림 보내기. Vercel 예약 작업(vercel.json 의 crons)이 알림 시각(한국 9시·19시, 세계 표준시 0시·10시)마다
 // Authorization: Bearer <CRON_SECRET> 를 붙여 부릅니다. 무료 요금제라 그 시각 1시간 안 아무 때나 불립니다.
-// 어느 줄을 보낼지는 DB 함수 push_due 가 지금 한국 시각으로 고르고, 같은 날 두 번 불려도 한 번만 줍니다
+// 어느 줄에 무슨 문구를 보낼지는 DB 함수 push_due 가 지금 한국 시각으로 고르고, 같은 시각에 두 번 불려도 한 번만 줍니다
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.get('authorization') !== `Bearer ${secret}`) {

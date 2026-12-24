@@ -1,7 +1,7 @@
 import Storage from "expo-sqlite/kv-store";
 import { Platform } from "react-native";
 
-// 이 기기에 두는 설정(하루 목표, 알림 시각, 계정별 저장소 이름, 동기화 시점 등).
+// 이 기기에 두는 설정(하루 목표, 계정별 저장소 이름, 동기화 시점 등).
 // 브라우저는 localStorage 에 둡니다: 여러 탭이 같이 읽고 쓸 수 있어서(kv-store 는 저장소를 연 탭만 열 수 있음).
 // 폰 앱은 kv-store(SQLite)에 둡니다
 const web = Platform.OS === "web";
