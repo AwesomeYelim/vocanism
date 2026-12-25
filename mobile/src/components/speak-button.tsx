@@ -3,6 +3,7 @@ import { setAudioModeAsync } from "expo-audio";
 import * as Speech from "expo-speech";
 import { Pressable, StyleSheet } from "react-native";
 
+import { watchSpeech } from "@/components/speech-diag";
 import { colors } from "@/components/theme";
 
 // iPhone 의 무음 스위치가 켜져 있으면 기본 오디오 설정에서는 발음이 안 들려서,
@@ -14,11 +15,14 @@ export const prepareAudio = () =>
     interruptionMode: "duckOthers",
   }).catch(() => undefined));
 
-// 영어 발음 읽기 (기기 음성 합성, 인터넷 필요 없음)
-export const speak = async (text: string) => {
+// 영어 발음 읽기 (기기 음성 합성, 인터넷 필요 없음). auto: 누르지 않았는데 읽는 것(듣기 문제가 나오자마자).
+// watchSpeech 는 웹에서 일어난 일을 적어 두기만 합니다(speech-diag.tsx, 원인을 찾으면 지움)
+export const speak = async (text: string, auto = false) => {
   await prepareAudio();
+  const watch = watchSpeech(auto ? "auto" : "tap");
   Speech.stop();
-  Speech.speak(text, { language: "en-US" });
+  Speech.speak(text, { language: "en-US", ...watch.callbacks });
+  watch.after();
 };
 
 // 영어 발음 듣기 단추. 듣기 문제에서는 크게(size) 씁니다

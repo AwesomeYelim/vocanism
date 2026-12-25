@@ -19,6 +19,7 @@ import { FlipCard } from "@/components/flip-card";
 import { HopScene } from "@/components/hop-scene";
 import { RootChips } from "@/components/root-chip";
 import { speak, SpeakButton } from "@/components/speak-button";
+import { SpeechDiag } from "@/components/speech-diag";
 import { colors } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import {
@@ -137,7 +138,7 @@ export default function Review() {
     shownAt.current = Date.now();
     // 듣기 문제는 나오자마자 읽어 줍니다
     if (current && LISTEN.has(current.type))
-      speak(current.card.term).catch(() => undefined);
+      speak(current.card.term, true).catch(() => undefined);
   }, [current]);
 
   const finished = !!queue && queue.length > 0 && pos >= queue.length;
@@ -379,6 +380,9 @@ export default function Review() {
       }
     />
   );
+  // 듣기 문제의 발음 진단 글(잠시 넣음, speech-diag.tsx). 카드 크기를 바꾸지 않게 카드 밖에 따로 두고,
+  // 웹에서는 쓰는 칸과 단추를 밀어내지 않게 그 아래에 둡니다
+  const diagPart = LISTEN.has(q.type) && <SpeechDiag />;
   const typedPart = (
     <View style={styles.options}>
       <TextInput
@@ -468,6 +472,7 @@ export default function Review() {
         >
           {topPart}
           {isMatch ? matchPart : cardPart}
+          {diagPart}
           {isMatch ? null : isTyped ? typedPart : optionsPart}
           {feedbackPart}
         </ScrollView>
@@ -499,6 +504,7 @@ export default function Review() {
           {topPart}
           {!isMatch && cardPart}
           {isTyped && typedPart}
+          {diagPart}
         </View>
         <ScrollView
           style={styles.dock}

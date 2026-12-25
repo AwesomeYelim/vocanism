@@ -2,6 +2,7 @@ import * as Speech from "expo-speech";
 import { useEffect } from "react";
 import { Platform } from "react-native";
 
+import { watchSpeech } from "@/components/speech-diag";
 import { translate } from "@/web-api";
 
 // 브라우저(/app)에서 영어를 드래그하면 읽어 주고 뜻을 툴팁으로 보여 줍니다(웹 사이트의 detect-sound 와 같은 기능).
@@ -25,7 +26,10 @@ let speechUnlocked = false;
 const unlockSpeech = () => {
   if (speechUnlocked || !("speechSynthesis" in window)) return;
   speechUnlocked = true;
-  window.speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+  const blank = new SpeechSynthesisUtterance("");
+  const watch = watchSpeech("unlock", blank);
+  window.speechSynthesis.speak(blank);
+  watch.after();
 };
 
 const removeTooltips = () =>

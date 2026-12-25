@@ -38,6 +38,8 @@ function now() {
 
 export const hopSound = {
   load,
+  // 소리 장치의 지금 상태(발음 진단 글에 적음, components/speech-diag.tsx)
+  state: (): string => ctx?.state ?? "없음",
   // 답을 낸 순간. hop 이면 발판으로 뛰는 소리부터, 맞으면 벨(콤보만큼 높게), 틀리면 물에 빠지는 소리
   answer(correct: boolean, combo: number, hop: boolean) {
     const t = now();
