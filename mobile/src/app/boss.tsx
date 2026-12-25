@@ -13,7 +13,9 @@ import {
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
+import { BossMonster } from "@/components/boss-monster";
 import { Button } from "@/components/button";
+import { ProgressBar } from "@/components/progress-bar";
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { addMnemonic, type CardRow, leechCards } from "@/db/repo";
@@ -22,9 +24,9 @@ import { answerFeedback } from "@/review/feedback";
 import { isTypedCorrect } from "@/review/session";
 
 const HEARTS = 3;
-const BOSS_SIZE = 96;
+const BOSS_SIZE = 120;
 
-// 보스전: 자주 잊는 단어를 뜻만 보고 영어로 써서 보스 HP 를 깎습니다. 틀리면 하트가 줄고 그 단어는 뒤로 갑니다.
+// 보스전: 자주 잊는 단어를 뜻만 보고 영어로 써서 괴물 "깜빡이"의 HP 를 깎습니다. 틀리면 하트가 줄고 그 단어는 뒤로 갑니다.
 // 연습용이라 복습 일정(FSRS)·복습 기록에는 남기지 않습니다. 이기면 단어마다 나만의 연상을 적어 메모에 남깁니다
 export default function Boss() {
   const db = useDb();
@@ -67,12 +69,7 @@ export default function Boss() {
   if (hearts === 0)
     return (
       <View style={styles.center}>
-        <MaterialCommunityIcons
-          name="space-invaders"
-          size={BOSS_SIZE}
-          color={colors.muted}
-          style={styles.boss}
-        />
+        <BossMonster size={BOSS_SIZE} />
         <Text style={styles.big}>졌어요…</Text>
         <Text style={styles.muted}>
           남은 HP {queue.length}/{cards.length}. 다시 도전하면 기억이 더
@@ -146,12 +143,10 @@ export default function Boss() {
           ))}
         </View>
         <Text style={styles.muted}>
-          HP {queue.length}/{cards.length}
+          깜빡이 HP {queue.length}/{cards.length}
         </Text>
       </View>
-      <View style={styles.hpBar}>
-        <View style={[styles.hpFill, { width: `${hp * 100}%` }]} />
-      </View>
+      <ProgressBar ratio={hp} color={colors.wrong} />
 
       <Animated.View
         style={[
@@ -178,11 +173,7 @@ export default function Boss() {
           },
         ]}
       >
-        <MaterialCommunityIcons
-          name="space-invaders"
-          size={BOSS_SIZE}
-          color="#7c3aed"
-        />
+        <BossMonster size={BOSS_SIZE} />
       </Animated.View>
 
       <View style={styles.card}>
@@ -214,6 +205,7 @@ export default function Boss() {
             autoCorrect={false}
             autoFocus
             placeholder="영어로 쓰고 Enter"
+            placeholderTextColor={colors.muted}
           />
           <Button
             title="공격"
@@ -256,7 +248,7 @@ function Victory({ cards }: { cards: CardRow[] }) {
         color="#eab308"
         style={styles.boss}
       />
-      <Text style={styles.big}>보스를 쓰러뜨렸어요!</Text>
+      <Text style={styles.big}>깜빡이를 물리쳤어요!</Text>
       <Text style={styles.muted}>
         단어마다 떠오르는 연상을 적어 두면 다음에 훨씬 잘 떠올라요. 예) lenient
         — "리니언트 → 늘 인정 많은 사람"
@@ -271,6 +263,7 @@ function Victory({ cards }: { cards: CardRow[] }) {
             value={notes[card.id] ?? ""}
             onChangeText={(t) => setNotes((n) => ({ ...n, [card.id]: t }))}
             placeholder="나만의 연상 (비워 둬도 돼요)"
+            placeholderTextColor={colors.muted}
             editable={!saved}
           />
         </View>
@@ -312,13 +305,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   hearts: { flexDirection: "row", gap: 2 },
-  hpBar: {
-    height: 14,
-    borderRadius: 7,
-    backgroundColor: colors.border,
-    overflow: "hidden",
-  },
-  hpFill: { height: "100%", borderRadius: 7, backgroundColor: colors.wrong },
   boss: { alignSelf: "center" },
   card: {
     backgroundColor: colors.surface,

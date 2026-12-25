@@ -154,6 +154,7 @@ export default function DeckScreen() {
                 value={draft.meaning}
                 onChangeText={(meaning) => setDraft((d) => ({ ...d, meaning }))}
                 placeholder="뜻"
+                placeholderTextColor={colors.muted}
               />
               <View style={styles.row}>
                 <Button

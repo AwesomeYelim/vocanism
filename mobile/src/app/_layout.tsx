@@ -225,6 +225,7 @@ export default function RootLayout() {
         screenOptions={{
           contentStyle: { backgroundColor: colors.background },
           headerBackButtonDisplayMode: "minimal",
+          headerTitleStyle: { fontWeight: "800" },
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

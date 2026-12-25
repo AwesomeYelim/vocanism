@@ -5,8 +5,11 @@ import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import { Button } from "@/components/button";
+import { FriendScene } from "@/components/friend-scene";
+import { GoalBar } from "@/components/goal-bar";
 import { Heatmap } from "@/components/heatmap";
 import { MasteryRing } from "@/components/mastery-ring";
+import { StatTile } from "@/components/stat-tile";
 import { colors } from "@/components/theme";
 import {
   type Deck,
@@ -37,7 +40,7 @@ import { scheduleReminders } from "@/review/reminder";
 // 히트맵에 보여 줄 기간(약 4달)
 const HEATMAP_DAYS = 18 * 7;
 
-// 첫 화면: 오늘 할 양, 복습 시작, 연속 일수·기억률, 내 단어장 목록
+// 첫 화면: 연속 일수·레벨, 오늘 할 양과 복습 시작, 내 단어장 목록, 그 아래에 기록과 설정
 export default function Home() {
   const db = useDb();
   const [decks, setDecks] = useState<Deck[]>([]);
@@ -48,7 +51,9 @@ export default function Home() {
   // Google 로그인에서 돌아왔으면 마무리하고, 실패하면 이유를 보여 줍니다
   useEffect(() => {
     finishGoogleRedirect().catch((e) =>
-      setSyncNote(`Google 로그인에 실패했어요: ${e instanceof Error ? e.message : e}`),
+      setSyncNote(
+        `Google 로그인에 실패했어요: ${e instanceof Error ? e.message : e}`,
+      ),
     );
   }, []);
   const [streak, setStreak] = useState<Awaited<
@@ -140,8 +145,12 @@ export default function Home() {
   };
 
   const due = decks.reduce((n, d) => n + (d.due_count ?? 0), 0);
-  const fresh = decks.reduce((n, d) => n + (d.new_count ?? 0), 0);
+  const fresh = Math.min(
+    decks.reduce((n, d) => n + (d.new_count ?? 0), 0),
+    DAILY_NEW_LIMIT,
+  );
   const hasCards = decks.some((d) => d.card_count > 0);
+  const xp = stats.correct * XP_PER_CORRECT;
 
   return (
     <FlatList
@@ -152,73 +161,152 @@ export default function Home() {
       onRefresh={onRefresh}
       ListHeaderComponent={
         <View style={styles.header}>
+          <View style={styles.stats}>
+            <StatTile
+              icon="fire"
+              color={streak?.streak ? colors.streak : colors.muted}
+              value={streak ? String(streak.streak) : " "}
+              label="일 연속"
+            />
+            <StatTile
+              icon="star-circle"
+              color={colors.gold}
+              value={level ? `Lv ${level.level}` : " "}
+              label={level ? `${level.xp.toLocaleString()} XP` : " "}
+              progress={level?.progress ?? 0}
+            />
+            <StatTile
+              icon="snowflake"
+              color={streak?.freezes ? colors.freeze : colors.muted}
+              value={streak ? String(streak.freezes) : " "}
+              label="연속 보호권"
+            />
+          </View>
+          {!!streak?.frozenDays.length && (
+            <Text style={styles.muted}>
+              빠진 {streak.frozenDays.length}일을 연속 보호권으로 이었어요
+            </Text>
+          )}
           <View style={styles.today}>
-            <View style={styles.titleRow}>
-              <Text style={styles.todayTitle}>오늘</Text>
-              {level && (
-                <Text style={styles.levelText}>
-                  Lv {level.level} · {level.xp.toLocaleString()} XP
+            {/* 기록을 다 읽기 전에는 말하지 않습니다(단어장이 있는데 "단어장을 만들면"이 잠깐 보이지 않게) */}
+            <FriendScene
+              message={
+                streak &&
+                greeting({
+                  hasCards,
+                  reached: xp >= goal,
+                  streak: streak.streak,
+                  doneToday: streak.doneToday,
+                  due,
+                  fresh,
+                })
+              }
+            />
+            <View style={styles.todayBody}>
+              <View style={styles.plan}>
+                <View style={[styles.pill, styles.pillDue]}>
+                  <MaterialCommunityIcons
+                    name="cached"
+                    size={16}
+                    color={colors.primary}
+                  />
+                  <Text style={styles.pillText}>복습 {due}개</Text>
+                </View>
+                <View style={[styles.pill, styles.pillNew]}>
+                  <MaterialCommunityIcons
+                    name="creation"
+                    size={16}
+                    color={colors.gold}
+                  />
+                  <Text style={styles.pillText}>새 단어 최대 {fresh}개</Text>
+                </View>
+              </View>
+              <GoalBar xp={xp} goal={goal} />
+              {stats.answered > 0 && (
+                <Text style={styles.muted}>
+                  오늘 {stats.answered}문제 풀었어요 (정답 {stats.correct})
                 </Text>
               )}
-            </View>
-            {level && (
-              <View style={styles.levelBar}>
-                <View
-                  style={[
-                    styles.levelFill,
-                    { width: `${level.progress * 100}%` },
-                  ]}
-                />
-              </View>
-            )}
-            <Text style={styles.todayLine}>
-              복습할 단어 {due}개 · 새 단어 최대{" "}
-              {Math.min(fresh, DAILY_NEW_LIMIT)}개
-            </Text>
-            <GoalBar xp={stats.correct * XP_PER_CORRECT} goal={goal} />
-            {!!streak?.streak && (
-              <View style={styles.iconLine}>
-                <MaterialCommunityIcons name="fire" size={18} color="#ea580c" />
-                <Text style={styles.todayLine}>
-                  {streak.streak}일 연속
-                  {!streak.doneToday && " · 오늘 복습하면 이어져요"}
-                </Text>
-              </View>
-            )}
-            {!!streak && (streak.freezes || streak.frozenDays.length) > 0 && (
-              <View style={styles.iconLine}>
-                <MaterialCommunityIcons
-                  name="snowflake"
-                  size={18}
-                  color="#0ea5e9"
-                />
-                <Text style={styles.muted}>
-                  연속 보호권 {streak.freezes}개
-                  {streak.frozenDays.length > 0 &&
-                    ` · 빠진 ${streak.frozenDays.length}일을 보호권으로 이었어요`}
-                </Text>
-              </View>
-            )}
-            {syncNote && <Text style={styles.muted}>{syncNote}</Text>}
-            {stats.answered > 0 && (
-              <Text style={styles.muted}>
-                오늘 {stats.answered}문제 풀었어요 (정답 {stats.correct})
-              </Text>
-            )}
-            <Button
-              title="오늘의 복습 시작"
-              onPress={() => router.push("/review")}
-              disabled={!hasCards}
-              style={styles.start}
-            />
-            {leeches > 0 && (
               <Button
-                title={`보스전 · 자주 잊는 단어 ${leeches}개`}
-                icon="space-invaders"
-                variant="plain"
-                onPress={() => router.push("/boss")}
+                title="오늘의 복습 시작"
+                icon="play"
+                onPress={() => router.push("/review")}
+                disabled={!hasCards}
               />
-            )}
+              {leeches > 0 && (
+                <Button
+                  title={`보스전 · 자주 잊는 단어 ${leeches}개`}
+                  icon="sword-cross"
+                  variant="plain"
+                  onPress={() => router.push("/boss")}
+                />
+              )}
+              {syncNote && <Text style={styles.muted}>{syncNote}</Text>}
+            </View>
+          </View>
+          <View style={styles.row}>
+            <Text style={styles.section}>내 단어장</Text>
+            <Button
+              title="+ 추가"
+              variant="plain"
+              onPress={() => router.push("/import")}
+            />
+          </View>
+        </View>
+      }
+      ListEmptyComponent={
+        <View style={styles.box}>
+          <Text style={styles.section}>단어장을 만들어 볼까요</Text>
+          <Text style={styles.muted}>
+            웹에 게시한 Notion 페이지 링크를 넣으면 토글마다 단어장이 생기고,
+            이후 새로 적은 단어도 자동으로 들어와요. 이 기기(브라우저)에 한 번만
+            가져오면 돼요.
+          </Text>
+          <Button
+            title="Notion 페이지 가져오기"
+            onPress={() =>
+              router.push({ pathname: "/import", params: { mode: "notion" } })
+            }
+          />
+          <Button
+            title="단어 붙여넣기"
+            variant="plain"
+            onPress={() => router.push("/import")}
+          />
+        </View>
+      }
+      renderItem={({ item }) => (
+        <Pressable
+          style={({ pressed }) => [styles.deck, pressed && styles.deckPressed]}
+          onPress={() =>
+            router.push({ pathname: "/path/[id]", params: { id: item.id } })
+          }
+        >
+          <MasteryRing
+            ratio={
+              item.card_count ? (item.mastered_count ?? 0) / item.card_count : 0
+            }
+          />
+          <View style={styles.deckText}>
+            <View style={styles.deckTop}>
+              <Text style={styles.deckTitle}>{item.title}</Text>
+              {!!item.due_count && (
+                <View style={[styles.pill, styles.pillDue]}>
+                  <Text style={styles.pillText}>복습 {item.due_count}</Text>
+                </View>
+              )}
+            </View>
+            <Text style={styles.muted}>
+              {item.card_count}단어 · 새 {item.new_count ?? 0} · 배우는 중{" "}
+              {item.learning_count ?? 0} · 익힘 {item.mastered_count ?? 0}
+            </Text>
+          </View>
+        </Pressable>
+      )}
+      ListFooterComponent={
+        <View style={styles.footer}>
+          <View style={styles.box}>
+            <Text style={styles.section}>복습 기록</Text>
             <Heatmap days={days} />
           </View>
           {retention.length > 0 && (
@@ -228,12 +316,40 @@ export default function Home() {
                 익힌 단어를 다시 봤을 때 바로 맞힌 비율 (다시 보기까지 걸린 날)
               </Text>
               {retention.map((r) => (
-                <Text key={r.label} style={styles.todayLine}>
+                <Text key={r.label} style={styles.line}>
                   {r.label}: {r.rate}% ({r.total}번)
                 </Text>
               ))}
             </View>
           )}
+          <View style={styles.box}>
+            <Text style={styles.section}>하루 목표</Text>
+            <Text style={styles.muted}>
+              맞힌 문제마다 {XP_PER_CORRECT} XP. 공부한 날 7일마다 연속 보호권이
+              1개 생겨요(최대 2개)
+            </Text>
+            <View style={styles.chips}>
+              {DAILY_GOALS.map((value) => (
+                <Pressable
+                  key={value}
+                  onPress={() => {
+                    setDailyGoal(value);
+                    setGoal(value);
+                  }}
+                  style={[styles.chip, value === goal && styles.chipOn]}
+                >
+                  <Text
+                    style={[
+                      styles.chipText,
+                      value === goal && styles.chipTextOn,
+                    ]}
+                  >
+                    {value} XP
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
           <View style={styles.box}>
             <Text style={styles.section}>다른 기기와 맞추기</Text>
             {email ? (
@@ -271,170 +387,91 @@ export default function Home() {
               </>
             )}
           </View>
-          <View style={styles.box}>
-            <Text style={styles.section}>하루 목표</Text>
-            <Text style={styles.muted}>
-              맞힌 문제마다 {XP_PER_CORRECT} XP. 공부한 날 7일마다 연속 보호권이
-              1개 생겨요(최대 2개)
-            </Text>
-            <View style={styles.chips}>
-              {DAILY_GOALS.map((xp) => (
-                <Pressable
-                  key={xp}
-                  onPress={() => {
-                    setDailyGoal(xp);
-                    setGoal(xp);
-                  }}
-                  style={[styles.chip, xp === goal && styles.chipOn]}
-                >
-                  <Text
-                    style={[styles.chipText, xp === goal && styles.chipTextOn]}
-                  >
-                    {xp} XP
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.section}>내 단어장</Text>
-            <Button
-              title="+ 추가"
-              variant="plain"
-              onPress={() => router.push("/import")}
-            />
-          </View>
         </View>
       }
-      ListEmptyComponent={
-        <View style={styles.box}>
-          <Text style={styles.section}>단어장을 만들어 볼까요</Text>
-          <Text style={styles.muted}>
-            웹에 게시한 Notion 페이지 링크를 넣으면 토글마다 단어장이 생기고,
-            이후 새로 적은 단어도 자동으로 들어와요. 이 기기(브라우저)에 한 번만
-            가져오면 돼요.
-          </Text>
-          <Button
-            title="Notion 페이지 가져오기"
-            onPress={() =>
-              router.push({ pathname: "/import", params: { mode: "notion" } })
-            }
-          />
-          <Button
-            title="단어 붙여넣기"
-            variant="plain"
-            onPress={() => router.push("/import")}
-          />
-        </View>
-      }
-      renderItem={({ item }) => (
-        <Pressable
-          style={({ pressed }) => [styles.deck, pressed && styles.pressed]}
-          onPress={() =>
-            router.push({ pathname: "/path/[id]", params: { id: item.id } })
-          }
-        >
-          <MasteryRing
-            ratio={
-              item.card_count ? (item.mastered_count ?? 0) / item.card_count : 0
-            }
-          />
-          <View style={styles.deckText}>
-            <Text style={styles.deckTitle}>{item.title}</Text>
-            <Text style={styles.muted}>
-              {item.card_count}단어 · 새 {item.new_count ?? 0} · 배우는 중{" "}
-              {item.learning_count ?? 0} · 익힘 {item.mastered_count ?? 0}
-              {item.due_count ? ` · 오늘 복습 ${item.due_count}` : ""}
-            </Text>
-          </View>
-        </Pressable>
-      )}
     />
   );
 }
 
-// 오늘 얻은 XP 와 하루 목표
-function GoalBar({ xp, goal }: { xp: number; goal: number }) {
-  const reached = xp >= goal;
-  return (
-    <View style={styles.goal}>
-      <View style={styles.iconLine}>
-        <MaterialCommunityIcons
-          name={reached ? "flag-checkered" : "flag-outline"}
-          size={18}
-          color={reached ? colors.correct : colors.text}
-        />
-        <Text style={styles.todayLine}>
-          {reached ? "오늘 목표 달성!" : "오늘 목표"} {xp}/{goal} XP
-        </Text>
-      </View>
-      <View style={styles.levelBar}>
-        <View
-          style={[
-            styles.levelFill,
-            reached && styles.goalFill,
-            { width: `${Math.min(1, xp / goal) * 100}%` },
-          ]}
-        />
-      </View>
-    </View>
-  );
+// 오늘의 친구가 건네는 한마디: 지금 가장 먼저 알릴 것 하나를 고릅니다
+function greeting(now: {
+  hasCards: boolean;
+  reached: boolean;
+  streak: number;
+  doneToday: boolean;
+  due: number;
+  fresh: number;
+}) {
+  if (!now.hasCards) return "단어장을 만들면\n같이 강을 건너요!";
+  if (now.reached) return "오늘 목표를 채웠어요.\n더 건너도 좋아요!";
+  if (now.due + now.fresh === 0)
+    return "오늘 볼 단어를 다 봤어요.\n내일 또 만나요!";
+  if (now.streak > 0 && !now.doneToday)
+    return `오늘도 건너면\n${now.streak + 1}일 연속이에요!`;
+  if (now.due > 0) return `복습할 단어 ${now.due}개가\n기다려요`;
+  return `새 단어 ${now.fresh}개를\n배워 볼까요?`;
 }
 
 const styles = StyleSheet.create({
-  goal: { gap: 6 },
-  goalFill: { backgroundColor: colors.correct },
-  iconLine: { flexDirection: "row", alignItems: "center", gap: 6 },
   page: { padding: 16, gap: 10 },
-  header: { gap: 20, marginBottom: 4 },
+  header: { gap: 14, marginBottom: 4 },
+  footer: { gap: 14, marginTop: 10 },
+  stats: { flexDirection: "row", gap: 8 },
   today: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
-    padding: 20,
-    gap: 8,
-  },
-  todayTitle: { fontSize: 22, fontWeight: "700", color: colors.text },
-  titleRow: {
-    flexDirection: "row",
-    alignItems: "baseline",
-    justifyContent: "space-between",
-  },
-  levelText: { fontSize: 15, fontWeight: "700", color: colors.primary },
-  levelBar: {
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: colors.border,
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: colors.border,
     overflow: "hidden",
   },
-  levelFill: {
-    height: "100%",
-    borderRadius: 4,
-    backgroundColor: colors.primary,
+  todayBody: { padding: 16, gap: 12 },
+  plan: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  pill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    minHeight: 30,
+    paddingHorizontal: 10,
+    borderRadius: 15,
   },
-  deckText: { flex: 1, gap: 2 },
-  todayLine: { fontSize: 16, color: colors.text },
-  start: { marginTop: 8 },
+  pillDue: { backgroundColor: colors.primarySoft },
+  pillNew: { backgroundColor: colors.warnSoft },
+  pillText: { fontSize: 14, fontWeight: "700", color: colors.text },
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
   section: { fontSize: 18, fontWeight: "700", color: colors.text },
+  // 누를 수 있는 칸은 아래 테두리를 두껍게 해 도톰하게 보이고, 누르면 그만큼 내려앉습니다
   deck: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 14,
+    gap: 12,
     backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 16,
+    borderRadius: 16,
+    borderWidth: 2,
+    borderBottomWidth: 5,
+    borderColor: colors.border,
+    padding: 14,
   },
-  pressed: { opacity: 0.6 },
+  deckPressed: {
+    borderBottomWidth: 2,
+    marginBottom: 3,
+    transform: [{ translateY: 3 }],
+  },
+  deckText: { flex: 1, gap: 2 },
+  deckTop: { flexDirection: "row", alignItems: "center", gap: 8 },
+  deckTitle: { flex: 1, fontSize: 16, fontWeight: "700", color: colors.text },
   box: {
     backgroundColor: colors.surface,
     borderRadius: 16,
-    padding: 20,
+    borderWidth: 2,
+    borderColor: colors.border,
+    padding: 18,
     gap: 8,
   },
+  line: { fontSize: 16, color: colors.text },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   chip: {
     minHeight: 40,
@@ -449,6 +486,5 @@ const styles = StyleSheet.create({
   chipOn: { backgroundColor: colors.primary, borderColor: colors.primary },
   chipText: { fontSize: 15, fontWeight: "600", color: colors.text },
   chipTextOn: { color: colors.surface },
-  deckTitle: { fontSize: 16, fontWeight: "600", color: colors.text },
   muted: { color: colors.muted, fontSize: 14, lineHeight: 20 },
 });

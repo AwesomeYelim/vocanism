@@ -89,6 +89,7 @@ function PasteForm() {
         value={title}
         onChangeText={setTitle}
         placeholder="예) 뉴욕 로펌 변호사 인터뷰"
+        placeholderTextColor={colors.muted}
       />
       <Text style={styles.label}>단어 (한 줄에 하나: 단어 뜻)</Text>
       <TextInput
@@ -96,6 +97,7 @@ function PasteForm() {
         value={text}
         onChangeText={setText}
         placeholder={EXAMPLE}
+        placeholderTextColor={colors.muted}
         multiline
         autoCapitalize="none"
         autoCorrect={false}
@@ -146,6 +148,7 @@ function NotionForm() {
         value={url}
         onChangeText={setUrl}
         placeholder="https://….notion.site/…"
+        placeholderTextColor={colors.muted}
         autoCapitalize="none"
         autoCorrect={false}
         keyboardType="url"

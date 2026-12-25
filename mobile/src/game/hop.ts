@@ -4,8 +4,8 @@
 // 발판 색. 아래 보기 버튼도 같은 순서·같은 색이라 어느 발판인지 알 수 있습니다
 export const PAD_COLORS = ["#ef4444", "#f59e0b", "#3b82f6", "#a855f7"];
 
-// 캐릭터(Kenney Cube Pets, CC0. public/pets). 판마다 하나를 고릅니다
-export const PETS = [
+// 캐릭터(Kenney Cube Pets, CC0. public/pets)
+const PETS = [
   "bunny",
   "cat",
   "chick",
@@ -20,6 +20,13 @@ export const PETS = [
   "pig",
   "tiger",
 ];
+
+// 오늘의 친구: 날마다 차례로 바뀝니다(기기 시간대의 날짜 기준). 첫 화면에서 말을 걸고 복습에서 같이 건넙니다
+export const petOfDay = () => {
+  const now = new Date();
+  const localMs = now.getTime() - now.getTimezoneOffset() * 60000;
+  return PETS[Math.floor(localMs / 86400000) % PETS.length];
+};
 
 // 화면이 장면에 시키는 한 번의 뛰기: 지금 줄의 pad 번 발판으로, 맞았는지, 정답 발판은 어디인지(없으면 -1)
 export type HopMove = {

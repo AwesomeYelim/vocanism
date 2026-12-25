@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>vocanism 그림 만들기</title>
+    <style>
+      body {
+        margin: 24px;
+        font-family: sans-serif;
+        background: #5cc4f2;
+      }
+      figure {
+        display: inline-block;
+        margin: 8px;
+      }
+      figcaption {
+        text-align: center;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../node_modules/three/build/three.module.js",
+          "three/addons/": "../node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <p>
+      mobile 폴더에서 <code>npx serve .</code> 로 연 뒤 /art/ 를 봅니다. 그림을
+      누르면 webp 로 저장됩니다. 이름 앞부분이 assets/images 아래 폴더입니다.
+    </p>
+    <script type="module">
+      // 레슨 길의 섬·다리·화산과 캐릭터 그림을 3D 로 그려 webp 로 뽑습니다. 섬·다리·화산은 여기 도형으로 직접 만든 것이고,
+      // 캐릭터는 Kenney Cube Pets(CC0, public/pets)입니다. 빛과 보는 각도는 복습 장면(src/components/hop-scene.web.tsx)과 같습니다
+      import * as THREE from "three";
+      import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+      // 화면 1px 기준으로 3D 1칸이 몇 px 인지, 그리고 고해상도 화면용으로 몇 배로 뽑는지
+      const UNIT = 46;
+      const SCALE = 3;
+      // 레슨 길에서 다음 섬까지의 거리(px). src/app/path/[id].tsx 의 SWAY·ROW 와 같아야 다리가 맞습니다
+      const STEP_X = 64;
+      const STEP_Y = 168;
+
+      const GRASS = "#7ddc8a";
+      const COLORS = ["#ef4444", "#f59e0b", "#3b82f6", "#a855f7"];
+
+      const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setPixelRatio(1);
+      renderer.toneMapping = THREE.NoToneMapping;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      function add(
+        parent,
+        geometry,
+        color,
+        position = [0, 0, 0],
+        options = {},
+      ) {
+        const { basic, opacity, rotation, scale, flat } = options;
+        const Material = basic
+          ? THREE.MeshBasicMaterial
+          : THREE.MeshLambertMaterial;
+        const mesh = new THREE.Mesh(
+          geometry,
+          new Material({
+            color,
+            transparent: opacity !== undefined,
+            opacity: opacity ?? 1,
+            ...(flat && { flatShading: true }),
+          }),
+        );
+        mesh.position.set(...position);
+        if (rotation) mesh.rotation.set(...rotation);
+        if (scale) mesh.scale.set(...scale);
+        mesh.castShadow = !basic;
+        mesh.receiveShadow = !basic;
+        parent.add(mesh);
+        return mesh;
+      }
+      const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+      const ball = (r) => new THREE.SphereGeometry(r, 24, 18);
+      const tube = (top, bottom, h, n = 24) =>
+        new THREE.CylinderGeometry(top, bottom, h, n);
+      const cone = (r, h, n = 24) => new THREE.ConeGeometry(r, h, n);
+
+      // 둘레가 살짝 울퉁불퉁한 원판(섬의 한 층)
+      function slab(top, bottom, height, seed) {
+        const g = new THREE.CylinderGeometry(1, 1, height, 120);
+        const p = g.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          const a = Math.atan2(p.getZ(i), p.getX(i));
+          const bump =
+            1 +
+            0.05 * Math.sin(3 * a + seed) +
+            0.03 * Math.sin(5 * a + seed * 2);
+          const k = (p.getY(i) > 0 ? top : bottom) * bump;
+          p.setXYZ(i, p.getX(i) * k, p.getY(i), p.getZ(i) * k);
+        }
+        g.computeVertexNormals();
+        return g;
+      }
+
+      // 섬의 땅. 윗면 높이가 0, 바다 높이가 -0.56
+      function land(scene, radius, seed, top) {
+        add(
+          scene,
+          slab(radius + 0.62, radius + 0.62, 0.01, seed),
+          "#c8effe",
+          [0, -0.56, 0],
+          { basic: true, opacity: 0.55 },
+        );
+        add(
+          scene,
+          slab(radius + 0.4, radius + 0.4, 0.01, seed),
+          "#ffffff",
+          [0, -0.55, 0],
+          { basic: true, opacity: 0.85 },
+        );
+        add(
+          scene,
+          slab(radius + 0.2, radius + 0.28, 0.12, seed),
+          "#fde6a9",
+          [0, -0.49, 0],
+        );
+        add(
+          scene,
+          slab(radius, radius - 0.1, 0.24, seed),
+          "#b9773c",
+          [0, -0.36, 0],
+        );
+        add(scene, slab(radius, radius + 0.04, 0.26, seed), top, [0, -0.13, 0]);
+      }
+
+      function pine(scene, x, z, size = 1) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.scale.setScalar(size);
+        scene.add(g);
+        add(g, tube(0.08, 0.1, 0.4), "#92400e", [0, 0.2, 0]);
+        add(g, cone(0.44, 0.7), "#15803d", [0, 0.65, 0]);
+        add(g, cone(0.33, 0.6), "#1a9449", [0, 1.05, 0]);
+      }
+      function tree(scene, x, z, size = 1) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.scale.setScalar(size);
+        scene.add(g);
+        add(g, tube(0.08, 0.1, 0.45), "#92400e", [0, 0.22, 0]);
+        add(g, ball(0.42), "#22a55a", [0, 0.78, 0]);
+        add(g, ball(0.26), "#2fb866", [0.26, 0.62, 0.16]);
+      }
+      function sprout(scene, x, z) {
+        add(scene, tube(0.03, 0.03, 0.22), "#16a34a", [x, 0.11, z]);
+        for (const side of [-1, 1])
+          add(scene, ball(0.12), "#22c55e", [x + side * 0.12, 0.25, z], {
+            scale: [1, 0.4, 0.6],
+            rotation: [0, 0, side * 0.5],
+          });
+      }
+      function flower(scene, x, z, color) {
+        add(scene, tube(0.02, 0.02, 0.2), "#16a34a", [x, 0.1, z]);
+        for (let i = 0; i < 5; i++) {
+          const a = (i / 5) * Math.PI * 2;
+          add(scene, ball(0.06), color, [
+            x + Math.cos(a) * 0.08,
+            0.22,
+            z + Math.sin(a) * 0.08,
+          ]);
+        }
+        add(scene, ball(0.05), "#fde047", [x, 0.25, z]);
+      }
+      function rock(scene, x, z, size) {
+        add(
+          scene,
+          new THREE.IcosahedronGeometry(size, 0),
+          "#a8a29e",
+          [x, size * 0.5, z],
+          { flat: true, rotation: [0.4, x, 0.2] },
+        );
+      }
+      function house(scene, x, z) {
+        add(scene, box(0.62, 0.46, 0.54), "#fff7ed", [x, 0.23, z]);
+        add(scene, cone(0.56, 0.42, 4), "#ea580c", [x, 0.66, z], {
+          flat: true,
+          rotation: [0, Math.PI / 4, 0],
+        });
+        add(scene, box(0.16, 0.26, 0.02), "#92400e", [x, 0.13, z + 0.28]);
+        add(scene, box(0.12, 0.12, 0.02), "#7dd3fc", [x + 0.2, 0.28, z + 0.28]);
+      }
+      function flag(scene, x, z, height, color) {
+        add(scene, tube(0.03, 0.03, height), "#92400e", [x, height / 2, z]);
+        add(scene, box(0.36, 0.22, 0.03), color, [x + 0.19, height - 0.14, z]);
+      }
+
+      // 레슨 섬. 왕관이 늘수록 자랍니다: 갓 솟은 모래섬 → 풀과 꽃 → 나무 → 집과 깃발
+      function island(stage) {
+        return (scene) => {
+          const seed = 0.8;
+          land(scene, 1.7, seed, stage ? GRASS : "#f3dca6");
+          if (stage === 0) {
+            add(scene, slab(0.62, 0.62, 0.02, 2), GRASS, [-0.95, 0.005, -0.45]);
+            sprout(scene, -0.95, -0.5);
+            rock(scene, 1.05, -0.65, 0.24);
+            rock(scene, 0.72, -0.95, 0.15);
+            rock(scene, 1.2, 0.55, 0.13);
+            return;
+          }
+          flower(scene, 1.25, 0.35, "#f472b6");
+          flower(scene, -1.05, 0.85, "#ffffff");
+          flower(scene, 0.95, 0.85, "#fb923c");
+          if (stage === 1) {
+            sprout(scene, -0.95, -0.6);
+            sprout(scene, 0.95, -0.7);
+            sprout(scene, 0.1, -1.15);
+            return;
+          }
+          pine(scene, -1.05, -0.65);
+          tree(scene, 1.0, -0.75, 0.95);
+          if (stage === 2) {
+            tree(scene, 0.05, -1.2, 0.8);
+            return;
+          }
+          pine(scene, -0.45, -1.15, 0.85);
+          house(scene, 0.25, -1.0);
+          flag(scene, -1.45, 0.25, 0.95, "#7c3aed");
+        };
+      }
+
+      // 아직 바닷속에 잠긴 섬: 물 아래 그림자와 올라오는 공기 방울
+      function sunken(scene) {
+        const seed = 0.8;
+        add(scene, slab(1.75, 1.75, 0.01, seed), "#1479b8", [0, -0.6, 0], {
+          basic: true,
+          opacity: 0.28,
+        });
+        add(scene, slab(1.35, 1.35, 0.01, seed), "#0c5f97", [0, -0.59, 0], {
+          basic: true,
+          opacity: 0.3,
+        });
+        for (const [x, z, r] of [
+          [-0.5, -0.3, 0.16],
+          [0.35, -0.7, 0.11],
+          [0.75, 0.1, 0.19],
+          [-0.05, 0.35, 0.1],
+          [-0.95, 0.35, 0.12],
+        ]) {
+          add(scene, ball(r), "#d8f3ff", [x, -0.5, z], {
+            basic: true,
+            opacity: 0.55,
+          });
+          add(
+            scene,
+            ball(r * 0.35),
+            "#ffffff",
+            [x - r * 0.3, -0.5 + r, z + r * 0.2],
+            { basic: true, opacity: 0.95 },
+          );
+        }
+      }
+
+      // 레슨 단추: 복습 장면의 발판과 같은 모양
+      function pad(color) {
+        return (scene) => {
+          add(
+            scene,
+            new THREE.CircleGeometry(0.8, 48),
+            "#14532d",
+            [0, -0.12, 0.04],
+            { basic: true, opacity: 0.18, rotation: [-Math.PI / 2, 0, 0] },
+          );
+          add(scene, tube(0.7, 0.7, 0.24, 64), color);
+          add(
+            scene,
+            new THREE.RingGeometry(0.52, 0.59, 64),
+            "#ffffff",
+            [0, 0.125, 0],
+            { basic: true, opacity: 0.6, rotation: [-Math.PI / 2, 0, 0] },
+          );
+        };
+      }
+
+      // 끝낸 레슨에서 다음 섬으로 놓이는 나무다리. 화면에서 오른쪽(side 1)이나 왼쪽(-1) 위로 올라갑니다
+      function bridge(side) {
+        return (scene, camera) => {
+          // 화면에서 옮겨 갈 거리(px)를 땅 위의 거리로 바꿉니다
+          const right = new THREE.Vector3(1, 0, 0).applyQuaternion(
+            camera.quaternion,
+          );
+          const up = new THREE.Vector3(0, 1, 0).applyQuaternion(
+            camera.quaternion,
+          );
+          const sx = (side * STEP_X) / UNIT;
+          const sy = STEP_Y / UNIT;
+          const det = right.x * up.z - right.z * up.x;
+          const dx = (sx * up.z - right.z * sy) / det;
+          const dz = (right.x * sy - sx * up.x) / det;
+          const length = Math.hypot(dx, dz);
+          const turn = Math.atan2(dx, dz);
+          const from = 1.5 / length;
+          const point = (t, across, y) => {
+            const s = from + (1 - 2 * from) * t;
+            return [
+              dx * s + Math.cos(turn) * across,
+              Math.sin(Math.PI * t) * 0.3 + y,
+              dz * s - Math.sin(turn) * across,
+            ];
+          };
+          const planks = 9;
+          for (let i = 0; i < planks; i++)
+            add(
+              scene,
+              box(1.0, 0.08, 0.2),
+              i % 2 ? "#fbbf24" : "#fcd34d",
+              point((i + 0.5) / planks, 0, 0.04),
+              { rotation: [0, turn, 0] },
+            );
+          for (const across of [-0.5, 0.5]) {
+            for (const t of [0.04, 0.35, 0.65, 0.96])
+              add(
+                scene,
+                tube(0.055, 0.055, 0.5),
+                "#b45309",
+                point(t, across, 0.25),
+              );
+            const rope = new THREE.CatmullRomCurve3(
+              [0.04, 0.2, 0.35, 0.5, 0.65, 0.8, 0.96].map(
+                (t, i) =>
+                  new THREE.Vector3(...point(t, across, i % 2 ? 0.36 : 0.46)),
+              ),
+            );
+            add(scene, new THREE.TubeGeometry(rope, 48, 0.03, 8), "#b45309");
+          }
+        };
+      }
+
+      // 길 끝의 화산. 왕관을 다 모으면(party) 축포를 쏩니다
+      function volcano(party) {
+        return (scene) => {
+          land(scene, 2.5, 2.1, GRASS);
+          const mountain = tube(0.62, 1.7, 1.9, 48);
+          const p = mountain.attributes.position;
+          for (let i = 0; i < p.count; i++) {
+            const a = Math.atan2(p.getZ(i), p.getX(i));
+            const k = 1 + 0.06 * Math.sin(5 * a) + 0.04 * Math.sin(9 * a + 1);
+            p.setXYZ(i, p.getX(i) * k, p.getY(i), p.getZ(i) * k);
+          }
+          mountain.computeVertexNormals();
+          add(scene, mountain, "#9a6240", [0, 0.95, -0.45]);
+          add(
+            scene,
+            new THREE.TorusGeometry(0.6, 0.11, 14, 48),
+            "#7a4a2e",
+            [0, 1.9, -0.45],
+            { rotation: [Math.PI / 2, 0, 0] },
+          );
+          add(
+            scene,
+            new THREE.CircleGeometry(0.56, 48),
+            party ? "#fb923c" : "#5b3522",
+            [0, 1.92, -0.45],
+            { basic: true, rotation: [-Math.PI / 2, 0, 0] },
+          );
+          pine(scene, -1.85, 0.2);
+          tree(scene, 1.9, 0.15, 0.95);
+          pine(scene, 1.5, 0.95, 0.8);
+          flower(scene, -1.35, 1.25, "#f472b6");
+          flower(scene, 0.9, 1.7, "#ffffff");
+          if (!party) {
+            // 얌전한 화산: 연기만 조금
+            for (const [x, y, r] of [
+              [0.05, 2.25, 0.2],
+              [0.24, 2.6, 0.27],
+              [0.08, 3.0, 0.2],
+            ])
+              add(scene, ball(r), "#f5f5f4", [x, y, -0.45], {
+                basic: true,
+                opacity: 0.8,
+              });
+            return;
+          }
+          // 산비탈을 따라 흘러내리는 용암(방울을 겹쳐 이음)
+          for (const [angle, reach] of [
+            [1.95, 0.75],
+            [1.4, 1.15],
+            [0.95, 0.6],
+          ])
+            for (let t = 0; t <= 1; t += 0.05) {
+              const y = 1.92 - reach * t;
+              const r = 0.62 + (1.08 * (1.9 - y)) / 1.9;
+              add(scene, ball(0.12 + 0.05 * t), "#f97316", [
+                Math.cos(angle) * r,
+                y,
+                -0.45 + Math.sin(angle) * r,
+              ]);
+            }
+          add(scene, ball(0.3), "#fdba74", [0, 2.1, -0.45], { basic: true });
+          for (let i = 0; i < 34; i++) {
+            const a = i * 2.4;
+            const k = 0.25 + ((i * 7) % 10) / 10;
+            add(
+              scene,
+              i % 3 ? ball(0.085) : box(0.17, 0.17, 0.05),
+              COLORS[i % 4],
+              [
+                Math.cos(a) * k * 1.7,
+                2.5 + (1.25 - k) * 1.3 + (i % 5) * 0.12,
+                -0.45 + Math.sin(a) * k * 0.6,
+              ],
+              { basic: true, rotation: [a, a, 0] },
+            );
+          }
+        };
+      }
+
+      // 그림 하나를 그려 화면에 붙입니다. 크기와 기준점(3D 의 가운데가 그림의 어디인지)은 화면 px 입니다
+      function draw(name, { width, height, x, y }, build) {
+        const scene = new THREE.Scene();
+        scene.add(new THREE.HemisphereLight("#ffffff", "#d9f2dd", 2));
+        const sun = new THREE.DirectionalLight("#ffffff", 1.4);
+        // 왼쪽 앞에서 비춰 그림자가 오른쪽으로 보이게 떨어집니다
+        sun.position.set(-9, 13, 7);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(2048, 2048);
+        sun.shadow.radius = 5;
+        sun.shadow.bias = -0.002;
+        Object.assign(sun.shadow.camera, {
+          left: -7,
+          right: 7,
+          top: 7,
+          bottom: -7,
+          far: 40,
+        });
+        scene.add(sun);
+        const camera = new THREE.OrthographicCamera(
+          -x / UNIT,
+          (width - x) / UNIT,
+          y / UNIT,
+          -(height - y) / UNIT,
+          -50,
+          100,
+        );
+        // 복습 장면의 카메라와 같은 각도
+        camera.position.set(1.8, 7, 6);
+        camera.lookAt(0, 0, 0);
+        camera.updateMatrixWorld();
+        build(scene, camera);
+        renderer.setSize(width * SCALE, height * SCALE, false);
+        renderer.render(scene, camera);
+        const canvas = document.createElement("canvas");
+        canvas.width = width * SCALE;
+        canvas.height = height * SCALE;
+        canvas.getContext("2d").drawImage(renderer.domElement, 0, 0);
+        show(name, canvas, `기준점 ${x},${y}`);
+      }
+
+      // 화면에 붙이고, 누르면 저장하게 합니다
+      function show(name, canvas, note) {
+        canvas.style.width = `${canvas.width / SCALE}px`;
+        canvas.dataset.name = name;
+        canvas.onclick = () => {
+          const a = document.createElement("a");
+          a.href = canvas.toDataURL("image/webp", 0.9);
+          a.download = `${name.split("/")[1]}.webp`;
+          a.click();
+        };
+        const figure = document.createElement("figure");
+        const caption = document.createElement("figcaption");
+        caption.textContent = `${name} ${canvas.width}×${canvas.height} ${note}`;
+        figure.append(canvas, caption);
+        document.body.append(figure);
+      }
+
+      const ISLAND = { width: 224, height: 234, x: 112, y: 136 };
+      for (const stage of [0, 1, 2, 3])
+        draw(`map/island-${stage}`, ISLAND, island(stage));
+      draw("map/sunken", ISLAND, sunken);
+      const PAD = { width: 84, height: 70, x: 42, y: 34 };
+      draw("map/pad-open", PAD, pad("#2563eb"));
+      draw("map/pad-done", PAD, pad("#f59e0b"));
+      draw(
+        "map/bridge-right",
+        { width: 168, height: 220, x: 52, y: 196 },
+        bridge(1),
+      );
+      draw(
+        "map/bridge-left",
+        { width: 168, height: 220, x: 116, y: 196 },
+        bridge(-1),
+      );
+      const VOLCANO = { width: 330, height: 350, x: 160, y: 218 };
+      draw("map/volcano", VOLCANO, volcano(false));
+      draw("map/volcano-party", VOLCANO, volcano(true));
+
+      // 캐릭터: 앞에서 조금 위로 본 모습을 잘라 발이 같은 높이에 오게 320×320 에 넣습니다
+      const PETS = [
+        "bunny",
+        "cat",
+        "chick",
+        "cow",
+        "dog",
+        "elephant",
+        "giraffe",
+        "hog",
+        "lion",
+        "monkey",
+        "parrot",
+        "pig",
+        "tiger",
+      ];
+      const PET_SIZE = 320;
+      const MARGIN = 10;
+      const loader = new GLTFLoader();
+      for (const name of PETS) {
+        const scene = new THREE.Scene();
+        scene.add(new THREE.HemisphereLight("#ffffff", "#d9f2dd", 2));
+        const sun = new THREE.DirectionalLight("#ffffff", 1.4);
+        sun.position.set(2, 6, 6);
+        scene.add(sun);
+        const { scene: model } = await loader.loadAsync(
+          `../public/pets/animal-${name}.glb`,
+        );
+        model.rotation.y = -0.5;
+        scene.add(model);
+        const bounds = new THREE.Box3().setFromObject(model);
+        const center = bounds.getCenter(new THREE.Vector3());
+        const half = Math.max(...bounds.getSize(new THREE.Vector3())) * 0.85;
+        const camera = new THREE.OrthographicCamera(
+          -half,
+          half,
+          half,
+          -half,
+          -50,
+          100,
+        );
+        camera.position.set(center.x, center.y + 1.5, center.z + 4);
+        camera.lookAt(center);
+        renderer.setSize(768, 768, false);
+        renderer.render(scene, camera);
+        const full = document.createElement("canvas");
+        full.width = full.height = 768;
+        const pixels = full.getContext("2d", { willReadFrequently: true });
+        pixels.drawImage(renderer.domElement, 0, 0);
+        const { data } = pixels.getImageData(0, 0, 768, 768);
+        let [left, top, right, bottom] = [768, 768, 0, 0];
+        for (let i = 3; i < data.length; i += 4) {
+          if (!data[i]) continue;
+          const px = ((i - 3) / 4) % 768;
+          const py = Math.floor((i - 3) / 4 / 768);
+          left = Math.min(left, px);
+          right = Math.max(right, px + 1);
+          top = Math.min(top, py);
+          bottom = Math.max(bottom, py + 1);
+        }
+        const k =
+          (PET_SIZE - 2 * MARGIN) / Math.max(right - left, bottom - top);
+        const [w, h] = [(right - left) * k, (bottom - top) * k];
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = PET_SIZE;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(
+          full,
+          left,
+          top,
+          right - left,
+          bottom - top,
+          (PET_SIZE - w) / 2,
+          PET_SIZE - MARGIN - h,
+          w,
+          h,
+        );
+        show(`pets/${name}`, canvas, "");
+      }
+      window.done = true;
+    </script>
+  </body>
+</html>

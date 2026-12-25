@@ -2,7 +2,6 @@ import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
-  Animated,
   Platform,
   Pressable,
   ScrollView,
@@ -13,13 +12,19 @@ import {
 } from "react-native";
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button } from "@/components/button";
 import { FlipCard } from "@/components/flip-card";
+import { FriendScene } from "@/components/friend-scene";
+import { GoalBar } from "@/components/goal-bar";
 import { HopScene } from "@/components/hop-scene";
+import { Pop } from "@/components/pop";
+import { ProgressBar } from "@/components/progress-bar";
 import { RootChips } from "@/components/root-chip";
 import { speak, SpeakButton } from "@/components/speak-button";
 import { SpeechDiag } from "@/components/speech-diag";
+import { StatTile } from "@/components/stat-tile";
 import { colors } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import {
@@ -32,7 +37,7 @@ import {
   xpStats,
 } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
-import { type HopMove, PAD_COLORS, PETS } from "@/game/hop";
+import { type HopMove, PAD_COLORS, petOfDay } from "@/game/hop";
 import { hopSound } from "@/game/hop-sound";
 import { answerFeedback } from "@/review/feedback";
 import { scheduleReminders } from "@/review/reminder";
@@ -104,12 +109,12 @@ export default function Review() {
   );
   const answered = useRef(new Set<string>());
   const moving = useRef(false);
-  // 3D 장면에 시키는 뛰기, 이번 판 캐릭터, 방금 맞힌 단어(어근 칩을 다음 문제 아래에 남김)
+  // 3D 장면에 시키는 뛰기, 같이 건널 오늘의 친구, 방금 맞힌 단어(어근 칩을 다음 문제 아래에 남김)
   const [move, setMove] = useState<HopMove | null>(null);
   const moveId = useRef(0);
   // 마지막 답의 기록이 끝난 뒤에 판 끝 숫자(XP·레벨)를 읽습니다
   const saving = useRef<Promise<unknown>>(Promise.resolve());
-  const [pet] = useState(() => PETS[Math.floor(Math.random() * PETS.length)]);
+  const [pet] = useState(petOfDay);
   const [lastCorrect, setLastCorrect] = useState<CardRow | null>(null);
   const shownAt = useRef(Date.now());
   // 3D 장면을 못 그렸으면(WebGL 없음, 캐릭터 모델을 못 받음) 폰 앱과 같은 장면 없는 화면으로 이어 갑니다
@@ -291,20 +296,31 @@ export default function Review() {
   const topPart = (
     <>
       <View style={styles.top}>
-        <View style={styles.bar}>
-          <View
-            style={[
-              styles.barFill,
-              { width: `${(pos / queue.length) * 100}%` },
-            ]}
-          />
-        </View>
-        <View style={[styles.iconLine, combo < 2 && styles.hidden]}>
-          <MaterialCommunityIcons name="fire" size={18} color="#ea580c" />
-          <Text style={styles.combo}>{combo} 콤보</Text>
-        </View>
+        <ProgressBar
+          ratio={pos / queue.length}
+          color={colors.correct}
+          style={styles.flex}
+        />
+        {combo >= 2 && (
+          <Pop key={combo} style={styles.combo}>
+            <MaterialCommunityIcons
+              name="fire"
+              size={18}
+              color={colors.streak}
+            />
+            <Text style={styles.comboText}>{combo} 콤보</Text>
+          </Pop>
+        )}
       </View>
-      {!!q.boosted && <BoostBadge key={pos} steps={q.boosted} />}
+      {/* 콤보로 문제가 어려워졌을 때 카드 위에 튀어나오는 표시 */}
+      {!!q.boosted && (
+        <Pop key={pos} style={styles.boost}>
+          <MaterialCommunityIcons name="trending-up" size={18} color="#fff" />
+          <Text style={styles.boostText}>
+            콤보 보너스 · 난이도 +{q.boosted}
+          </Text>
+        </Pop>
+      )}
       {/* 방금 맞힌 단어의 어근 칩(맞히면 바로 넘어가므로 다음 문제 위에 남깁니다) */}
       {game && chosen === null && lastCorrect && (
         <RootChips
@@ -368,9 +384,29 @@ export default function Review() {
       }
       back={
         <>
-          <Text style={styles.hint}>
-            {result === "correct" ? "맞았어요" : "다시 나와요"}
-          </Text>
+          {result === "correct" ? (
+            <View style={styles.row}>
+              <MaterialCommunityIcons
+                name="check-circle"
+                size={22}
+                color={colors.correct}
+              />
+              <Text style={[styles.verdict, styles.verdictCorrect]}>
+                {combo >= 2 ? `${combo}번 연속 정답!` : "맞았어요!"}
+              </Text>
+            </View>
+          ) : (
+            <View style={styles.row}>
+              <MaterialCommunityIcons
+                name="refresh-circle"
+                size={22}
+                color={colors.wrong}
+              />
+              <Text style={[styles.verdict, styles.verdictWrong]}>
+                괜찮아요, 뒤에 다시 나와요
+              </Text>
+            </View>
+          )}
           <View style={styles.row}>
             <Text style={styles.prompt}>{q.card.term}</Text>
             <SpeakButton text={q.card.term} />
@@ -395,6 +431,7 @@ export default function Review() {
         autoCorrect={false}
         autoFocus
         placeholder="영어로 쓰고 Enter"
+        placeholderTextColor={colors.muted}
       />
       {chosen === null && (
         <>
@@ -523,27 +560,6 @@ export default function Review() {
   );
 }
 
-// 콤보로 문제가 어려워졌을 때 카드 위에 튀어나오는 표시
-function BoostBadge({ steps }: { steps: number }) {
-  const pop = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    Animated.spring(pop, {
-      toValue: 1,
-      friction: 4,
-      tension: 90,
-      useNativeDriver: Platform.OS !== "web",
-    }).start();
-  }, [pop]);
-  return (
-    <Animated.View
-      style={[styles.boost, { opacity: pop, transform: [{ scale: pop }] }]}
-    >
-      <MaterialCommunityIcons name="trending-up" size={18} color="#fff" />
-      <Text style={styles.boostText}>콤보 보너스 · 난이도 +{steps}</Text>
-    </Animated.View>
-  );
-}
-
 const correctOf = (q: Question, given: string) =>
   TYPED.has(q.type) ? isTypedCorrect(given, q.answer) : given === q.answer;
 
@@ -594,8 +610,9 @@ function MatchBoard({
               key={card.id}
               disabled={matched.includes(card.id)}
               onPress={() => setPicked(card)}
-              style={[
+              style={({ pressed }) => [
                 styles.option,
+                pressed && styles.pressed,
                 picked?.id === card.id && styles.picked,
                 matched.includes(card.id) && styles.correct,
               ]}
@@ -610,8 +627,9 @@ function MatchBoard({
               key={meaning}
               disabled={isDone(meaning)}
               onPress={() => chooseMeaning(meaning)}
-              style={[
+              style={({ pressed }) => [
                 styles.option,
+                pressed && styles.pressed,
                 isDone(meaning) && styles.correct,
                 flash === meaning && styles.wrong,
               ]}
@@ -625,7 +643,16 @@ function MatchBoard({
   );
 }
 
-// 판 끝: 얻은 XP·레벨 진행, 하루 목표, 최고 콤보, 단어마다 다음 복습까지 며칠 늘었는지
+// 판 끝에 오늘의 친구가 건네는 한마디
+function cheer(correct: number, total: number) {
+  if (correct === total) return "하나도 안 틀렸어요!\n정말 대단해요!";
+  if (correct * 2 >= total)
+    return `${correct}개를 한 번에\n맞혔어요. 잘했어요!`;
+  return "어려운 단어였네요.\n다시 보면 기억나요!";
+}
+
+// 판 끝: 축하 장면, 얻은 XP·레벨 진행, 하루 목표, 최고 콤보, 단어마다 다음 복습까지 며칠 늘었는지.
+// "처음으로"는 단어가 많아도 바로 누를 수 있게 화면 아래에 붙여 둡니다
 function Finished({
   results,
   bestCombo,
@@ -639,79 +666,82 @@ function Finished({
   after?: Level;
   todayXp: number | null;
 }) {
+  const insets = useSafeAreaInsets();
   const correct = results.filter((r) => r.correct).length;
   const earned = results.filter((r) => r.correct && r.due).length;
-  const goal = getDailyGoal();
   const levelUp = before && after && after.level > before.level;
   return (
-    <ScrollView contentContainerStyle={styles.page}>
-      <Text style={styles.big}>
-        {levelUp ? `레벨 ${after.level} 달성!` : "한 판 끝!"}
-      </Text>
-      <View style={styles.statsRow}>
-        <Stat value={`+${earned * XP_PER_CORRECT}`} label="XP" />
-        <Stat value={`${correct}/${results.length}`} label="한 번에 맞힘" />
-        <Stat value={`${bestCombo}`} label="최고 콤보" icon="fire" />
-      </View>
-      {after && (
-        <View style={styles.levelBox}>
-          <Text style={styles.line}>
-            레벨 {after.level} · 다음 레벨까지 {after.toNext} XP
-          </Text>
-          <View style={styles.levelBar}>
-            <View
-              style={[styles.barFill, { width: `${after.progress * 100}%` }]}
-            />
-          </View>
+    <View style={styles.screen}>
+      <ScrollView contentContainerStyle={styles.page}>
+        <View style={styles.party}>
+          {/* 마지막 답의 기록이 끝난 뒤(after)에 맞힌 수를 말합니다 */}
+          <FriendScene
+            party
+            message={after ? cheer(correct, results.length) : null}
+          />
         </View>
-      )}
-      {todayXp !== null && (
-        <View style={styles.levelBox}>
-          <View style={styles.row}>
-            <MaterialCommunityIcons
-              name={todayXp >= goal ? "flag-checkered" : "flag-outline"}
-              size={18}
-              color={colors.primary}
-            />
-            <Text style={styles.line}>
-              {todayXp >= goal
-                ? `오늘 목표 ${goal} XP 달성!`
-                : `오늘 목표까지 ${goal - todayXp} XP`}
-            </Text>
-          </View>
-          <View style={styles.levelBar}>
-            <View
-              style={[
-                styles.barFill,
-                { width: `${Math.min(1, todayXp / goal) * 100}%` },
-              ]}
-            />
-          </View>
-        </View>
-      )}
-      <Text style={styles.section}>다음 복습</Text>
-      {[...results]
-        .sort((a, b) => (b.due ?? "").localeCompare(a.due ?? ""))
-        .map((r, i) => (
-          <View key={`${r.term}-${i}`} style={styles.resultRow}>
-            <MaterialCommunityIcons
-              name={r.correct ? "check-bold" : "close-thick"}
-              size={18}
-              color={r.correct ? colors.correct : colors.wrong}
-            />
-            <Text style={[styles.line, styles.flex]}>{r.term}</Text>
-            <Text style={styles.up}>{r.due ? untilText(r.due) : "연습"}</Text>
-          </View>
-        ))}
-      <Button title="처음으로" onPress={() => router.back()} />
-      {/* 핸드벨 녹음이 CC BY 라 출처를 적습니다 */}
-      {GAME && (
-        <Text style={styles.credit}>
-          효과음: InspectorJ (freesound.org) CC BY 4.0, Kenney·ezwa CC0 ·
-          캐릭터: Kenney CC0
+        <Text style={styles.big}>
+          {levelUp ? `레벨 ${after.level} 달성!` : "한 판 끝!"}
         </Text>
-      )}
-    </ScrollView>
+        <View style={styles.statsRow}>
+          <StatTile
+            icon="star-circle"
+            color={colors.gold}
+            value={`+${earned * XP_PER_CORRECT}`}
+            label="XP"
+          />
+          <StatTile
+            icon="check-circle"
+            color={colors.correct}
+            value={`${correct}/${results.length}`}
+            label="한 번에 맞힘"
+          />
+          <StatTile
+            icon="fire"
+            color={colors.streak}
+            value={`${bestCombo}`}
+            label="최고 콤보"
+          />
+        </View>
+        {after && (
+          <View style={styles.levelBox}>
+            <Text style={styles.line}>
+              레벨 {after.level} · 다음 레벨까지 {after.toNext} XP
+            </Text>
+            <ProgressBar ratio={after.progress} color={colors.gold} />
+          </View>
+        )}
+        {todayXp !== null && <GoalBar xp={todayXp} goal={getDailyGoal()} />}
+        <View style={styles.resultBox}>
+          <Text style={styles.section}>다음 복습</Text>
+          {[...results]
+            .sort((a, b) => (b.due ?? "").localeCompare(a.due ?? ""))
+            .map((r, i) => (
+              <View key={`${r.term}-${i}`} style={styles.resultRow}>
+                <MaterialCommunityIcons
+                  name={r.correct ? "check-bold" : "close-thick"}
+                  size={18}
+                  color={r.correct ? colors.correct : colors.wrong}
+                />
+                <Text style={[styles.line, styles.flex]}>{r.term}</Text>
+                <Text style={styles.up}>
+                  {r.due ? untilText(r.due) : "연습"}
+                </Text>
+              </View>
+            ))}
+        </View>
+        {/* 핸드벨 녹음이 CC BY 라 출처를 적습니다 */}
+        {GAME && (
+          <Text style={styles.credit}>
+            효과음: InspectorJ (freesound.org) CC BY 4.0, Kenney·ezwa CC0 ·
+            캐릭터: Kenney CC0
+          </Text>
+        )}
+      </ScrollView>
+      <View style={[styles.footer, { paddingBottom: 12 + insets.bottom }]}>
+        <Button title="처음으로" onPress={() => router.back()} />
+      </View>
+    </View>
   );
 }
 
@@ -725,24 +755,6 @@ const untilText = (due: string) => {
   if (minutes < 60 * 24) return `${Math.round(minutes / 60)}시간 뒤`;
   return `${Math.round(minutes / (60 * 24))}일 뒤`;
 };
-
-const Stat = ({
-  value,
-  label,
-  icon,
-}: {
-  value: string;
-  label: string;
-  icon?: keyof typeof MaterialCommunityIcons.glyphMap;
-}) => (
-  <View style={styles.stat}>
-    <View style={styles.iconLine}>
-      {icon && <MaterialCommunityIcons name={icon} size={22} color="#ea580c" />}
-      <Text style={styles.statValue}>{value}</Text>
-    </View>
-    <Text style={styles.muted}>{label}</Text>
-  </View>
-);
 
 const styles = StyleSheet.create({
   credit: { fontSize: 11, color: colors.muted, textAlign: "center" },
@@ -769,30 +781,24 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    borderWidth: 2,
   },
   padText: { flex: 1 },
   dot: { width: 14, height: 14, borderRadius: 7 },
-  iconLine: { flexDirection: "row", alignItems: "center", gap: 6 },
   loading: { marginTop: 40 },
   center: { flex: 1, padding: 24, gap: 12, justifyContent: "center" },
   page: { padding: 20, gap: 14 },
   top: { flexDirection: "row", alignItems: "center", gap: 12 },
-  bar: {
-    flex: 1,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: colors.border,
-    overflow: "hidden",
+  // 3D 장면 위에서도 읽히게 흰 배지로
+  combo: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 14,
+    backgroundColor: colors.surface,
   },
-  levelBar: {
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: colors.border,
-    overflow: "hidden",
-  },
-  barFill: { height: "100%", borderRadius: 5, backgroundColor: colors.correct },
-  combo: { fontSize: 15, fontWeight: "700", color: "#ea580c" },
+  comboText: { fontSize: 15, fontWeight: "800", color: colors.streak },
   boost: {
     alignSelf: "center",
     flexDirection: "row",
@@ -801,11 +807,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 6,
     borderRadius: 16,
-    backgroundColor: "#ea580c",
+    backgroundColor: colors.streak,
   },
   boostText: { fontSize: 14, fontWeight: "800", color: "#fff" },
-  hidden: { opacity: 0 },
   hint: { color: colors.muted, fontSize: 15 },
+  verdict: { fontSize: 17, fontWeight: "800" },
+  verdictCorrect: { color: colors.correctText },
+  verdictWrong: { color: colors.wrongText },
   row: { flexDirection: "row", alignItems: "center", gap: 8 },
   prompt: {
     flexShrink: 1,
@@ -818,17 +826,26 @@ const styles = StyleSheet.create({
   sentence: { fontSize: 20, fontWeight: "600", lineHeight: 30 },
   matchRow: { flexDirection: "row", gap: 10 },
   matchColumn: { flex: 1, gap: 10 },
-  picked: { borderColor: colors.primary, borderWidth: 2 },
+  picked: {
+    borderColor: colors.primary,
+    backgroundColor: colors.primarySoft,
+  },
+  // 첫 화면의 단어장 칸처럼 아래 테두리가 두꺼운 도톰한 칸이고, 누르면 그만큼 내려앉습니다
   option: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 12,
-    minHeight: 52,
-    padding: 14,
+    borderWidth: 2,
+    borderBottomWidth: 5,
+    borderRadius: 14,
+    minHeight: 56,
+    padding: 12,
     justifyContent: "center",
   },
-  pressed: { transform: [{ scale: 0.98 }] },
+  pressed: {
+    borderBottomWidth: 2,
+    marginBottom: 3,
+    transform: [{ translateY: 3 }],
+  },
   input: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
@@ -840,7 +857,7 @@ const styles = StyleSheet.create({
   },
   correct: { backgroundColor: colors.correctSoft, borderColor: colors.correct },
   wrong: { backgroundColor: colors.wrongSoft, borderColor: colors.wrong },
-  optionText: { fontSize: 16, color: colors.text },
+  optionText: { fontSize: 16, fontWeight: "600", color: colors.text },
   feedback: { gap: 10 },
   big: {
     fontSize: 28,
@@ -848,23 +865,30 @@ const styles = StyleSheet.create({
     color: colors.text,
     textAlign: "center",
   },
-  statsRow: { flexDirection: "row", gap: 10 },
-  stat: {
-    flex: 1,
+  party: {
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: colors.border,
+    overflow: "hidden",
+  },
+  statsRow: { flexDirection: "row", gap: 8 },
+  levelBox: { gap: 6 },
+  resultBox: {
     backgroundColor: colors.surface,
-    borderRadius: 14,
-    padding: 14,
-    alignItems: "center",
-    gap: 4,
+    borderRadius: 16,
+    borderWidth: 2,
+    borderColor: colors.border,
+    padding: 16,
+    gap: 10,
   },
-  statValue: { fontSize: 22, fontWeight: "800", color: colors.text },
-  levelBox: { gap: 8 },
-  section: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: colors.text,
-    marginTop: 6,
+  footer: {
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    backgroundColor: colors.surface,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
   },
+  section: { fontSize: 17, fontWeight: "700", color: colors.text },
   resultRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   flex: { flex: 1 },
   up: { fontSize: 14, fontWeight: "700", color: colors.correct },

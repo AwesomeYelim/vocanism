@@ -81,7 +81,7 @@ function Pad({
 }) {
   const mesh = useRef<Mesh>(null);
   const bridge = count === 1;
-  const base = bridge ? "#b45309" : PAD_COLORS[pad];
+  const base = bridge ? "#fcd34d" : PAD_COLORS[pad];
   useFrame(({ clock }, dt) => {
     const m = mesh.current;
     if (!m) return;
@@ -102,11 +102,26 @@ function Pad({
       onClick={() => onPick(lane, pad)}
     >
       {bridge ? (
-        <boxGeometry args={[2.6, 0.16, 0.9]} />
+        <boxGeometry args={[1.7, 0.16, 1.2]} />
       ) : (
-        <cylinderGeometry args={[0.58, 0.5, 0.16, 8]} />
+        <cylinderGeometry args={[0.6, 0.6, 0.24, 28]} />
       )}
       <meshLambertMaterial color={base} />
+      {bridge ? (
+        // 레슨 길의 다리처럼 양쪽에 갈색 난간
+        [-0.85, 0.85].map((x) => (
+          <mesh key={x} position={[x, 0.1, 0]}>
+            <boxGeometry args={[0.14, 0.3, 1.2]} />
+            <meshLambertMaterial color="#b45309" />
+          </mesh>
+        ))
+      ) : (
+        // 단추처럼 보이게 윗면에 밝은 테
+        <mesh position={[0, 0.125, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[0.4, 0.48, 28]} />
+          <meshBasicMaterial color="#fff" transparent opacity={0.6} />
+        </mesh>
+      )}
     </mesh>
   );
 }
@@ -115,11 +130,51 @@ function Pad({
 const pick = (lane: number, i: number, mod: number) =>
   (lane * 7 + i * 13 + 3) % mod;
 const treesOf = (lane: number) =>
-  [-6.2, -5.1, -4.1, 4.1, 5.1, 6.2].filter((_, i) => pick(lane, i, 5) < 2);
+  [-5.7, -4.5, -3.3, 3.3, 4.5, 5.7].filter((_, i) => pick(lane, i, 5) < 2);
 const flowersOf = (lane: number) =>
   [-3.2, -2.3, -1.2, 1.3, 2.4, 3.3].filter((_, i) => pick(lane, i, 7) < 2);
-const LEAVES = ["#15803d", "#16a34a", "#4d7c0f"];
-const PETALS = ["#fde047", "#f9a8d4", "#ffffff"];
+const MEADOW = "#7ddc8a";
+const LEAVES = ["#15803d", "#16a34a", "#22a55a"];
+const PETALS = ["#fde047", "#f472b6", "#ffffff"];
+
+// 길가의 나무: 레슨 길 그림처럼 뾰족한 나무와 둥근 나무 두 가지
+function Tree({
+  x,
+  z,
+  color,
+  round,
+}: {
+  x: number;
+  z: number;
+  color: string;
+  round: boolean;
+}) {
+  return (
+    <group position={[x, 0, z]}>
+      <mesh position={[0, 0.2, 0]}>
+        <cylinderGeometry args={[0.09, 0.11, 0.4, 10]} />
+        <meshLambertMaterial color="#92400e" />
+      </mesh>
+      {round ? (
+        <mesh position={[0, 0.78, 0]}>
+          <sphereGeometry args={[0.5, 18, 14]} />
+          <meshLambertMaterial color={color} />
+        </mesh>
+      ) : (
+        <>
+          <mesh position={[0, 0.72, 0]}>
+            <coneGeometry args={[0.52, 0.8, 18]} />
+            <meshLambertMaterial color={color} />
+          </mesh>
+          <mesh position={[0, 1.2, 0]}>
+            <coneGeometry args={[0.38, 0.7, 18]} />
+            <meshLambertMaterial color={color} />
+          </mesh>
+        </>
+      )}
+    </group>
+  );
+}
 
 const Lane = memo(function Lane({
   lane,
@@ -136,33 +191,31 @@ const Lane = memo(function Lane({
     <group>
       <mesh position={[0, -0.25, grassZ(lane)]}>
         <boxGeometry args={[18, 0.5, 1]} />
-        <meshLambertMaterial color={lane % 2 ? "#86cf5f" : "#93d86c"} />
+        <meshLambertMaterial color={MEADOW} />
       </mesh>
       {treesOf(lane).map((x, i) => (
-        <group key={x} position={[x, 0, grassZ(lane)]}>
-          <mesh position={[0, 0.25, 0]}>
-            <boxGeometry args={[0.24, 0.5, 0.24]} />
-            <meshLambertMaterial color="#78350f" />
-          </mesh>
-          <mesh position={[0, 0.75, 0]}>
-            <boxGeometry args={[0.8, 0.5, 0.8]} />
-            <meshLambertMaterial color={LEAVES[pick(lane, i, 3)]} />
-          </mesh>
-          <mesh position={[0, 1.2, 0]}>
-            <boxGeometry args={[0.52, 0.4, 0.52]} />
-            <meshLambertMaterial color={LEAVES[pick(lane, i + 1, 3)]} />
-          </mesh>
-        </group>
+        <Tree
+          key={x}
+          x={x}
+          z={grassZ(lane)}
+          color={LEAVES[pick(lane, i, 3)]}
+          round={pick(lane, i + 1, 2) === 0}
+        />
       ))}
       {flowersOf(lane).map((x, i) => (
-        <mesh key={x} position={[x, 0.06, grassZ(lane) + 0.3]}>
-          <boxGeometry args={[0.12, 0.12, 0.12]} />
+        <mesh key={x} position={[x, 0.05, grassZ(lane) + 0.3]}>
+          <sphereGeometry args={[0.08, 10, 8]} />
           <meshLambertMaterial color={PETALS[pick(lane, i, 3)]} />
         </mesh>
       ))}
       <mesh position={[0, -0.32, waterZ(lane)]}>
         <boxGeometry args={[18, 0.5, 1]} />
         <meshLambertMaterial color="#38bdf8" />
+      </mesh>
+      {/* 레슨 길의 강처럼 위쪽 강가에 흰 물결 */}
+      <mesh position={[0, -0.05, waterZ(lane) - 0.44]}>
+        <boxGeometry args={[18, 0.04, 0.12]} />
+        <meshBasicMaterial color="#e0f2fe" />
       </mesh>
       {Array.from({ length: count }, (_, pad) => (
         <Pad
@@ -203,7 +256,7 @@ function SplashDrops({ splash }: { splash: React.RefObject<Splash | null> }) {
     <group ref={group} visible={false}>
       {DROPS.map((i) => (
         <mesh key={i}>
-          <boxGeometry args={[0.12, 0.12, 0.12]} />
+          <sphereGeometry args={[0.08, 10, 8]} />
           <meshLambertMaterial color="#e0f2fe" />
         </mesh>
       ))}
@@ -350,12 +403,13 @@ function World({
   for (let l = Math.max(0, lane - 5); l <= lane + 10; l++) lanes.push(l);
   return (
     <>
-      <hemisphereLight args={["#ffffff", "#7dd3a0", 1.5]} />
-      <directionalLight position={[4, 8, 3]} intensity={1.6} />
+      {/* 앞에서도 빛이 들어와 캐릭터 얼굴이 밝습니다. assets/images/pets 의 그림도 같은 빛으로 그렸습니다 */}
+      <hemisphereLight args={["#ffffff", "#d9f2dd", 2]} />
+      <directionalLight position={[2, 6, 6]} intensity={1.4} />
       {/* 출발 줄 뒤쪽 풀밭 */}
       <mesh position={[0, -0.25, 8.5]}>
         <boxGeometry args={[18, 0.5, 16]} />
-        <meshLambertMaterial color="#86cf5f" />
+        <meshLambertMaterial color={MEADOW} />
       </mesh>
       {lanes.map((l) => (
         <Lane
@@ -402,6 +456,8 @@ export function HopScene(props: HopSceneProps) {
     <SceneBoundary onFail={props.onFail}>
       <Canvas
         orthographic
+        // 색 보정을 끄면 발판·풀밭 색이 화면의 다른 색과 같게 선명하게 나옵니다
+        flat
         camera={{ position: [1.8, 7, 3.2], near: -50, far: 100 }}
         onCreated={({ camera }) => camera.lookAt(0, 0, -2.8)}
         style={{ background: "linear-gradient(#7dd3fc, #e0f2fe)" }}

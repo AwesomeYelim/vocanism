@@ -77,6 +77,7 @@ export default function Roots() {
         value={query}
         onChangeText={setQuery}
         placeholder="어근·단어 검색"
+        placeholderTextColor={colors.muted}
         autoCapitalize="none"
         autoCorrect={false}
       />
