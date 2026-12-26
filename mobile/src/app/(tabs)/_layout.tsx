@@ -27,8 +27,8 @@ const TABS = [
 ] as const;
 
 // 탭 줄의 크기(기본 높이는 49). 엄지로 누르기 쉽게 키웠고, 화면을 줄여 보는 기기에서도 같은 크기로 보이게 zoom 을 곱합니다.
-// 한 칸의 안쪽 높이(위아래 여백 5 씩 뺀 54) 안에 아이콘 칸 34 와 이름 18 이 들어갑니다. 홈 막대 자리는 따로 더합니다
-const BAR_HEIGHT = 64;
+// 한 칸은 위 여백 5, 아이콘 칸 34, 이름 18 과 아래 3 입니다. 홈 막대 자리는 따로 더합니다
+const BAR_HEIGHT = 60;
 const ICON = 28;
 const PILL = { width: 60, height: 32 };
 const LABEL = { size: 13, line: 18 };

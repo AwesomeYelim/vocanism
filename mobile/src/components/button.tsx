@@ -40,15 +40,24 @@ export function Button({
       sfx={sfx}
       onPress={onPress}
       disabled={disabled}
-      style={[styles.base, disabled && styles.dim, style]}
+      style={[styles.base, style]}
     >
       {({ pressed }) => (
         <>
           <View
-            style={[styles.edge, { backgroundColor: EDGE_COLORS[variant] }]}
+            style={[
+              styles.edge,
+              { backgroundColor: EDGE_COLORS[variant] },
+              disabled && variant === "primary" && styles.offEdge,
+            ]}
           />
           <View
-            style={[styles.face, styles[variant], pressed && styles.pressed]}
+            style={[
+              styles.face,
+              styles[variant],
+              pressed && styles.pressed,
+              disabled && variant === "primary" && styles.offFace,
+            ]}
           >
             {icon && (
               <MaterialCommunityIcons
@@ -58,7 +67,11 @@ export function Button({
               />
             )}
             <Text
-              style={[styles.text, variant !== "primary" && styles.textDark]}
+              style={[
+                styles.text,
+                variant !== "primary" && styles.textDark,
+                disabled && variant !== "primary" && styles.offText,
+              ]}
             >
               {title}
             </Text>
@@ -98,7 +111,10 @@ const styles = StyleSheet.create({
   },
   danger: { backgroundColor: colors.dangerSoft },
   pressed: { transform: [{ translateY: EDGE }] },
-  dim: { opacity: 0.5 },
+  // 못 누를 때. 투명하게 하면 복습의 3D 장면 같은 바탕이 비쳐서 연한 색을 정해 둡니다
+  offFace: { backgroundColor: "#a9bff2" },
+  offEdge: { backgroundColor: "#8ea6de" },
+  offText: { color: "#a1a1aa" },
   text: { color: "#fff", fontSize: 17, fontWeight: "700" },
   textDark: { color: colors.text },
 });

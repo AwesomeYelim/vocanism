@@ -46,7 +46,8 @@ export function Heatmap({ days }: { days: { day: string; count: number }[] }) {
 const styles = StyleSheet.create({
   box: { gap: 6 },
   grid: { flexDirection: "row", gap: 3 },
-  week: { gap: 3 },
-  cell: { width: 11, height: 11, borderRadius: 2 },
+  // 폰에서는 상자 폭을 다 채우고, 넓은 화면에서는 한 칸이 너무 커지지 않게 합니다
+  week: { flex: 1, maxWidth: 20, gap: 3 },
+  cell: { width: "100%", aspectRatio: 1, borderRadius: 3 },
   caption: { fontSize: 13, color: colors.muted },
 });

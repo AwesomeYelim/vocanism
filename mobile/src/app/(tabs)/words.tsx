@@ -132,7 +132,7 @@ export default function Words() {
               title={
                 adding
                   ? "담는 중…"
-                  : `${nameOf(dir)} ${entries.length}단어 통째로 담기`
+                  : `${nameOf(dir)} ${entries.length.toLocaleString()}단어 통째로 담기`
               }
               variant="plain"
               sfx="save"
@@ -205,7 +205,7 @@ export default function Words() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   dirsBar: { flexGrow: 0, flexShrink: 0 },
-  dirs: { paddingHorizontal: 12, paddingVertical: 10, gap: 6 },
+  dirs: { paddingHorizontal: 16, paddingVertical: 10, gap: 6 },
   chip: {
     minHeight: 40,
     paddingHorizontal: 14,

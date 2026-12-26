@@ -11,6 +11,7 @@ import {
 
 import { Button } from "@/components/button";
 import { Pressable } from "@/components/pressable";
+import { useScreenFit } from "@/components/screen-fit";
 import { colors } from "@/components/theme";
 import { createDeck } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
@@ -26,6 +27,7 @@ type Mode = "paste" | "notion";
 export default function Import() {
   // 첫 화면의 "Notion 페이지 가져오기"는 Notion 탭으로 바로 엽니다
   const params = useLocalSearchParams<{ mode?: Mode }>();
+  const { bottom } = useScreenFit();
   const [mode, setMode] = useState<Mode>(
     params.mode === "notion" ? "notion" : "paste",
   );
@@ -33,7 +35,7 @@ export default function Import() {
   return (
     <KeyboardAvoidingView behavior="padding" style={styles.flex}>
       <ScrollView
-        contentContainerStyle={styles.page}
+        contentContainerStyle={[styles.page, { paddingBottom: 16 + bottom }]}
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.segment}>

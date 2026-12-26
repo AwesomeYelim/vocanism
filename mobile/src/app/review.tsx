@@ -417,8 +417,9 @@ export default function Review() {
     />
   );
   // 듣기 문제의 발음 진단 글(잠시 넣음, speech-diag.tsx). 카드 크기를 바꾸지 않게 카드 밖에 따로 두고,
-  // 웹에서는 쓰는 칸과 단추를 밀어내지 않게 그 아래에 둡니다
-  const diagPart = LISTEN.has(q.type) && <SpeechDiag />;
+  // 웹에서는 쓰는 칸과 단추를 밀어내지 않게 그 아래에 둡니다. 펼친 글은 문제가 바뀌면 다시 접힙니다
+  // (key 가 옆에 놓인 카드의 key 와 같으면 앞 카드가 안 지워지고 남으므로 다르게 적습니다)
+  const diagPart = LISTEN.has(q.type) && <SpeechDiag key={`diag${pos}`} />;
   const typedPart = (
     <View style={styles.options}>
       <TextInput

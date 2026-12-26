@@ -6,6 +6,37 @@
     <!-- 앱처럼 쓰는 화면이라 확대를 막습니다. maximum-scale 은 글자 칸을 누를 때 iPhone 이 화면을 저절로 키우는 것도 막습니다.
          viewport-fit=cover: iPhone 맨 아래 홈 막대의 높이(안전 영역)를 앱이 알 수 있게 합니다(components/screen-fit.ts) -->
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no, viewport-fit=cover" />
+    <script>
+      // iPhone 의 Safari 에서 "페이지 확대/축소"를 줄여 두면 홈 화면 앱도 통째로 작아집니다(75% 면 14 로 그린 글씨가 10.5pt).
+      // 앱은 폰 화면 폭에 맞춰 그린 것이라 줄어든 만큼 되돌립니다. 되돌린 폭이 화면 폭과 다르면 원래대로 둡니다
+      if (navigator.standalone) {
+        const meta = document.querySelector("meta[name=viewport]");
+        const original = meta.content;
+        const layoutWidth = () => document.documentElement.clientWidth;
+        const fit = () => {
+          meta.content = original;
+          const sides = [screen.width, screen.height];
+          const want = matchMedia("(orientation: portrait)").matches
+            ? Math.min(...sides)
+            : Math.max(...sides);
+          const now = layoutWidth();
+          if (now < want * 1.02) return;
+          // iPhone 은 적어 준 폭도 줄인 비율로 나누므로(390 을 적어도 520) 그만큼 작게 적습니다.
+          // 나누지 않는 판이면 그대로 적습니다
+          for (const width of [(want * want) / now, want]) {
+            meta.content = `width=${width}, user-scalable=no, viewport-fit=cover`;
+            if (Math.abs(layoutWidth() - want) <= 1) break;
+          }
+          setTimeout(() => {
+            if (Math.abs(innerWidth - want) > 2) meta.content = original;
+          }, 1000);
+        };
+        fit();
+        matchMedia("(orientation: portrait)").addEventListener("change", () =>
+          setTimeout(fit, 300),
+        );
+      }
+    </script>
     <!-- 숫자·날짜·이메일이 전화·달력·메일 링크로 바뀌지 않게 -->
     <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
     <title>%WEB_TITLE%</title>
@@ -44,6 +75,15 @@
       html,
       body {
         overscroll-behavior: none;
+      }
+      /* 한글이 낱말 중간에서 다음 줄로 넘어가지 않게(칸보다 긴 낱말은 그대로 나뉨) */
+      body {
+        word-break: keep-all;
+      }
+      /* 글을 쓰는 칸의 테두리를 브라우저의 검은색 대신 앱의 파란색으로(components/theme.ts 의 primary) */
+      input:focus,
+      textarea:focus {
+        outline: 2px solid #2563eb;
       }
       /* 단추·탭·머리 제목·그림은 길게 눌러도 글자 선택이나 미리보기 창이 뜨지 않게.
          단추 안에서도 <Text selectable> 로 만든 글은 길게 눌러 뜻을 볼 수 있습니다 */

@@ -16,6 +16,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { BossMonster } from "@/components/boss-monster";
 import { Button } from "@/components/button";
 import { ProgressBar } from "@/components/progress-bar";
+import { useScreenFit } from "@/components/screen-fit";
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { addMnemonic, type CardRow, leechCards } from "@/db/repo";
@@ -31,6 +32,7 @@ const BOSS_SIZE = 120;
 // 연습용이라 복습 일정(FSRS)·복습 기록에는 남기지 않습니다. 이기면 단어마다 나만의 연상을 적어 메모에 남깁니다
 export default function Boss() {
   const db = useDb();
+  const { bottom } = useScreenFit();
   const [cards, setCards] = useState<CardRow[] | null>(null);
   const [queue, setQueue] = useState<CardRow[]>([]);
   const [hearts, setHearts] = useState(HEARTS);
@@ -131,7 +133,7 @@ export default function Boss() {
 
   return (
     <ScrollView
-      contentContainerStyle={styles.page}
+      contentContainerStyle={[styles.page, { paddingBottom: 20 + bottom }]}
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.hud}>
@@ -195,7 +197,7 @@ export default function Boss() {
           <Text style={styles.muted}>
             하트 하나를 잃었어요. 이 단어는 뒤에 다시 나와요.
           </Text>
-          <Button title="계속" onPress={nextAfterMiss} />
+          <Button title="계속" onPress={nextAfterMiss} style={styles.wide} />
         </View>
       ) : (
         <>
@@ -230,6 +232,7 @@ export default function Boss() {
 
 // 승리: 단어마다 나만의 연상(소리·장면)을 적으면 메모에 남습니다. 직접 만든 연상이 오래 갑니다
 function Victory({ cards }: { cards: CardRow[] }) {
+  const { bottom } = useScreenFit();
   const db = useDb();
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(false);
@@ -245,7 +248,7 @@ function Victory({ cards }: { cards: CardRow[] }) {
 
   return (
     <ScrollView
-      contentContainerStyle={styles.page}
+      contentContainerStyle={[styles.page, { paddingBottom: 20 + bottom }]}
       keyboardShouldPersistTaps="handled"
     >
       <MaterialCommunityIcons
@@ -335,6 +338,7 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   missBox: { gap: 10, alignItems: "center" },
+  wide: { alignSelf: "stretch" },
   row: { flexDirection: "row", alignItems: "center", gap: 8 },
   answer: { fontSize: 24, fontWeight: "800", color: colors.wrong },
   big: {

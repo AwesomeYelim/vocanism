@@ -149,7 +149,7 @@ function RootRow({
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   lettersBar: { flexGrow: 0, flexShrink: 0 },
-  letters: { paddingHorizontal: 12, paddingVertical: 10, gap: 6 },
+  letters: { paddingHorizontal: 16, paddingVertical: 10, gap: 6 },
   letter: {
     minWidth: 40,
     minHeight: 40,

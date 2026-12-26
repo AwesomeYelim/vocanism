@@ -11,6 +11,7 @@ import {
   View,
 } from "react-native";
 
+import { Button } from "@/components/button";
 import { Pressable } from "@/components/pressable";
 import { Sea } from "@/components/sea";
 import { colors } from "@/components/theme";
@@ -78,6 +79,12 @@ export default function IslandMap() {
             ? `${total}단어 중 ${mastered}개를 익혔어요`
             : "단어장을 만들면 섬이 생겨요"}
         </Text>
+        {!decks.length && (
+          <Button
+            title="준비된 단어장 고르기"
+            onPress={() => router.push("/words")}
+          />
+        )}
         <View style={styles.grid}>
           {decks.map((deck, i) => (
             <Island key={deck.id} deck={deck} delay={i * 300} />
