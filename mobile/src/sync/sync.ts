@@ -42,6 +42,22 @@ const CHANGED_AT: Record<Table, string> = {
 };
 const PAGE = 1000;
 const BATCH = 500;
+// 서버가 받는 글의 길이(supabase/migrations/005_tenant.sql). 넘는 줄이 하나라도 있으면 묶음이 통째로 거절돼
+// 맞추기가 막히므로 잘라 올립니다(긴 글을 한 줄로 붙여 넣은 경우). 이 기기의 글은 그대로 둡니다
+const MAX_LENGTH: Record<string, number> = {
+  title: 300, source_url: 3000, source_id: 300,
+  term: 500, meaning: 3000, note: 20000, source_key: 500,
+};
+const fit = (row: Row): Row =>
+  Object.fromEntries(
+    Object.entries(row).map(([col, value]) => [
+      col,
+      typeof value === "string" && value.length > MAX_LENGTH[col]
+        ? // 글자 단위로 잘라야 이모지가 반으로 갈라지지 않습니다
+          [...value].slice(0, MAX_LENGTH[col]).join("")
+        : value,
+    ]),
+  );
 
 const key = (userId: string, name: string) => `sync:${userId}:${name}`;
 
@@ -186,7 +202,7 @@ async function push(db: SQLiteDatabase, userId: string, table: Table, since: str
     since,
   );
   // 누구 것인지 적어 올립니다. 올리는 사이 다른 계정으로 바뀌었으면 서버가 거절해서, 남의 계정에 들어가지 않습니다
-  const mine = rows.map((row) => ({ ...row, user_id: userId }));
+  const mine = rows.map((row) => ({ ...fit(row), user_id: userId }));
   for (let i = 0; i < mine.length; i += BATCH) {
     const { error } = await supabase
       .from(table)
