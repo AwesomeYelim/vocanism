@@ -42,7 +42,6 @@ import { useDb } from "@/db/shared-db";
 import { type HopMove, itemOfDay, PAD_COLORS } from "@/game/hop";
 import { sound } from "@/game/sound";
 import { answerFeedback } from "@/review/feedback";
-import { getSetting, removeSetting, setSetting } from "@/settings";
 import { scheduleReminders } from "@/review/reminder";
 import { loadRootIndex } from "@/review/roots";
 import { type CardRow } from "@/db/repo";
@@ -74,14 +73,7 @@ const HINTS: Record<Question["type"], string> = {
   listen_type: "듣고 영어로 써 보세요",
 };
 const LISTEN = new Set<Question["type"]>(["listen_meaning", "listen_type"]);
-// 소리를 들을 수 없을 때(무음, 이어폰 없음, 소리가 안 나는 기기) 듣기 문제를 글자로 풉니다. 이 기기에 적어 둡니다
-const NO_SOUND_KEY = "review:noSound";
 const TYPED = new Set<Question["type"]>(["type_term", "listen_type"]);
-// 듣기 문제를 글자로 풀 때의 안내 글
-const TEXT_TYPE: Partial<Record<Question["type"], Question["type"]>> = {
-  listen_meaning: "choose_meaning",
-  listen_type: "type_term",
-};
 // 연달아 이만큼 맞힐 때마다 다음 문제를 한 칸 어렵게(최대 MAX_BOOST 칸). 틀리면 콤보와 함께 0
 const BOOST_EVERY = 3;
 const MAX_BOOST = 2;
@@ -148,17 +140,12 @@ export default function Review() {
     listAllCards(db).then(setMyCards);
   }, [db]);
 
-  const [noSound, setNoSound] = useState(
-    () => getSetting(NO_SOUND_KEY) === "1",
-  );
   const current = queue?.[pos];
   useEffect(() => {
     shownAt.current = Date.now();
     // 듣기 문제는 나오자마자 읽어 줍니다
-    if (current && LISTEN.has(current.type) && !noSound)
+    if (current && LISTEN.has(current.type))
       speak(current.card.term, true).catch(() => undefined);
-    // noSound 를 바꾼 순간에는 다시 읽지 않습니다(누른 단추가 읽어 줌)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current]);
 
   const finished = !!queue && queue.length > 0 && pos >= queue.length;
@@ -312,8 +299,6 @@ export default function Review() {
   };
 
   const isMatch = q.type === "match";
-  // 지금 문제를 소리로 내는지
-  const listening = LISTEN.has(q.type) && !noSound;
   const isTyped = TYPED.has(q.type);
   const topPart = (
     <>
@@ -387,43 +372,9 @@ export default function Review() {
       result={result}
       front={
         <>
-          <Text style={styles.hint}>
-            {HINTS[listening ? q.type : TEXT_TYPE[q.type] ?? q.type]}
-          </Text>
-          {listening ? (
-            <>
-              <SpeakButton text={q.card.term} size={40} label="다시 듣기" />
-              <Pressable
-                sfx="flip"
-                hitSlop={8}
-                onPress={() => {
-                  setSetting(NO_SOUND_KEY, "1");
-                  setNoSound(true);
-                }}
-              >
-                <Text style={styles.soundSwitch}>
-                  소리가 안 나요 · 글자로 풀기
-                </Text>
-              </Pressable>
-            </>
-          ) : LISTEN.has(q.type) ? (
-            <>
-              {/* 듣고 쓰기는 영어를 보여 주면 답이라 뜻을 보여 줍니다 */}
-              <Text style={styles.prompt}>
-                {q.type === "listen_type" ? q.card.meaning : q.card.term}
-              </Text>
-              <Pressable
-                sfx={null}
-                hitSlop={8}
-                onPress={() => {
-                  removeSetting(NO_SOUND_KEY);
-                  setNoSound(false);
-                  speak(q.card.term).catch(() => undefined);
-                }}
-              >
-                <Text style={styles.soundSwitch}>듣기 문제로 풀기</Text>
-              </Pressable>
-            </>
+          <Text style={styles.hint}>{HINTS[q.type]}</Text>
+          {LISTEN.has(q.type) ? (
+            <SpeakButton text={q.card.term} size={40} label="다시 듣기" />
           ) : (
             <Text
               style={[
@@ -476,7 +427,7 @@ export default function Review() {
   // 듣기 문제의 발음 진단 글(잠시 넣음, speech-diag.tsx). 카드 크기를 바꾸지 않게 카드 밖에 따로 두고,
   // 웹에서는 쓰는 칸과 단추를 밀어내지 않게 그 아래에 둡니다. 펼친 글은 문제가 바뀌면 다시 접힙니다
   // (key 가 옆에 놓인 카드의 key 와 같으면 앞 카드가 안 지워지고 남으므로 다르게 적습니다)
-  const diagPart = listening && <SpeechDiag key={`diag${pos}`} />;
+  const diagPart = LISTEN.has(q.type) && <SpeechDiag key={`diag${pos}`} />;
   const typedPart = (
     <View style={styles.options}>
       <TextInput
@@ -875,12 +826,6 @@ const styles = StyleSheet.create({
   },
   boostText: { fontSize: 14, fontWeight: "800", color: "#fff" },
   hint: { color: colors.muted, fontSize: 15 },
-  soundSwitch: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: colors.primary,
-    textDecorationLine: "underline",
-  },
   verdict: { fontSize: 17, fontWeight: "800" },
   verdictCorrect: { color: colors.correctText },
   verdictWrong: { color: colors.wrongText },
