@@ -18,7 +18,7 @@ import { Button } from "@/components/button";
 import { ProgressBar } from "@/components/progress-bar";
 import { useScreenFit } from "@/components/screen-fit";
 import { SpeakButton } from "@/components/speak-button";
-import { colors } from "@/components/theme";
+import { colors, column, GAP, radius } from "@/components/theme";
 import { addMnemonic, type CardRow, leechCards } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
 import { sound } from "@/game/sound";
@@ -133,7 +133,7 @@ export default function Boss() {
 
   return (
     <ScrollView
-      contentContainerStyle={[styles.page, { paddingBottom: 20 + bottom }]}
+      contentContainerStyle={[styles.page, { paddingBottom: GAP + bottom }]}
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.hud}>
@@ -248,13 +248,13 @@ function Victory({ cards }: { cards: CardRow[] }) {
 
   return (
     <ScrollView
-      contentContainerStyle={[styles.page, { paddingBottom: 20 + bottom }]}
+      contentContainerStyle={[styles.page, { paddingBottom: GAP + bottom }]}
       keyboardShouldPersistTaps="handled"
     >
       <MaterialCommunityIcons
         name="trophy"
         size={BOSS_SIZE}
-        color="#eab308"
+        color={colors.gold}
         style={styles.boss}
       />
       <Text style={styles.big}>깜빡이를 물리쳤어요!</Text>
@@ -301,24 +301,26 @@ function Victory({ cards }: { cards: CardRow[] }) {
 const styles = StyleSheet.create({
   loading: { marginTop: 40 },
   center: {
+    ...column,
     flex: 1,
     padding: 24,
     gap: 12,
     justifyContent: "center",
     alignItems: "center",
   },
-  page: { padding: 20, gap: 14 },
+  page: { ...column, padding: GAP, gap: 14 },
   hud: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
-  hearts: { flexDirection: "row", gap: 2 },
+  // 하트 그림 안의 빈 폭만큼 당겨 아래 막대와 왼쪽 끝을 맞춥니다
+  hearts: { flexDirection: "row", gap: 2, marginLeft: -2 },
   boss: { alignSelf: "center" },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
-    padding: 18,
+    borderRadius: radius.box,
+    padding: GAP,
     gap: 6,
     alignItems: "center",
   },
@@ -332,7 +334,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderColor: colors.border,
     borderWidth: 2,
-    borderRadius: 12,
+    borderRadius: radius.input,
     padding: 14,
     fontSize: 18,
     color: colors.text,
@@ -352,7 +354,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: radius.input,
     padding: 12,
     fontSize: 16,
     color: colors.text,

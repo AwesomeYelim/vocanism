@@ -14,7 +14,7 @@ import {
 import { Button } from "@/components/button";
 import { Pressable } from "@/components/pressable";
 import { Sea } from "@/components/sea";
-import { colors } from "@/components/theme";
+import { colors, column, GAP, radius } from "@/components/theme";
 import { type Deck, listDecks } from "@/db/repo";
 import { useDb, useOtherTabWrites } from "@/db/shared-db";
 
@@ -182,9 +182,9 @@ function Island({ deck, delay }: { deck: Deck; delay: number }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  page: { padding: 16, gap: 8 },
-  title: { fontSize: 24, fontWeight: "800", color: "#0c4a6e" },
-  sub: { fontSize: 15, fontWeight: "600", color: "#0c4a6e" },
+  page: { ...column, maxWidth: 960, padding: GAP, gap: 8 },
+  title: { fontSize: 24, fontWeight: "800", color: colors.primaryEdge },
+  sub: { fontSize: 15, fontWeight: "600", color: colors.primaryEdge },
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
   sign: {
     maxWidth: "100%",
     alignItems: "center",
-    paddingHorizontal: 12,
+    paddingHorizontal: 8,
     paddingVertical: 5,
     borderRadius: 14,
     backgroundColor: colors.surface,
@@ -214,14 +214,14 @@ const styles = StyleSheet.create({
   count: { fontSize: 12, color: colors.muted, textAlign: "center" },
   legend: {
     marginTop: 16,
-    padding: 14,
+    padding: GAP,
     gap: 8,
-    borderRadius: 16,
+    borderRadius: radius.box,
     backgroundColor: "#ffffff99",
   },
-  legendTitle: { fontSize: 15, fontWeight: "800", color: "#0c4a6e" },
+  legendTitle: { fontSize: 15, fontWeight: "800", color: colors.primaryEdge },
   legendRow: { flexDirection: "row", flexWrap: "wrap", rowGap: 8 },
   legendItem: { width: "33.3%", alignItems: "center", gap: 2 },
   legendPicture: { width: 72, height: 72 },
-  legendText: { fontSize: 12, fontWeight: "600", color: "#0c4a6e" },
+  legendText: { fontSize: 12, fontWeight: "600", color: colors.primaryEdge },
 });

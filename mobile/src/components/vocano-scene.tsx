@@ -7,28 +7,38 @@ import {
   Text,
   View,
 } from "react-native";
-import Svg, { Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
+import Svg, {
+  Defs,
+  Ellipse,
+  LinearGradient,
+  Path,
+  Rect,
+  Stop,
+} from "react-native-svg";
 
-import { Friend } from "@/components/friend";
 import { Pop } from "@/components/pop";
 import { colors } from "@/components/theme";
+import { Vocano } from "@/components/vocano";
 import { PAD_COLORS } from "@/game/hop";
 
-const HEIGHT = 148;
+const HEIGHT = 164;
+// 바다가 시작되는 높이와, 왼쪽에 놓인 작은 섬
+const HORIZON = 96;
+const ISLE = { width: 180, height: 46 };
 // 축하 색종이 조각 수
 const PIECES = 24;
 
-// 하늘과 언덕 위에 오늘의 친구가 서서 한마디를 건네는 그림(첫 화면의 오늘 칸, 판 끝 화면).
-// 말풍선이 좁아 message 는 줄을 나눠 적습니다. party 면 친구가 세 번 뛰고 색종이가 떨어집니다
-export function FriendScene({
+// 새벽 바다의 작은 섬에 오늘의 보카노가 서서 한마디를 건네는 그림(첫 화면의 오늘 칸, 판 끝 화면).
+// 말풍선이 좁아 message 는 줄을 나눠 적습니다. party 면 활짝 웃으며 세 번 뛰고 색종이가 떨어집니다
+export function VocanoScene({
   message,
-  party,
+  party = false,
 }: {
   message: string | null;
   party?: boolean;
 }) {
   // 첫 화면 위에 판 끝 화면이 뜨면 이 그림이 둘이라 색 이름을 그림마다 다르게 씁니다(같으면 숨은 쪽 것을 찾아 하늘이 빕니다)
-  const sky = useId();
+  const id = useId();
   return (
     <View style={styles.scene}>
       <Svg
@@ -39,29 +49,34 @@ export function FriendScene({
         style={StyleSheet.absoluteFill}
       >
         <Defs>
-          <LinearGradient id={sky} x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor="#7dd3fc" />
-            <Stop offset="1" stopColor="#e0f2fe" />
-          </LinearGradient>
+          {(["sky", "sea"] as const).map((name) => (
+            <LinearGradient
+              key={name}
+              id={`${id}${name}`}
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
+              <Stop offset="0" stopColor={colors[name][0]} />
+              <Stop offset="1" stopColor={colors[name][1]} />
+            </LinearGradient>
+          ))}
         </Defs>
-        <Rect width="100" height={HEIGHT} fill={`url(#${sky})`} />
+        <Rect width="100" height={HORIZON + 4} fill={`url(#${id}sky)`} />
+        {/* 잔잔한 물결이 이는 수평선 */}
         <Path
-          d="M0 114 C 18 94, 38 96, 56 108 S 88 102, 100 106 V148 H0 Z"
-          fill="#bbf7d0"
-        />
-        <Path
-          d="M0 130 C 22 114, 48 120, 68 128 S 92 124, 100 122 V148 H0 Z"
-          fill="#86efac"
+          d={`M0 ${HORIZON} q 6 -4 12.5 0 t 12.5 0 t 12.5 0 t 12.5 0 t 12.5 0 t 12.5 0 t 12.5 0 t 12.5 0 V${HEIGHT} H0 Z`}
+          fill={`url(#${id}sea)`}
         />
       </Svg>
-      <View style={[styles.cloud, styles.cloudLeft]}>
-        <View style={styles.cloudTop} />
-      </View>
-      <View style={[styles.cloud, styles.cloudRight]}>
-        <View style={styles.cloudTop} />
-      </View>
-      <View style={styles.friend}>
-        <Friend size={108} hops={party ? 3 : 1} />
+      <Svg width={ISLE.width} height={ISLE.height} style={styles.isle}>
+        <Ellipse cx={90} cy={24} rx={90} ry={21} fill="#ffffff" opacity={0.4} />
+        <Ellipse cx={90} cy={22} rx={80} ry={17} fill={colors.sand} />
+        <Ellipse cx={90} cy={18} rx={62} ry={12} fill={colors.grass} />
+      </Svg>
+      <View style={styles.vocano}>
+        <Vocano size={122} hops={party ? 3 : 1} joy={party} />
       </View>
       {message && (
         <View style={styles.bubbleSpot}>
@@ -129,31 +144,14 @@ function Confetti() {
 
 const styles = StyleSheet.create({
   scene: { height: HEIGHT, overflow: "hidden" },
-  cloud: {
-    position: "absolute",
-    width: 52,
-    height: 16,
-    borderRadius: 8,
-    backgroundColor: "#ffffffcc",
-  },
-  cloudTop: {
-    position: "absolute",
-    left: 12,
-    top: -10,
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: "#ffffff",
-  },
-  cloudLeft: { left: 30, top: 14 },
-  cloudRight: { right: 34, top: 14 },
-  friend: { position: "absolute", left: 14, bottom: 6 },
+  isle: { position: "absolute", left: -8, bottom: 2 },
+  vocano: { position: "absolute", left: 21, bottom: 20 },
   bubbleSpot: {
     position: "absolute",
-    left: 134,
+    left: 154,
     right: 16,
     top: 0,
-    bottom: 26,
+    bottom: 34,
     justifyContent: "center",
     alignItems: "flex-start",
   },

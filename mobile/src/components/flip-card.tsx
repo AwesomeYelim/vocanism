@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useRef } from "react";
 import { Animated, Platform, StyleSheet, View } from "react-native";
 
-import { colors } from "@/components/theme";
+import { colors, radius } from "@/components/theme";
 
 // 문제 카드. 답을 내면 원근감 있게 뒤집혀 뒷면(정답)을 보여 줍니다.
 // 맞으면 초록, 틀리면 빨강 테두리에 살짝 흔들립니다
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderColor: colors.border,
     borderWidth: 2,
-    borderRadius: 20,
+    borderRadius: radius.box,
     padding: 20,
     alignItems: "center",
     justifyContent: "center",

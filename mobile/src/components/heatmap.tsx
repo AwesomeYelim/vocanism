@@ -2,8 +2,8 @@ import { StyleSheet, Text, View } from "react-native";
 
 import { colors } from "@/components/theme";
 
-// 복습 히트맵: 한 칸이 하루, 한 열이 한 주(위가 일요일). 많이 복습한 날일수록 진한 초록
-const SHADES = [colors.border, "#bbf7d0", "#4ade80", "#16a34a", "#166534"];
+// 복습 히트맵: 한 칸이 하루, 한 열이 한 주(위가 일요일). 많이 복습한 날일수록 깊은 바다색
+const SHADES = [colors.border, "#c3d7e9", "#8fb3d4", "#5585b3", colors.primary];
 
 const shade = (count: number) =>
   SHADES[

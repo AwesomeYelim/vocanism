@@ -12,9 +12,9 @@ import {
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
+import { BrandIcon } from "@/components/brand-icon";
 import { Button } from "@/components/button";
 import { FlipCard } from "@/components/flip-card";
-import { FriendScene } from "@/components/friend-scene";
 import { GoalBar } from "@/components/goal-bar";
 import { HopScene } from "@/components/hop-scene";
 import { Pop } from "@/components/pop";
@@ -25,7 +25,9 @@ import { useScreenFit } from "@/components/screen-fit";
 import { speak, SpeakButton } from "@/components/speak-button";
 import { SpeechDiag } from "@/components/speech-diag";
 import { StatTile } from "@/components/stat-tile";
-import { colors } from "@/components/theme";
+import { colors, column, GAP, radius } from "@/components/theme";
+import { Vocano } from "@/components/vocano";
+import { VocanoScene } from "@/components/vocano-scene";
 import { WordText } from "@/components/word-text";
 import {
   getDailyGoal,
@@ -37,7 +39,7 @@ import {
   xpStats,
 } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
-import { type HopMove, PAD_COLORS, petOfDay } from "@/game/hop";
+import { type HopMove, itemOfDay, PAD_COLORS } from "@/game/hop";
 import { sound } from "@/game/sound";
 import { answerFeedback } from "@/review/feedback";
 import { scheduleReminders } from "@/review/reminder";
@@ -110,12 +112,12 @@ export default function Review() {
   );
   const answered = useRef(new Set<string>());
   const moving = useRef(false);
-  // 3D 장면에 시키는 뛰기, 같이 건널 오늘의 친구, 방금 맞힌 단어(어근 칩을 다음 문제 아래에 남김)
+  // 3D 장면에 시키는 뛰기, 오늘의 보카노가 한 소품, 방금 맞힌 단어(어근 칩을 다음 문제 아래에 남김)
   const [move, setMove] = useState<HopMove | null>(null);
   const moveId = useRef(0);
   // 마지막 답의 기록이 끝난 뒤에 판 끝 숫자(XP·레벨)를 읽습니다
   const saving = useRef<Promise<unknown>>(Promise.resolve());
-  const [pet] = useState(petOfDay);
+  const [item] = useState(itemOfDay);
   const [lastCorrect, setLastCorrect] = useState<CardRow | null>(null);
   const shownAt = useRef(Date.now());
   // 3D 장면을 못 그렸으면(WebGL 없음, 캐릭터 모델을 못 받음) 폰 앱과 같은 장면 없는 화면으로 이어 갑니다
@@ -169,8 +171,13 @@ export default function Review() {
   if (!queue.length)
     return (
       <View style={styles.center}>
+        <View style={styles.middle}>
+          <Vocano size={150} />
+        </View>
         <Text style={styles.big}>오늘 할 단어가 없어요</Text>
-        <Text style={styles.muted}>새 단어를 넣거나 내일 다시 와 주세요.</Text>
+        <Text style={[styles.muted, styles.middle]}>
+          새 단어를 넣거나 내일 다시 와 주세요.
+        </Text>
         <Button title="처음으로" onPress={() => router.back()} />
       </View>
     );
@@ -303,10 +310,11 @@ export default function Review() {
         />
         {combo >= 2 && (
           <Pop key={combo} style={styles.combo}>
-            <MaterialCommunityIcons
-              name="fire"
+            <BrandIcon
+              name="spark"
               size={18}
               color={colors.streak}
+              accent={colors.cream}
             />
             <Text style={styles.comboText}>{combo} 콤보</Text>
           </Pop>
@@ -508,7 +516,7 @@ export default function Review() {
       <View style={styles.screen}>
         {header}
         <ScrollView
-          contentContainerStyle={[styles.page, { paddingBottom: 20 + bottom }]}
+          contentContainerStyle={[styles.page, { paddingBottom: GAP + bottom }]}
           keyboardShouldPersistTaps="handled"
         >
           {topPart}
@@ -527,7 +535,7 @@ export default function Review() {
       {header}
       <View style={StyleSheet.absoluteFill}>
         <HopScene
-          pet={pet}
+          item={item}
           lane={pos}
           padCounts={queue.map((item) =>
             item.type === "match" || TYPED.has(item.type)
@@ -651,7 +659,7 @@ function MatchBoard({
   );
 }
 
-// 판 끝에 오늘의 친구가 건네는 한마디
+// 판 끝에 보카노가 건네는 한마디
 function cheer(correct: number, total: number) {
   if (correct === total) return "하나도 안 틀렸어요!\n정말 대단해요!";
   if (correct * 2 >= total)
@@ -683,7 +691,7 @@ function Finished({
       <ScrollView contentContainerStyle={styles.page}>
         <View style={styles.party}>
           {/* 마지막 답의 기록이 끝난 뒤(after)에 맞힌 수를 말합니다 */}
-          <FriendScene
+          <VocanoScene
             party
             message={after ? cheer(correct, results.length) : null}
           />
@@ -693,30 +701,23 @@ function Finished({
         </Text>
         <View style={styles.statsRow}>
           <StatTile
-            icon="star-circle"
-            color={colors.gold}
+            icon="star"
             value={`+${earned * XP_PER_CORRECT}`}
             label="XP"
           />
           <StatTile
-            icon="check-circle"
-            color={colors.correct}
+            icon="check"
             value={`${correct}/${results.length}`}
             label="한 번에 맞힘"
           />
-          <StatTile
-            icon="fire"
-            color={colors.streak}
-            value={`${bestCombo}`}
-            label="최고 콤보"
-          />
+          <StatTile icon="spark" value={`${bestCombo}`} label="최고 콤보" />
         </View>
         {after && (
           <View style={styles.levelBox}>
             <Text style={styles.line}>
               레벨 {after.level} · 다음 레벨까지 {after.toNext} XP
             </Text>
-            <ProgressBar ratio={after.progress} color={colors.gold} />
+            <ProgressBar ratio={after.progress} color={colors.accent} />
           </View>
         )}
         {todayXp !== null && <GoalBar xp={todayXp} goal={getDailyGoal()} />}
@@ -741,13 +742,12 @@ function Finished({
         {/* 핸드벨 녹음이 CC BY 라 출처를 적습니다 */}
         {GAME && (
           <Text style={styles.credit}>
-            효과음: InspectorJ (freesound.org) CC BY 4.0, Kenney·ezwa CC0 ·
-            캐릭터: Kenney CC0
+            효과음: InspectorJ (freesound.org) CC BY 4.0, Kenney·ezwa CC0
           </Text>
         )}
       </ScrollView>
       <View style={[styles.footer, { paddingBottom: 12 + bottom }]}>
-        <Button title="처음으로" onPress={() => router.back()} />
+        <Button title="처음으로" onPress={() => router.back()} style={column} />
       </View>
     </View>
   );
@@ -774,12 +774,12 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     justifyContent: "space-between",
   },
-  float: { padding: 12, gap: 8 },
+  float: { paddingHorizontal: GAP, paddingVertical: 12, gap: 8 },
   dock: { flexGrow: 0, maxHeight: "55%" },
-  dockPage: { padding: 12, gap: 8 },
+  dockPage: { paddingHorizontal: GAP, paddingVertical: 12, gap: 8 },
   panel: {
     backgroundColor: "rgba(255,255,255,0.94)",
-    borderRadius: 14,
+    borderRadius: radius.item,
     padding: 12,
   },
   padOptions: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
@@ -793,8 +793,15 @@ const styles = StyleSheet.create({
   padText: { flex: 1 },
   dot: { width: 14, height: 14, borderRadius: 7 },
   loading: { marginTop: 40 },
-  center: { flex: 1, padding: 24, gap: 12, justifyContent: "center" },
-  page: { padding: 20, gap: 14 },
+  center: {
+    ...column,
+    flex: 1,
+    padding: 24,
+    gap: 12,
+    justifyContent: "center",
+  },
+  middle: { alignSelf: "center" },
+  page: { ...column, padding: GAP, gap: 14 },
   top: { flexDirection: "row", alignItems: "center", gap: 12 },
   // 3D 장면 위에서도 읽히게 흰 배지로
   combo: {
@@ -844,7 +851,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderWidth: 2,
     borderBottomWidth: 5,
-    borderRadius: 14,
+    borderRadius: radius.item,
     minHeight: 56,
     padding: 12,
     justifyContent: "center",
@@ -858,7 +865,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderColor: colors.border,
     borderWidth: 2,
-    borderRadius: 12,
+    borderRadius: radius.input,
     padding: 14,
     fontSize: 18,
     color: colors.text,
@@ -874,7 +881,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   party: {
-    borderRadius: 20,
+    borderRadius: radius.box,
     borderWidth: 2,
     borderColor: colors.border,
     overflow: "hidden",
@@ -883,14 +890,14 @@ const styles = StyleSheet.create({
   levelBox: { gap: 6 },
   resultBox: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.box,
     borderWidth: 2,
     borderColor: colors.border,
-    padding: 16,
+    padding: GAP,
     gap: 10,
   },
   footer: {
-    paddingHorizontal: 20,
+    paddingHorizontal: GAP,
     paddingTop: 12,
     backgroundColor: colors.surface,
     borderTopWidth: 1,

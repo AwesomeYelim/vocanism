@@ -18,12 +18,12 @@ import {
 } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
-import { Friend } from "@/components/friend";
 import { Pressable } from "@/components/pressable";
 import { ProgressBar } from "@/components/progress-bar";
 import { useScreenFit } from "@/components/screen-fit";
 import { Sea } from "@/components/sea";
 import { colors } from "@/components/theme";
+import { Vocano } from "@/components/vocano";
 import { deckLessons, getDeck, type Lesson } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
 import { sound } from "@/game/sound";
@@ -105,7 +105,7 @@ function Place({ picture, x, y }: { picture: Picture; x: number; y: number }) {
 
 // 단어장 하나의 레슨 길. 10단어씩 한 레슨이고, 앞 레슨을 다 봐야 다음 레슨이 열립니다.
 // 레슨 하나가 섬 하나입니다: 못 연 레슨은 바닷속 그림자이고, 차례가 되면 솟아오르고, 끝내면 다음 섬으로 다리가 놓입니다.
-// 왕관(최대 3개, 그 레슨 단어를 얼마나 익혔는지)이 늘수록 섬에 꽃·나무·집이 생기고, 맨 위 화산은 왕관을 다 모으면 축포를 쏩니다.
+// 왕관(최대 3개, 그 레슨 단어를 얼마나 익혔는지)이 늘수록 섬에 꽃·나무·집이 생기고, 맨 위에서 자던 큰 화산은 왕관을 다 모으면 깨어나 축포를 쏩니다.
 // 아래에서 위로 건너 올라가므로 첫 레슨이 맨 아래에 있습니다. 끝낸 레슨은 다시 눌러 연습할 수 있습니다
 export default function LessonPath() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -264,7 +264,11 @@ function LessonIsland({
         )}
         {locked ? (
           <Sign x={x} y={CENTER_Y - 12} tone="locked">
-            <MaterialCommunityIcons name="lock" size={13} color="#0c4a6e" />
+            <MaterialCommunityIcons
+              name="lock"
+              size={13}
+              color={colors.primaryEdge}
+            />
             <Text style={[styles.signText, styles.signTextLocked]}>
               레슨 {index + 1}
             </Text>
@@ -349,8 +353,8 @@ function LessonIsland({
               )}
             </Pressable>
             {current && (
-              <View style={[styles.friend, { left: x - 96 }]}>
-                <Friend size={66} />
+              <View style={[styles.vocano, { left: x - 96 }]}>
+                <Vocano size={72} />
               </View>
             )}
           </Animated.View>
@@ -360,7 +364,7 @@ function LessonIsland({
   );
 }
 
-// 길 끝의 화산. 마지막 레슨을 끝내면 다리가 놓이고 친구가 도착합니다
+// 길 끝의 화산. 마지막 레슨을 끝내면 다리가 놓이고 보카노가 도착합니다
 function Goal({
   x,
   from,
@@ -387,8 +391,8 @@ function Goal({
         {reached && (
           <>
             <Bridge from={from} x={x} y={y} />
-            <View style={[styles.friend, { left: x - 92, top: y - 24 }]}>
-              <Friend size={66} hops={all ? 3 : 1} />
+            <View style={[styles.vocano, { left: x - 92, top: y - 24 }]}>
+              <Vocano size={72} hops={all ? 3 : 1} joy={all} />
             </View>
           </>
         )}
@@ -396,8 +400,8 @@ function Goal({
         <Sign x={x} y={y - (all ? 206 : 158)} tone="done">
           <Text style={styles.signText}>
             {all
-              ? "왕관을 다 모았어요! 화산이 축포를 쏴요"
-              : `왕관 ${total}개를 모으면 화산이 축포를 쏴요`}
+              ? "왕관을 다 모았어요! 화산이 깨어났어요"
+              : `왕관 ${total}개를 모으면 화산이 깨어나요`}
           </Text>
         </Sign>
       </View>
@@ -489,7 +493,7 @@ const styles = StyleSheet.create({
   },
   // 비스듬히 내려다본 단추 위에 누운 것처럼 살짝 납작하게
   icon: { transform: [{ scaleY: 0.8 }] },
-  friend: { position: "absolute", top: CENTER_Y - 62 },
+  vocano: { position: "absolute", top: CENTER_Y - 66 },
   signSpot: { position: "absolute", width: WIDTH, alignItems: "center" },
   sign: {
     flexDirection: "row",
@@ -501,5 +505,5 @@ const styles = StyleSheet.create({
   },
   signText: { fontSize: 13, fontWeight: "800", color: colors.text },
   signTextCurrent: { color: "#fff" },
-  signTextLocked: { color: "#0c4a6e" },
+  signTextLocked: { color: colors.primaryEdge },
 });

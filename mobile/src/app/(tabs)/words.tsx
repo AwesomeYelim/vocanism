@@ -12,7 +12,7 @@ import { Button } from "@/components/button";
 import { ChipBar } from "@/components/chip-bar";
 import { Pressable } from "@/components/pressable";
 import { SpeakButton } from "@/components/speak-button";
-import { colors } from "@/components/theme";
+import { colors, column, GAP, radius } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import { createDeck, findDeckBySource, saveCard } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
@@ -204,8 +204,8 @@ export default function Words() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  dirsBar: { flexGrow: 0, flexShrink: 0 },
-  dirs: { paddingHorizontal: 16, paddingVertical: 10, gap: 6 },
+  dirsBar: { ...column, flexGrow: 0, flexShrink: 0 },
+  dirs: { paddingHorizontal: GAP, paddingVertical: 10, gap: 6 },
   chip: {
     minHeight: 40,
     paddingHorizontal: 14,
@@ -219,18 +219,19 @@ const styles = StyleSheet.create({
   chipText: { fontSize: 15, fontWeight: "600", color: colors.text },
   chipTextOn: { color: colors.surface },
   status: { marginTop: 32, textAlign: "center", color: colors.muted },
-  list: { paddingHorizontal: 16, paddingBottom: 24, gap: 8 },
+  list: { ...column, paddingHorizontal: GAP, paddingBottom: 24, gap: 8 },
   footer: { gap: 12 },
   notice: { fontSize: 11, lineHeight: 16, color: colors.muted },
-  row: { backgroundColor: colors.surface, borderRadius: 12, padding: 14, gap: 4 },
+  row: { backgroundColor: colors.surface, borderRadius: radius.item, padding: GAP, gap: 4 },
   termRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     gap: 8,
   },
-  deckBar: { paddingHorizontal: 16, paddingBottom: 8 },
-  save: { minHeight: 40, justifyContent: "center", paddingHorizontal: 6 },
+  deckBar: { ...column, paddingHorizontal: GAP, paddingBottom: 8 },
+  // 글의 오른쪽 끝이 칸 안쪽 끝에 맞게 왼쪽으로만 넓힙니다
+  save: { minHeight: 40, justifyContent: "center", paddingLeft: 6 },
   saveText: { fontSize: 14, fontWeight: "600", color: colors.primary },
   term: { flex: 1, fontSize: 17, fontWeight: "700", color: colors.text },
   line: { fontSize: 15, lineHeight: 22, color: colors.muted },

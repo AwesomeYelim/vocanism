@@ -7,7 +7,7 @@ import { Button } from "@/components/button";
 import { confirm } from "@/components/confirm";
 import { Pressable } from "@/components/pressable";
 import { useScreenFit } from "@/components/screen-fit";
-import { colors } from "@/components/theme";
+import { colors, column, GAP, radius } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import { lookupMeaning } from "@/web-api";
 
@@ -185,21 +185,21 @@ export default function DeckScreen() {
 
 const styles = StyleSheet.create({
   trash: { paddingHorizontal: 12 },
-  page: { padding: 16, gap: 8 },
+  page: { ...column, padding: GAP, gap: 8 },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 14,
+    borderRadius: radius.item,
+    padding: GAP,
     gap: 4,
   },
   unsure: { backgroundColor: colors.warnSoft },
-  term: { fontSize: 17, fontWeight: "600", color: colors.text },
+  term: { fontSize: 17, fontWeight: "700", color: colors.text },
   meaning: { fontSize: 15, color: colors.text },
   note: { fontSize: 13, color: colors.muted },
   input: {
     borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 8,
+    borderRadius: radius.input,
     padding: 10,
     fontSize: 16,
     color: colors.text,

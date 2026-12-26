@@ -1,10 +1,10 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useEffect, useRef, useState } from "react";
 import { Animated, Platform, StyleSheet, Text, View } from "react-native";
 
+import { BrandIcon } from "@/components/brand-icon";
 import { Pressable } from "@/components/pressable";
 import { SpeakButton } from "@/components/speak-button";
-import { colors } from "@/components/theme";
+import { colors, GAP, radius } from "@/components/theme";
 import { type CardRow, masteryOf } from "@/db/repo";
 import { rootName, rootsOf, whyOf } from "@/review/roots";
 import { type RootWord } from "@/web-api";
@@ -13,8 +13,8 @@ const MAX_ROOTS = 2;
 const MAX_DICT_WORDS = 6;
 const MASTERY_COLORS: Record<ReturnType<typeof masteryOf>, string> = {
   "새 단어": colors.muted,
-  "배우는 중": "#22c55e",
-  익힘: "#f59e0b",
+  "배우는 중": colors.correct,
+  익힘: colors.gold,
 };
 
 // 답을 낸 뒤 단어 아래에 어근 칩이 튀어나옵니다. 누르면 이 단어가 왜 이 어근인지, 어근 뜻·유래,
@@ -59,10 +59,11 @@ export function RootChips({
             onPress={() => setOpen(open === root.root ? null : root.root)}
             style={[styles.chip, open === root.root && styles.chipOn]}
           >
-            <MaterialCommunityIcons
-              name="source-branch"
-              size={16}
+            <BrandIcon
+              name="root"
+              size={18}
               color={open === root.root ? "#fff" : colors.primary}
+              accent={colors.accent}
             />
             <Text
               style={[styles.chipText, open === root.root && styles.chipTextOn]}
@@ -209,15 +210,15 @@ const styles = StyleSheet.create({
   chipTextOn: { color: "#fff" },
   panel: {
     backgroundColor: colors.surface,
-    borderRadius: 14,
-    padding: 14,
+    borderRadius: radius.item,
+    padding: GAP,
     gap: 6,
   },
   title: { fontSize: 17, fontWeight: "800", color: colors.text },
   // 이 단어가 왜 이 어근인지
   why: {
     backgroundColor: colors.primarySoft,
-    borderRadius: 12,
+    borderRadius: radius.input,
     padding: 12,
     gap: 2,
     marginTop: 4,

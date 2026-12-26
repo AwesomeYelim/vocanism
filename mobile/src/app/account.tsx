@@ -7,7 +7,7 @@ import { Button } from "@/components/button";
 import { confirm } from "@/components/confirm";
 import { MethodLogo } from "@/components/login-button";
 import { useScreenFit } from "@/components/screen-fit";
-import { colors } from "@/components/theme";
+import { colors, column, GAP, radius } from "@/components/theme";
 import {
   type Account as SignedIn,
   currentAccount,
@@ -32,7 +32,10 @@ export default function Account() {
   const say = (e: unknown) =>
     setMessage(e instanceof Error ? e.message : String(e));
   const load = useCallback(async () => {
-    setAccount(await currentAccount());
+    const signedIn = await currentAccount();
+    // 주소로 바로 열었거나 그사이 로그인이 풀렸으면 로그인 화면으로
+    if (!signedIn) return router.replace("/login");
+    setAccount(signedIn);
     setLinked(await linkedMethods());
   }, []);
   useEffect(() => {
@@ -130,13 +133,13 @@ export default function Account() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  page: { padding: 16, gap: 14 },
+  page: { ...column, padding: GAP, gap: 14 },
   box: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.box,
     borderWidth: 2,
     borderColor: colors.border,
-    padding: 18,
+    padding: GAP,
     gap: 10,
   },
   section: { fontSize: 18, fontWeight: "700", color: colors.text },

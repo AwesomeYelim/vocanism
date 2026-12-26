@@ -106,7 +106,7 @@ export const sound = {
   back() {
     if (performance.now() - pressedAt > CLOSED_BY_PRESS_MS) sound.ui("tap");
   },
-  // 오늘의 친구를 누르면 발을 구르고 내려앉습니다(components/friend.tsx 의 움직임과 같은 때)
+  // 보카노를 누르면 폴짝 뛰었다가 내려앉습니다(components/vocano.tsx 의 움직임과 같은 때)
   hop() {
     const t = now();
     if (!kit) return;

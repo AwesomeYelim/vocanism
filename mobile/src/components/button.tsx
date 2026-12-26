@@ -2,7 +2,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { StyleSheet, Text, View, type ViewStyle } from "react-native";
 
 import { Pressable } from "@/components/pressable";
-import { colors } from "@/components/theme";
+import { colors, radius } from "@/components/theme";
 import type { UiSound } from "@/game/sound";
 
 type Props = {
@@ -64,6 +64,7 @@ export function Button({
                 name={icon}
                 size={20}
                 color={variant === "primary" ? "#fff" : colors.text}
+                style={icon === "play" && styles.play}
               />
             )}
             <Text
@@ -91,18 +92,20 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    borderRadius: 14,
+    borderRadius: radius.item,
   },
   face: {
     flexGrow: 1,
     minHeight: 48,
-    borderRadius: 14,
+    borderRadius: radius.item,
     paddingHorizontal: 16,
     flexDirection: "row",
     gap: 8,
     alignItems: "center",
     justifyContent: "center",
   },
+  // ▶ 는 그림 왼쪽이 비어 있어, 그대로 두면 글까지 통째로 오른쪽으로 밀려 보입니다
+  play: { marginLeft: -6 },
   primary: { backgroundColor: colors.primary },
   plain: {
     backgroundColor: colors.surface,
@@ -112,9 +115,9 @@ const styles = StyleSheet.create({
   danger: { backgroundColor: colors.dangerSoft },
   pressed: { transform: [{ translateY: EDGE }] },
   // 못 누를 때. 투명하게 하면 복습의 3D 장면 같은 바탕이 비쳐서 연한 색을 정해 둡니다
-  offFace: { backgroundColor: "#a9bff2" },
-  offEdge: { backgroundColor: "#8ea6de" },
-  offText: { color: "#a1a1aa" },
+  offFace: { backgroundColor: colors.off },
+  offEdge: { backgroundColor: colors.offEdge },
+  offText: { color: colors.offText },
   text: { color: "#fff", fontSize: 17, fontWeight: "700" },
   textDark: { color: colors.text },
 });

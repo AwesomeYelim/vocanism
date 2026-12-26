@@ -47,7 +47,7 @@ if (Platform.OS === "web")
 
 // 원인을 iPhone 화면만 보고 알 수 있게, 실패하면 단계·시도 횟수·잠금·들어온 방법을 오류 아래 적습니다
 // BUILD 는 화면에 보이는 판 표시(예전 판이 캐시로 남아 있는지 가리려고). 열기 흐름을 고칠 때 올립니다
-const BUILD = "1226a";
+const BUILD = "1226b";
 const trace = { step: "lock", tries: 0 };
 async function describeState() {
   if (!multiTab) return `[${BUILD} · ${trace.step} · 한 탭 방식]`;
@@ -204,6 +204,13 @@ export default function RootLayout() {
     };
   }, [shared, owner, borrowed]);
 
+  // 앱을 받는 동안 보이던 보카노(public/index.html)를 치웁니다
+  const opening = !shared && !stuck && !dbError;
+  useEffect(() => {
+    if (Platform.OS === "web" && !opening)
+      document.getElementById("splash")?.remove();
+  }, [opening]);
+
   // 효과음 녹음을 미리 받아 두고, 쌓인 화면이 줄면(뒤로 가기) 소리를 냅니다
   useEffect(() => sound.load(), []);
   const depth = useRef(1);
@@ -249,7 +256,7 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.background },
           headerBackButtonDisplayMode: "minimal",
           ...(Platform.OS === "web" && { headerLeft: () => <BackButton /> }),
-          headerTitleStyle: { fontWeight: "800" },
+          headerTitleStyle: { fontWeight: "800", color: colors.text },
         }}
         screenListeners={{
           state: (e) => {

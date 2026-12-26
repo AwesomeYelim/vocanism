@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/button";
 import { Pressable } from "@/components/pressable";
 import { useScreenFit } from "@/components/screen-fit";
-import { colors } from "@/components/theme";
+import { colors, column, GAP, radius } from "@/components/theme";
 import { createDeck } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
 import { parseNotionUrl } from "@/import/notion";
@@ -180,17 +180,17 @@ function NotionForm() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  page: { padding: 16, gap: 10 },
+  page: { ...column, padding: GAP, gap: 10 },
   segment: {
     flexDirection: "row",
     backgroundColor: colors.border,
-    borderRadius: 10,
+    borderRadius: radius.input,
     padding: 3,
   },
   segmentItem: {
     flex: 1,
     minHeight: 40,
-    borderRadius: 8,
+    borderRadius: radius.input - 3,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: radius.input,
     padding: 12,
     fontSize: 16,
     color: colors.text,

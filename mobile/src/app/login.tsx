@@ -14,7 +14,7 @@ import { Button } from "@/components/button";
 import { LoginButton } from "@/components/login-button";
 import { Pressable } from "@/components/pressable";
 import { useScreenFit } from "@/components/screen-fit";
-import { colors } from "@/components/theme";
+import { colors, column, GAP, radius } from "@/components/theme";
 import { countWords } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
 import { chooseGuestWords, dbOwner } from "@/sync/account-db";
@@ -91,9 +91,8 @@ export default function Login() {
               color={take ? colors.primary : colors.muted}
             />
             <View style={styles.flex}>
-              <Text style={styles.label}>
-                이 기기에 모아 둔 단어 {guestWords.toLocaleString()}개를 내
-                계정에 넣기
+              <Text style={[styles.label, styles.guestTitle]}>
+                모아 둔 단어 {guestWords.toLocaleString()}개를 내 계정에 넣기
               </Text>
               <Text style={styles.muted}>
                 다른 사람이 모은 단어라면 꺼 주세요. 이 기기에 그대로 남아요.
@@ -160,13 +159,13 @@ export default function Login() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  page: { padding: 16, gap: 12 },
+  page: { ...column, padding: GAP, gap: 12 },
   guest: {
     flexDirection: "row",
     alignItems: "flex-start",
     gap: 10,
-    padding: 14,
-    borderRadius: 16,
+    padding: GAP,
+    borderRadius: radius.box,
     borderWidth: 2,
     borderColor: colors.border,
     backgroundColor: colors.surface,
@@ -175,12 +174,20 @@ const styles = StyleSheet.create({
   last: { color: colors.muted, fontSize: 13, textAlign: "center" },
   more: { minHeight: 44, alignItems: "center", justifyContent: "center" },
   moreText: { fontSize: 15, fontWeight: "600", color: colors.muted },
-  label: { fontSize: 15, fontWeight: "600", color: colors.text },
+  // 왼쪽 네모(24)와 첫 줄의 높이를 맞춥니다
+  guestTitle: { lineHeight: 24 },
+  // 아래 칸의 이름이라, 위 칸보다 아래 칸에 더 붙입니다
+  label: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: colors.text,
+    marginBottom: -4,
+  },
   input: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: radius.input,
     padding: 12,
     fontSize: 16,
     color: colors.text,

@@ -40,6 +40,7 @@
     <!-- 숫자·날짜·이메일이 전화·달력·메일 링크로 바뀌지 않게 -->
     <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
     <title>%WEB_TITLE%</title>
+    <meta name="theme-color" content="#ffffff" />
     <!-- iPhone 홈 화면에 추가했을 때 아이콘·이름 -->
     <link rel="apple-touch-icon" href="/app/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="vocanism" />
@@ -64,6 +65,55 @@
         flex: 1;
       }
     </style>
+    <!-- 글꼴: 나눔스퀘어라운드(네이버, OFL)에서 글자가 줄 가운데에 오게 줄 높이 값만 고친 것(fonts/OFL.txt).
+         그대로 쓰면 숫자와 한글이 위로 치우쳐 옆에 놓인 아이콘과 어긋납니다.
+         다시 열 때는 받아 둔 것을 씁니다(next.config.mjs 의 Cache-Control) -->
+    <link
+      rel="preload"
+      href="/app/fonts/VocanismRound-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/app/fonts/VocanismRound-ExtraBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style id="font">
+      /* 획이 가는 편이라 한 단계씩 굵은 것을 씁니다(600 은 Bold, 700 부터는 ExtraBold) */
+      @font-face {
+        font-family: "Vocanism Round";
+        font-weight: 400;
+        font-display: swap;
+        src: url("/app/fonts/VocanismRound-Regular.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Vocanism Round";
+        font-weight: 600;
+        font-display: swap;
+        src: url("/app/fonts/VocanismRound-Bold.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Vocanism Round";
+        font-weight: 700;
+        font-display: swap;
+        src: url("/app/fonts/VocanismRound-ExtraBold.woff2") format("woff2");
+      }
+      /* react-native-web 과 화면 이동기가 글마다 기본 글꼴을 적어 넣어 !important 로 덮습니다. 아이콘은 글꼴로 그리므로 뺍니다.
+         발음 기호처럼 이 글꼴에 없는 글자는 기기 글꼴로 보입니다 */
+      body,
+      #root *:not([style*="material-community"]) {
+        font-family:
+          "Vocanism Round",
+          -apple-system,
+          "Apple SD Gothic Neo",
+          "Malgun Gothic",
+          sans-serif !important;
+      }
+    </style>
     <!-- 눌렀을 때 웹 페이지가 아니라 앱처럼 움직이게 -->
     <style id="app-feel">
       /* 두 번 눌러도 확대되지 않게. react-native-web 이 단추에 넣는 값과 같은 manipulation 이어야 합니다
@@ -76,14 +126,15 @@
       body {
         overscroll-behavior: none;
       }
-      /* 한글이 낱말 중간에서 다음 줄로 넘어가지 않게(칸보다 긴 낱말은 그대로 나뉨) */
+      /* 한글이 낱말 중간에서 다음 줄로 넘어가지 않게(칸보다 긴 낱말은 그대로 나뉨). 마지막 줄에 한 낱말만 남지도 않게 */
       body {
         word-break: keep-all;
+        text-wrap: pretty;
       }
-      /* 글을 쓰는 칸의 테두리를 브라우저의 검은색 대신 앱의 파란색으로(components/theme.ts 의 primary) */
+      /* 글을 쓰는 칸의 테두리를 브라우저의 검은색 대신 앱의 바다색으로(components/theme.ts 의 primary) */
       input:focus,
       textarea:focus {
-        outline: 2px solid #2563eb;
+        outline: 2px solid #26486f;
       }
       /* 단추·탭·머리 제목·그림은 길게 눌러도 글자 선택이나 미리보기 창이 뜨지 않게.
          단추 안에서도 <Text selectable> 로 만든 글은 길게 눌러 뜻을 볼 수 있습니다 */
@@ -94,6 +145,27 @@
         -webkit-user-select: none;
         user-select: none;
         -webkit-touch-callout: none;
+      }
+    </style>
+    <style>
+      body,
+      #splash {
+        background: #f6f4f0;
+      }
+      #splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #splash .spark {
+        animation: spark 0.7s ease-out infinite alternate;
+      }
+      @keyframes spark {
+        to {
+          transform: translateY(-9px);
+        }
       }
     </style>
     <script>
@@ -108,5 +180,42 @@
   <body>
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <div id="root"></div>
+    <!-- 앱을 받고 저장소를 여는 동안 보이는 보카노(로고와 같은 얼굴). 열리면 app/_layout.tsx 가 지웁니다 -->
+    <div id="splash">
+      <svg
+        width="132"
+        height="132"
+        viewBox="0 0 200 200"
+        role="img"
+        aria-label="여는 중"
+      >
+        <path
+          d="M71 60C62 60 58 66 54 76C44 104 30 124 22 150C16 171 26 182 46 182H154C174 182 184 171 178 150C170 124 156 104 146 76C142 66 138 60 129 60Z"
+          fill="#ff8d76"
+        />
+        <path
+          d="M57 69C60 58 66 52 76 52H124C134 52 140 58 143 69C146 79 139 85 131 81C126 78.5 122 81 119 86L107 105C103.5 110.5 96.5 110.5 93 105L81 86C78 81 74 78.5 69 81C61 85 54 79 57 69Z"
+          fill="#ffe8cd"
+        />
+        <path
+          class="spark"
+          d="M100 10C108 21 112 27 112 34C112 41 106.6 46 100 46C93.4 46 88 41 88 34C88 27 92 21 100 10Z"
+          fill="#ffb38a"
+        />
+        <ellipse cx="72" cy="121" rx="9.5" ry="12.5" fill="#16263f" />
+        <ellipse cx="128" cy="121" rx="9.5" ry="12.5" fill="#16263f" />
+        <circle cx="75.4" cy="115.6" r="3.6" fill="#fff" />
+        <circle cx="131.4" cy="115.6" r="3.6" fill="#fff" />
+        <path
+          d="M90 140q10 9 20 0"
+          fill="none"
+          stroke="#16263f"
+          stroke-width="5.5"
+          stroke-linecap="round"
+        />
+        <ellipse cx="54" cy="140" rx="8.5" ry="5.5" fill="#ffc4b3" />
+        <ellipse cx="146" cy="140" rx="8.5" ry="5.5" fill="#ffc4b3" />
+      </svg>
+    </div>
   </body>
 </html>

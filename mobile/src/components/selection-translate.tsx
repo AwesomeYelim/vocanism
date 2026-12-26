@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Platform } from "react-native";
 
 import { watchSpeech } from "@/components/speech-diag";
+import { colors } from "@/components/theme";
 import { translate } from "@/web-api";
 
 // 브라우저(/app)에서 영어를 드래그하면 읽어 주고 뜻을 툴팁으로 보여 줍니다(웹 사이트의 detect-sound 와 같은 기능).
@@ -76,7 +77,7 @@ async function showFor(selection: Selection, touch: boolean) {
         },
     {
       zIndex: "1000",
-      backgroundColor: "black",
+      backgroundColor: colors.text,
       color: "#fff",
       display: "flex",
       alignItems: "center",

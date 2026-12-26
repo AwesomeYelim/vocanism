@@ -2,16 +2,14 @@ import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-
 import { Button } from "@/components/button";
-import { FriendScene } from "@/components/friend-scene";
 import { GoalBar } from "@/components/goal-bar";
 import { Heatmap } from "@/components/heatmap";
 import { MasteryRing } from "@/components/mastery-ring";
 import { Pressable } from "@/components/pressable";
 import { StatTile } from "@/components/stat-tile";
-import { colors } from "@/components/theme";
+import { colors, column, GAP, radius } from "@/components/theme";
+import { VocanoScene } from "@/components/vocano-scene";
 import {
   type Deck,
   DAILY_GOALS,
@@ -169,21 +167,20 @@ export default function Home() {
         <View style={styles.header}>
           <View style={styles.stats}>
             <StatTile
-              icon="fire"
-              color={streak?.streak ? colors.streak : colors.muted}
+              icon="spark"
+              off={!streak?.streak}
               value={streak ? String(streak.streak) : " "}
               label="일 연속"
             />
             <StatTile
-              icon="star-circle"
-              color={colors.gold}
+              icon="star"
               value={level ? `Lv ${level.level}` : " "}
               label={level ? `${level.xp.toLocaleString()} XP` : " "}
               progress={level?.progress ?? 0}
             />
             <StatTile
-              icon="snowflake"
-              color={streak?.freezes ? colors.freeze : colors.muted}
+              icon="buoy"
+              off={!streak?.freezes}
               value={streak ? String(streak.freezes) : " "}
               label="연속 보호권"
             />
@@ -195,7 +192,7 @@ export default function Home() {
           )}
           <View style={styles.today}>
             {/* 기록을 다 읽기 전에는 말하지 않습니다(단어장이 있는데 "단어장을 만들면"이 잠깐 보이지 않게) */}
-            <FriendScene
+            <VocanoScene
               message={
                 streak &&
                 greeting({
@@ -211,20 +208,12 @@ export default function Home() {
             <View style={styles.todayBody}>
               <View style={styles.plan}>
                 <View style={[styles.pill, styles.pillDue]}>
-                  <MaterialCommunityIcons
-                    name="cached"
-                    size={16}
-                    color={colors.primary}
-                  />
                   <Text style={styles.pillText}>복습 {due}개</Text>
                 </View>
                 <View style={[styles.pill, styles.pillNew]}>
-                  <MaterialCommunityIcons
-                    name="creation"
-                    size={16}
-                    color={colors.gold}
-                  />
-                  <Text style={styles.pillText}>새 단어 최대 {fresh}개</Text>
+                  <Text style={[styles.pillText, styles.pillTextNew]}>
+                    새 단어 최대 {fresh}개
+                  </Text>
                 </View>
               </View>
               <GoalBar xp={xp} goal={goal} />
@@ -253,7 +242,7 @@ export default function Home() {
             </View>
           </View>
           <View style={styles.row}>
-            <Text style={styles.section}>내 단어장</Text>
+            <Text style={[styles.section, styles.besideButton]}>내 단어장</Text>
             <Button
               title="+ 추가"
               variant="plain"
@@ -410,7 +399,7 @@ export default function Home() {
   );
 }
 
-// 오늘의 친구가 건네는 한마디: 지금 가장 먼저 알릴 것 하나를 고릅니다
+// 보카노가 건네는 한마디: 지금 가장 먼저 알릴 것 하나를 고릅니다
 function greeting(now: {
   hasCards: boolean;
   reached: boolean;
@@ -419,7 +408,7 @@ function greeting(now: {
   due: number;
   fresh: number;
 }) {
-  if (!now.hasCards) return "단어장을 만들면\n같이 강을 건너요!";
+  if (!now.hasCards) return "단어장을 만들면\n같이 바다를 건너요!";
   if (now.reached) return "오늘 목표를 채웠어요.\n더 건너도 좋아요!";
   if (now.due + now.fresh === 0)
     return "오늘 볼 단어를 다 봤어요.\n내일 또 만나요!";
@@ -430,47 +419,48 @@ function greeting(now: {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 10 },
+  page: { ...column, padding: GAP, gap: 10 },
   header: { gap: 14, marginBottom: 4 },
   footer: { gap: 14, marginTop: 10 },
   stats: { flexDirection: "row", gap: 8 },
   today: {
     backgroundColor: colors.surface,
-    borderRadius: 20,
+    borderRadius: radius.box,
     borderWidth: 2,
     borderColor: colors.border,
     overflow: "hidden",
   },
-  todayBody: { padding: 16, gap: 12 },
+  todayBody: { padding: GAP, gap: 12 },
   plan: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   pill: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
+    justifyContent: "center",
     minHeight: 30,
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
     borderRadius: 15,
   },
   pillDue: { backgroundColor: colors.primarySoft },
-  pillNew: { backgroundColor: colors.warnSoft },
-  pillText: { fontSize: 14, fontWeight: "700", color: colors.text },
+  pillNew: { backgroundColor: colors.accentSoft },
+  pillText: { fontSize: 14, fontWeight: "700", color: colors.primary },
+  pillTextNew: { color: colors.accentText },
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
   section: { fontSize: 18, fontWeight: "700", color: colors.text },
+  // 옆 단추의 옆면(4) 만큼 올려 단추 안의 글과 높이를 맞춥니다
+  besideButton: { marginBottom: 4 },
   // 누를 수 있는 칸은 아래 테두리를 두껍게 해 도톰하게 보이고, 누르면 그만큼 내려앉습니다
   deck: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.box,
     borderWidth: 2,
     borderBottomWidth: 5,
     borderColor: colors.border,
-    padding: 14,
+    padding: GAP,
   },
   deckPressed: {
     borderBottomWidth: 2,
@@ -478,14 +468,20 @@ const styles = StyleSheet.create({
     transform: [{ translateY: 3 }],
   },
   deckText: { flex: 1, gap: 2 },
-  deckTop: { flexDirection: "row", alignItems: "center", gap: 8 },
+  // 복습할 단어가 있어 알약이 붙은 칸과 없는 칸의 높이가 같게 알약 높이만큼 둡니다
+  deckTop: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    minHeight: 30,
+  },
   deckTitle: { flex: 1, fontSize: 16, fontWeight: "700", color: colors.text },
   box: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.box,
     borderWidth: 2,
     borderColor: colors.border,
-    padding: 18,
+    padding: GAP,
     gap: 8,
   },
   line: { fontSize: 16, color: colors.text },

@@ -22,7 +22,8 @@ const styles = StyleSheet.create({
   button: {
     width: 44,
     height: 44,
-    marginLeft: 4,
+    // 화살표 그림 안의 빈 폭까지 더해 아래 내용의 왼쪽 끝(16)과 맞습니다
+    marginLeft: 2,
     alignItems: "center",
     justifyContent: "center",
   },

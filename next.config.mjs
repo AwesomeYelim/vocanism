@@ -15,6 +15,13 @@ const nextConfig = {
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
         ],
       },
+      {
+        // 글꼴은 바뀌지 않으므로 한 번 받으면 다시 묻지 않습니다(열 때마다 글자 모양이 바뀌어 보이지 않게)
+        source: '/app/fonts/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
     ];
   },
   // 화면은 앱(/app) 하나로 통일합니다. 예전 웹 화면 주소는 같은 내용이 있는 앱 화면으로 보냅니다

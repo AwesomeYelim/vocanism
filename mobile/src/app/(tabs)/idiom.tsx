@@ -9,7 +9,7 @@ import {
 
 import { Button } from "@/components/button";
 import { SpeakButton } from "@/components/speak-button";
-import { colors } from "@/components/theme";
+import { colors, column, GAP, radius } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import { saveCard } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
@@ -103,12 +103,12 @@ export default function Idiom() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 12 },
+  page: { ...column, padding: GAP, gap: 12 },
   status: { marginTop: 32, textAlign: "center", color: colors.muted },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 14,
-    padding: 18,
+    borderRadius: radius.box,
+    padding: GAP,
     gap: 6,
   },
   titleRow: {

@@ -10,7 +10,7 @@ import {
 
 import { ChipBar } from "@/components/chip-bar";
 import { Pressable } from "@/components/pressable";
-import { colors } from "@/components/theme";
+import { colors, column, GAP, radius } from "@/components/theme";
 import { fetchEtymology, type RootWord } from "@/web-api";
 
 const LETTERS = Array.from({ length: 26 }, (_, i) =>
@@ -73,15 +73,17 @@ export default function Roots() {
           </Pressable>
         ))}
       </ChipBar>
-      <TextInput
-        style={styles.search}
-        value={query}
-        onChangeText={setQuery}
-        placeholder="어근·단어 검색"
-        placeholderTextColor={colors.muted}
-        autoCapitalize="none"
-        autoCorrect={false}
-      />
+      <View style={styles.searchBar}>
+        <TextInput
+          style={styles.search}
+          value={query}
+          onChangeText={setQuery}
+          placeholder="어근·단어 검색"
+          placeholderTextColor={colors.muted}
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
+      </View>
       {loading ? (
         <ActivityIndicator style={styles.status} />
       ) : error ? (
@@ -148,8 +150,8 @@ function RootRow({
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  lettersBar: { flexGrow: 0, flexShrink: 0 },
-  letters: { paddingHorizontal: 16, paddingVertical: 10, gap: 6 },
+  lettersBar: { ...column, flexGrow: 0, flexShrink: 0 },
+  letters: { paddingHorizontal: GAP, paddingVertical: 10, gap: 6 },
   letter: {
     minWidth: 40,
     minHeight: 40,
@@ -163,23 +165,24 @@ const styles = StyleSheet.create({
   letterOn: { backgroundColor: colors.primary, borderColor: colors.primary },
   letterText: { fontSize: 16, fontWeight: "600", color: colors.text },
   letterTextOn: { color: colors.surface },
+  searchBar: { ...column, paddingHorizontal: GAP, paddingBottom: 8 },
   search: {
-    marginHorizontal: 16,
-    marginBottom: 8,
     backgroundColor: colors.surface,
     borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 10,
-    padding: 12,
+    borderRadius: radius.input,
+    paddingVertical: 12,
+    // 테두리 1 을 더하면 아래 목록의 글과 왼쪽 끝이 맞습니다
+    paddingHorizontal: GAP - 1,
     fontSize: 16,
     color: colors.text,
   },
   status: { marginTop: 24, textAlign: "center", color: colors.muted },
-  list: { paddingHorizontal: 16, paddingBottom: 24, gap: 8 },
+  list: { ...column, paddingHorizontal: GAP, paddingBottom: 24, gap: 8 },
   row: {
     backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 14,
+    borderRadius: radius.item,
+    padding: GAP,
     gap: 4,
   },
   root: { fontSize: 17, fontWeight: "700", color: colors.text },

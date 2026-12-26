@@ -1,27 +1,36 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
 
-import { colors } from "@/components/theme";
+import { BrandIcon } from "@/components/brand-icon";
+import { colors, radius } from "@/components/theme";
+
+// 불씨는 연속 일수와 콤보, 별은 레벨과 XP, 튜브는 연속 보호권
+const TONES = {
+  spark: [colors.accent, colors.cream],
+  star: [colors.gold, colors.warnSoft],
+  buoy: [colors.freeze, colors.surface],
+  check: [colors.correct, colors.surface],
+} as const;
 
 // 숫자 칸(첫 화면 맨 위, 판 끝 화면): 아이콘과 숫자, 그 아래 이름.
-// progress 를 주면 다음 단계까지 찬 만큼 막대로 보입니다
+// progress 를 주면 다음 단계까지 찬 만큼 막대로 보이고, off 면 아직 없는 것이라 회색입니다
 export function StatTile({
   icon,
-  color,
+  off,
   value,
   label,
   progress,
 }: {
-  icon: keyof typeof MaterialCommunityIcons.glyphMap;
-  color: string;
+  icon: keyof typeof TONES;
+  off?: boolean;
   value: string;
   label: string;
   progress?: number;
 }) {
+  const [color, accent] = off ? [colors.idle, colors.idleSoft] : TONES[icon];
   return (
     <View style={styles.tile}>
       <View style={styles.top}>
-        <MaterialCommunityIcons name={icon} size={22} color={color} />
+        <BrandIcon name={icon} size={22} color={color} accent={accent} />
         <Text style={styles.value}>{value}</Text>
       </View>
       <Text style={styles.label} numberOfLines={1}>
@@ -43,7 +52,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 2,
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.box,
     borderWidth: 2,
     borderColor: colors.border,
     paddingHorizontal: 10,
@@ -63,5 +72,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.border,
     overflow: "hidden",
   },
-  fill: { height: "100%", borderRadius: 3, backgroundColor: colors.gold },
+  fill: { height: "100%", borderRadius: 3, backgroundColor: colors.accent },
 });
