@@ -4,6 +4,7 @@ import Svg, { Path } from "react-native-svg";
 import { colors } from "@/components/theme";
 
 // 로고: 보카노 아이콘과 vocanism 글자. i 의 점은 화산에서 튄 불씨입니다.
+// 불씨는 화면 맨 위의 흰 띠(public/index.html 의 #top-edge) 높이까지 올라와, 띠에서 그 자리를 파 두었습니다
 // 글자는 Fredoka(OFL)를 도형으로 옮긴 것이라 글꼴 파일이 없어도 어디서나 같은 모양입니다
 export function Logo() {
   return (
