@@ -176,7 +176,10 @@ export default function DeckScreen() {
               onPress={() => startEdit(item)}
               style={[styles.card, item.needs_check === 1 && styles.unsure]}
             >
-              <Text style={styles.term}>{item.term}</Text>
+              {/* 길게 눌러 고르면 뜻과 발음이 나옵니다(components/selection-translate.tsx) */}
+              <Text selectable style={styles.term}>
+                {item.term}
+              </Text>
               <Text style={styles.meaning}>{item.meaning || "(뜻 없음)"}</Text>
               {item.note && <WordText text={item.note} style={styles.note} />}
               {item.needs_check === 1 && (

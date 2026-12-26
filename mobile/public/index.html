@@ -3,8 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <!-- viewport-fit=cover: iPhone 맨 아래 홈 막대의 높이(안전 영역)를 앱이 알 수 있게 합니다(components/screen-fit.ts) -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <!-- 앱처럼 쓰는 화면이라 확대를 막습니다. maximum-scale 은 글자 칸을 누를 때 iPhone 이 화면을 저절로 키우는 것도 막습니다.
+         viewport-fit=cover: iPhone 맨 아래 홈 막대의 높이(안전 영역)를 앱이 알 수 있게 합니다(components/screen-fit.ts) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no, viewport-fit=cover" />
+    <!-- 숫자·날짜·이메일이 전화·달력·메일 링크로 바뀌지 않게 -->
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
     <title>%WEB_TITLE%</title>
     <!-- iPhone 홈 화면에 추가했을 때 아이콘·이름 -->
     <link rel="apple-touch-icon" href="/app/apple-touch-icon.png" />
@@ -30,6 +33,36 @@
         flex: 1;
       }
     </style>
+    <!-- 눌렀을 때 웹 페이지가 아니라 앱처럼 움직이게 -->
+    <style id="app-feel">
+      /* 두 번 눌러도 확대되지 않게. react-native-web 이 단추에 넣는 값과 같은 manipulation 이어야 합니다
+         (pan-y 같은 다른 값을 섞으면 iPhone 에서 단추 위를 밀어 목록을 내릴 수 없습니다) */
+      * {
+        touch-action: manipulation;
+      }
+      /* 화면 전체가 고무줄처럼 딸려 움직이지 않게(목록 안의 스크롤은 그대로) */
+      html,
+      body {
+        overscroll-behavior: none;
+      }
+      /* 단추·탭·머리 제목·그림은 길게 눌러도 글자 선택이나 미리보기 창이 뜨지 않게.
+         단추 안에서도 <Text selectable> 로 만든 글은 길게 눌러 뜻을 볼 수 있습니다 */
+      [tabindex="0"],
+      [role="tab"],
+      [role="heading"],
+      img {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+    </style>
+    <script>
+      // iPhone 홈 화면 앱에서는 두 손가락으로 벌려도 확대되지 않게 합니다(Safari 탭에서는 확대할 수 있게 둠)
+      if (navigator.standalone)
+        document.addEventListener("gesturestart", (e) => e.preventDefault(), {
+          passive: false,
+        });
+    </script>
   </head>
 
   <body>

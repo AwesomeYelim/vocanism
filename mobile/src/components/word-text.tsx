@@ -12,7 +12,12 @@ export function WordText({ text, style }: { text: string; style?: TextStyle }) {
     null,
   );
 
-  if (Platform.OS === "web") return <Text style={style}>{text}</Text>;
+  if (Platform.OS === "web")
+    return (
+      <Text selectable style={style}>
+        {text}
+      </Text>
+    );
 
   const pick = async (token: string) => {
     const word = token.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g, "");

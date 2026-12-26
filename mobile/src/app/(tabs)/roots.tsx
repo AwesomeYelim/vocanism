@@ -130,7 +130,7 @@ function RootRow({
             유래 {word.origin.join(", ") || "-"}
           </Text>
           {Object.entries(word.ex).map(([term, mean]) => (
-            <Text key={term} style={styles.example}>
+            <Text key={term} selectable style={styles.example}>
               <Text style={styles.exampleTerm}>{term}</Text> {mean}
               {word.why?.[term.toLowerCase()] && (
                 <Text style={styles.why}>

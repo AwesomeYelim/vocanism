@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 10,
     padding: 12,
-    fontSize: 15,
+    fontSize: 16,
     color: colors.text,
   },
   line: { fontSize: 16, color: colors.text },
