@@ -1,0 +1,6094 @@
+{
+  "method": [
+    "방법, 방식",
+    "Scientists tested a new method for cleaning polluted water.",
+    "과학자들은 오염된 물을 정화하는 새로운 방법을 시험했다."
+  ],
+  "period": [
+    "기간, 시기; 수업 시간",
+    "The Joseon period lasted for more than five hundred years.",
+    "조선 시대는 오백 년 넘게 이어졌다."
+  ],
+  "neither": [
+    "어느 쪽도 ~않다",
+    "Neither of the two answers on the test was correct.",
+    "시험의 두 답 중 어느 것도 맞지 않았다."
+  ],
+  "rise": [
+    "오르다; 증가; 일어나다",
+    "Food prices continue to rise because of the poor harvest.",
+    "흉작 때문에 식품 가격이 계속 오르고 있다."
+  ],
+  "illustrate": [
+    "설명하다, 예를 들어 보이다; 삽화를 넣다",
+    "The teacher drew a diagram on the board to illustrate her point.",
+    "선생님은 자신의 요점을 설명하려고 칠판에 도표를 그렸다."
+  ],
+  "log": [
+    "통나무; 기록",
+    "We sat on a fallen log and ate our sandwiches by the river.",
+    "우리는 쓰러진 통나무에 앉아 강가에서 샌드위치를 먹었다."
+  ],
+  "studio": [
+    "작업실, 스튜디오",
+    "The painter spent whole days alone in her small studio.",
+    "그 화가는 작은 작업실에서 며칠씩 혼자 지냈다."
+  ],
+  "fellow": [
+    "동료, 친구; 동료의",
+    "He shared his notes with a fellow student who had been absent.",
+    "그는 결석했던 동료 학생에게 필기를 보여 주었다."
+  ],
+  "military": [
+    "군대의, 군사의",
+    "Many young men spend about two years in the military service.",
+    "많은 젊은 남성이 이 년 정도 군 복무를 한다."
+  ],
+  "sew": [
+    "바느질하다, 꿰매다",
+    "My aunt taught me how to sew a button onto my shirt.",
+    "이모는 내게 셔츠에 단추를 꿰매 다는 법을 가르쳐 주셨다."
+  ],
+  "prime": [
+    "주요한, 최고의",
+    "Clean water is a prime concern for towns in dry regions.",
+    "깨끗한 물은 건조한 지역 마을들의 가장 중요한 관심사다.",
+    "primary 주요한, 초등의"
+  ],
+  "principle": [
+    "원칙, 원리",
+    "The scientist explained the principle behind how airplanes fly.",
+    "과학자는 비행기가 나는 원리를 설명했다."
+  ],
+  "exchange": [
+    "교환하다; 환전",
+    "You can exchange the shirt if it does not fit.",
+    "셔츠가 맞지 않으면 교환할 수 있다."
+  ],
+  "bang": [
+    "쾅 소리; 쾅 치다",
+    "The door closed with a loud bang behind him.",
+    "그의 뒤에서 문이 쾅 하는 큰 소리를 내며 닫혔다."
+  ],
+  "sudden": [
+    "갑작스러운",
+    "A sudden gust of wind blew the papers off my desk.",
+    "갑작스러운 돌풍에 내 책상 위 종이들이 날아갔다."
+  ],
+  "whale": [
+    "고래",
+    "A whale rose to the surface and sprayed water into the air.",
+    "고래 한 마리가 수면 위로 올라와 공중으로 물을 뿜었다."
+  ],
+  "spray": [
+    "뿌리다; 분무기, 물보라",
+    "The gardener used a hose to spray water on the dry flowers.",
+    "정원사는 호스로 시든 꽃에 물을 뿌렸다."
+  ],
+  "envelope": [
+    "봉투",
+    "She sealed the letter in an envelope and wrote his address.",
+    "그녀는 편지를 봉투에 넣어 봉하고 그의 주소를 적었다."
+  ],
+  "copy": [
+    "복사하다; 사본; 한 부",
+    "Please copy these notes before the next class begins.",
+    "다음 수업이 시작되기 전에 이 필기를 복사해 주세요."
+  ],
+  "shine": [
+    "빛나다; 윤을 내다",
+    "The stars shine brightly when the city lights are turned off.",
+    "도시의 불이 꺼지면 별이 밝게 빛난다."
+  ],
+  "regular": [
+    "규칙적인; 정기적인; 보통의",
+    "Regular exercise helps you sleep better and feel less stressed.",
+    "규칙적인 운동은 잠을 더 잘 자고 스트레스를 덜 받게 돕는다."
+  ],
+  "royal": [
+    "왕의, 왕실의",
+    "Tourists lined up to see the royal palace and its quiet gardens.",
+    "관광객들은 왕궁과 조용한 정원을 보려고 줄을 섰다."
+  ],
+  "rule": [
+    "규칙; 지배하다",
+    "The first rule of this club is to arrive on time.",
+    "이 동아리의 첫 번째 규칙은 시간을 지키는 것이다."
+  ],
+  "public": [
+    "공공의, 대중의; 대중",
+    "The mayor promised to build a new public park beside the river.",
+    "시장은 강가에 새 공원을 짓겠다고 약속했다."
+  ],
+  "pump": [
+    "펌프; 퍼 올리다",
+    "The farmer used a pump to bring water up from the deep well.",
+    "농부는 펌프로 깊은 우물에서 물을 퍼 올렸다."
+  ],
+  "seal": [
+    "봉인하다, 밀봉하다; 도장; 물개",
+    "Please seal the envelope carefully before you drop it in the mailbox.",
+    "우체통에 넣기 전에 봉투를 꼼꼼히 봉해 주세요."
+  ],
+  "palace": [
+    "궁전, 궁궐",
+    "Thousands of tourists visit the royal palace every spring.",
+    "수천 명의 관광객이 봄마다 왕궁을 찾는다."
+  ],
+  "desperate": [
+    "절망적인; 필사적인",
+    "The villagers made a desperate attempt to stop the rising flood.",
+    "마을 사람들은 불어나는 홍수를 막으려고 필사적으로 애썼다."
+  ],
+  "hunger": [
+    "굶주림, 배고픔",
+    "Hunger is still a serious problem in many parts of the world.",
+    "굶주림은 세계 여러 곳에서 여전히 심각한 문제다.",
+    "hungry 배고픈"
+  ],
+  "document": [
+    "문서; 기록하다",
+    "Please bring an official document that shows your address.",
+    "주소를 보여 주는 공식 문서를 가져오세요."
+  ],
+  "offer": [
+    "제안하다, 제공하다; 제안",
+    "The school will offer free lunches to students from poor families.",
+    "학교는 가난한 가정의 학생들에게 무료 점심을 제공할 것이다."
+  ],
+  "prefer": [
+    "더 좋아하다, 선호하다",
+    "I prefer walking to school instead of taking the crowded bus.",
+    "나는 붐비는 버스를 타느니 걸어서 학교에 가는 쪽을 더 좋아한다."
+  ],
+  "refer": [
+    "언급하다; 참조하다",
+    "Please refer to page ten if you are not sure how to start.",
+    "시작하는 방법을 잘 모르겠으면 10쪽을 참조하세요."
+  ],
+  "suffer": [
+    "고통받다; 겪다",
+    "Many people suffer from allergies during the spring season.",
+    "많은 사람이 봄철에 알레르기로 고생한다."
+  ],
+  "transfer": [
+    "옮기다; 환승하다; 전학하다",
+    "I had to transfer to another train at the next station.",
+    "나는 다음 역에서 다른 열차로 갈아타야 했다."
+  ],
+  "character": [
+    "성격; 등장인물; 문자",
+    "The main character in the novel is a clever young detective.",
+    "그 소설의 주인공은 영리한 젊은 탐정이다."
+  ],
+  "rub": [
+    "문지르다, 비비다",
+    "She began to rub her cold hands together near the fire.",
+    "그녀는 불 가까이에서 차가운 두 손을 비비기 시작했다.",
+    "rubber 고무"
+  ],
+  "lid": [
+    "뚜껑; 눈꺼풀",
+    "Put the lid back on the jar so the cookies stay fresh.",
+    "쿠키가 눅눅해지지 않게 병뚜껑을 다시 닫아라."
+  ],
+  "favor": [
+    "호의, 부탁; 찬성",
+    "Could you do me a favor and watch my bag for a minute?",
+    "부탁인데 잠깐만 내 가방을 봐 주겠니?"
+  ],
+  "countryside": [
+    "시골 지역",
+    "We spent the weekend walking through the quiet countryside.",
+    "우리는 주말 동안 조용한 시골길을 걸으며 보냈다."
+  ],
+  "divide": [
+    "나누다; 나뉘다",
+    "Divide the cake into eight equal pieces for the guests.",
+    "손님들을 위해 케이크를 똑같은 여덟 조각으로 나눠라."
+  ],
+  "individual": [
+    "개인의, 개별적인; 개인",
+    "Each individual student received a different set of questions.",
+    "학생 개개인이 서로 다른 문제지를 받았다."
+  ],
+  "would": [
+    "~할 것이다; ~하곤 했다",
+    "When I was young, I would often fish with my uncle.",
+    "어렸을 때 나는 삼촌과 자주 낚시를 하곤 했다."
+  ],
+  "glance": [
+    "흘끗 보다; 흘끗 봄",
+    "He took a quick glance at his watch and hurried out.",
+    "그는 시계를 재빨리 흘끗 보고는 서둘러 나갔다."
+  ],
+  "channel": [
+    "채널; 수로; 경로",
+    "Which channel shows the football game tonight?",
+    "오늘 밤 축구 경기는 어느 채널에서 하니?"
+  ],
+  "trunk": [
+    "나무줄기; 코끼리 코; 트렁크",
+    "The old tree had a thick trunk that three children could not hug.",
+    "그 고목은 줄기가 굵어서 아이 셋이 안아도 두르지 못했다."
+  ],
+  "castle": [
+    "성",
+    "Tourists climbed the hill to visit the ruins of the old castle.",
+    "관광객들은 언덕에 올라 옛 성의 터를 구경했다."
+  ],
+  "client": [
+    "고객, 의뢰인",
+    "The lawyer met her client in a quiet room to discuss the case.",
+    "변호사는 조용한 방에서 의뢰인을 만나 사건을 논의했다."
+  ],
+  "presence": [
+    "존재; 참석",
+    "The presence of a teacher in the room kept everyone quiet.",
+    "선생님이 방에 계시자 모두가 조용해졌다."
+  ],
+  "language": [
+    "언어, 말",
+    "Children learn their first language by listening to people around them.",
+    "아이들은 주변 사람들의 말을 들으며 모국어를 배운다."
+  ],
+  "found": [
+    "설립하다, 세우다",
+    "The couple decided to found a small bakery in their hometown.",
+    "그 부부는 고향에 작은 빵집을 차리기로 했다.",
+    "foundation 토대, 기초; 재단"
+  ],
+  "fund": [
+    "기금, 자금",
+    "The school created a fund to help students who cannot pay tuition.",
+    "학교는 학비를 낼 수 없는 학생들을 돕기 위한 기금을 만들었다."
+  ],
+  "float": [
+    "뜨다, 떠다니다",
+    "Wooden boards float on water because they are lighter than it.",
+    "나무판은 물보다 가벼워서 물에 뜬다."
+  ],
+  "article": [
+    "기사, 글; 물품",
+    "I read an interesting article about sleep habits in a magazine.",
+    "나는 잡지에서 수면 습관에 관한 흥미로운 기사를 읽었다."
+  ],
+  "honor": [
+    "명예, 영광; 존경하다",
+    "It was a great honor for him to receive the award in person.",
+    "그가 직접 상을 받은 것은 큰 영광이었다."
+  ],
+  "afford": [
+    "~할 여유가 있다",
+    "They could not afford a new car after losing their savings.",
+    "그들은 저축을 잃은 뒤로 새 차를 살 여유가 없었다."
+  ],
+  "hesitate": [
+    "주저하다, 망설이다",
+    "Do not hesitate to ask me if you need any help.",
+    "도움이 필요하면 주저하지 말고 내게 물어라."
+  ],
+  "grocery": [
+    "식료품(점)",
+    "I stopped by the grocery on my way home to buy eggs and milk.",
+    "나는 집에 오는 길에 식료품점에 들러 달걀과 우유를 샀다."
+  ],
+  "towel": [
+    "수건",
+    "She dried her hair with a soft towel after swimming.",
+    "그녀는 수영을 마치고 부드러운 수건으로 머리를 말렸다."
+  ],
+  "basis": [
+    "기초, 근거",
+    "There is no scientific basis for that popular claim.",
+    "그 흔한 주장에는 과학적 근거가 없다."
+  ],
+  "possible": [
+    "가능한, 있을 수 있는",
+    "Is it possible to finish the project by the end of this week?",
+    "이번 주말까지 그 프로젝트를 끝내는 것이 가능할까?"
+  ],
+  "potential": [
+    "잠재력; 잠재적인",
+    "The coach saw great potential in the quiet young swimmer.",
+    "코치는 그 조용한 어린 수영 선수에게서 큰 잠재력을 보았다."
+  ],
+  "handle": [
+    "다루다, 처리하다; 손잡이",
+    "A good leader knows how to handle pressure during a crisis.",
+    "좋은 지도자는 위기 때의 압박을 다루는 법을 안다."
+  ],
+  "analysis": [
+    "분석",
+    "A careful analysis of the data showed an unexpected pattern.",
+    "자료를 꼼꼼히 분석했더니 뜻밖의 경향이 드러났다."
+  ],
+  "bump": [
+    "부딪치다; 혹",
+    "I tried not to bump into anyone in the crowded hallway.",
+    "나는 붐비는 복도에서 아무와도 부딪치지 않으려고 애썼다."
+  ],
+  "cinema": [
+    "영화관; 영화",
+    "We met in front of the cinema ten minutes before the show.",
+    "우리는 상영 십 분 전에 영화관 앞에서 만났다."
+  ],
+  "warn": [
+    "경고하다, 주의를 주다",
+    "Signs on the beach warn swimmers about the strong currents.",
+    "해변의 표지판은 수영객에게 거센 물살을 경고한다."
+  ],
+  "pool": [
+    "수영장; 웅덩이",
+    "Children splashed happily in the pool on the hot afternoon.",
+    "더운 오후에 아이들이 수영장에서 신나게 물장구를 쳤다."
+  ],
+  "carpet": [
+    "카펫, 양탄자",
+    "A thick carpet covered the floor of the hotel lobby.",
+    "두꺼운 카펫이 호텔 로비 바닥을 덮고 있었다."
+  ],
+  "wheel": [
+    "바퀴; 핸들",
+    "One wheel of the cart was stuck in the deep mud.",
+    "수레의 바퀴 하나가 깊은 진흙에 빠져 있었다."
+  ],
+  "announce": [
+    "발표하다, 알리다",
+    "The school will announce the winners of the contest on Friday.",
+    "학교는 금요일에 대회 우승자를 발표할 것이다."
+  ],
+  "pronounce": [
+    "발음하다; 선언하다",
+    "Few visitors can pronounce the name of this village correctly on the first try.",
+    "이 마을의 이름을 처음부터 정확히 발음할 수 있는 방문객은 거의 없다.",
+    "pronunciation 발음"
+  ],
+  "drug": [
+    "약; 마약",
+    "The new drug is expected to reduce pain without side effects.",
+    "새 약은 부작용 없이 통증을 줄일 것으로 기대된다."
+  ],
+  "faint": [
+    "희미한; 기절하다",
+    "We could hear a faint sound of music from the next room.",
+    "우리는 옆방에서 나는 희미한 음악 소리를 들을 수 있었다."
+  ],
+  "melt": [
+    "녹다, 녹이다",
+    "The snow on the roof began to melt as the sun came out.",
+    "해가 나오자 지붕 위의 눈이 녹기 시작했다."
+  ],
+  "since": [
+    "~한 이래로; ~이므로",
+    "I have lived in this town since I was five years old.",
+    "나는 다섯 살 때부터 이 마을에서 살았다."
+  ],
+  "cause": [
+    "원인; ~을 일으키다",
+    "Police are still trying to find the cause of the fire.",
+    "경찰은 아직도 화재의 원인을 찾으려 애쓰고 있다.",
+    "causal 인과 관계의"
+  ],
+  "toward": [
+    "~쪽으로; ~에 대해",
+    "The boy ran toward the gate when he heard the bell.",
+    "소년은 종소리를 듣고 문 쪽으로 달려갔다."
+  ],
+  "stream": [
+    "시내, 흐름; 흐르다",
+    "A clear stream runs through the valley behind our house.",
+    "맑은 시냇물이 우리 집 뒤의 골짜기를 따라 흐른다."
+  ],
+  "humor": [
+    "유머, 익살",
+    "A good sense of humor can make a tense meeting much lighter.",
+    "유머 감각이 좋으면 팽팽한 회의 분위기를 훨씬 가볍게 만들 수 있다."
+  ],
+  "amount": [
+    "양, 액수; 이르다",
+    "A large amount of water is lost through leaking pipes every day.",
+    "새는 수도관을 통해 매일 많은 양의 물이 사라진다."
+  ],
+  "mount": [
+    "오르다; 산; 설치하다",
+    "Workers will mount a large screen on the wall of the stadium.",
+    "인부들이 경기장 벽에 대형 화면을 설치할 것이다."
+  ],
+  "shut": [
+    "닫다; 닫힌",
+    "Shut the window, or the rain will soak the floor.",
+    "창문을 닫아라, 안 그러면 비가 바닥을 적실 것이다."
+  ],
+  "speech": [
+    "연설; 말, 언어",
+    "The principal gave a short speech at the graduation ceremony.",
+    "교장 선생님은 졸업식에서 짧은 연설을 하셨다."
+  ],
+  "overall": [
+    "전반적인; 전체적으로",
+    "Overall, the trip was a success despite the bad weather.",
+    "나쁜 날씨에도 불구하고 전체적으로 여행은 성공이었다."
+  ],
+  "clip": [
+    "클립; 자르다; 짧은 영상",
+    "He used a metal clip to hold the loose pages together.",
+    "그는 낱장들을 한데 묶으려고 금속 클립을 썼다."
+  ],
+  "worth": [
+    "~의 가치가 있는; 가치",
+    "The museum is well worth a visit if you like old art.",
+    "옛 미술을 좋아한다면 그 박물관은 가 볼 만한 가치가 충분하다."
+  ],
+  "relate": [
+    "관련시키다; 이야기하다",
+    "Doctors often relate high stress to problems with the heart.",
+    "의사들은 흔히 높은 스트레스를 심장 문제와 관련짓는다.",
+    "relative 친척; 상대적인",
+    "relation 관계; 친척",
+    "relationship 관계, 사이"
+  ],
+  "rare": [
+    "드문, 희귀한",
+    "Snow is rare in this warm southern town, so children love it.",
+    "이 따뜻한 남쪽 마을에는 눈이 드물어서 아이들이 눈을 무척 좋아한다."
+  ],
+  "mix": [
+    "섞다, 혼합하다",
+    "Mix the flour and water until the dough becomes smooth.",
+    "반죽이 매끈해질 때까지 밀가루와 물을 섞어라."
+  ],
+  "educate": [
+    "교육하다",
+    "The campaign aims to educate young people about online safety.",
+    "그 캠페인은 청소년에게 온라인 안전에 대해 교육하는 것을 목표로 한다."
+  ],
+  "produce": [
+    "생산하다; 농산물",
+    "Cows produce milk that farmers sell to dairy companies.",
+    "소는 농부들이 유제품 회사에 파는 우유를 생산한다."
+  ],
+  "reduce": [
+    "줄이다, 감소시키다",
+    "New windows can reduce the amount of heat that escapes in winter.",
+    "새 창문은 겨울에 빠져나가는 열의 양을 줄여 준다."
+  ],
+  "prize": [
+    "상, 상품",
+    "The winner of the contest will receive a cash prize.",
+    "대회 우승자는 상금을 받게 된다."
+  ],
+  "mud": [
+    "진흙",
+    "After the rain, our boots were covered with thick mud.",
+    "비가 온 뒤 우리 장화는 두꺼운 진흙으로 뒤덮였다."
+  ],
+  "blanket": [
+    "담요",
+    "She wrapped a thick blanket around her shoulders and read by the fire.",
+    "그녀는 두꺼운 담요를 어깨에 두르고 불가에서 책을 읽었다."
+  ],
+  "influence": [
+    "영향(을 주다)",
+    "Parents have a strong influence on how children see the world.",
+    "부모는 아이들이 세상을 보는 방식에 큰 영향을 준다."
+  ],
+  "polite": [
+    "예의 바른, 공손한",
+    "A polite customer always says thank you to the waiter.",
+    "예의 바른 손님은 종업원에게 항상 고맙다고 말한다."
+  ],
+  "tune": [
+    "곡조; 맞추다",
+    "He hummed a cheerful tune while he cooked dinner.",
+    "그는 저녁을 지으며 경쾌한 곡조를 흥얼거렸다."
+  ],
+  "brick": [
+    "벽돌",
+    "The old school was built entirely of red brick.",
+    "그 옛 학교는 전부 붉은 벽돌로 지어졌다."
+  ],
+  "league": [
+    "연맹, 리그",
+    "Our school baseball team won first place in the regional league.",
+    "우리 학교 야구팀이 지역 리그에서 일 위를 차지했다."
+  ],
+  "rely": [
+    "의지하다, 믿다",
+    "Small villages rely on the nearby river for farming and fishing.",
+    "작은 마을들은 농사와 고기잡이를 가까운 강에 의지한다."
+  ],
+  "fancy": [
+    "화려한, 고급의; 상상하다",
+    "They had dinner at a fancy restaurant to celebrate the anniversary.",
+    "그들은 기념일을 축하하려고 고급 식당에서 저녁을 먹었다."
+  ],
+  "yell": [
+    "소리치다, 고함치다",
+    "The coach began to yell instructions across the noisy field.",
+    "감독은 시끄러운 경기장 너머로 지시를 소리쳐 전하기 시작했다."
+  ],
+  "shoot": [
+    "쏘다; 촬영하다; 새싹",
+    "The photographer went to the desert to shoot a documentary film.",
+    "사진가는 다큐멘터리 영화를 촬영하러 사막으로 갔다."
+  ],
+  "rude": [
+    "무례한, 버릇없는",
+    "It is rude to talk loudly on the phone in a quiet library.",
+    "조용한 도서관에서 큰 소리로 통화하는 것은 무례하다."
+  ],
+  "mushroom": [
+    "버섯",
+    "Never eat a wild mushroom unless an expert has checked it.",
+    "전문가가 확인하지 않은 야생 버섯은 절대 먹지 마라."
+  ],
+  "main": [
+    "주된, 가장 중요한",
+    "The main reason for the delay was a broken signal at the station.",
+    "지연의 주된 이유는 역의 신호 고장이었다."
+  ],
+  "upon": [
+    "~ 위에; ~하자마자",
+    "Upon arriving home, she called her grandmother to say she was safe.",
+    "집에 도착하자마자 그녀는 할머니께 전화해 무사하다고 말씀드렸다."
+  ],
+  "awake": [
+    "깨어 있는; 깨다",
+    "The loud thunder kept me awake for most of the night.",
+    "요란한 천둥소리 때문에 나는 밤새 거의 깨어 있었다."
+  ],
+  "obvious": [
+    "분명한, 명백한",
+    "It was obvious from her smile that she had passed the test.",
+    "그녀의 미소만 봐도 시험에 붙었다는 것이 분명했다."
+  ],
+  "previous": [
+    "이전의, 앞의",
+    "In the previous chapter, the hero escaped from the castle.",
+    "이전 장에서 주인공은 성에서 탈출했다."
+  ],
+  "rat": [
+    "쥐",
+    "A rat ran across the kitchen floor and hid behind the fridge.",
+    "쥐 한 마리가 부엌 바닥을 가로질러 냉장고 뒤로 숨었다."
+  ],
+  "immediate": [
+    "즉각적인, 당면한",
+    "The injured man needs immediate medical care at the hospital.",
+    "다친 남자는 병원에서 즉각적인 치료가 필요하다."
+  ],
+  "seed": [
+    "씨, 씨앗",
+    "Birds carry a seed from one place to another in their stomachs.",
+    "새들은 뱃속에 씨앗을 넣어 이곳저곳으로 옮긴다."
+  ],
+  "lack": [
+    "부족, 결핍; ~이 없다",
+    "A lack of sleep makes it hard to concentrate in class.",
+    "잠이 부족하면 수업에 집중하기 어렵다."
+  ],
+  "pork": [
+    "돼지고기",
+    "They served roasted pork with vegetables and warm bread.",
+    "그들은 구운 돼지고기를 채소와 따뜻한 빵과 함께 내놓았다."
+  ],
+  "without": [
+    "~ 없이",
+    "You cannot enter the lab without a safety card.",
+    "안전 카드 없이는 실험실에 들어갈 수 없다."
+  ],
+  "lead": [
+    "이끌다; 앞서다; 납",
+    "A good captain can lead a team through difficult times.",
+    "훌륭한 주장은 어려운 시기에도 팀을 이끌 수 있다."
+  ],
+  "smoke": [
+    "연기; 담배를 피우다",
+    "Thick smoke rose from the chimney on a cold winter morning.",
+    "추운 겨울 아침, 굴뚝에서 짙은 연기가 피어올랐다."
+  ],
+  "intent": [
+    "의도, 목적; 몰두한",
+    "The writer's intent was to make readers think about daily waste.",
+    "작가의 의도는 독자가 일상의 쓰레기에 대해 생각해 보게 하는 것이었다.",
+    "intention 의도, 의향"
+  ],
+  "pretend": [
+    "~인 척하다",
+    "The little girl likes to pretend that she is a famous doctor.",
+    "그 어린 소녀는 자기가 유명한 의사인 척하기를 좋아한다."
+  ],
+  "tend": [
+    "~하는 경향이 있다; 돌보다",
+    "People tend to remember events that made them feel strong emotions.",
+    "사람들은 강한 감정을 느끼게 했던 일을 잘 기억하는 경향이 있다."
+  ],
+  "tense": [
+    "긴장한; 팽팽한; 시제",
+    "The room grew tense when the results were about to be announced.",
+    "결과 발표가 임박하자 방 안은 긴장감에 휩싸였다."
+  ],
+  "lane": [
+    "좁은 길; 차선",
+    "Cyclists must stay in the bicycle lane on this street.",
+    "자전거 이용자는 이 거리에서 자전거 차선을 지켜야 한다."
+  ],
+  "soul": [
+    "영혼; 사람",
+    "Many people believe the soul lives on after the body dies.",
+    "많은 사람이 몸이 죽은 뒤에도 영혼은 계속 산다고 믿는다."
+  ],
+  "stuff": [
+    "물건, 것; 채우다",
+    "I need a bigger bag to carry all my stuff to school.",
+    "학교에 내 물건을 다 들고 가려면 더 큰 가방이 필요하다."
+  ],
+  "disappoint": [
+    "실망시키다",
+    "I did not want to disappoint my parents by giving up.",
+    "나는 포기해서 부모님을 실망시키고 싶지 않았다."
+  ],
+  "price": [
+    "가격, 값",
+    "The price of fresh fruit rises sharply after a bad harvest.",
+    "흉작이 들면 신선한 과일 값이 급격히 오른다."
+  ],
+  "climate": [
+    "기후",
+    "A warm climate makes this island popular with winter visitors.",
+    "따뜻한 기후 덕분에 이 섬은 겨울 여행객에게 인기가 있다."
+  ],
+  "deserve": [
+    "~할 만하다, 받을 자격이 있다",
+    "After all those hours of practice, you deserve a good rest.",
+    "그 많은 시간을 연습했으니 너는 푹 쉴 자격이 있다."
+  ],
+  "observe": [
+    "관찰하다; 지키다",
+    "Students will observe how the seeds change over two weeks.",
+    "학생들은 이 주 동안 씨앗이 어떻게 변하는지 관찰할 것이다."
+  ],
+  "reserve": [
+    "예약하다; 비축하다; 보호 구역",
+    "I called the restaurant to reserve a table for six people.",
+    "나는 식당에 전화해 여섯 명이 앉을 자리를 예약했다."
+  ],
+  "serve": [
+    "제공하다; 봉사하다; 복무하다",
+    "The cafe will serve breakfast until ten every morning.",
+    "그 카페는 매일 아침 열 시까지 아침 식사를 낸다."
+  ],
+  "forgive": [
+    "용서하다",
+    "It takes courage to forgive someone who has hurt you deeply.",
+    "자신에게 깊은 상처를 준 사람을 용서하려면 용기가 필요하다."
+  ],
+  "section": [
+    "부분, 구역; 단면",
+    "Our library has a large section devoted to local history.",
+    "우리 도서관에는 지역 역사에 관한 큰 구역이 있다."
+  ],
+  "raise": [
+    "올리다; 기르다; 모금하다",
+    "Students raise their hands when they want to answer the question.",
+    "학생들은 질문에 답하고 싶을 때 손을 든다."
+  ],
+  "prison": [
+    "감옥, 교도소",
+    "The thief spent three years in prison before he was released.",
+    "그 도둑은 석방되기까지 삼 년을 감옥에서 보냈다."
+  ],
+  "bay": [
+    "만(灣)",
+    "Small fishing boats were anchored in the quiet bay.",
+    "작은 고깃배들이 고요한 만에 닻을 내리고 있었다."
+  ],
+  "highway": [
+    "고속도로, 간선도로",
+    "Traffic on the highway slowed down because of an accident ahead.",
+    "앞쪽의 사고 때문에 고속도로의 차들이 느려졌다."
+  ],
+  "adventure": [
+    "모험",
+    "Their trip through the rainforest turned out to be a real adventure.",
+    "열대우림을 지나는 그들의 여행은 진짜 모험이 되었다."
+  ],
+  "event": [
+    "사건, 행사; 경기 종목",
+    "The yearly sports event brings the whole school together.",
+    "해마다 열리는 체육 행사는 전교생을 하나로 모은다.",
+    "eventually 결국"
+  ],
+  "invent": [
+    "발명하다; 지어내다",
+    "Who was the first person to invent the printing press?",
+    "인쇄기를 처음 발명한 사람은 누구였을까?",
+    "inventor 발명가"
+  ],
+  "prevent": [
+    "막다, 예방하다",
+    "Washing your hands often can prevent the spread of colds.",
+    "손을 자주 씻으면 감기가 퍼지는 것을 막을 수 있다."
+  ],
+  "thin": [
+    "얇은, 마른; 묽은",
+    "She wore a thin jacket and shivered in the cold morning air.",
+    "그녀는 얇은 재킷을 입고 쌀쌀한 아침 공기 속에서 떨었다."
+  ],
+  "appear": [
+    "나타나다; ~처럼 보이다",
+    "Dark clouds began to appear over the mountains in the afternoon.",
+    "오후가 되자 산 위로 먹구름이 나타나기 시작했다.",
+    "disappear 사라지다"
+  ],
+  "tear": [
+    "찢다; 눈물",
+    "Be careful not to tear the thin paper when you unfold it.",
+    "얇은 종이를 펼 때 찢어지지 않게 조심해라."
+  ],
+  "stress": [
+    "스트레스; 강조하다",
+    "Teachers stress the importance of reading every day.",
+    "교사들은 매일 책을 읽는 것의 중요성을 강조한다."
+  ],
+  "violent": [
+    "폭력적인; 격렬한",
+    "A violent storm hit the coast and tore roofs off the houses.",
+    "격렬한 폭풍이 해안을 덮쳐 집들의 지붕이 날아갔다."
+  ],
+  "valley": [
+    "계곡, 골짜기",
+    "A small river winds through the green valley below the hills.",
+    "작은 강이 언덕 아래 푸른 골짜기를 굽이굽이 흐른다."
+  ],
+  "degree": [
+    "정도; 학위; 도(온도)",
+    "A university degree can open many doors for graduates.",
+    "대학 학위는 졸업생에게 많은 문을 열어 줄 수 있다."
+  ],
+  "grade": [
+    "학년; 성적; 등급",
+    "Her grade in math improved after she joined the study group.",
+    "그녀는 공부 모임에 들어간 뒤 수학 성적이 올랐다.",
+    "gradual 점진적인, 서서히 이루어지는"
+  ],
+  "progress": [
+    "진전, 발전; 나아가다",
+    "She has made steady progress in learning to play the violin.",
+    "그녀는 바이올린을 배우는 데 꾸준한 진전을 이루었다."
+  ],
+  "scarf": [
+    "스카프, 목도리",
+    "He wrapped a warm scarf around his neck before going out.",
+    "그는 나가기 전에 따뜻한 목도리를 목에 둘렀다."
+  ],
+  "dolphin": [
+    "돌고래",
+    "A dolphin leaped out of the water beside our boat.",
+    "돌고래 한 마리가 우리 배 옆에서 물 위로 뛰어올랐다."
+  ],
+  "punch": [
+    "주먹으로 치다; 주먹질",
+    "The boxer landed a quick punch and the crowd cheered loudly.",
+    "권투 선수가 재빨리 주먹을 날리자 관중이 크게 환호했다."
+  ],
+  "bounce": [
+    "튀다; 튕기다",
+    "The ball began to bounce down the stairs one step at a time.",
+    "공이 계단을 한 칸씩 튀며 내려가기 시작했다."
+  ],
+  "instead": [
+    "대신에",
+    "It was raining, so we stayed home and watched a movie instead.",
+    "비가 와서 우리는 대신 집에서 영화를 봤다."
+  ],
+  "bare": [
+    "벌거벗은; 텅 빈",
+    "The children ran across the warm sand in their bare feet.",
+    "아이들은 맨발로 따뜻한 모래밭을 가로질러 뛰었다."
+  ],
+  "argue": [
+    "주장하다; 다투다",
+    "Some scientists argue that the climate is changing faster than expected.",
+    "일부 과학자들은 기후가 예상보다 빠르게 변하고 있다고 주장한다."
+  ],
+  "assist": [
+    "돕다",
+    "Volunteers assist the nurses by carrying supplies between the wards.",
+    "자원봉사자들은 병동 사이로 물품을 날라 간호사를 돕는다.",
+    "assistant 조수, 보조원"
+  ],
+  "exist": [
+    "존재하다; 살아가다",
+    "Some creatures exist only in the deepest parts of the ocean.",
+    "어떤 생물은 바다의 가장 깊은 곳에만 존재한다."
+  ],
+  "insist": [
+    "고집하다, 강력히 주장하다",
+    "My grandfather would always insist on walking me to the bus stop.",
+    "할아버지는 늘 나를 버스 정류장까지 바래다주겠다고 고집하셨다."
+  ],
+  "resist": [
+    "저항하다; 참다",
+    "It is hard to resist the smell of fresh bread in the morning.",
+    "아침에 갓 구운 빵 냄새를 참기란 어렵다."
+  ],
+  "pin": [
+    "핀; 핀으로 꽂다",
+    "She fixed the paper to the board with a small pin.",
+    "그녀는 작은 핀으로 종이를 게시판에 고정했다."
+  ],
+  "district": [
+    "구역, 지구",
+    "The shopping district is crowded on weekends.",
+    "쇼핑 지구는 주말마다 붐빈다."
+  ],
+  "guarantee": [
+    "보장하다; 보증",
+    "No one can guarantee that the weather will stay clear all week.",
+    "아무도 날씨가 일주일 내내 맑을 것이라고 보장할 수 없다."
+  ],
+  "beneath": [
+    "~ 아래에",
+    "A cold stream flows beneath the old wooden bridge.",
+    "차가운 시냇물이 낡은 나무다리 아래로 흐른다."
+  ],
+  "other": [
+    "다른, 그 밖의",
+    "One of the twins is tall, but the other is short.",
+    "쌍둥이 중 한 명은 키가 크지만 다른 한 명은 작다."
+  ],
+  "cop": [
+    "경찰관(구어)",
+    "A cop stopped the car and asked to see his license.",
+    "경찰관이 차를 세우고 그의 면허증을 보여 달라고 했다."
+  ],
+  "sense": [
+    "감각; 의미; 느끼다",
+    "Dogs have a much stronger sense of smell than humans do.",
+    "개는 사람보다 훨씬 뛰어난 후각을 지니고 있다.",
+    "sensation 느낌, 감각; 센세이션"
+  ],
+  "sentence": [
+    "문장; 형벌, 선고",
+    "Write one sentence that shows the meaning of each new word.",
+    "새 단어마다 뜻이 드러나는 문장을 하나씩 써라."
+  ],
+  "limit": [
+    "한계, 제한; 제한하다",
+    "The speed limit near the school is thirty kilometers per hour.",
+    "학교 근처의 제한 속도는 시속 30킬로미터다."
+  ],
+  "although": [
+    "~이긴 하지만",
+    "Although it was raining, the whole team came to practice.",
+    "비가 오고 있었지만 팀원 모두가 연습하러 왔다."
+  ],
+  "thick": [
+    "두꺼운; 짙은; 빽빽한",
+    "He wore a thick coat because the wind was freezing.",
+    "바람이 얼어붙을 듯 차가워서 그는 두꺼운 외투를 입었다."
+  ],
+  "until": [
+    "~할 때까지",
+    "Please wait here until your name is called.",
+    "이름이 불릴 때까지 여기서 기다려 주세요."
+  ],
+  "twin": [
+    "쌍둥이(의)",
+    "The twin brothers are so alike that even teachers confuse them.",
+    "쌍둥이 형제는 너무 닮아서 선생님들도 헷갈린다."
+  ],
+  "rail": [
+    "난간; 철도, 레일",
+    "Please hold the rail while you walk down the slippery steps.",
+    "미끄러운 계단을 내려갈 때는 난간을 잡으세요."
+  ],
+  "past": [
+    "과거(의); 지나서",
+    "In the past, people sent letters that took weeks to arrive.",
+    "과거에는 사람들이 도착하는 데 몇 주씩 걸리는 편지를 보냈다."
+  ],
+  "stomach": [
+    "위, 배",
+    "I had a stomach ache after eating too much ice cream.",
+    "나는 아이스크림을 너무 많이 먹어서 배가 아팠다."
+  ],
+  "contact": [
+    "접촉; 연락하다",
+    "Please contact the office if you cannot attend the meeting.",
+    "회의에 참석하지 못하면 사무실로 연락해 주세요."
+  ],
+  "entire": [
+    "전체의, 온전한",
+    "We spent the entire afternoon cleaning the garage.",
+    "우리는 오후 내내 차고를 청소하며 보냈다."
+  ],
+  "extreme": [
+    "극도의, 극단적인",
+    "Climbers in the mountains must prepare for extreme cold and strong winds.",
+    "산에서 등반가들은 극심한 추위와 강한 바람에 대비해야 한다."
+  ],
+  "pocket": [
+    "주머니",
+    "He searched every pocket of his coat for the missing key.",
+    "그는 없어진 열쇠를 찾으려고 코트의 주머니를 모두 뒤졌다."
+  ],
+  "grace": [
+    "우아함, 품위",
+    "The dancer moved across the stage with remarkable grace.",
+    "그 무용수는 놀라운 우아함으로 무대를 가로질러 움직였다."
+  ],
+  "single": [
+    "단 하나의; 독신의",
+    "Not a single student arrived late to the morning assembly.",
+    "아침 조회에 늦게 온 학생이 단 한 명도 없었다."
+  ],
+  "ill": [
+    "아픈, 병든; 나쁜",
+    "She stayed in bed all day because she felt ill.",
+    "그녀는 몸이 아파서 하루 종일 침대에 누워 있었다."
+  ],
+  "delight": [
+    "큰 기쁨; 기쁘게 하다",
+    "The children shouted with delight when they saw the snow.",
+    "아이들은 눈을 보고 기뻐서 소리를 질렀다."
+  ],
+  "survive": [
+    "살아남다, 생존하다",
+    "Few plants can survive in such a dry and salty desert.",
+    "그렇게 건조하고 염분이 많은 사막에서 살아남는 식물은 드물다."
+  ],
+  "wool": [
+    "양털, 모직",
+    "This warm coat is made of pure wool from mountain sheep.",
+    "이 따뜻한 코트는 산양에서 얻은 순수한 양모로 만들었다."
+  ],
+  "assign": [
+    "맡기다, 배정하다",
+    "The teacher decided to assign each group a different chapter to present.",
+    "선생님은 각 모둠에 발표할 장을 다르게 배정하기로 했다.",
+    "assignment 과제, 임무"
+  ],
+  "sign": [
+    "표지판; 징후; 서명하다",
+    "There was no sign of life in the old house on the hill.",
+    "언덕 위의 낡은 집에는 사람이 사는 흔적이 전혀 없었다.",
+    "significant 중요한; 상당한"
+  ],
+  "deck": [
+    "갑판; 층; 카드 한 벌",
+    "Passengers gathered on the deck to watch the dolphins.",
+    "승객들은 돌고래를 보려고 갑판에 모였다."
+  ],
+  "nowhere": [
+    "어디에도 ~않다",
+    "The lost puppy was nowhere to be found in the neighborhood.",
+    "잃어버린 강아지는 동네 어디에서도 찾을 수 없었다."
+  ],
+  "dive": [
+    "뛰어들다, 잠수하다",
+    "The swimmers took a breath and began to dive into the pool.",
+    "수영 선수들은 숨을 들이쉬고 수영장으로 뛰어들기 시작했다."
+  ],
+  "chart": [
+    "도표, 차트",
+    "The chart shows how sales have grown over the past five years.",
+    "그 도표는 지난 오 년 동안 매출이 어떻게 늘었는지 보여 준다."
+  ],
+  "appreciate": [
+    "고마워하다; 진가를 알다",
+    "I really appreciate your help with moving these heavy boxes.",
+    "무거운 이 상자들을 옮기는 것을 도와줘서 정말 고맙다."
+  ],
+  "bother": [
+    "성가시게 하다; 신경 쓰다",
+    "Sorry to bother you, but could you tell me the time?",
+    "귀찮게 해서 미안하지만 지금 몇 시인지 알려 주시겠어요?"
+  ],
+  "rainbow": [
+    "무지개",
+    "A bright rainbow appeared over the hills just after the storm passed.",
+    "폭풍이 지나가자마자 언덕 위에 선명한 무지개가 떴다."
+  ],
+  "similar": [
+    "비슷한, 유사한",
+    "The two sisters have similar voices, so people often confuse them.",
+    "두 자매는 목소리가 비슷해서 사람들이 자주 헷갈린다."
+  ],
+  "poem": [
+    "시",
+    "Our teacher asked us to memorize a short poem by Friday.",
+    "선생님은 금요일까지 짧은 시 한 편을 외우라고 하셨다."
+  ],
+  "poet": [
+    "시인",
+    "The poet wrote most of her verses while walking along the coast.",
+    "그 시인은 해안을 따라 걸으며 시구 대부분을 썼다."
+  ],
+  "deliver": [
+    "배달하다; 연설하다; 출산하다",
+    "The company promises to deliver your order within two days.",
+    "그 회사는 이틀 안에 주문품을 배달해 주겠다고 약속한다."
+  ],
+  "credit": [
+    "신용; 공로; 학점",
+    "She deserves credit for finishing the project ahead of schedule.",
+    "그녀는 계획보다 일찍 프로젝트를 끝낸 공로를 인정받을 만하다."
+  ],
+  "rent": [
+    "빌리다; 임대료; 세놓다",
+    "Many students rent a small room near the university.",
+    "많은 학생이 대학 근처에서 작은 방을 빌려 산다."
+  ],
+  "charge": [
+    "요금; 책임; 충전하다; 고발",
+    "There is no charge for children under five on this bus.",
+    "이 버스는 다섯 살 미만 어린이에게 요금을 받지 않는다.",
+    "discharge 퇴원시키다; 방출하다"
+  ],
+  "shore": [
+    "해안, 물가",
+    "Waves rolled gently onto the shore as the sun came up.",
+    "해가 뜨자 파도가 잔잔하게 해안으로 밀려왔다."
+  ],
+  "sample": [
+    "견본, 표본; 시식하다",
+    "The scientist took a water sample from the pond for testing.",
+    "과학자는 검사를 위해 연못에서 물 표본을 떴다."
+  ],
+  "hole": [
+    "구멍, 구덩이",
+    "There was a small hole in my sock, so I changed it.",
+    "양말에 작은 구멍이 나 있어서 나는 갈아 신었다."
+  ],
+  "investigate": [
+    "조사하다, 수사하다",
+    "Scientists will investigate why the bees are disappearing from the valley.",
+    "과학자들은 그 계곡에서 벌이 왜 사라지는지 조사할 것이다."
+  ],
+  "minor": [
+    "사소한, 작은; 미성년자",
+    "The accident caused only minor damage to the front of the car.",
+    "그 사고는 차 앞부분에 약간의 손상만 입혔다."
+  ],
+  "minute": [
+    "분; 잠깐",
+    "Wait a minute while I find the right page in my notes.",
+    "내 필기에서 맞는 쪽을 찾을 때까지 잠깐 기다려 줘."
+  ],
+  "glove": [
+    "장갑",
+    "It was so cold that I could not feel my fingers even with a glove.",
+    "너무 추워서 장갑을 꼈는데도 손가락이 느껴지지 않았다."
+  ],
+  "silver": [
+    "은; 은색의",
+    "Grandmother polished the silver spoons before the guests arrived.",
+    "할머니는 손님이 오기 전에 은수저를 닦으셨다."
+  ],
+  "internal": [
+    "내부의, 국내의",
+    "Doctors used a small camera to examine the patient's internal organs.",
+    "의사들은 작은 카메라로 환자의 내부 장기를 살폈다."
+  ],
+  "lamp": [
+    "램프, 등",
+    "She turned on the desk lamp and began to read.",
+    "그녀는 책상 램프를 켜고 책을 읽기 시작했다."
+  ],
+  "represent": [
+    "대표하다; 나타내다",
+    "Each class will choose one student to represent it at the festival.",
+    "각 반은 축제에서 반을 대표할 학생을 한 명씩 뽑을 것이다."
+  ],
+  "measure": [
+    "측정하다; 조치",
+    "Use a ruler to measure the length of the table carefully.",
+    "자를 이용해 책상의 길이를 정확히 재어 보아라."
+  ],
+  "lock": [
+    "잠그다; 자물쇠",
+    "Don't forget to lock the front door before you go to bed.",
+    "자기 전에 현관문 잠그는 것을 잊지 마라."
+  ],
+  "shock": [
+    "충격; 충격을 주다",
+    "The sad news came as a shock to the whole neighborhood.",
+    "그 슬픈 소식은 온 동네에 충격으로 다가왔다."
+  ],
+  "apply": [
+    "지원하다; 적용하다; 바르다",
+    "Many students apply for scholarships before the end of March.",
+    "많은 학생이 3월이 끝나기 전에 장학금을 신청한다.",
+    "applicant 지원자"
+  ],
+  "complex": [
+    "복잡한; 복합 건물",
+    "The rules of the board game were too complex for young children.",
+    "그 보드게임의 규칙은 어린아이들에게는 너무 복잡했다.",
+    "complexity 복잡성"
+  ],
+  "complicate": [
+    "복잡하게 만들다",
+    "Adding more rules will only complicate the situation further.",
+    "규칙을 더 늘리면 상황만 더 복잡해질 것이다."
+  ],
+  "display": [
+    "전시하다; 진열; 화면",
+    "The museum will display the ancient pottery in a new hall.",
+    "박물관은 새 전시실에 고대 도자기를 전시할 것이다."
+  ],
+  "smash": [
+    "박살 내다; 강타",
+    "The strong wave could smash a small boat against the rocks.",
+    "거센 파도는 작은 배를 바위에 부딪쳐 박살 낼 수 있다."
+  ],
+  "picnic": [
+    "소풍",
+    "We spread a blanket on the grass and had a picnic by the lake.",
+    "우리는 풀밭에 담요를 펴고 호숫가에서 소풍을 즐겼다."
+  ],
+  "serious": [
+    "심각한; 진지한",
+    "He wore a serious look as he read the long letter.",
+    "그는 긴 편지를 읽으며 진지한 표정을 지었다."
+  ],
+  "lot": [
+    "많음; 부지, 제비",
+    "We have a lot of work to finish before the deadline.",
+    "우리는 마감 전에 끝내야 할 일이 많다."
+  ],
+  "appoint": [
+    "임명하다; 정하다",
+    "The mayor will appoint a new head for the city library.",
+    "시장은 시립 도서관의 새 관장을 임명할 것이다."
+  ],
+  "wonder": [
+    "궁금해하다; 경이, 놀라움",
+    "I often wonder what life was like a thousand years ago.",
+    "나는 천 년 전에는 삶이 어땠을지 자주 궁금해한다."
+  ],
+  "despite": [
+    "~에도 불구하고",
+    "Despite the heavy rain, thousands of fans came to the concert.",
+    "폭우에도 불구하고 수천 명의 팬이 콘서트에 왔다."
+  ],
+  "expect": [
+    "예상하다; 기대하다",
+    "We expect more than a thousand visitors at the festival.",
+    "우리는 축제에 천 명이 넘는 방문객이 올 것으로 예상한다."
+  ],
+  "inspect": [
+    "점검하다, 검사하다",
+    "Officers inspect every bag before passengers can board the plane.",
+    "승객이 비행기에 타기 전에 직원들이 모든 가방을 검사한다."
+  ],
+  "respect": [
+    "존경하다; 존중; 측면",
+    "We should respect the opinions of others even when we disagree.",
+    "의견이 달라도 다른 사람의 생각을 존중해야 한다.",
+    "respective 각각의"
+  ],
+  "quarter": [
+    "4분의 1; 15분; 지역",
+    "Only a quarter of the seats in the hall were taken.",
+    "강당 좌석의 4분의 1만 차 있었다."
+  ],
+  "ought": [
+    "~해야 한다",
+    "You ought to see a doctor if the pain lasts more than a week.",
+    "통증이 일주일 넘게 이어지면 의사에게 진찰받아야 한다."
+  ],
+  "dust": [
+    "먼지; 먼지를 털다",
+    "A thin layer of dust covered the shelves in the attic.",
+    "다락방 선반마다 먼지가 얇게 덮여 있었다."
+  ],
+  "sauce": [
+    "소스, 양념",
+    "The chef poured a thick tomato sauce over the pasta.",
+    "요리사는 파스타 위에 걸쭉한 토마토소스를 부었다."
+  ],
+  "male": [
+    "남성의, 수컷의; 남성",
+    "The male peacock spreads its bright feathers to attract a mate.",
+    "수컷 공작은 짝의 마음을 끌려고 화려한 깃털을 펼친다."
+  ],
+  "each": [
+    "각각의, 각자",
+    "Each student must hand in a short report by next Monday.",
+    "학생은 저마다 다음 주 월요일까지 짧은 보고서를 제출해야 한다."
+  ],
+  "propose": [
+    "제안하다; 청혼하다",
+    "My teacher will propose a plan to hold the science fair in spring.",
+    "선생님은 과학 박람회를 봄에 열자는 계획을 제안했다."
+  ],
+  "purpose": [
+    "목적, 의도",
+    "The main purpose of this survey is to learn how students spend free time.",
+    "이 조사의 주된 목적은 학생들이 여가 시간을 어떻게 보내는지 알아보는 것이다."
+  ],
+  "suppose": [
+    "가정하다; 생각하다",
+    "Suppose you won a prize, what would you do with the money?",
+    "상을 탔다고 가정해 보자. 그 돈으로 무엇을 하겠는가?"
+  ],
+  "repeat": [
+    "반복하다, 되풀이하다",
+    "Teachers often repeat key points so that everyone can follow.",
+    "교사들은 모두가 따라올 수 있도록 핵심을 자주 되풀이한다."
+  ],
+  "cope": [
+    "대처하다, 감당하다",
+    "Some students find it hard to cope with a heavy workload.",
+    "어떤 학생들은 과중한 학업량을 감당하기 힘들어한다."
+  ],
+  "cape": [
+    "곶; 망토",
+    "A lighthouse stands at the tip of the rocky cape.",
+    "바위투성이 곶의 끝에 등대가 서 있다."
+  ],
+  "stick": [
+    "막대기; 붙이다; 찌르다",
+    "The label will stick to the glass if you press it firmly.",
+    "라벨은 꾹 누르면 유리에 붙는다."
+  ],
+  "increase": [
+    "증가하다, 늘리다; 증가",
+    "The number of tourists tends to increase every summer.",
+    "관광객 수는 여름마다 늘어나는 경향이 있다."
+  ],
+  "dig": [
+    "파다; 캐다",
+    "The workers had to dig a deep hole to reach the pipe.",
+    "인부들은 관에 닿으려고 깊은 구덩이를 파야 했다."
+  ],
+  "disturb": [
+    "방해하다; 불안하게 하다",
+    "Please do not disturb him while he is studying for the test.",
+    "그가 시험공부를 하는 동안에는 방해하지 마세요."
+  ],
+  "compare": [
+    "비교하다",
+    "It is unwise to compare your own progress with that of others.",
+    "자신의 진전을 다른 사람의 것과 비교하는 것은 현명하지 못하다."
+  ],
+  "pair": [
+    "한 쌍, 짝",
+    "I bought a new pair of running shoes for the marathon.",
+    "나는 마라톤을 위해 새 운동화 한 켤레를 샀다."
+  ],
+  "govern": [
+    "통치하다, 다스리다",
+    "Elected leaders govern the island with the help of a small council.",
+    "선출된 지도자들이 작은 의회의 도움을 받아 그 섬을 다스린다.",
+    "government 정부, 통치"
+  ],
+  "crowd": [
+    "군중, 인파",
+    "A huge crowd gathered in the square to watch the fireworks.",
+    "불꽃놀이를 보려고 엄청난 인파가 광장에 모였다."
+  ],
+  "loose": [
+    "느슨한, 헐거운",
+    "One button on his coat was loose and about to fall off.",
+    "그의 코트 단추 하나가 헐거워져 떨어지기 직전이었다."
+  ],
+  "steady": [
+    "꾸준한; 안정된",
+    "Slow and steady effort will bring better results than a sudden rush.",
+    "갑작스러운 몰아치기보다 느리지만 꾸준한 노력이 더 나은 결과를 가져온다."
+  ],
+  "surround": [
+    "둘러싸다",
+    "Tall mountains surround the village on all four sides.",
+    "높은 산들이 마을을 사방에서 둘러싸고 있다."
+  ],
+  "rapid": [
+    "빠른, 급속한",
+    "The rapid growth of the city created serious traffic problems.",
+    "도시의 급속한 성장은 심각한 교통 문제를 낳았다."
+  ],
+  "powder": [
+    "가루, 분말",
+    "Mix the powder with warm water until it dissolves completely.",
+    "가루를 따뜻한 물에 완전히 녹을 때까지 섞어라."
+  ],
+  "spirit": [
+    "정신, 영혼; 기분",
+    "The team kept its spirit high even after losing the first game.",
+    "팀은 첫 경기에서 지고도 사기를 높게 유지했다."
+  ],
+  "associate": [
+    "연관 짓다; 어울리다",
+    "Many people associate the smell of fresh bread with home.",
+    "많은 사람이 갓 구운 빵 냄새를 집과 연관 짓는다."
+  ],
+  "social": [
+    "사회의, 사회적인; 사교적인",
+    "Humans are social animals who feel lonely without close friends.",
+    "인간은 가까운 친구 없이는 외로움을 느끼는 사회적 동물이다."
+  ],
+  "society": [
+    "사회; 협회",
+    "A healthy society takes care of its elderly and its children.",
+    "건강한 사회는 노인과 아이들을 돌본다."
+  ],
+  "pray": [
+    "기도하다, 간절히 바라다",
+    "Many villagers pray for rain during the long dry summer.",
+    "많은 마을 사람들이 길고 건조한 여름 동안 비가 오기를 기도한다."
+  ],
+  "average": [
+    "평균(의); 보통의",
+    "The average temperature in July here is about twenty-eight degrees.",
+    "이곳의 7월 평균 기온은 약 28도이다."
+  ],
+  "pot": [
+    "냄비, 항아리",
+    "A large pot of soup was boiling on the stove.",
+    "큰 수프 냄비가 가스레인지 위에서 끓고 있었다."
+  ],
+  "laugh": [
+    "웃다; 웃음",
+    "The movie was so funny that the whole audience began to laugh.",
+    "영화가 너무 웃겨서 관객 모두가 웃기 시작했다."
+  ],
+  "breast": [
+    "가슴; 유방",
+    "The robin has a bright orange breast that stands out in winter.",
+    "울새는 겨울에 눈에 띄는 선명한 주황색 가슴을 가졌다."
+  ],
+  "quite": [
+    "꽤, 상당히; 완전히",
+    "The movie was quite long, but nobody wanted to leave early.",
+    "영화는 꽤 길었지만 아무도 일찍 나가고 싶어 하지 않았다."
+  ],
+  "happen": [
+    "일어나다, 발생하다",
+    "Nobody knows what will happen if the temperature keeps rising.",
+    "기온이 계속 오르면 무슨 일이 일어날지 아무도 모른다."
+  ],
+  "citizen": [
+    "시민; 국민",
+    "Every citizen has the right to vote at the age of eighteen.",
+    "모든 시민은 열여덟 살이 되면 투표할 권리가 있다."
+  ],
+  "civil": [
+    "시민의; 민간의; 예의 바른",
+    "The group works to protect civil rights in the region.",
+    "그 단체는 지역의 시민 권리를 보호하려고 활동한다."
+  ],
+  "thousand": [
+    "천, 1000",
+    "More than a thousand people attended the open-air concert.",
+    "천 명이 넘는 사람이 야외 음악회에 참석했다."
+  ],
+  "broad": [
+    "넓은; 폭넓은",
+    "The river becomes broad and slow as it nears the sea.",
+    "강은 바다에 가까워지면서 넓어지고 느려진다."
+  ],
+  "frankly": [
+    "솔직히, 터놓고",
+    "Frankly, I think the second plan is better than the first.",
+    "솔직히 나는 두 번째 계획이 첫 번째보다 낫다고 생각한다."
+  ],
+  "deal": [
+    "다루다; 거래; 많은 양",
+    "Nurses must deal with many emergencies in a single shift.",
+    "간호사들은 한 번의 근무 동안 여러 응급 상황을 처리해야 한다."
+  ],
+  "curl": [
+    "곱슬곱슬하다; 말다; 곱슬머리",
+    "The cat will curl up on the sofa as soon as the sun sets.",
+    "고양이는 해가 지자마자 소파 위에서 몸을 동그랗게 말 것이다."
+  ],
+  "register": [
+    "등록하다; 등록부",
+    "You must register at the front desk before entering the lab.",
+    "실험실에 들어가기 전에 안내 데스크에서 등록해야 한다."
+  ],
+  "award": [
+    "상; 수여하다",
+    "The film won an award for the best original story.",
+    "그 영화는 최우수 각본상을 받았다."
+  ],
+  "balloon": [
+    "풍선; 기구",
+    "The child cried when her red balloon floated up into the sky.",
+    "빨간 풍선이 하늘로 떠오르자 아이는 울음을 터뜨렸다."
+  ],
+  "attend": [
+    "참석하다; 돌보다",
+    "More than two hundred guests will attend the wedding next month.",
+    "다음 달 결혼식에는 이백 명 넘는 하객이 참석할 것이다."
+  ],
+  "attention": [
+    "주의, 관심",
+    "Please pay attention to the instructions on the first page.",
+    "첫 쪽에 있는 지시 사항에 주의를 기울여 주세요."
+  ],
+  "extend": [
+    "연장하다; 뻗다; 넓히다",
+    "The library decided to extend its opening hours during exams.",
+    "도서관은 시험 기간 동안 운영 시간을 연장하기로 했다."
+  ],
+  "intend": [
+    "의도하다, ~할 작정이다",
+    "I intend to finish the whole book before the weekend ends.",
+    "나는 주말이 끝나기 전에 책 한 권을 다 읽을 작정이다."
+  ],
+  "intense": [
+    "강렬한, 극심한",
+    "Intense heat made it nearly impossible to work outside at noon.",
+    "극심한 더위 때문에 한낮에 밖에서 일하기는 거의 불가능했다."
+  ],
+  "county": [
+    "군, 카운티",
+    "The county fair is held every autumn in the main town.",
+    "군 축제는 해마다 가을에 중심 마을에서 열린다."
+  ],
+  "slip": [
+    "미끄러지다; 실수",
+    "Be careful not to slip on the wet floor near the pool.",
+    "수영장 근처 젖은 바닥에서 미끄러지지 않도록 조심해라."
+  ],
+  "pub": [
+    "술집, 선술집",
+    "After the football match, the fans met at a pub near the stadium.",
+    "축구 경기가 끝난 뒤 팬들은 경기장 근처 술집에서 만났다."
+  ],
+  "stock": [
+    "재고, 비축; 주식",
+    "The shop had run out of stock of the popular winter coat.",
+    "그 가게는 인기 있는 겨울 코트의 재고가 바닥났다."
+  ],
+  "shall": [
+    "~할 것이다; ~할까요",
+    "Shall we meet at the front gate after the last class?",
+    "마지막 수업이 끝나고 정문에서 만날까?"
+  ],
+  "opera": [
+    "오페라, 가극",
+    "The opera tells the sad story of two lovers from rival families.",
+    "그 오페라는 서로 원수 집안인 두 연인의 슬픈 이야기를 들려준다."
+  ],
+  "operate": [
+    "작동시키다; 수술하다; 운영하다",
+    "Only trained workers are allowed to operate this heavy machine.",
+    "훈련받은 직원만 이 중장비를 작동시킬 수 있다."
+  ],
+  "code": [
+    "암호; 규칙; 코드",
+    "Only those who know the secret code can open the safe.",
+    "비밀 암호를 아는 사람만 금고를 열 수 있다."
+  ],
+  "insure": [
+    "보험에 들다; 보장하다",
+    "You should insure your house against fire and flood damage.",
+    "집은 화재와 홍수 피해에 대비해 보험에 들어 두어야 한다.",
+    "insurance 보험, 보험금"
+  ],
+  "commerce": [
+    "상업, 통상",
+    "The river valley grew rich through commerce with distant lands.",
+    "그 강 유역은 먼 땅과의 통상으로 부유해졌다."
+  ],
+  "council": [
+    "의회, 협의회",
+    "The town council voted to build a new playground.",
+    "시 의회는 새 놀이터를 짓기로 표결했다."
+  ],
+  "ride": [
+    "타다; 타기",
+    "The children begged their father to ride the old horse again.",
+    "아이들은 아버지에게 그 늙은 말을 다시 타 보게 해 달라고 졸랐다."
+  ],
+  "bunch": [
+    "다발, 송이; 무리",
+    "He bought a bunch of grapes at the market.",
+    "그는 시장에서 포도 한 송이를 샀다."
+  ],
+  "donate": [
+    "기부하다",
+    "Many people donate blood each year to help patients in need.",
+    "많은 사람이 도움이 필요한 환자를 위해 해마다 헌혈한다."
+  ],
+  "mate": [
+    "친구, 짝; 짝짓기하다",
+    "Swans usually mate for life with the same partner.",
+    "백조는 보통 평생 같은 짝과 짝을 이룬다."
+  ],
+  "theater": [
+    "극장; 연극",
+    "We watched a funny play in the old theater downtown.",
+    "우리는 시내의 오래된 극장에서 재미있는 연극을 보았다."
+  ],
+  "theory": [
+    "이론; 학설",
+    "Einstein's theory changed how scientists think about time and space.",
+    "아인슈타인의 이론은 시간과 공간에 대한 과학자들의 생각을 바꿔 놓았다."
+  ],
+  "waste": [
+    "낭비하다; 쓰레기; 낭비",
+    "Do not waste water while you brush your teeth.",
+    "양치하는 동안 물을 낭비하지 마라."
+  ],
+  "loss": [
+    "상실, 손실; 패배",
+    "The company suffered a heavy loss when the market suddenly collapsed.",
+    "시장이 갑자기 무너지자 그 회사는 큰 손실을 입었다."
+  ],
+  "freeze": [
+    "얼다, 얼리다",
+    "The lake will freeze solid if the temperature stays below zero.",
+    "기온이 계속 영하에 머물면 호수가 꽁꽁 언다."
+  ],
+  "person": [
+    "사람, 개인",
+    "Every person in the village came out to welcome the travelers.",
+    "마을의 모든 사람이 나와 여행자들을 맞이했다.",
+    "personality 성격, 개성"
+  ],
+  "wise": [
+    "현명한, 지혜로운",
+    "It was wise of you to save some money for emergencies.",
+    "비상시를 위해 돈을 모아 둔 것은 현명했다."
+  ],
+  "breathe": [
+    "숨 쉬다",
+    "It was hard to breathe in the thick smoke of the fire.",
+    "불이 난 짙은 연기 속에서는 숨 쉬기가 어려웠다."
+  ],
+  "menu": [
+    "메뉴, 차림표",
+    "The waiter handed us a menu with pictures of every dish.",
+    "종업원은 모든 요리 사진이 실린 메뉴판을 우리에게 건넸다."
+  ],
+  "brake": [
+    "브레이크; 제동을 걸다",
+    "The cyclist squeezed the brake just before reaching the crossing.",
+    "자전거 탄 사람은 건널목에 이르기 직전에 브레이크를 꽉 잡았다."
+  ],
+  "graph": [
+    "그래프, 도표",
+    "The graph shows how the population has grown over fifty years.",
+    "그래프는 오십 년 동안 인구가 어떻게 늘어 왔는지 보여 준다.",
+    "graphic 그림의, 생생한; 그래픽"
+  ],
+  "paragraph": [
+    "단락, 문단",
+    "Begin each new idea in a separate paragraph so readers can follow.",
+    "독자가 따라올 수 있도록 새로운 생각마다 별도의 단락으로 시작하라."
+  ],
+  "photograph": [
+    "사진; 사진을 찍다",
+    "He keeps an old photograph of his grandparents in his wallet.",
+    "그는 지갑에 조부모님의 오래된 사진을 넣어 둔다.",
+    "photo 사진"
+  ],
+  "upper": [
+    "위쪽의, 상급의",
+    "The books for young readers are on the upper shelves.",
+    "어린 독자를 위한 책은 위쪽 선반에 있다."
+  ],
+  "nest": [
+    "둥지, 보금자리",
+    "A pair of swallows built a nest under the roof of our house.",
+    "제비 한 쌍이 우리 집 처마 밑에 둥지를 지었다."
+  ],
+  "let": [
+    "~하게 해 주다, 허락하다",
+    "My parents let me stay out late only on weekends.",
+    "부모님은 주말에만 내가 늦게까지 밖에 있도록 허락하신다."
+  ],
+  "item": [
+    "항목, 물품",
+    "Please check each item on the list before you leave the store.",
+    "가게를 나서기 전에 목록의 모든 물품을 확인하세요."
+  ],
+  "improve": [
+    "개선하다, 나아지다",
+    "Daily practice will help you improve your piano skills quickly.",
+    "매일 연습하면 피아노 실력이 빨리 좋아질 것이다."
+  ],
+  "honey": [
+    "꿀",
+    "Bees travel long distances to collect the flower nectar used to make honey.",
+    "벌은 꿀을 만드는 데 쓰는 꽃의 즙을 모으려고 먼 거리를 날아간다."
+  ],
+  "match": [
+    "경기; 어울리다; 성냥",
+    "The color of her scarf does not match her green coat.",
+    "그녀의 스카프 색은 초록색 코트와 어울리지 않는다."
+  ],
+  "absolute": [
+    "절대적인, 완전한",
+    "The students listened in absolute silence while the results were read out.",
+    "결과를 읽어 내려가는 동안 학생들은 완전한 침묵 속에서 귀를 기울였다."
+  ],
+  "solve": [
+    "해결하다, 풀다",
+    "Working together, the team managed to solve the puzzle in an hour.",
+    "함께 힘을 모아 팀은 한 시간 만에 그 수수께끼를 풀었다."
+  ],
+  "amuse": [
+    "즐겁게 하다",
+    "The clown tried to amuse the children while they waited in line.",
+    "광대는 아이들이 줄을 서서 기다리는 동안 즐겁게 해 주려 했다."
+  ],
+  "calendar": [
+    "달력",
+    "I marked her birthday on the calendar with a red pen.",
+    "나는 달력에 그녀의 생일을 빨간 펜으로 표시했다."
+  ],
+  "sore": [
+    "아픈, 쓰린",
+    "My legs were sore after hiking uphill for five hours.",
+    "다섯 시간 동안 오르막길을 걸은 뒤 다리가 쑤셨다."
+  ],
+  "cell": [
+    "세포; 작은 방",
+    "A single cell can divide into two new cells within hours.",
+    "세포 하나는 몇 시간 안에 두 개의 새 세포로 나뉠 수 있다."
+  ],
+  "rocket": [
+    "로켓; 치솟다",
+    "The rocket lifted off slowly and then shot up into the clouds.",
+    "로켓은 천천히 이륙하더니 구름 속으로 솟구쳤다."
+  ],
+  "account": [
+    "계좌; 설명, 이야기; 중요성",
+    "She opened a savings account to put aside money for her trip.",
+    "그녀는 여행 경비를 모아 두려고 저축 계좌를 열었다."
+  ],
+  "fascinate": [
+    "매혹하다, 마음을 사로잡다",
+    "Stories about deep-sea creatures always fascinate young children.",
+    "심해 생물 이야기는 언제나 어린아이들의 마음을 사로잡는다."
+  ],
+  "attach": [
+    "붙이다, 첨부하다",
+    "Please attach your photo to the application form before sending it.",
+    "신청서를 보내기 전에 사진을 붙여 주세요."
+  ],
+  "accuse": [
+    "비난하다, 고발하다",
+    "The villagers accuse the factory of polluting the river.",
+    "마을 사람들은 공장이 강을 오염시켰다고 비난한다."
+  ],
+  "excuse": [
+    "변명; 용서하다; 면제하다",
+    "He gave a poor excuse for being late again.",
+    "그는 또 지각한 것에 대해 변변찮은 변명을 늘어놓았다."
+  ],
+  "slave": [
+    "노예",
+    "Many stories were written about the struggle of a slave to win freedom.",
+    "노예가 자유를 얻기 위해 투쟁한 이야기를 다룬 글이 많이 쓰였다."
+  ],
+  "half": [
+    "절반, 반",
+    "Only half of the class finished the homework before the deadline.",
+    "반 학생의 절반만 마감 전에 숙제를 끝냈다."
+  ],
+  "stir": [
+    "휘젓다; 자극하다",
+    "Stir the soup slowly so that nothing sticks to the pot.",
+    "냄비에 눌어붙지 않게 국을 천천히 저어라."
+  ],
+  "fence": [
+    "울타리",
+    "A low wooden fence separates our yard from the neighbor's garden.",
+    "낮은 나무 울타리가 우리 마당과 이웃집 정원을 나눈다."
+  ],
+  "root": [
+    "뿌리; 근원",
+    "The root of the problem is a lack of clear communication.",
+    "그 문제의 근본 원인은 분명한 소통의 부족이다."
+  ],
+  "burst": [
+    "터지다; 갑자기 ~하다",
+    "The pipe began to burst when the water froze inside it.",
+    "관 속 물이 얼자 그 관이 터지기 시작했다."
+  ],
+  "dare": [
+    "감히 ~하다; 도전하다",
+    "Nobody would dare to speak while the principal was angry.",
+    "교장 선생님이 화나 있는 동안에는 아무도 감히 말하지 못했다."
+  ],
+  "wild": [
+    "야생의; 거친",
+    "Wild animals should be watched from a distance, not fed.",
+    "야생 동물은 먹이를 주지 말고 멀리서 지켜봐야 한다."
+  ],
+  "practical": [
+    "실용적인, 현실적인",
+    "A practical solution to the problem is to leave earlier each day.",
+    "그 문제에 대한 현실적인 해결책은 매일 더 일찍 출발하는 것이다."
+  ],
+  "practice": [
+    "연습; 관행; 연습하다",
+    "Regular practice is the only way to become a better writer.",
+    "꾸준한 연습만이 더 나은 작가가 되는 유일한 길이다."
+  ],
+  "lemon": [
+    "레몬",
+    "Squeeze a little lemon over the fish to bring out its flavor.",
+    "생선에 레몬을 조금 짜서 풍미를 살려라."
+  ],
+  "evil": [
+    "악; 사악한",
+    "In the old tale, a kind prince defeats an evil witch.",
+    "옛이야기에서 친절한 왕자가 사악한 마녀를 물리친다."
+  ],
+  "contribute": [
+    "기여하다; 기부하다",
+    "Each member will contribute a little money for the class gift.",
+    "회원들은 저마다 학급 선물을 위해 약간의 돈을 낼 것이다."
+  ],
+  "still": [
+    "아직도; 가만히 있는; 그래도",
+    "The baby was still asleep when the visitors came in.",
+    "손님들이 들어왔을 때도 아기는 여전히 자고 있었다."
+  ],
+  "career": [
+    "직업, 경력",
+    "He started his career as a reporter at a small local paper.",
+    "그는 작은 지역 신문사의 기자로 일을 시작했다."
+  ],
+  "plane": [
+    "비행기; 평면",
+    "The plane landed smoothly despite the strong crosswind.",
+    "강한 옆바람에도 불구하고 비행기는 부드럽게 착륙했다."
+  ],
+  "proud": [
+    "자랑스러운; 거만한",
+    "She felt proud when her little brother finally finished the marathon.",
+    "그녀는 어린 남동생이 마침내 마라톤을 완주하자 자랑스러웠다."
+  ],
+  "cage": [
+    "우리, 새장",
+    "The zookeeper locked the cage after feeding the lion.",
+    "사육사는 사자에게 먹이를 준 뒤 우리의 문을 잠갔다."
+  ],
+  "engine": [
+    "엔진, 기관",
+    "The engine made a strange noise before it stopped.",
+    "엔진은 멈추기 전에 이상한 소리를 냈다."
+  ],
+  "engineer": [
+    "기술자, 공학자",
+    "An engineer checked the bridge for cracks every month.",
+    "기술자 한 명이 다리에 금이 갔는지 매달 점검했다."
+  ],
+  "general": [
+    "일반적인, 전반적인; 장군",
+    "In general, students who sleep well perform better on tests.",
+    "대체로 잠을 잘 자는 학생이 시험을 더 잘 본다."
+  ],
+  "gentle": [
+    "부드러운, 온화한",
+    "The nurse spoke in a gentle voice to calm the frightened boy.",
+    "간호사는 겁먹은 소년을 달래려고 부드러운 목소리로 말했다."
+  ],
+  "calm": [
+    "침착한, 고요한; 진정시키다",
+    "The sea was calm, so the ferry left on schedule.",
+    "바다가 잔잔해서 여객선은 예정대로 출발했다."
+  ],
+  "few": [
+    "거의 없는, 소수의",
+    "Few people noticed the small mistake on the last page of the report.",
+    "보고서 마지막 쪽의 작은 실수를 알아차린 사람은 거의 없었다."
+  ],
+  "toe": [
+    "발가락",
+    "I hurt my toe when a heavy book fell on my foot.",
+    "무거운 책이 발등에 떨어져서 발가락을 다쳤다."
+  ],
+  "such": [
+    "그러한; 매우 ~한",
+    "It was such a beautiful day that we left school early.",
+    "날씨가 너무 좋은 날이라서 우리는 학교를 일찍 나왔다."
+  ],
+  "adapt": [
+    "적응하다; 개작하다",
+    "Polar bears must adapt to life on the sea ice to survive the winter.",
+    "북극곰은 겨울을 나려면 바다 얼음 위의 삶에 적응해야 한다."
+  ],
+  "several": [
+    "몇몇의, 여러",
+    "Several students stayed after class to ask about the homework.",
+    "몇몇 학생이 숙제에 대해 물어보려고 수업 후에 남았다."
+  ],
+  "uniform": [
+    "교복, 제복; 균일한",
+    "Students at this school must wear a uniform every day.",
+    "이 학교 학생들은 날마다 교복을 입어야 한다."
+  ],
+  "unit": [
+    "단위; 구성 요소; 단원",
+    "The meter is the basic unit used to measure length.",
+    "미터는 길이를 재는 데 쓰는 기본 단위이다."
+  ],
+  "unite": [
+    "통합하다, 결속시키다",
+    "A shared goal can unite people who once disagreed.",
+    "공동의 목표는 한때 의견이 달랐던 사람들을 하나로 묶을 수 있다.",
+    "union 연합, 조합; 결합"
+  ],
+  "guilt": [
+    "죄책감; 유죄",
+    "He felt a deep guilt after telling a lie to his best friend.",
+    "그는 가장 친한 친구에게 거짓말을 한 뒤 깊은 죄책감을 느꼈다.",
+    "guilty 유죄의, 죄책감이 드는"
+  ],
+  "snack": [
+    "간식",
+    "Fruit makes a healthy snack between lunch and dinner.",
+    "과일은 점심과 저녁 사이에 먹기 좋은 건강한 간식이다."
+  ],
+  "charm": [
+    "매력; 부적",
+    "The little town is known for its quiet charm.",
+    "그 작은 마을은 조용한 매력으로 유명하다."
+  ],
+  "rice": [
+    "쌀, 밥",
+    "In many Asian countries, rice is eaten at almost every meal.",
+    "많은 아시아 나라에서는 거의 매 끼니에 쌀밥을 먹는다."
+  ],
+  "through": [
+    "~을 통해, ~을 지나; 끝까지",
+    "The train passed through a long tunnel under the mountain.",
+    "열차는 산 밑의 긴 터널을 지나갔다."
+  ],
+  "shadow": [
+    "그림자; 그늘",
+    "The tall building threw a long shadow across the empty street.",
+    "높은 건물이 텅 빈 거리에 긴 그림자를 드리웠다."
+  ],
+  "standard": [
+    "기준, 표준; 일반적인",
+    "Every restaurant must follow the standard of cleanliness set by the city.",
+    "모든 식당은 시가 정한 위생 기준을 따라야 한다."
+  ],
+  "local": [
+    "지역의, 현지의",
+    "Tourists enjoy eating at local markets that sell fresh seafood.",
+    "관광객들은 신선한 해산물을 파는 현지 시장에서 먹는 것을 즐긴다."
+  ],
+  "locate": [
+    "위치를 찾다; 위치하다",
+    "Can you locate our town on this old map of the country?",
+    "이 나라의 옛 지도에서 우리 마을이 어디인지 찾을 수 있겠니?"
+  ],
+  "tale": [
+    "이야기, 설화",
+    "My grandfather loves to tell a tale about his childhood by the sea.",
+    "할아버지는 바닷가에서 보낸 어린 시절 이야기를 들려주기를 좋아하신다."
+  ],
+  "coal": [
+    "석탄",
+    "Many power plants still burn coal to produce electricity.",
+    "많은 발전소가 여전히 석탄을 태워 전기를 만든다."
+  ],
+  "though": [
+    "비록 ~이지만; 그래도",
+    "Though it was raining, the fans stayed until the match ended.",
+    "비가 왔지만 팬들은 경기가 끝날 때까지 남았다."
+  ],
+  "wage": [
+    "임금, 급료",
+    "Workers asked for a higher wage and shorter working hours.",
+    "노동자들은 더 높은 임금과 더 짧은 근무 시간을 요구했다."
+  ],
+  "exit": [
+    "출구; 나가다",
+    "Please leave through the nearest exit in case of fire.",
+    "화재 시에는 가장 가까운 출구로 나가 주세요."
+  ],
+  "else": [
+    "그 밖의, 다른",
+    "If you don't like pizza, what else would you like to eat?",
+    "피자를 좋아하지 않으면 그 밖에 무엇을 먹고 싶니?"
+  ],
+  "mess": [
+    "엉망, 어질러진 상태",
+    "Her room was in such a mess that she could not find her keys.",
+    "그녀의 방이 너무 엉망이어서 열쇠를 찾을 수 없었다."
+  ],
+  "sort": [
+    "종류; 분류하다",
+    "We need to sort the old photos by year and by place.",
+    "우리는 오래된 사진을 연도와 장소별로 분류해야 한다."
+  ],
+  "achieve": [
+    "이루다, 달성하다",
+    "With steady effort, you can achieve almost any goal you set.",
+    "꾸준히 노력하면 세운 목표는 거의 다 이룰 수 있다."
+  ],
+  "capital": [
+    "수도; 자본; 대문자",
+    "Seoul has been the capital of Korea for more than six hundred years.",
+    "서울은 육백 년 넘게 한국의 수도였다."
+  ],
+  "captain": [
+    "선장, 주장, 대위",
+    "The captain ordered the crew to turn the ship toward the harbor.",
+    "선장은 선원들에게 배를 항구 쪽으로 돌리라고 명령했다."
+  ],
+  "chief": [
+    "우두머리; 주된",
+    "The chief of the village welcomed the visitors with a smile.",
+    "마을의 우두머리는 웃는 얼굴로 방문객들을 맞이했다."
+  ],
+  "characteristic": [
+    "특징; 특유의",
+    "A long neck is a characteristic of the giraffe.",
+    "긴 목은 기린의 특징이다."
+  ],
+  "earn": [
+    "벌다; 얻다",
+    "Teenagers can earn extra money by walking neighbors' dogs.",
+    "십 대들은 이웃의 개를 산책시켜 용돈을 벌 수 있다."
+  ],
+  "pardon": [
+    "용서하다; 다시 말씀해 주세요",
+    "Pardon me, but I think you are sitting in my seat.",
+    "실례지만 제 자리에 앉으신 것 같습니다."
+  ],
+  "hear": [
+    "듣다, 들리다",
+    "I could hear birds singing outside the window at dawn.",
+    "새벽에 창밖에서 새들이 지저귀는 소리가 들렸다."
+  ],
+  "hell": [
+    "지옥; 지독한 곳",
+    "The soldiers described the battle as a living hell.",
+    "병사들은 그 전투를 살아 있는 지옥이라고 표현했다."
+  ],
+  "plate": [
+    "접시; 판",
+    "He put a plate of warm cookies on the kitchen table.",
+    "그는 따뜻한 쿠키 한 접시를 부엌 식탁에 올려놓았다."
+  ],
+  "battery": [
+    "건전지, 배터리",
+    "The battery in my phone runs out by the early afternoon.",
+    "내 휴대전화 배터리는 이른 오후면 다 닳는다."
+  ],
+  "battle": [
+    "전투; 싸움",
+    "The two armies met in a fierce battle near the river.",
+    "두 군대는 강 근처에서 격렬한 전투를 벌였다."
+  ],
+  "debate": [
+    "토론(하다); 논쟁",
+    "Our class will debate whether school uniforms should be required.",
+    "우리 반은 교복을 의무로 해야 하는지를 두고 토론할 것이다."
+  ],
+  "lean": [
+    "기대다, 기울다; 군살 없는",
+    "Tired from the walk, he decided to lean against the wall.",
+    "걷느라 지친 그는 벽에 기대기로 했다."
+  ],
+  "adopt": [
+    "채택하다; 입양하다",
+    "The school decided to adopt a new system for grading homework.",
+    "학교는 숙제를 채점하는 새로운 방식을 채택하기로 했다."
+  ],
+  "moreover": [
+    "게다가, 더욱이",
+    "The apartment is cheap; moreover, it is close to the subway.",
+    "그 아파트는 값이 싸고, 게다가 지하철역과도 가깝다."
+  ],
+  "bury": [
+    "묻다, 매장하다",
+    "Squirrels bury nuts in the ground to eat during winter.",
+    "다람쥐는 겨울에 먹으려고 땅속에 견과를 묻어 둔다."
+  ],
+  "pattern": [
+    "무늬; 양식, 패턴",
+    "Scientists noticed a pattern in the way birds fly south.",
+    "과학자들은 새가 남쪽으로 날아가는 방식에서 하나의 패턴을 발견했다."
+  ],
+  "airport": [
+    "공항",
+    "We arrived at the airport three hours before our flight.",
+    "우리는 비행기 출발 세 시간 전에 공항에 도착했다."
+  ],
+  "poison": [
+    "독; 독살하다",
+    "Some wild berries contain a poison that can make you very sick.",
+    "일부 야생 열매에는 심하게 아프게 할 수 있는 독이 들어 있다."
+  ],
+  "object": [
+    "물체, 대상; 반대하다",
+    "Some members object to the plan because it costs too much.",
+    "일부 회원들은 비용이 너무 든다며 그 계획에 반대한다.",
+    "objective 목적, 목표; 객관적인"
+  ],
+  "subject": [
+    "주제, 과목; 대상; 종속시키다",
+    "Math is my favorite subject because it trains logical thinking.",
+    "수학은 논리적 사고를 길러 주기 때문에 내가 가장 좋아하는 과목이다.",
+    "subjective 주관적인"
+  ],
+  "connect": [
+    "연결하다; 이어지다",
+    "A new tunnel will connect the island to the mainland.",
+    "새 터널이 섬을 본토와 연결해 줄 것이다."
+  ],
+  "pet": [
+    "반려동물; 귀여워하다",
+    "Our family adopted a small pet rabbit from the shelter.",
+    "우리 가족은 보호소에서 작은 반려 토끼를 입양했다."
+  ],
+  "net": [
+    "그물, 망",
+    "The fisherman pulled a heavy net full of fish into the boat.",
+    "어부는 물고기가 가득 든 무거운 그물을 배 안으로 끌어올렸다."
+  ],
+  "punish": [
+    "벌주다, 처벌하다",
+    "It is unfair to punish a whole class for one student's mistake.",
+    "한 학생의 잘못으로 학급 전체를 벌주는 것은 부당하다."
+  ],
+  "ruin": [
+    "망치다; 폐허; 파멸",
+    "One careless mistake can ruin months of careful work.",
+    "한 번의 부주의한 실수가 몇 달간의 공든 작업을 망칠 수 있다."
+  ],
+  "machine": [
+    "기계",
+    "A washing machine saves hours of work that people once did by hand.",
+    "세탁기는 예전에 사람들이 손으로 하던 몇 시간의 일을 덜어 준다."
+  ],
+  "engage": [
+    "참여시키다; 약혼하다; 끌다",
+    "Good teachers know how to engage students in lively discussions.",
+    "좋은 교사는 학생들을 활발한 토론에 참여시키는 법을 안다."
+  ],
+  "neighbor": [
+    "이웃, 이웃 사람",
+    "Our neighbor waters the plants whenever we go away on holiday.",
+    "우리가 휴가를 떠날 때마다 이웃이 화분에 물을 준다."
+  ],
+  "order": [
+    "순서; 주문; 명령하다",
+    "Please arrange the cards in order from the smallest number.",
+    "카드를 작은 수부터 순서대로 늘어놓아 주세요.",
+    "disorder 무질서, 장애"
+  ],
+  "ordinary": [
+    "평범한, 보통의",
+    "It was an ordinary day until a stranger knocked on our door.",
+    "낯선 사람이 우리 집 문을 두드리기 전까지는 평범한 하루였다."
+  ],
+  "grant": [
+    "주다, 허락하다; 보조금",
+    "The city agreed to grant farmers money to repair their damaged fields.",
+    "시는 농부들에게 훼손된 밭을 고칠 돈을 주기로 했다."
+  ],
+  "prove": [
+    "증명하다; ~로 드러나다",
+    "The experiment was designed to prove that plants need light to grow.",
+    "그 실험은 식물이 자라려면 빛이 필요하다는 것을 증명하려고 설계되었다."
+  ],
+  "choice": [
+    "선택; 선택권",
+    "Given the choice, most students would pick a later start time.",
+    "선택할 수 있다면 대부분의 학생은 더 늦은 등교 시간을 고를 것이다."
+  ],
+  "beer": [
+    "맥주",
+    "In many countries, you must be an adult to buy beer.",
+    "많은 나라에서는 성인이어야 맥주를 살 수 있다."
+  ],
+  "steam": [
+    "증기, 김",
+    "Steam rose from the hot soup as soon as she took off the lid.",
+    "그녀가 뚜껑을 열자마자 뜨거운 국에서 김이 피어올랐다."
+  ],
+  "navy": [
+    "해군",
+    "His grandfather served in the navy and sailed around the world.",
+    "그의 할아버지는 해군으로 복무하며 세계를 항해했다."
+  ],
+  "stairs": [
+    "계단",
+    "She climbed the stairs to the third floor with a heavy box.",
+    "그녀는 무거운 상자를 들고 3층까지 계단을 올랐다."
+  ],
+  "zero": [
+    "영, 0",
+    "Water turns to ice when its temperature reaches zero degrees Celsius.",
+    "물은 온도가 섭씨 영 도에 이르면 얼음이 된다."
+  ],
+  "dictionary": [
+    "사전",
+    "Look up the word in a dictionary if you are not sure.",
+    "확실하지 않으면 그 낱말을 사전에서 찾아보아라."
+  ],
+  "indicate": [
+    "나타내다, 가리키다",
+    "The arrow on the sign will indicate the way to the exit.",
+    "표지판의 화살표가 출구로 가는 길을 가리켜 줄 것이다."
+  ],
+  "firm": [
+    "단단한, 확고한; 회사",
+    "Her firm belief in honesty guided every decision she made.",
+    "정직에 대한 그녀의 확고한 믿음이 그녀의 모든 결정을 이끌었다."
+  ],
+  "cute": [
+    "귀여운",
+    "Everyone in the class thought the new puppy was cute.",
+    "반 친구들 모두 새로 온 강아지가 귀엽다고 생각했다."
+  ],
+  "appeal": [
+    "호소(하다); 매력",
+    "The charity made an appeal for warm clothes for the homeless.",
+    "그 자선단체는 노숙인을 위한 따뜻한 옷을 기부해 달라고 호소했다."
+  ],
+  "boot": [
+    "장화, 부츠",
+    "He pulled on his boot and stepped out into the deep snow.",
+    "그는 장화를 신고 깊은 눈 속으로 걸어 나갔다."
+  ],
+  "tank": [
+    "탱크, 수조; 전차",
+    "The water tank on the roof holds enough for the whole building.",
+    "지붕 위의 물탱크에는 건물 전체가 쓸 만한 물이 들어 있다."
+  ],
+  "automatic": [
+    "자동의; 무의식적인",
+    "The doors are automatic, so they open when you step closer.",
+    "문이 자동이라서 가까이 다가가면 열린다."
+  ],
+  "disc": [
+    "원반; 음반",
+    "The old music disc was scratched and would not play properly.",
+    "그 오래된 음반은 긁혀서 제대로 재생되지 않았다.",
+    "disk 디스크, 원반"
+  ],
+  "huge": [
+    "거대한, 엄청나게 큰",
+    "A huge wave rose from the sea and crashed against the rocks.",
+    "거대한 파도가 바다에서 솟아올라 바위에 부딪혔다."
+  ],
+  "various": [
+    "다양한, 여러 가지의",
+    "The market sells various fruits from all over the country.",
+    "그 시장에서는 전국 각지에서 온 다양한 과일을 판다."
+  ],
+  "vary": [
+    "서로 다르다; 변하다",
+    "Prices vary widely from one shop to another.",
+    "가격은 가게마다 크게 다르다."
+  ],
+  "mystery": [
+    "수수께끼, 불가사의",
+    "How the pyramids were built is still a mystery to many people.",
+    "피라미드가 어떻게 지어졌는지는 아직도 많은 사람에게 수수께끼다."
+  ],
+  "range": [
+    "범위, 다양성; 산맥",
+    "The store offers a wide range of products for every budget.",
+    "그 가게는 모든 예산에 맞는 폭넓은 상품을 갖추고 있다."
+  ],
+  "bubble": [
+    "거품; 방울",
+    "A shiny soap bubble floated across the yard and burst on the fence.",
+    "반짝이는 비눗방울 하나가 마당을 가로질러 떠가다 울타리에서 터졌다."
+  ],
+  "ant": [
+    "개미",
+    "An ant can carry food that is many times heavier than itself.",
+    "개미는 제 몸무게보다 몇 배나 무거운 먹이를 나를 수 있다."
+  ],
+  "fry": [
+    "기름에 튀기다, 부치다",
+    "First, fry the onions in a little oil until they turn golden.",
+    "먼저 양파를 약간의 기름에 노릇해질 때까지 볶아라."
+  ],
+  "damage": [
+    "손상, 피해; 손상시키다",
+    "The storm caused serious damage to the farms along the coast.",
+    "폭풍은 해안가 농장에 심각한 피해를 주었다."
+  ],
+  "gate": [
+    "문, 출입구",
+    "Passengers should go to gate twelve at least thirty minutes early.",
+    "승객은 적어도 삼십 분 일찍 12번 탑승구로 가야 한다."
+  ],
+  "atmosphere": [
+    "대기; 분위기",
+    "The cozy atmosphere of the café made us stay for hours.",
+    "카페의 아늑한 분위기 때문에 우리는 몇 시간이나 머물렀다."
+  ],
+  "common": [
+    "흔한; 공통의",
+    "Colds are common in winter when people stay indoors together.",
+    "겨울에는 사람들이 실내에 함께 머물러서 감기가 흔하다."
+  ],
+  "communicate": [
+    "의사소통하다; 전하다",
+    "Dolphins communicate with each other using clicks and whistles.",
+    "돌고래는 딸깍 소리와 휘파람 소리로 서로 의사소통한다.",
+    "communication 의사소통"
+  ],
+  "community": [
+    "지역 사회; 공동체",
+    "Our community holds a clean-up day in the park every spring.",
+    "우리 지역 사회는 해마다 봄에 공원 청소의 날을 연다."
+  ],
+  "fortunate": [
+    "운이 좋은, 다행한",
+    "We were fortunate to find a seat on the crowded bus.",
+    "우리는 붐비는 버스에서 운 좋게 자리를 찾았다."
+  ],
+  "leap": [
+    "뛰다, 껑충 뛰다; 도약",
+    "The deer made a great leap over the fallen tree.",
+    "사슴은 쓰러진 나무를 크게 뛰어넘었다."
+  ],
+  "empire": [
+    "제국",
+    "The Roman empire once ruled lands around the whole Mediterranean Sea.",
+    "로마 제국은 한때 지중해 일대 전체를 다스렸다."
+  ],
+  "dawn": [
+    "새벽; 시작",
+    "The fishermen left the harbor at dawn to catch the tide.",
+    "어부들은 물때를 맞추려고 새벽에 항구를 떠났다."
+  ],
+  "puzzle": [
+    "퍼즐; 어리둥절하게 하다",
+    "It took the children all afternoon to solve the difficult jigsaw puzzle.",
+    "아이들이 어려운 조각 퍼즐을 푸는 데 오후 내내 걸렸다."
+  ],
+  "melon": [
+    "멜론, 참외",
+    "We cut a cold melon into slices and shared it on the porch.",
+    "우리는 시원한 멜론을 잘라 현관에서 나눠 먹었다."
+  ],
+  "beg": [
+    "간청하다; 구걸하다",
+    "I had to beg my parents for weeks before they bought me a puppy.",
+    "부모님이 강아지를 사 주시기까지 나는 몇 주 동안 졸라야 했다."
+  ],
+  "command": [
+    "명령하다; 지휘; 숙달",
+    "The officer will command the troops during the training exercise.",
+    "그 장교는 훈련 중에 부대를 지휘할 것이다."
+  ],
+  "demand": [
+    "요구하다; 수요",
+    "Customers began to demand a refund after the show was cancelled.",
+    "공연이 취소되자 관객들은 환불을 요구하기 시작했다."
+  ],
+  "recommend": [
+    "추천하다; 권하다",
+    "The doctor will recommend a short walk after every meal.",
+    "의사는 식사 후마다 짧게 산책하라고 권할 것이다."
+  ],
+  "pregnant": [
+    "임신한",
+    "The doctor told the pregnant woman to rest and eat well.",
+    "의사는 임신한 여성에게 쉬고 잘 먹으라고 말했다."
+  ],
+  "shake": [
+    "흔들다; 떨다",
+    "Please shake the bottle well before you pour out the juice.",
+    "주스를 따르기 전에 병을 잘 흔들어 주세요."
+  ],
+  "weak": [
+    "약한, 허약한",
+    "After the long illness, his legs were too weak to climb stairs.",
+    "긴 병을 앓고 난 뒤 그는 다리가 너무 약해 계단을 오르지 못했다."
+  ],
+  "aware": [
+    "알고 있는, 의식하는",
+    "Few drivers are aware of how dangerous it is to text on the road.",
+    "운전 중 문자를 보내는 것이 얼마나 위험한지 아는 운전자는 드물다.",
+    "unaware 알지 못하는"
+  ],
+  "desire": [
+    "바람, 욕망; 간절히 바라다",
+    "His desire to become a pilot grew stronger every year.",
+    "조종사가 되고 싶은 그의 바람은 해마다 더 강해졌다."
+  ],
+  "economy": [
+    "경제; 절약",
+    "Tourism is a major part of the island's economy.",
+    "관광업은 그 섬 경제의 큰 부분을 차지한다."
+  ],
+  "fortune": [
+    "재산, 부; 운",
+    "The inventor made a fortune after selling his idea to a big company.",
+    "그 발명가는 자신의 아이디어를 큰 회사에 팔고 큰 재산을 모았다."
+  ],
+  "access": [
+    "접근(권); 접속하다",
+    "Only registered members have access to the online archive of old newspapers.",
+    "등록한 회원만 옛 신문의 온라인 자료실에 접근할 수 있다."
+  ],
+  "necessary": [
+    "필요한, 불가피한",
+    "It is necessary to wash your hands before preparing any food.",
+    "음식을 만들기 전에는 반드시 손을 씻어야 한다."
+  ],
+  "proceed": [
+    "나아가다, 계속하다",
+    "After the short break, we will proceed to the next topic.",
+    "짧은 휴식 뒤에 우리는 다음 주제로 넘어갈 것이다.",
+    "procedure 절차, 방법"
+  ],
+  "clerk": [
+    "점원, 사무원",
+    "The clerk at the hotel desk handed me my room key.",
+    "호텔 접수대의 직원이 내게 방 열쇠를 건넸다."
+  ],
+  "electric": [
+    "전기의",
+    "More drivers are switching to an electric car to save fuel.",
+    "기름을 아끼려고 전기차로 바꾸는 운전자가 늘고 있다."
+  ],
+  "quote": [
+    "인용하다; 인용문",
+    "The writer likes to quote old proverbs in her speeches.",
+    "그 작가는 연설에서 옛 속담을 인용하기를 좋아한다."
+  ],
+  "element": [
+    "요소; 원소",
+    "Trust is an important element of any friendship.",
+    "신뢰는 모든 우정에서 중요한 요소이다.",
+    "elementary 초보의, 기본적인"
+  ],
+  "magazine": [
+    "잡지",
+    "She found a recipe for vegetable soup in an old magazine.",
+    "그녀는 오래된 잡지에서 채소 수프 조리법을 찾았다."
+  ],
+  "whisper": [
+    "속삭이다; 속삭임",
+    "They had to whisper in the library so as not to disturb anyone.",
+    "그들은 아무에게도 방해되지 않도록 도서관에서 속삭여야 했다."
+  ],
+  "edge": [
+    "가장자리; 날",
+    "She stood at the edge of the pool and looked down.",
+    "그녀는 수영장 가장자리에 서서 아래를 내려다보았다."
+  ],
+  "agent": [
+    "대리인, 중개인; 첩보원",
+    "The travel agent found us a cheap flight to Jeju.",
+    "여행사 직원이 우리에게 제주행 저렴한 항공편을 찾아 주었다."
+  ],
+  "exact": [
+    "정확한",
+    "Can you tell me the exact time the train leaves?",
+    "기차가 떠나는 정확한 시각을 알려 주시겠어요?"
+  ],
+  "react": [
+    "반응하다; 반발하다",
+    "Babies often react to loud noises by crying or covering their ears.",
+    "아기들은 큰 소리에 울거나 귀를 막으며 반응하곤 한다."
+  ],
+  "smooth": [
+    "매끄러운; 순조로운",
+    "The river stones were smooth after years of flowing water.",
+    "강가의 돌들은 수년간 물이 흐르면서 매끄러워졌다."
+  ],
+  "pain": [
+    "고통, 아픔",
+    "He felt a sharp pain in his ankle when he landed.",
+    "그는 착지할 때 발목에 날카로운 통증을 느꼈다."
+  ],
+  "excite": [
+    "흥분시키다, 신나게 하다",
+    "The news of the school trip began to excite the whole class.",
+    "수학여행 소식이 반 전체를 들뜨게 하기 시작했다."
+  ],
+  "diet": [
+    "식단; 다이어트",
+    "A healthy diet includes plenty of vegetables and whole grains.",
+    "건강한 식단에는 채소와 통곡물이 많이 포함된다."
+  ],
+  "zebra": [
+    "얼룩말",
+    "A zebra has black and white stripes that confuse hungry lions.",
+    "얼룩말의 흑백 줄무늬는 굶주린 사자를 헷갈리게 한다."
+  ],
+  "purple": [
+    "보라색(의)",
+    "The sky turned purple and orange as the sun slowly went down.",
+    "해가 천천히 지면서 하늘이 보라색과 주황색으로 물들었다."
+  ],
+  "crisp": [
+    "바삭한; 상쾌한",
+    "The crisp autumn air made the morning walk a pleasure.",
+    "상쾌한 가을 공기 덕분에 아침 산책이 즐거웠다."
+  ],
+  "relax": [
+    "쉬다, 긴장을 풀다",
+    "A warm bath is a good way to relax after a long day.",
+    "따뜻한 목욕은 긴 하루를 보낸 뒤 긴장을 푸는 좋은 방법이다."
+  ],
+  "release": [
+    "풀어 주다; 공개하다, 출시하다",
+    "The zoo will release the young birds back into the wild next week.",
+    "동물원은 다음 주에 어린 새들을 자연으로 풀어 줄 것이다."
+  ],
+  "follow": [
+    "따라가다, 뒤따르다; 이해하다",
+    "Please follow the guide closely so that no one gets lost in the cave.",
+    "동굴에서 아무도 길을 잃지 않도록 안내원을 바짝 따라가 주세요."
+  ],
+  "peace": [
+    "평화, 평온",
+    "After years of war, the two countries finally signed a peace treaty.",
+    "수년간의 전쟁 끝에 두 나라는 마침내 평화 조약에 서명했다.",
+    "peaceful 평화로운, 평온한"
+  ],
+  "microwave": [
+    "전자레인지; 극초단파",
+    "Heat the soup in the microwave for two minutes before serving.",
+    "수프는 내놓기 전에 전자레인지에 이 분간 데워라."
+  ],
+  "tea": [
+    "차",
+    "A cup of warm tea can calm you down on a stressful day.",
+    "따뜻한 차 한 잔은 힘든 날 마음을 가라앉혀 줄 수 있다."
+  ],
+  "flight": [
+    "비행, 항공편",
+    "Our flight to Jeju was delayed for two hours because of the fog.",
+    "안개 때문에 제주행 우리 비행기가 두 시간 늦어졌다."
+  ],
+  "diary": [
+    "일기",
+    "She wrote about her trip in her diary every night.",
+    "그녀는 매일 밤 일기에 여행에 대해 적었다."
+  ],
+  "drag": [
+    "끌다; 질질 끌다",
+    "Two men had to drag the heavy box across the floor.",
+    "남자 두 명이 무거운 상자를 바닥 위로 끌고 가야 했다."
+  ],
+  "pine": [
+    "소나무",
+    "The smell of pine filled the cabin after the rain.",
+    "비가 그친 뒤 오두막은 소나무 향으로 가득했다."
+  ],
+  "request": [
+    "요청하다; 요청",
+    "Guests may request extra blankets by calling the front desk.",
+    "투숙객은 안내 데스크에 전화해 담요를 더 요청할 수 있다."
+  ],
+  "require": [
+    "요구하다; 필요로 하다",
+    "This job will require at least two years of experience in teaching.",
+    "이 일은 최소 2년의 교육 경력을 필요로 한다."
+  ],
+  "search": [
+    "찾다, 수색하다; 검색",
+    "Rescue teams continued to search the mountain for the missing hikers.",
+    "구조대는 실종된 등산객들을 찾아 산을 계속 수색했다."
+  ],
+  "switch": [
+    "스위치; 바꾸다",
+    "Please switch off the lights when you leave the room.",
+    "방을 나갈 때는 불을 꺼 주세요."
+  ],
+  "alarm": [
+    "경보, 놀람; 자명종",
+    "The fire alarm rang, and everyone left the building calmly.",
+    "화재 경보가 울리자 모두 침착하게 건물을 빠져나갔다."
+  ],
+  "leave": [
+    "떠나다; 남겨 두다; 휴가",
+    "The last bus will leave the station at eleven thirty.",
+    "마지막 버스는 11시 30분에 역을 떠난다."
+  ],
+  "audience": [
+    "청중, 관객",
+    "The audience stood up and applauded when the singer finished.",
+    "가수가 노래를 마치자 청중은 일어나 박수를 쳤다."
+  ],
+  "snap": [
+    "툭 부러지다; 딱 소리 내다",
+    "The dry branch will snap if you step on it.",
+    "마른 가지는 밟으면 툭 부러진다."
+  ],
+  "trick": [
+    "속임수; 요령; 속이다",
+    "The magician showed a trick that nobody could explain.",
+    "마술사는 아무도 설명하지 못하는 속임수를 보여 주었다."
+  ],
+  "billion": [
+    "십억",
+    "The world's population has grown to more than eight billion people.",
+    "세계 인구는 팔십억 명이 넘게 늘었다."
+  ],
+  "assume": [
+    "추정하다; 맡다",
+    "Don't assume that everyone knows the rules of the game.",
+    "모든 사람이 그 게임의 규칙을 안다고 단정하지 마라."
+  ],
+  "consume": [
+    "소비하다; 먹다",
+    "Large cities consume far more energy than small towns.",
+    "대도시는 작은 도시보다 훨씬 많은 에너지를 소비한다.",
+    "consumer 소비자",
+    "consumption 소비"
+  ],
+  "duty": [
+    "의무; 임무; 관세",
+    "It is the duty of every driver to stop at a red light.",
+    "빨간불에 멈추는 것은 모든 운전자의 의무이다."
+  ],
+  "pipe": [
+    "관, 파이프",
+    "A broken pipe flooded the basement of the old building.",
+    "터진 파이프 때문에 그 오래된 건물의 지하실이 물에 잠겼다."
+  ],
+  "injure": [
+    "다치게 하다, 부상을 입히다",
+    "Rough play can injure players in the final minutes of the game.",
+    "거친 플레이는 경기 막판에 선수들을 다치게 할 수 있다."
+  ],
+  "sweater": [
+    "스웨터",
+    "Grandfather knitted a thick sweater for each of his grandchildren.",
+    "할아버지는 손주들마다 두툼한 스웨터를 하나씩 짜 주셨다."
+  ],
+  "garage": [
+    "차고, 주차장",
+    "Dad parked the car in the garage before it started to snow.",
+    "아빠는 눈이 오기 전에 차를 차고에 세웠다."
+  ],
+  "wave": [
+    "파도; 흔들다; 물결",
+    "A huge wave rolled in and soaked everyone on the beach.",
+    "커다란 파도가 밀려와 해변에 있던 모두를 흠뻑 적셨다."
+  ],
+  "result": [
+    "결과; 결과로 생기다",
+    "The poor result of the test made him study harder than before.",
+    "시험 결과가 나쁘자 그는 예전보다 더 열심히 공부했다."
+  ],
+  "junior": [
+    "손아래의, 후배; 3학년",
+    "As a junior member of the team, he carried the heavy equipment.",
+    "팀의 신입 단원인 그는 무거운 장비를 날랐다."
+  ],
+  "elect": [
+    "선출하다",
+    "Students will elect a new class president this Thursday.",
+    "학생들은 이번 목요일에 새 반장을 선출할 것이다."
+  ],
+  "select": [
+    "고르다, 선발하다",
+    "You can select one book from the shelf as a prize.",
+    "상으로 책꽂이에서 책을 한 권 고를 수 있다."
+  ],
+  "plus": [
+    "~에 더하여; 플러스",
+    "Two plus three equals five, as even young children know.",
+    "어린아이도 알듯이 2 더하기 3은 5이다."
+  ],
+  "airline": [
+    "항공사",
+    "The airline cancelled several flights because of the heavy snowstorm.",
+    "항공사는 심한 눈보라 때문에 여러 편의 비행을 취소했다."
+  ],
+  "scratch": [
+    "긁다; 긁힌 자국",
+    "The cat began to scratch the sofa with its sharp claws.",
+    "고양이가 날카로운 발톱으로 소파를 긁기 시작했다."
+  ],
+  "lend": [
+    "빌려주다",
+    "Could you lend me your umbrella until the rain stops?",
+    "비가 그칠 때까지 우산을 빌려줄 수 있겠니?"
+  ],
+  "stare": [
+    "응시하다, 빤히 보다",
+    "It is impolite to stare at people on the train.",
+    "기차에서 사람들을 빤히 쳐다보는 것은 예의에 어긋난다."
+  ],
+  "clue": [
+    "단서, 실마리",
+    "The muddy footprint was the only clue the detective found.",
+    "진흙투성이 발자국이 형사가 찾은 유일한 단서였다."
+  ],
+  "oven": [
+    "오븐",
+    "Bake the bread in a hot oven for about forty minutes.",
+    "빵을 뜨거운 오븐에서 사십 분쯤 구워라."
+  ],
+  "nowadays": [
+    "요즘에는",
+    "Nowadays, most students use tablets instead of heavy textbooks.",
+    "요즘에는 대부분의 학생이 무거운 교과서 대신 태블릿을 쓴다."
+  ],
+  "concern": [
+    "걱정; 관련되다; 관심사",
+    "Many parents share a deep concern about how much time teens spend online.",
+    "많은 부모가 십 대가 온라인에서 보내는 시간에 대해 깊이 걱정한다."
+  ],
+  "secret": [
+    "비밀; 비밀의",
+    "Keeping a secret is difficult when you are excited to share news.",
+    "전하고 싶어 들뜬 소식이 있을 때 비밀을 지키기란 어렵다."
+  ],
+  "secretary": [
+    "비서; 장관",
+    "The secretary arranged the schedule so that the manager could rest.",
+    "비서는 관리자가 쉴 수 있도록 일정을 짜 두었다."
+  ],
+  "cigarette": [
+    "담배",
+    "Each cigarette contains chemicals that harm the lungs.",
+    "담배 한 개비마다 폐에 해로운 화학 물질이 들어 있다."
+  ],
+  "handsome": [
+    "잘생긴; 상당한",
+    "The handsome prince in the story turned out to be a thief.",
+    "이야기 속의 잘생긴 왕자는 알고 보니 도둑이었다."
+  ],
+  "roll": [
+    "구르다, 굴리다; 두루마리",
+    "The ball began to roll down the hill and nobody could catch it.",
+    "공이 언덕 아래로 구르기 시작했고 아무도 잡지 못했다.",
+    "enroll 등록하다",
+    "enrol 등록하다(영국식)"
+  ],
+  "sex": [
+    "성, 성별",
+    "The form asks for your name, age, and sex.",
+    "그 양식은 이름, 나이, 성별을 적게 되어 있다."
+  ],
+  "plant": [
+    "식물; 공장; 심다",
+    "Water the plant every other day so that its leaves stay green.",
+    "잎이 푸르게 유지되도록 그 식물에 이틀에 한 번 물을 주어라."
+  ],
+  "mood": [
+    "기분, 분위기",
+    "Bright music can quickly lift your mood on a gloomy morning.",
+    "밝은 음악은 우울한 아침에 기분을 금방 끌어올릴 수 있다."
+  ],
+  "surface": [
+    "표면, 겉",
+    "Ice covered the entire surface of the lake in January.",
+    "1월에는 얼음이 호수 표면 전체를 덮었다."
+  ],
+  "manage": [
+    "관리하다; 용케 해내다",
+    "She will manage a team of ten people at a software company.",
+    "그녀는 한 소프트웨어 회사에서 열 명으로 이루어진 팀을 관리하게 될 것이다."
+  ],
+  "manner": [
+    "방식; 태도; 예절",
+    "He spoke in a polite manner even when he was angry.",
+    "그는 화가 났을 때조차 공손한 태도로 말했다."
+  ],
+  "whole": [
+    "전체의, 모든; 전체",
+    "She read the whole book in a single afternoon.",
+    "그녀는 책 한 권을 오후 한나절 만에 다 읽었다."
+  ],
+  "research": [
+    "연구, 조사; 연구하다",
+    "Her research on bees explains why many hives disappear each winter.",
+    "벌에 관한 그녀의 연구는 해마다 겨울에 많은 벌통이 사라지는 이유를 설명해 준다."
+  ],
+  "stamp": [
+    "우표; 도장; 쾅 밟다",
+    "I put a stamp on the letter and dropped it in the mailbox.",
+    "나는 편지에 우표를 붙여 우체통에 넣었다."
+  ],
+  "sour": [
+    "신, 시큼한",
+    "The lemon was so sour that she made a funny face.",
+    "레몬이 너무 시어서 그녀는 우스운 표정을 지었다."
+  ],
+  "silly": [
+    "어리석은, 바보 같은",
+    "It would be silly to go swimming in such cold water.",
+    "이렇게 차가운 물에서 수영하는 것은 어리석은 짓이다."
+  ],
+  "among": [
+    "~ 사이에, ~ 중에",
+    "The shy boy sat quietly among the older students.",
+    "수줍음 많은 소년은 나이 많은 학생들 사이에 조용히 앉아 있었다."
+  ],
+  "noon": [
+    "정오, 한낮",
+    "The shops in the village close at noon and reopen at three.",
+    "마을의 가게들은 정오에 문을 닫고 세 시에 다시 연다."
+  ],
+  "beyond": [
+    "~ 너머; ~할 수 없는",
+    "The truth was beyond anything the detective had imagined.",
+    "진실은 형사가 상상했던 어떤 것도 넘어서 있었다."
+  ],
+  "involve": [
+    "관련시키다, 포함하다",
+    "Good teaching should involve every student in the discussion.",
+    "좋은 수업은 모든 학생을 토론에 참여시켜야 한다."
+  ],
+  "volume": [
+    "부피; 음량; 책 한 권",
+    "Please lower the volume so the baby can sleep.",
+    "아기가 잘 수 있게 소리를 줄여 주세요."
+  ],
+  "fair": [
+    "공정한; 박람회",
+    "A good referee must be fair to both teams during the match.",
+    "훌륭한 심판은 경기 중에 양 팀 모두에게 공정해야 한다."
+  ],
+  "income": [
+    "소득, 수입",
+    "Most of his income comes from teaching music to children.",
+    "그의 수입 대부분은 아이들에게 음악을 가르치는 데서 나온다."
+  ],
+  "mass": [
+    "덩어리; 대중의; 질량",
+    "A mass of dark clouds moved slowly over the valley.",
+    "먹구름 덩어리가 계곡 위로 느리게 움직였다."
+  ],
+  "ceiling": [
+    "천장",
+    "The ceiling of the old hall is covered with painted flowers.",
+    "그 옛 강당의 천장은 그려 넣은 꽃으로 뒤덮여 있다."
+  ],
+  "cast": [
+    "던지다; 배역진; 깁스",
+    "The fisherman raised his arm and cast the net into the lake.",
+    "어부는 팔을 들어 그물을 호수에 던졌다."
+  ],
+  "threat": [
+    "위협, 위험 요소",
+    "Rising sea levels are a serious threat to low coastal cities.",
+    "해수면 상승은 낮은 해안 도시에 심각한 위협이다."
+  ],
+  "pure": [
+    "순수한, 깨끗한",
+    "The spring water was so pure that we could drink it directly.",
+    "샘물이 매우 맑아서 바로 마실 수 있었다."
+  ],
+  "particular": [
+    "특정한, 특별한",
+    "Is there any particular dish that you would like me to cook?",
+    "내가 만들어 주었으면 하는 특별한 요리가 있니?",
+    "particularly 특히, 특별히"
+  ],
+  "appropriate": [
+    "적절한",
+    "Jeans are not appropriate clothing for a formal dinner.",
+    "청바지는 격식 있는 저녁 식사에 적절한 옷차림이 아니다."
+  ],
+  "proper": [
+    "적절한, 올바른",
+    "Wearing a helmet is the proper way to ride a bike downhill.",
+    "헬멧을 쓰는 것이 자전거로 내리막길을 달리는 올바른 방법이다."
+  ],
+  "property": [
+    "재산, 소유물; 특성",
+    "Water has the property of expanding when it freezes into ice.",
+    "물은 얼음으로 얼 때 부피가 늘어나는 성질이 있다."
+  ],
+  "living room": [
+    "거실",
+    "The whole family gathers in the living room to watch television after dinner.",
+    "온 가족이 저녁 식사 후 거실에 모여 텔레비전을 본다."
+  ],
+  "bomb": [
+    "폭탄; 폭격하다",
+    "Experts safely removed the old bomb found at the building site.",
+    "전문가들이 공사장에서 발견된 오래된 폭탄을 안전하게 제거했다."
+  ],
+  "innocent": [
+    "무죄인, 결백한; 순진한",
+    "The court found the young man innocent of the crime.",
+    "법원은 그 청년이 그 범죄에 대해 무죄라고 판단했다."
+  ],
+  "exhaust": [
+    "기진맥진하게 하다; 다 써 버리다",
+    "A long climb in the heat can exhaust even strong hikers.",
+    "더위 속의 긴 등반은 건장한 등산객조차 기진맥진하게 만들 수 있다."
+  ],
+  "panic": [
+    "공황, 당황; 허둥대다",
+    "When the lights went out, the crowd began to panic.",
+    "불이 나가자 군중은 공황에 빠지기 시작했다."
+  ],
+  "pop": [
+    "펑 터지다; 대중음악",
+    "The balloon will pop if you blow too much air into it.",
+    "풍선은 바람을 너무 많이 불어 넣으면 펑 터진다."
+  ],
+  "bark": [
+    "짖다; 나무껍질",
+    "Our dog tends to bark whenever someone walks past the gate.",
+    "우리 개는 누가 대문 앞을 지나갈 때마다 짖는 경향이 있다."
+  ],
+  "depend": [
+    "의존하다; ~에 달려 있다",
+    "Whether we go camping will depend on the weather.",
+    "우리가 캠핑을 갈지는 날씨에 달려 있다.",
+    "dependence 의존",
+    "independent 독립적인"
+  ],
+  "expense": [
+    "비용, 지출",
+    "The trip was a great expense for the small family.",
+    "그 여행은 작은 가족에게 큰 지출이었다.",
+    "expensive 비싼"
+  ],
+  "spend": [
+    "쓰다; 보내다",
+    "Teenagers spend a lot of time looking at their phones.",
+    "십 대들은 휴대폰을 들여다보는 데 많은 시간을 쓴다."
+  ],
+  "bitter": [
+    "쓴; 쓰라린",
+    "The coffee tasted so bitter that she added a spoonful of sugar.",
+    "커피가 너무 써서 그녀는 설탕을 한 숟가락 넣었다."
+  ],
+  "lawn": [
+    "잔디밭",
+    "Kids were playing catch on the lawn behind the library.",
+    "아이들이 도서관 뒤 잔디밭에서 공을 주고받으며 놀고 있었다."
+  ],
+  "cruel": [
+    "잔인한",
+    "It would be cruel to leave the animals out in the cold.",
+    "동물들을 추운 바깥에 두는 것은 잔인한 일이다."
+  ],
+  "value": [
+    "가치; 가치 있게 여기다",
+    "Old coins can gain great value as the years go by.",
+    "오래된 동전은 세월이 흐를수록 큰 가치를 얻을 수 있다."
+  ],
+  "advance": [
+    "전진; 발전; 미리 하는",
+    "Advance booking is recommended because the concert tickets sell out quickly.",
+    "콘서트 표가 빨리 매진되므로 사전 예매를 권한다."
+  ],
+  "none": [
+    "아무도 ~않다, 하나도 없다",
+    "I looked for my glasses everywhere, but none of the rooms had them.",
+    "나는 안경을 사방으로 찾았지만 어느 방에도 없었다."
+  ],
+  "tap": [
+    "톡톡 치다; 수도꼭지",
+    "Tap lightly on the door so you do not wake the baby.",
+    "아기가 깨지 않게 문을 살짝 두드려라."
+  ],
+  "confuse": [
+    "혼란스럽게 하다",
+    "The unclear signs confuse drivers who are new to the city.",
+    "불분명한 표지판은 그 도시가 처음인 운전자들을 혼란스럽게 한다."
+  ],
+  "refuse": [
+    "거절하다, ~하려 하지 않다",
+    "The old man would refuse every offer to sell his small farm.",
+    "노인은 작은 농장을 팔라는 모든 제안을 거절했다."
+  ],
+  "hide": [
+    "숨다, 숨기다",
+    "The rabbit tried to hide behind a bush when the dog barked.",
+    "개가 짖자 토끼는 덤불 뒤에 숨으려 했다."
+  ],
+  "per": [
+    "~당, ~마다",
+    "The car uses about six liters of fuel per hundred kilometers.",
+    "그 차는 백 킬로미터당 약 6리터의 연료를 쓴다."
+  ],
+  "hall": [
+    "복도; 회관, 홀",
+    "The students waited in the hall until the teacher opened the door.",
+    "학생들은 선생님이 문을 열 때까지 복도에서 기다렸다."
+  ],
+  "stretch": [
+    "늘이다, 뻗다; 구간",
+    "Stretch your arms and legs before you start running.",
+    "달리기를 시작하기 전에 팔다리를 쭉 뻗어 풀어라."
+  ],
+  "gain": [
+    "얻다, 늘다; 이익",
+    "Regular reading helps you gain knowledge and improve your vocabulary.",
+    "꾸준한 독서는 지식을 얻고 어휘력을 키우는 데 도움이 된다."
+  ],
+  "temperature": [
+    "온도, 기온; 체온",
+    "The temperature dropped below zero overnight, and the pond froze.",
+    "밤사이 기온이 영하로 떨어져 연못이 얼었다."
+  ],
+  "popular": [
+    "인기 있는; 대중적인",
+    "The cafe became popular after a famous chef tried its soup.",
+    "유명한 요리사가 수프를 먹어 본 뒤 그 카페는 인기를 얻었다."
+  ],
+  "aim": [
+    "목표; 겨누다",
+    "The main aim of this project is to reduce plastic waste.",
+    "이 사업의 주된 목표는 플라스틱 쓰레기를 줄이는 것이다."
+  ],
+  "contest": [
+    "대회, 경연; 겨루다",
+    "The photo contest is open to students of all ages.",
+    "사진 대회는 모든 연령의 학생에게 열려 있다."
+  ],
+  "protest": [
+    "항의하다; 항의, 시위",
+    "Residents gathered in the square to protest against the new parking fees.",
+    "주민들은 새 주차 요금에 항의하려고 광장에 모였다."
+  ],
+  "champion": [
+    "챔피언, 우승자; 옹호하다",
+    "The swimmer became the national champion at the age of seventeen.",
+    "그 수영 선수는 열일곱 살에 전국 챔피언이 되었다."
+  ],
+  "inform": [
+    "알리다, 통지하다",
+    "The doctor will inform you of the test results by Thursday.",
+    "의사가 목요일까지 검사 결과를 알려 줄 것이다."
+  ],
+  "cycle": [
+    "순환, 주기; 자전거",
+    "The water cycle moves water from the sea to the sky and back.",
+    "물의 순환은 물을 바다에서 하늘로 보냈다가 다시 되돌린다.",
+    "recycle 재활용하다",
+    "cyclist 자전거 타는 사람"
+  ],
+  "pan": [
+    "냄비, 프라이팬",
+    "Heat a little oil in the pan before adding the eggs.",
+    "달걀을 넣기 전에 팬에 기름을 약간 데워라."
+  ],
+  "cart": [
+    "수레, 카트",
+    "She pushed the cart slowly down the aisle of the supermarket.",
+    "그녀는 슈퍼마켓 통로를 따라 카트를 천천히 밀었다."
+  ],
+  "consider": [
+    "고려하다; 여기다",
+    "Please consider all the options before you make your final choice.",
+    "최종 선택을 하기 전에 모든 선택지를 고려해 보세요."
+  ],
+  "trust": [
+    "신뢰하다; 신뢰",
+    "Trust takes years to build but only a moment to lose.",
+    "신뢰는 쌓는 데 몇 년이 걸리지만 잃는 것은 한순간이다."
+  ],
+  "monitor": [
+    "감시하다, 관찰하다; 화면",
+    "Nurses monitor the patient's heartbeat throughout the night.",
+    "간호사들은 밤새 환자의 심장 박동을 관찰한다."
+  ],
+  "villa": [
+    "별장, 저택",
+    "They rented a villa near the sea for the whole summer.",
+    "그들은 여름 내내 바닷가 근처의 별장을 빌렸다."
+  ],
+  "village": [
+    "마을",
+    "My grandparents live in a small fishing village with only forty houses.",
+    "조부모님은 집이 마흔 채뿐인 작은 어촌 마을에 사신다."
+  ],
+  "rate": [
+    "비율, 속도; 요금; 평가하다",
+    "The birth rate in many countries has fallen over the past decades.",
+    "지난 수십 년간 많은 나라에서 출생률이 떨어졌다."
+  ],
+  "century": [
+    "세기, 백 년",
+    "The bridge has stood in the same place for over a century.",
+    "그 다리는 한 세기가 넘도록 같은 자리에 서 있다."
+  ],
+  "tongue": [
+    "혀; 언어",
+    "English is not my mother tongue, but I speak it every day.",
+    "영어는 내 모국어는 아니지만 나는 날마다 영어로 말한다."
+  ],
+  "fog": [
+    "안개",
+    "Thick fog covered the harbor, so the ships could not leave.",
+    "짙은 안개가 항구를 덮어서 배들이 떠날 수 없었다."
+  ],
+  "spot": [
+    "장소; 얼룩; 발견하다",
+    "This quiet spot by the lake is perfect for reading a book.",
+    "호숫가의 이 조용한 곳은 책을 읽기에 안성맞춤이다."
+  ],
+  "row": [
+    "줄, 열; 노를 젓다",
+    "The students stood in a row and waited for the bus.",
+    "학생들은 한 줄로 서서 버스를 기다렸다."
+  ],
+  "altogether": [
+    "완전히; 전부 합해서",
+    "The trip cost five hundred dollars altogether, including the hotel.",
+    "숙박을 포함해 여행 비용은 전부 합해서 500달러였다."
+  ],
+  "dish": [
+    "접시; 요리",
+    "My favorite dish is rice with spicy pork and vegetables.",
+    "내가 가장 좋아하는 요리는 매콤한 돼지고기와 채소를 곁들인 밥이다."
+  ],
+  "edit": [
+    "편집하다; 수정하다",
+    "I asked my sister to edit my essay before I handed it in.",
+    "나는 에세이를 내기 전에 언니에게 고쳐 달라고 부탁했다."
+  ],
+  "tradition": [
+    "전통, 관습",
+    "Eating rice cake soup on New Year's Day is a long tradition in Korea.",
+    "설날에 떡국을 먹는 것은 한국의 오랜 전통이다."
+  ],
+  "feed": [
+    "먹이를 주다",
+    "Every morning she goes to the farm to feed the chickens.",
+    "그녀는 매일 아침 농장에 가서 닭에게 모이를 준다."
+  ],
+  "weapon": [
+    "무기",
+    "Knowledge can be a powerful weapon against fear and lies.",
+    "지식은 두려움과 거짓에 맞서는 강력한 무기가 될 수 있다."
+  ],
+  "forward": [
+    "앞으로; 앞쪽의",
+    "The line moved forward slowly as the doors of the theater opened.",
+    "극장 문이 열리자 줄이 천천히 앞으로 움직였다."
+  ],
+  "fear": [
+    "두려움; 두려워하다",
+    "Many people have a fear of speaking in front of a large crowd.",
+    "많은 사람이 많은 청중 앞에서 말하는 것을 두려워한다."
+  ],
+  "calculate": [
+    "계산하다; 추정하다",
+    "Use a calculator only after you try to calculate the answer by hand.",
+    "먼저 손으로 답을 계산해 본 뒤에 계산기를 써라.",
+    "calculator 계산기"
+  ],
+  "pour": [
+    "붓다, 따르다; 쏟아지다",
+    "Pour the milk slowly into the bowl so it does not spill.",
+    "우유가 흘러넘치지 않게 그릇에 천천히 부어라."
+  ],
+  "topic": [
+    "주제, 화제",
+    "The teacher gave us a topic to discuss in small groups.",
+    "선생님은 우리에게 소그룹으로 토론할 주제를 주셨다."
+  ],
+  "struggle": [
+    "애쓰다, 투쟁하다; 몸부림",
+    "Many students struggle to understand long, complicated passages.",
+    "많은 학생이 길고 복잡한 글을 이해하느라 애를 먹는다."
+  ],
+  "report": [
+    "알리다, 보고하다; 보고서; 보도",
+    "Please report any problem with the elevator to the front desk.",
+    "엘리베이터에 문제가 있으면 안내 데스크에 알려 주세요."
+  ],
+  "support": [
+    "지지하다; 부양하다; 지원",
+    "Thick columns support the heavy roof of the old temple.",
+    "굵은 기둥들이 오래된 사원의 무거운 지붕을 받치고 있다."
+  ],
+  "transport": [
+    "운송하다; 교통수단",
+    "Large ships transport goods across the ocean at a low cost.",
+    "큰 배는 적은 비용으로 대양을 가로질러 물건을 운송한다.",
+    "transportation 교통(수단), 운송"
+  ],
+  "maybe": [
+    "어쩌면, 아마",
+    "Maybe we should leave early to avoid the heavy traffic.",
+    "심한 교통 체증을 피하려면 일찍 출발하는 게 좋겠다."
+  ],
+  "meal": [
+    "식사, 끼니",
+    "Breakfast is the most important meal of the day for many people.",
+    "많은 사람에게 아침은 하루 중 가장 중요한 식사다."
+  ],
+  "within": [
+    "~ 이내에; ~ 안에",
+    "The package should arrive within three working days.",
+    "소포는 영업일 기준 사흘 안에 도착할 것이다."
+  ],
+  "cable": [
+    "케이블, 전선; 굵은 밧줄",
+    "A thick cable connects the island to the mainland's power grid.",
+    "굵은 케이블이 섬을 본토의 전력망에 이어 준다."
+  ],
+  "port": [
+    "항구",
+    "Large ships unload their cargo at the port every morning.",
+    "큰 배들이 매일 아침 항구에서 화물을 내린다."
+  ],
+  "giraffe": [
+    "기린",
+    "The giraffe reached up with its long neck to eat the leaves.",
+    "기린은 긴 목을 뻗어 나뭇잎을 먹었다."
+  ],
+  "upset": [
+    "속상한; 뒤엎다; 탈",
+    "She was upset because her best friend forgot her birthday.",
+    "그녀는 가장 친한 친구가 생일을 잊어서 속상했다."
+  ],
+  "prepare": [
+    "준비하다",
+    "Students prepare for the entrance exam by reviewing past questions.",
+    "학생들은 기출 문제를 복습하며 입학시험을 준비한다."
+  ],
+  "repair": [
+    "수리하다; 수리",
+    "A mechanic came to repair the broken heater in our classroom.",
+    "정비사가 와서 우리 교실의 고장 난 난방기를 수리했다."
+  ],
+  "separate": [
+    "분리하다; 별개의",
+    "Please separate the glass bottles from the plastic ones.",
+    "유리병과 플라스틱병을 따로 분리해 주세요."
+  ],
+  "breath": [
+    "숨, 호흡",
+    "Take a deep breath and count slowly to ten.",
+    "숨을 깊이 들이쉬고 천천히 열까지 세어 보아라."
+  ],
+  "especially": [
+    "특히",
+    "I love autumn, especially the colors of the maple leaves.",
+    "나는 가을을 좋아하는데, 특히 단풍잎의 색이 좋다."
+  ],
+  "tin": [
+    "주석; 양철통, 깡통",
+    "Grandmother keeps old buttons in a small tin on the shelf.",
+    "할머니는 선반 위 작은 양철통에 낡은 단추들을 보관하신다."
+  ],
+  "purchase": [
+    "구입하다; 구매(품)",
+    "Customers can purchase tickets online up to an hour before the show.",
+    "손님은 공연 한 시간 전까지 온라인으로 표를 구입할 수 있다."
+  ],
+  "officer": [
+    "장교, 경찰관; 공무원",
+    "The officer asked the driver to show his license.",
+    "경찰관은 운전자에게 면허증을 보여 달라고 요청했다."
+  ],
+  "thief": [
+    "도둑",
+    "The thief escaped through the back door before the police arrived.",
+    "도둑은 경찰이 도착하기 전에 뒷문으로 달아났다."
+  ],
+  "sheep": [
+    "양",
+    "A flock of sheep grazed quietly on the green hillside.",
+    "양 떼가 푸른 언덕 비탈에서 조용히 풀을 뜯었다."
+  ],
+  "explain": [
+    "설명하다",
+    "Could you explain why the ice floats on water?",
+    "얼음이 왜 물에 뜨는지 설명해 주실 수 있나요?"
+  ],
+  "plain": [
+    "평범한; 분명한; 평원",
+    "She preferred a plain white shirt to the colorful one.",
+    "그녀는 알록달록한 셔츠보다 장식 없는 흰 셔츠를 더 좋아했다."
+  ],
+  "self": [
+    "자기, 자신",
+    "A strong sense of self helps teenagers resist pressure from friends.",
+    "확고한 자아 의식은 십 대가 친구들의 압력을 이겨내도록 돕는다."
+  ],
+  "ocean": [
+    "대양, 바다",
+    "The Pacific is the largest ocean on Earth.",
+    "태평양은 지구에서 가장 큰 대양이다."
+  ],
+  "bow": [
+    "절하다; 활; 리본",
+    "The actors came out to bow as the curtain fell.",
+    "막이 내리자 배우들이 나와 절을 했다."
+  ],
+  "bet": [
+    "내기(를 걸다); 확신하다",
+    "I bet you can't finish that puzzle in under ten minutes.",
+    "그 퍼즐을 십 분 안에 못 끝낼 걸, 내기해도 좋아."
+  ],
+  "alcohol": [
+    "술, 알코올",
+    "Drivers who have had alcohol should never get behind the wheel.",
+    "술을 마신 운전자는 절대 운전대를 잡아서는 안 된다."
+  ],
+  "pear": [
+    "배(과일)",
+    "Each customer at the market received one free pear.",
+    "시장에서 손님마다 배 한 개를 무료로 받았다."
+  ],
+  "bore": [
+    "지루하게 하다; 구멍 뚫다",
+    "Long speeches tend to bore young listeners within a few minutes.",
+    "긴 연설은 어린 청중을 몇 분 안에 지루하게 만들기 쉽다."
+  ],
+  "path": [
+    "길, 오솔길; 진로",
+    "A narrow path led through the forest to a hidden lake.",
+    "좁은 오솔길이 숲을 지나 숨겨진 호수로 이어졌다."
+  ],
+  "accept": [
+    "받아들이다, 수락하다",
+    "After some thought, Mina decided to accept the job offer from the design firm.",
+    "잠시 생각한 뒤 미나는 그 디자인 회사의 일자리 제안을 받아들이기로 했다."
+  ],
+  "capable": [
+    "~할 능력이 있는; 유능한",
+    "She is capable of solving complex problems under great pressure.",
+    "그녀는 큰 압박 속에서도 복잡한 문제를 풀어낼 능력이 있다."
+  ],
+  "concept": [
+    "개념",
+    "The concept of time is difficult for small children to grasp.",
+    "시간이라는 개념은 어린아이들이 이해하기 어렵다."
+  ],
+  "alter": [
+    "바꾸다, 변경하다",
+    "The tailor will alter the jacket so that it fits you better.",
+    "재단사가 재킷이 더 잘 맞도록 고쳐 줄 것이다."
+  ],
+  "ghost": [
+    "유령",
+    "The children told ghost stories around the campfire that night.",
+    "아이들은 그날 밤 모닥불 가에서 유령 이야기를 했다."
+  ],
+  "wide": [
+    "넓은; 폭이 ~인",
+    "The river is so wide that the other bank is hard to see.",
+    "강폭이 너무 넓어서 건너편 둑이 잘 보이지 않는다."
+  ],
+  "teenage": [
+    "십 대의",
+    "Many teenage athletes train for hours before school every morning.",
+    "많은 십 대 운동선수가 매일 아침 등교 전에 몇 시간씩 훈련한다."
+  ],
+  "ease": [
+    "쉬움; 편안함; 덜어 주다",
+    "The new app lets users book tickets with ease.",
+    "새 앱은 이용자가 쉽게 표를 예매할 수 있게 해 준다.",
+    "disease 질병",
+    "easy 쉬운"
+  ],
+  "drama": [
+    "극, 드라마; 극적인 일",
+    "The school drama club is putting on a play next month.",
+    "학교 연극부가 다음 달에 연극을 올린다."
+  ],
+  "joke": [
+    "농담; 농담하다",
+    "Everyone laughed at the joke he told during the speech.",
+    "그가 연설 중에 한 농담에 모두가 웃었다."
+  ],
+  "survey": [
+    "설문 조사; 조사하다",
+    "A survey of five hundred students showed that most dislike homework.",
+    "학생 오백 명을 대상으로 한 설문에서 대부분이 숙제를 싫어하는 것으로 나타났다."
+  ],
+  "view": [
+    "견해; 전망; 보다",
+    "From my window I have a wonderful view of the sea.",
+    "내 방 창문에서는 바다가 멋지게 내다보인다.",
+    "interview 면접, 인터뷰",
+    "review 복습, 검토; 비평"
+  ],
+  "vision": [
+    "시력; 선견지명; 환상",
+    "Reading in the dark can slowly damage your vision.",
+    "어두운 곳에서 책을 읽으면 시력이 서서히 나빠질 수 있다."
+  ],
+  "pull": [
+    "당기다, 끌다",
+    "He had to pull hard on the rope to lift the heavy bucket.",
+    "그는 무거운 양동이를 들어 올리려고 줄을 힘껏 당겨야 했다."
+  ],
+  "coin": [
+    "동전; 만들어 내다",
+    "He found an old coin buried under the roots of the tree.",
+    "그는 나무뿌리 밑에 묻힌 오래된 동전을 하나 발견했다."
+  ],
+  "loan": [
+    "대출, 빌려준 것; 빌려주다",
+    "They took out a bank loan to buy their first house.",
+    "그들은 첫 집을 사려고 은행 대출을 받았다."
+  ],
+  "tone": [
+    "어조, 음색; 분위기",
+    "Her gentle tone helped the frightened child feel safe again.",
+    "그녀의 부드러운 어조 덕분에 겁먹은 아이는 다시 안심했다."
+  ],
+  "discipline": [
+    "규율; 훈련; 학문 분야",
+    "Learning an instrument takes patience and strong discipline.",
+    "악기를 배우려면 인내와 강한 규율이 필요하다."
+  ],
+  "golf": [
+    "골프",
+    "My grandfather plays golf every Sunday morning with his old friends.",
+    "할아버지는 일요일 아침마다 오랜 친구들과 골프를 치신다."
+  ],
+  "detail": [
+    "세부 사항; 상세히 말하다",
+    "The report explains every detail of how the machine works.",
+    "그 보고서는 기계가 작동하는 방식을 세부 사항 하나하나까지 설명한다."
+  ],
+  "determine": [
+    "결정하다; 알아내다",
+    "Tests will determine whether the water is safe to drink.",
+    "검사를 통해 그 물이 마셔도 안전한지 알아내게 될 것이다."
+  ],
+  "term": [
+    "용어; 학기; 기간; 조건",
+    "Scientists must define each term clearly before they discuss the results.",
+    "과학자들은 결과를 논하기 전에 각 용어를 분명히 정의해야 한다."
+  ],
+  "supper": [
+    "저녁 식사",
+    "We usually sit together for supper at about seven o'clock.",
+    "우리는 보통 일곱 시쯤 함께 앉아 저녁을 먹는다."
+  ],
+  "profession": [
+    "직업, 전문직",
+    "Teaching is a demanding profession that requires patience and care.",
+    "교직은 인내와 배려가 필요한 힘든 직업이다."
+  ],
+  "hug": [
+    "껴안다, 포옹",
+    "She ran to her father and gave him a long hug.",
+    "그녀는 아버지에게 달려가 오랫동안 꼭 안았다."
+  ],
+  "conscious": [
+    "의식하는; 의식이 있는",
+    "The injured driver was still conscious when help arrived.",
+    "다친 운전자는 도움의 손길이 닿았을 때 아직 의식이 있었다."
+  ],
+  "describe": [
+    "묘사하다, 설명하다",
+    "Can you describe the man you saw running from the shop?",
+    "가게에서 달아나는 것을 본 남자의 모습을 설명해 주시겠어요?",
+    "description 묘사, 설명"
+  ],
+  "comedy": [
+    "희극, 코미디",
+    "The new comedy on stage had the whole theater laughing.",
+    "무대에 오른 새 코미디는 극장 전체를 웃게 했다."
+  ],
+  "fee": [
+    "요금, 수수료",
+    "Visitors must pay a small entrance fee before entering the garden.",
+    "방문객은 정원에 들어가기 전에 소액의 입장료를 내야 한다."
+  ],
+  "frustrate": [
+    "좌절시키다, 불만스럽게 하다",
+    "Constant delays can frustrate even the most patient travelers.",
+    "계속되는 지연은 가장 참을성 있는 여행자조차 짜증 나게 할 수 있다."
+  ],
+  "admit": [
+    "인정하다; 입학시키다",
+    "He had to admit that his plan was not as good as hers.",
+    "그는 자기 계획이 그녀의 것만큼 좋지 않다는 것을 인정해야 했다.",
+    "admission 입학, 입장; 인정"
+  ],
+  "committee": [
+    "위원회",
+    "A small committee will review all the applications this week.",
+    "소규모 위원회가 이번 주에 모든 신청서를 검토할 것이다."
+  ],
+  "message": [
+    "메시지, 전갈",
+    "I left a short message on his phone asking him to call back.",
+    "나는 그에게 전화해 달라는 짧은 메시지를 휴대폰에 남겼다."
+  ],
+  "mission": [
+    "임무, 사명; 사절단",
+    "The astronauts completed their mission and returned safely to Earth.",
+    "우주비행사들은 임무를 마치고 안전하게 지구로 돌아왔다."
+  ],
+  "promise": [
+    "약속; 약속하다",
+    "He made a promise to call his mother every Sunday.",
+    "그는 일요일마다 어머니께 전화하겠다고 약속했다."
+  ],
+  "crime": [
+    "범죄",
+    "Street lighting can help reduce crime in dark neighborhoods.",
+    "가로등은 어두운 동네의 범죄를 줄이는 데 도움이 될 수 있다.",
+    "criminal 범죄자; 범죄의"
+  ],
+  "frog": [
+    "개구리",
+    "A green frog jumped into the pond as we walked past.",
+    "우리가 지나가자 초록 개구리 한 마리가 연못으로 뛰어들었다."
+  ],
+  "chest": [
+    "가슴; 큰 상자",
+    "He felt a sharp pain in his chest after running up the stairs.",
+    "그는 계단을 뛰어오른 뒤 가슴에 날카로운 통증을 느꼈다."
+  ],
+  "empty": [
+    "빈; 비우다",
+    "The streets were empty because everyone was watching the game.",
+    "모두가 경기를 보고 있어서 거리는 텅 비어 있었다."
+  ],
+  "sink": [
+    "가라앉다; 싱크대",
+    "The heavy stone began to sink slowly to the bottom of the pond.",
+    "무거운 돌이 연못 바닥으로 천천히 가라앉기 시작했다."
+  ],
+  "admire": [
+    "감탄하다, 존경하다",
+    "Everyone in the village seems to admire the old doctor for his kindness.",
+    "마을 사람들은 모두 그 늙은 의사의 친절함을 존경한다."
+  ],
+  "marvel": [
+    "경이로운 것; 경탄하다",
+    "The huge ancient temple is a marvel of stone and design.",
+    "그 거대한 고대 사원은 돌과 설계가 빚어낸 경이로운 건축물이다."
+  ],
+  "mirror": [
+    "거울",
+    "She checked her hair in the mirror before leaving the house.",
+    "그녀는 집을 나서기 전에 거울로 머리를 확인했다."
+  ],
+  "surprise": [
+    "놀라게 하다; 뜻밖의 일",
+    "The surprise party made her cry with joy and shock.",
+    "깜짝 파티에 그녀는 기쁨과 놀람으로 눈물을 흘렸다."
+  ],
+  "annoy": [
+    "짜증 나게 하다",
+    "The constant noise from the construction site began to annoy the neighbors.",
+    "공사장의 끊임없는 소음이 이웃들을 짜증 나게 하기 시작했다."
+  ],
+  "dirt": [
+    "흙; 먼지, 때",
+    "The children came home covered in dirt from head to toe.",
+    "아이들은 머리끝부터 발끝까지 흙투성이가 되어 집에 왔다.",
+    "dirty 더러운"
+  ],
+  "nor": [
+    "~도 아니다",
+    "He neither called me nor sent a message to explain.",
+    "그는 내게 전화도 하지 않았고 설명하는 메시지도 보내지 않았다."
+  ],
+  "super": [
+    "최고의, 굉장한",
+    "The restaurant was super clean, and the food arrived quickly.",
+    "그 식당은 아주 깨끗했고 음식도 빨리 나왔다."
+  ],
+  "background": [
+    "배경; 경력, 출신",
+    "The singer has a musical background that goes back three generations.",
+    "그 가수의 음악 집안 배경은 삼 대까지 거슬러 올라간다."
+  ],
+  "pity": [
+    "동정, 연민; 안타까운 일",
+    "It is a pity that you cannot join us for the trip.",
+    "네가 여행에 함께하지 못하다니 안타깝다."
+  ],
+  "medical": [
+    "의학의, 의료의",
+    "Students who want to become doctors apply to medical school.",
+    "의사가 되고 싶은 학생들은 의과대학에 지원한다."
+  ],
+  "medicine": [
+    "약; 의학",
+    "Take this medicine twice a day after eating something.",
+    "이 약은 음식을 먹고 난 뒤 하루 두 번 먹어라."
+  ],
+  "reflect": [
+    "반사하다; 반영하다; 숙고하다",
+    "The calm lake seemed to reflect every cloud in the sky.",
+    "잔잔한 호수는 하늘의 구름을 하나하나 비추는 듯했다."
+  ],
+  "recognize": [
+    "알아보다; 인정하다",
+    "I almost failed to recognize my old friend after ten years.",
+    "십 년이 지나 나는 옛 친구를 거의 알아보지 못할 뻔했다."
+  ],
+  "soon": [
+    "곧, 머지않아",
+    "The bus will soon arrive, so please pick up your bags.",
+    "버스가 곧 도착할 테니 가방을 챙기세요."
+  ],
+  "able": [
+    "~할 수 있는; 유능한",
+    "After months of practice, he was finally able to swim across the lake.",
+    "몇 달을 연습한 끝에 그는 마침내 호수를 헤엄쳐 건널 수 있었다.",
+    "disabled 장애가 있는"
+  ],
+  "spread": [
+    "퍼지다, 펴다; 확산",
+    "Rumors can spread quickly through a small school.",
+    "소문은 작은 학교에서 빠르게 퍼질 수 있다."
+  ],
+  "lay": [
+    "놓다, 눕히다; 알을 낳다",
+    "Birds usually lay their eggs in nests built in spring.",
+    "새는 보통 봄에 지은 둥지에 알을 낳는다.",
+    "layer 층, 겹"
+  ],
+  "strategy": [
+    "전략, 계획",
+    "The coach changed the strategy at half-time to defend more.",
+    "감독은 하프타임에 수비를 더 강화하도록 전략을 바꿨다."
+  ],
+  "scale": [
+    "규모; 저울; 눈금",
+    "The scale of the flood was far greater than anyone expected.",
+    "홍수의 규모는 누구의 예상보다 훨씬 컸다."
+  ],
+  "affair": [
+    "일, 사건; 업무",
+    "The prime minister said the affair would be investigated fully.",
+    "총리는 그 사건을 철저히 조사하겠다고 말했다."
+  ],
+  "affect": [
+    "영향을 미치다",
+    "Lack of sleep can seriously affect your ability to concentrate.",
+    "수면 부족은 집중력에 심각한 영향을 줄 수 있다.",
+    "affection 애정"
+  ],
+  "benefit": [
+    "이익, 혜택; 이롭다",
+    "Regular exercise is of great benefit to both the body and the mind.",
+    "규칙적인 운동은 몸과 마음 모두에 큰 이로움이 된다."
+  ],
+  "effect": [
+    "효과; 영향; 결과",
+    "The medicine had an immediate effect on his fever.",
+    "그 약은 그의 열에 즉각적인 효과를 냈다.",
+    "effective 효과적인"
+  ],
+  "perhaps": [
+    "아마도, 혹시",
+    "Perhaps the answer is simpler than we have been thinking.",
+    "어쩌면 답은 우리가 생각해 온 것보다 단순할지도 모른다."
+  ],
+  "round": [
+    "둥근; 한 바퀴, 한 회; 돌아서",
+    "They sat at a round table so everyone could see each other.",
+    "그들은 모두가 서로 볼 수 있도록 둥근 탁자에 앉았다."
+  ],
+  "instance": [
+    "사례, 경우",
+    "For instance, a bee can find flowers by their color and smell.",
+    "예를 들어 벌은 색과 냄새로 꽃을 찾아낼 수 있다."
+  ],
+  "seek": [
+    "찾다, 구하다",
+    "Many young people seek jobs in big cities after graduation.",
+    "많은 젊은이가 졸업 후 대도시에서 일자리를 찾는다."
+  ],
+  "avoid": [
+    "피하다",
+    "Try to avoid eating heavy meals right before going to bed.",
+    "자기 직전에 기름진 식사를 하는 것은 피하도록 해라."
+  ],
+  "sheet": [
+    "시트; 한 장; 얇은 판",
+    "Each student received a sheet of paper with ten questions.",
+    "학생마다 열 문제가 적힌 종이 한 장을 받았다."
+  ],
+  "species": [
+    "종(種)",
+    "Several species of birds nest along the edge of the wetland.",
+    "여러 종의 새가 습지 가장자리를 따라 둥지를 튼다.",
+    "special 특별한"
+  ],
+  "specific": [
+    "구체적인; 특정한",
+    "Please give a specific example to support your opinion.",
+    "자신의 의견을 뒷받침할 구체적인 예를 하나 들어 보세요."
+  ],
+  "suspect": [
+    "의심하다; 용의자",
+    "Police suspect that the thief entered through an open window.",
+    "경찰은 도둑이 열린 창문으로 들어왔다고 의심한다."
+  ],
+  "escape": [
+    "탈출하다; 모면하다",
+    "The prisoner tried to escape through a tunnel under the wall.",
+    "죄수는 벽 밑으로 판 터널을 통해 탈출하려 했다."
+  ],
+  "regard": [
+    "~로 여기다; 관심; 안부",
+    "Many people regard honesty as the most important quality in a friend.",
+    "많은 사람이 정직을 친구의 가장 중요한 자질로 여긴다."
+  ],
+  "aloud": [
+    "소리 내어",
+    "The teacher asked Jun to read the poem aloud to the class.",
+    "선생님은 준에게 반 친구들 앞에서 그 시를 소리 내어 읽으라고 하셨다."
+  ],
+  "sight": [
+    "시력; 광경; 시야",
+    "The sight of snow-covered mountains took the visitors' breath away.",
+    "눈 덮인 산의 광경에 방문객들은 숨이 멎을 듯했다."
+  ],
+  "allow": [
+    "허락하다, 허용하다",
+    "The library does not allow visitors to bring drinks into the reading room.",
+    "도서관은 방문객이 열람실에 음료를 가져오는 것을 허용하지 않는다."
+  ],
+  "steal": [
+    "훔치다",
+    "Someone tried to steal the bicycle that I left outside the shop.",
+    "누군가 내가 가게 밖에 둔 자전거를 훔치려 했다."
+  ],
+  "equal": [
+    "같은, 평등한; 필적하다",
+    "All citizens should have equal rights under the law.",
+    "모든 시민은 법 아래에서 평등한 권리를 가져야 한다."
+  ],
+  "advertise": [
+    "광고하다",
+    "Companies often advertise new products during popular television shows.",
+    "기업들은 인기 있는 텔레비전 프로그램 중에 신제품을 광고하곤 한다."
+  ],
+  "converse": [
+    "대화하다; 정반대의",
+    "The two old friends sat down to converse over a cup of tea.",
+    "두 오랜 친구는 차 한 잔을 두고 앉아 이야기를 나눴다.",
+    "conversation 대화"
+  ],
+  "divorce": [
+    "이혼(하다); 분리",
+    "After the divorce, the children lived mostly with their mother.",
+    "이혼한 뒤 아이들은 주로 어머니와 함께 살았다."
+  ],
+  "university": [
+    "대학교",
+    "She hopes to study medicine at a university far from home.",
+    "그녀는 집에서 먼 대학에서 의학을 공부하고 싶어 한다."
+  ],
+  "version": [
+    "판, 버전; 설명",
+    "The movie is a modern version of a famous old fairy tale.",
+    "그 영화는 유명한 옛 동화를 현대적으로 만든 판이다."
+  ],
+  "reason": [
+    "이유; 이성; 추론하다",
+    "Nobody could explain the reason why the lights suddenly went out.",
+    "갑자기 불이 나간 이유를 아무도 설명하지 못했다.",
+    "reasonable 합리적인; 적당한"
+  ],
+  "fault": [
+    "잘못, 책임; 결함",
+    "It was not your fault that the train arrived late.",
+    "기차가 늦게 도착한 것은 네 잘못이 아니었다."
+  ],
+  "tough": [
+    "힘든; 질긴; 강인한",
+    "It was a tough decision, but she believed it was the right one.",
+    "어려운 결정이었지만 그녀는 그것이 옳은 결정이라고 믿었다."
+  ],
+  "tiny": [
+    "아주 작은",
+    "A tiny seed can grow into a tree taller than a house.",
+    "아주 작은 씨앗이 집보다 높은 나무로 자랄 수 있다."
+  ],
+  "route": [
+    "길, 경로, 노선",
+    "We chose a longer route to enjoy the view along the coast.",
+    "우리는 해안을 따라 경치를 즐기려고 더 먼 길을 택했다."
+  ],
+  "gesture": [
+    "몸짓, 제스처; 표시",
+    "A simple gesture of thanks can brighten someone's whole day.",
+    "감사의 작은 몸짓 하나가 누군가의 하루를 환하게 할 수 있다."
+  ],
+  "suggest": [
+    "제안하다; 암시하다",
+    "I suggest that we start the meeting a little earlier.",
+    "회의를 조금 일찍 시작하자고 제안한다."
+  ],
+  "include": [
+    "포함하다",
+    "The price of the tour does not include meals or hotel costs.",
+    "투어 가격에는 식사나 숙박비가 포함되어 있지 않다."
+  ],
+  "triangle": [
+    "삼각형",
+    "A triangle has three sides and three corners.",
+    "삼각형에는 세 개의 변과 세 개의 모서리가 있다."
+  ],
+  "weigh": [
+    "무게를 달다; 무게가 ~이다; 저울질하다",
+    "Farmers weigh the apples before packing them into boxes.",
+    "농부들은 사과를 상자에 담기 전에 무게를 단다."
+  ],
+  "remark": [
+    "발언, 논평; 말하다",
+    "Her kind remark made the nervous student smile.",
+    "그녀의 다정한 한마디에 긴장한 학생이 미소를 지었다."
+  ],
+  "fit": [
+    "맞다, 어울리다; 건강한",
+    "These shoes fit perfectly, so I will buy them today.",
+    "이 신발은 발에 꼭 맞아서 오늘 사겠다."
+  ],
+  "target": [
+    "목표, 표적",
+    "The company set a target of doubling its sales within two years.",
+    "그 회사는 2년 안에 매출을 두 배로 늘린다는 목표를 세웠다."
+  ],
+  "step": [
+    "걸음; 단계; 계단",
+    "The first step in solving a problem is to understand it.",
+    "문제를 푸는 첫 단계는 그것을 이해하는 것이다."
+  ],
+  "tie": [
+    "묶다; 넥타이; 동점",
+    "Tie your shoelaces tightly before you start the race.",
+    "경주를 시작하기 전에 신발 끈을 단단히 묶어라."
+  ],
+  "labor": [
+    "노동, 일; 노동자",
+    "Child labor was common in factories during the nineteenth century.",
+    "19세기에 공장에서는 아동 노동이 흔했다."
+  ],
+  "laboratory": [
+    "실험실, 연구실",
+    "Students must wear safety glasses inside the chemistry laboratory.",
+    "학생들은 화학 실험실 안에서 보안경을 써야 한다."
+  ],
+  "wing": [
+    "날개; 부속 건물",
+    "The injured bird could not move its left wing.",
+    "다친 새는 왼쪽 날개를 움직이지 못했다."
+  ],
+  "crawl": [
+    "기다; 느릿느릿 가다",
+    "The baby learned to crawl across the carpet last week.",
+    "아기는 지난주에 카펫 위를 기는 법을 익혔다."
+  ],
+  "chip": [
+    "조각; 칩; 감자튀김",
+    "A tiny chip of paint fell from the old window frame.",
+    "작은 페인트 조각 하나가 낡은 창틀에서 떨어졌다."
+  ],
+  "branch": [
+    "나뭇가지; 지점; 분야",
+    "A small bird landed on the lowest branch of the oak.",
+    "작은 새 한 마리가 참나무의 가장 낮은 가지에 내려앉았다."
+  ],
+  "shelf": [
+    "선반, 책꽂이",
+    "She put the heavy dictionary back on the top shelf.",
+    "그녀는 무거운 사전을 맨 위 선반에 도로 꽂았다."
+  ],
+  "anxious": [
+    "불안한; 간절히 바라는",
+    "She felt anxious as she waited outside the interview room.",
+    "그녀는 면접실 밖에서 기다리며 불안함을 느꼈다."
+  ],
+  "cliff": [
+    "절벽",
+    "Seabirds build their nests on the steep cliff above the waves.",
+    "바닷새들은 파도 위의 가파른 절벽에 둥지를 튼다."
+  ],
+  "rough": [
+    "거친; 대략적인",
+    "The rough sea made many passengers feel sick on the ferry.",
+    "바다가 거칠어서 여객선의 많은 승객이 멀미를 했다."
+  ],
+  "emotion": [
+    "감정",
+    "He could not hide his emotion when he saw his old friend.",
+    "그는 옛 친구를 보자 감정을 감출 수 없었다."
+  ],
+  "moment": [
+    "순간, 잠깐",
+    "For a moment, nobody in the room said a single word.",
+    "잠시 동안 방 안의 누구도 한마디도 하지 않았다."
+  ],
+  "motion": [
+    "움직임, 동작; 동의",
+    "Waves keep the small boat in constant motion on the lake.",
+    "파도가 그 작은 배를 호수 위에서 계속 흔들리게 한다."
+  ],
+  "hurt": [
+    "다치게 하다, 아프다; 상처받은",
+    "He fell off his bike and hurt his left knee badly.",
+    "그는 자전거에서 떨어져 왼쪽 무릎을 심하게 다쳤다."
+  ],
+  "forth": [
+    "앞으로, 밖으로",
+    "The pendulum swung back and forth with a steady rhythm.",
+    "추는 일정한 박자로 앞뒤로 흔들렸다."
+  ],
+  "fur": [
+    "털, 모피",
+    "Arctic foxes grow thick white fur to survive the winter.",
+    "북극여우는 겨울을 나기 위해 두꺼운 흰 털이 자란다."
+  ],
+  "harm": [
+    "해, 피해; 해치다",
+    "Too much sugar can do real harm to your teeth over time.",
+    "설탕을 너무 많이 먹으면 시간이 지나면서 이에 실제로 해가 될 수 있다."
+  ],
+  "complain": [
+    "불평하다; 호소하다",
+    "Guests began to complain about the noise coming from the street.",
+    "투숙객들은 거리에서 들려오는 소음에 대해 불평하기 시작했다."
+  ],
+  "gift": [
+    "선물; 재능",
+    "She has a gift for explaining difficult ideas in simple words.",
+    "그녀는 어려운 개념을 쉬운 말로 설명하는 재능이 있다."
+  ],
+  "essay": [
+    "에세이, 수필; 시도하다",
+    "The teacher asked us to write an essay on our summer.",
+    "선생님은 우리에게 여름에 대한 에세이를 쓰라고 하셨다."
+  ],
+  "comment": [
+    "논평, 의견; 언급하다",
+    "The mayor refused to comment on the news about the new tax.",
+    "시장은 새로운 세금에 관한 보도에 대해 언급하기를 거부했다."
+  ],
+  "mental": [
+    "정신의, 마음의",
+    "Regular exercise improves both physical and mental health.",
+    "규칙적인 운동은 신체 건강과 정신 건강을 모두 좋게 한다."
+  ],
+  "mention": [
+    "언급하다, 말하다",
+    "He did not mention that he was moving to another city.",
+    "그는 다른 도시로 이사 간다는 이야기를 하지 않았다."
+  ],
+  "jeans": [
+    "청바지",
+    "He wore a pair of blue jeans and a plain white shirt.",
+    "그는 청바지에 평범한 흰 셔츠를 입었다."
+  ],
+  "aside": [
+    "옆으로, 따로",
+    "She put her phone aside and focused on the exam questions.",
+    "그녀는 휴대전화를 옆으로 치우고 시험 문제에 집중했다."
+  ],
+  "shout": [
+    "소리치다, 외치다",
+    "Don't shout in the hallway while other classes are taking tests.",
+    "다른 반이 시험을 보는 동안 복도에서 소리치지 마라."
+  ],
+  "label": [
+    "라벨, 표; 꼬리표를 붙이다",
+    "Read the label on the bottle to see how much medicine to take.",
+    "약을 얼마나 먹어야 하는지 병에 붙은 라벨을 읽어 보아라."
+  ],
+  "brand": [
+    "상표, 브랜드",
+    "This brand is popular among teenagers because its shoes are light.",
+    "이 브랜드는 신발이 가벼워서 십 대에게 인기가 많다."
+  ],
+  "guide": [
+    "안내하다; 안내자, 안내서",
+    "A small light on the shore will guide the fishing boats home.",
+    "해안의 작은 불빛이 고기잡이배들을 집으로 이끌어 줄 것이다."
+  ],
+  "moral": [
+    "도덕적인; 교훈",
+    "The story teaches a moral lesson about honesty and courage.",
+    "그 이야기는 정직과 용기에 대한 도덕적 교훈을 준다."
+  ],
+  "cure": [
+    "치료(하다); 치료법",
+    "Scientists are searching for a cure for the rare disease.",
+    "과학자들은 그 희귀병의 치료법을 찾고 있다."
+  ],
+  "curious": [
+    "호기심 많은; 이상한",
+    "The curious child opened every drawer in the old desk.",
+    "호기심 많은 아이는 낡은 책상의 서랍을 모조리 열어 보았다.",
+    "curiosity 호기심"
+  ],
+  "secure": [
+    "안전한; 확보하다",
+    "Make sure the ladder is secure before you climb up to the roof.",
+    "지붕에 올라가기 전에 사다리가 안전하게 고정됐는지 확인해라."
+  ],
+  "soil": [
+    "흙, 토양",
+    "Earthworms make the soil richer and help crops grow.",
+    "지렁이는 흙을 더 기름지게 하고 작물이 자라도록 돕는다."
+  ],
+  "gorgeous": [
+    "아주 멋진, 화려한",
+    "The bride looked gorgeous in her long white dress.",
+    "신부는 긴 흰 드레스를 입고 눈이 부시게 아름다웠다."
+  ],
+  "cheek": [
+    "뺨, 볼",
+    "A single tear rolled down her cheek as she waved goodbye.",
+    "그녀가 작별 인사로 손을 흔들 때 눈물 한 방울이 뺨을 타고 흘렀다."
+  ],
+  "museum": [
+    "박물관, 미술관",
+    "The class visited a museum to learn about ancient pottery.",
+    "학급은 고대 도자기에 대해 배우려고 박물관을 찾았다."
+  ],
+  "army": [
+    "군대",
+    "The army helped local people rebuild homes after the earthquake.",
+    "군대는 지진 뒤에 주민들이 집을 다시 짓는 것을 도왔다."
+  ],
+  "hint": [
+    "힌트, 암시; 넌지시 말하다",
+    "The teacher gave us a small hint to solve the hard puzzle.",
+    "선생님은 어려운 퍼즐을 풀도록 우리에게 작은 힌트를 주셨다."
+  ],
+  "helicopter": [
+    "헬리콥터",
+    "A helicopter flew over the mountain to rescue the lost hikers.",
+    "헬리콥터가 길 잃은 등산객들을 구하려고 산 위를 날았다."
+  ],
+  "motor": [
+    "모터, 발동기",
+    "A small motor turns the blades of the fan inside the box.",
+    "작은 모터가 상자 안에서 선풍기 날개를 돌린다."
+  ],
+  "promote": [
+    "촉진하다, 홍보하다; 승진시키다",
+    "The school started a campaign to promote healthy eating among students.",
+    "학교는 학생들의 건강한 식습관을 장려하는 캠페인을 시작했다."
+  ],
+  "remove": [
+    "제거하다, 치우다",
+    "Please remove your shoes before you step onto the mat.",
+    "매트 위로 올라가기 전에 신발을 벗어 주세요."
+  ],
+  "hire": [
+    "고용하다",
+    "The restaurant plans to hire two more cooks before the summer.",
+    "그 식당은 여름이 되기 전에 요리사 두 명을 더 고용할 계획이다."
+  ],
+  "budget": [
+    "예산; 예산을 세우다",
+    "The family set a monthly budget to control their spending.",
+    "그 가족은 지출을 조절하려고 월 예산을 정했다."
+  ],
+  "extra": [
+    "추가의; 여분의",
+    "Bring an extra pair of socks in case your feet get wet.",
+    "발이 젖을 경우에 대비해 여분의 양말 한 켤레를 가져와라."
+  ],
+  "link": [
+    "연결, 관련; 연결하다",
+    "Scientists found a strong link between exercise and good sleep.",
+    "과학자들은 운동과 숙면 사이에 강한 연관이 있음을 발견했다."
+  ],
+  "rob": [
+    "강탈하다, 털다",
+    "Two men tried to rob the small bank near the station.",
+    "남자 둘이 역 근처의 작은 은행을 털려고 했다."
+  ],
+  "familiar": [
+    "익숙한, 잘 아는",
+    "The old song sounded familiar, but I could not remember its name.",
+    "그 옛 노래는 귀에 익었지만 제목이 기억나지 않았다."
+  ],
+  "greet": [
+    "인사하다, 맞이하다",
+    "A friendly guide will greet visitors at the entrance of the museum.",
+    "친절한 안내원이 박물관 입구에서 방문객을 맞이할 것이다."
+  ],
+  "site": [
+    "장소, 부지; 사이트",
+    "Workers cleared the site before the construction of the school began.",
+    "학교 공사가 시작되기 전에 인부들이 부지를 정리했다."
+  ],
+  "situate": [
+    "위치시키다; 놓다",
+    "Builders chose to situate the hotel on a hill above the harbor.",
+    "건축가들은 호텔을 항구가 내려다보이는 언덕에 세우기로 했다.",
+    "situation 상황, 처지"
+  ],
+  "beat": [
+    "이기다; 두드리다; 박동",
+    "Our team managed to beat the champions in the final match.",
+    "우리 팀은 결승전에서 우승 후보를 가까스로 이겼다."
+  ],
+  "invest": [
+    "투자하다; 쏟다",
+    "Many families invest their savings in land rather than stocks.",
+    "많은 가정이 저축한 돈을 주식보다 땅에 투자한다."
+  ],
+  "jaw": [
+    "턱, 턱뼈",
+    "The boxer was hit on the jaw and fell to the floor.",
+    "그 권투 선수는 턱을 맞고 바닥에 쓰러졌다."
+  ],
+  "asleep": [
+    "잠들어 있는",
+    "The baby fell asleep in the car within a few minutes.",
+    "아기는 몇 분 만에 차 안에서 잠들었다."
+  ],
+  "female": [
+    "여성의, 암컷의; 여성",
+    "The female lion usually hunts while the male protects the group.",
+    "보통 암사자가 사냥하고 수사자는 무리를 지킨다."
+  ],
+  "coast": [
+    "해안; 타성으로 나아가다",
+    "We drove along the coast and stopped to watch the sunset.",
+    "우리는 해안을 따라 차를 몰다가 멈춰서 일몰을 보았다."
+  ],
+  "knowledge": [
+    "지식, 앎",
+    "Travel gives you knowledge that books alone can never offer.",
+    "여행은 책만으로는 결코 얻을 수 없는 지식을 준다."
+  ],
+  "otherwise": [
+    "그렇지 않으면; 다르게",
+    "Hurry up; otherwise, we will miss the last train home.",
+    "서둘러라, 그러지 않으면 집에 가는 막차를 놓칠 것이다."
+  ],
+  "desert": [
+    "사막; 버리다",
+    "Camels can walk across the hot desert for days with little water.",
+    "낙타는 물을 거의 마시지 않고도 며칠 동안 뜨거운 사막을 걸을 수 있다."
+  ],
+  "series": [
+    "연속, 시리즈",
+    "A series of small earthquakes shook the town last night.",
+    "어젯밤 일련의 작은 지진이 마을을 흔들었다."
+  ],
+  "sum": [
+    "합계; 금액; 요약하다",
+    "The sum of the three angles in a triangle is always the same.",
+    "삼각형의 세 각의 합은 언제나 같다.",
+    "summary 요약"
+  ],
+  "coach": [
+    "코치; 지도하다; 장거리 버스",
+    "The coach told the players to rest well before the final.",
+    "코치는 선수들에게 결승전 전에 푹 쉬라고 말했다."
+  ],
+  "shade": [
+    "그늘; 음영; 차양",
+    "We rested in the shade of a huge oak tree during the hike.",
+    "우리는 하이킹 도중 커다란 떡갈나무 그늘에서 쉬었다."
+  ],
+  "share": [
+    "나누다, 공유하다; 몫",
+    "The twins agreed to share their room with a visiting cousin.",
+    "쌍둥이는 놀러 온 사촌과 방을 함께 쓰기로 했다."
+  ],
+  "cough": [
+    "기침하다; 기침",
+    "Cover your mouth with your arm when you cough.",
+    "기침할 때는 팔로 입을 가려라."
+  ],
+  "figure": [
+    "숫자; 모습, 인물; 이해하다",
+    "The sales figure for this month is higher than we expected.",
+    "이번 달 매출 수치는 우리가 예상한 것보다 높다."
+  ],
+  "reach": [
+    "도달하다; 닿다; 연락하다",
+    "The climbers hope to reach the top before the weather changes.",
+    "등반가들은 날씨가 바뀌기 전에 정상에 도달하기를 바란다."
+  ],
+  "pepper": [
+    "후추; 고추",
+    "Add a little salt and pepper to the soup before serving.",
+    "수프를 내기 전에 소금과 후추를 약간 넣어라."
+  ],
+  "define": [
+    "정의하다; 뚜렷이 하다",
+    "It is hard to define happiness in a single sentence.",
+    "행복을 한 문장으로 정의하기는 어렵다."
+  ],
+  "definite": [
+    "확실한, 분명한",
+    "We need a definite answer from you by tomorrow morning.",
+    "우리는 내일 아침까지 당신의 분명한 대답이 필요하다."
+  ],
+  "final": [
+    "마지막의, 최종적인; 결승",
+    "The final exam will cover everything we studied since March.",
+    "기말고사는 3월부터 공부한 모든 내용을 다룰 것이다."
+  ],
+  "finance": [
+    "재정, 금융; 자금을 대다",
+    "She studied finance at university and now manages a small fund.",
+    "그녀는 대학에서 금융을 공부했고 지금은 작은 펀드를 운용한다."
+  ],
+  "aid": [
+    "도움, 원조; 돕다",
+    "The country sent food and medical aid to the flooded region.",
+    "그 나라는 홍수가 난 지역에 식량과 의료 지원을 보냈다."
+  ],
+  "law": [
+    "법, 법칙",
+    "The new law bans smoking in all public buildings.",
+    "새 법은 모든 공공건물에서 흡연을 금지한다."
+  ],
+  "balance": [
+    "균형; 잔액",
+    "It is hard to keep your balance on a moving bus.",
+    "달리는 버스 안에서 균형을 잡기는 어렵다."
+  ],
+  "seem": [
+    "~처럼 보이다",
+    "The test did not seem so hard when I started it.",
+    "시험은 시작했을 때 그렇게 어려워 보이지 않았다."
+  ],
+  "toast": [
+    "토스트; 건배; 굽다",
+    "He raised his glass to propose a toast to the happy couple.",
+    "그는 잔을 들어 행복한 신혼부부를 위해 건배를 제의했다."
+  ],
+  "modern": [
+    "현대의, 근대의",
+    "The museum shows how modern machines changed ordinary life.",
+    "그 박물관은 현대의 기계가 평범한 삶을 어떻게 바꾸었는지 보여 준다."
+  ],
+  "advice": [
+    "충고, 조언",
+    "My grandmother's advice was to sleep on a problem before deciding.",
+    "할머니의 조언은 결정하기 전에 문제를 하룻밤 두고 생각해 보라는 것이었다."
+  ],
+  "advise": [
+    "충고하다, 권하다",
+    "The doctor will advise him to rest for at least a week.",
+    "의사는 그에게 적어도 일주일은 쉬라고 권할 것이다."
+  ],
+  "evidence": [
+    "증거",
+    "The police found no evidence that he had been at the scene.",
+    "경찰은 그가 현장에 있었다는 증거를 찾지 못했다."
+  ],
+  "provide": [
+    "제공하다, 공급하다",
+    "The library will provide free internet access to all registered members.",
+    "도서관은 등록된 모든 회원에게 무료 인터넷 접속을 제공할 것이다."
+  ],
+  "domestic": [
+    "국내의; 가정의; 길든",
+    "Domestic flights are cheaper than overseas ones in most cases.",
+    "대부분의 경우 국내선은 해외선보다 싸다."
+  ],
+  "remain": [
+    "남다; 계속 ~하다",
+    "Only a few old houses remain after the great fire.",
+    "큰불이 난 뒤 오래된 집이 몇 채만 남아 있다."
+  ],
+  "scene": [
+    "장면; 현장; 경치",
+    "Police arrived at the scene of the accident within minutes.",
+    "경찰은 몇 분 안에 사고 현장에 도착했다."
+  ],
+  "estimate": [
+    "추정하다; 견적",
+    "Experts estimate that the repairs will cost about ten million won.",
+    "전문가들은 수리비가 약 천만 원 들 것으로 추정한다."
+  ],
+  "tool": [
+    "도구, 연장",
+    "A hammer is the basic tool for driving nails into wood.",
+    "망치는 나무에 못을 박는 기본 도구이다."
+  ],
+  "shelter": [
+    "피난처; 보호하다",
+    "We ran into an old barn to find shelter from the storm.",
+    "우리는 폭풍을 피할 곳을 찾아 낡은 헛간으로 뛰어들었다."
+  ],
+  "privacy": [
+    "사생활, 개인 정보",
+    "Everyone has the right to privacy in their own home.",
+    "모든 사람은 자기 집에서 사생활을 보호받을 권리가 있다."
+  ],
+  "private": [
+    "개인적인, 사적인",
+    "This is a private party, so only invited guests may enter.",
+    "이곳은 비공개 파티라서 초대받은 손님만 들어올 수 있다."
+  ],
+  "blank": [
+    "빈칸의; 멍한",
+    "Fill in the blank with the correct form of the verb.",
+    "빈칸에 동사의 알맞은 꼴을 써 넣어라."
+  ],
+  "enormous": [
+    "거대한, 막대한",
+    "An enormous wave rose above the small fishing boat.",
+    "거대한 파도가 작은 고깃배 위로 솟아올랐다."
+  ],
+  "height": [
+    "높이, 키",
+    "The tower's height is measured from the ground to the top of its antenna.",
+    "탑의 높이는 지면에서 안테나 끝까지 잰다."
+  ],
+  "tight": [
+    "꽉 끼는; 팽팽한; 빠듯한",
+    "These shoes are too tight, so my toes hurt after a short walk.",
+    "이 신발은 너무 꽉 끼어서 조금만 걸어도 발가락이 아프다."
+  ],
+  "schedule": [
+    "일정(표); 예정하다",
+    "The train is behind schedule because of a signal problem.",
+    "신호 문제로 열차가 예정보다 늦어지고 있다."
+  ],
+  "strawberry": [
+    "딸기",
+    "Each strawberry in this basket was picked from our garden this morning.",
+    "이 바구니의 딸기는 모두 오늘 아침 우리 정원에서 딴 것이다."
+  ],
+  "pause": [
+    "잠시 멈추다; 멈춤",
+    "The speaker made a short pause to let the audience think.",
+    "연사는 청중이 생각할 수 있도록 잠시 말을 멈췄다."
+  ],
+  "mask": [
+    "가면, 마스크; 가리다",
+    "Doctors wear a mask to avoid spreading germs to patients.",
+    "의사들은 환자에게 세균이 퍼지지 않도록 마스크를 쓴다."
+  ],
+  "attract": [
+    "끌다, 끌어들이다",
+    "The bright flowers attract bees and butterflies to the garden.",
+    "화려한 꽃들이 벌과 나비를 정원으로 끌어들인다."
+  ],
+  "contract": [
+    "계약(서); 수축하다",
+    "Both sides signed the contract after months of talks.",
+    "양측은 몇 달간의 협상 끝에 계약서에 서명했다."
+  ],
+  "trace": [
+    "흔적; 추적하다",
+    "Detectives tried to trace the phone call back to its source.",
+    "형사들은 그 전화가 어디서 걸려 왔는지 추적하려 했다."
+  ],
+  "treat": [
+    "대하다; 치료하다; 대접",
+    "Doctors treat patients with respect, no matter who they are.",
+    "의사는 환자가 누구든 존중하며 대한다."
+  ],
+  "journey": [
+    "여행, 여정",
+    "The journey across the desert took nearly a week by camel.",
+    "낙타를 타고 사막을 건너는 여정은 거의 일주일이 걸렸다."
+  ],
+  "concentrate": [
+    "집중하다; 모으다",
+    "It is hard to concentrate on homework when the television is on.",
+    "텔레비전이 켜져 있으면 숙제에 집중하기가 어렵다."
+  ],
+  "spoil": [
+    "망치다; 버릇없이 키우다",
+    "Rain began to spoil our plans for the outdoor picnic.",
+    "비가 오면서 야외 소풍 계획이 틀어지기 시작했다."
+  ],
+  "embarrass": [
+    "당황하게 하다, 난처하게 하다",
+    "Don't embarrass her by talking about her mistake in front of everyone.",
+    "모두가 있는 앞에서 그녀의 실수를 말해 그녀를 난처하게 하지 마라."
+  ],
+  "pitch": [
+    "던지다; 음의 높이; 경기장",
+    "The singer could not reach the high pitch of the last note.",
+    "가수는 마지막 음의 높은 음높이에 닿지 못했다."
+  ],
+  "swallow": [
+    "삼키다; 제비",
+    "It is hard to swallow a big pill without any water.",
+    "물 없이 큰 알약을 삼키는 것은 어렵다."
+  ],
+  "stable": [
+    "안정된, 튼튼한; 마구간",
+    "A stable table does not wobble when you put a plate on it.",
+    "안정된 탁자는 접시를 올려도 흔들리지 않는다."
+  ],
+  "stage": [
+    "무대; 단계",
+    "The actors walked onto the stage as the curtain slowly rose.",
+    "막이 천천히 오르자 배우들이 무대 위로 걸어 나왔다."
+  ],
+  "state": [
+    "상태; 국가; 주; 말하다",
+    "The old bridge is in a very poor state and needs repair.",
+    "그 오래된 다리는 상태가 매우 나빠 수리가 필요하다."
+  ],
+  "station": [
+    "역, 정거장; 소(所)",
+    "The fire station is only two blocks from our school.",
+    "소방서는 우리 학교에서 두 블록밖에 떨어져 있지 않다."
+  ],
+  "system": [
+    "체계, 제도; 시스템",
+    "The new payment system makes shopping online faster and safer.",
+    "새 결제 시스템은 온라인 쇼핑을 더 빠르고 안전하게 해 준다."
+  ],
+  "load": [
+    "짐, 부담; 싣다",
+    "The truck carried a heavy load of bricks up the hill.",
+    "트럭은 벽돌을 가득 실은 무거운 짐을 싣고 언덕을 올랐다."
+  ],
+  "guard": [
+    "경비원; 지키다",
+    "A security guard stood at the gate and checked every visitor's pass.",
+    "경비원이 문에 서서 모든 방문객의 출입증을 확인했다."
+  ],
+  "yet": [
+    "아직; 그러나; 벌써",
+    "The results have not been announced yet, so please be patient.",
+    "결과가 아직 발표되지 않았으니 조금만 참아 주세요."
+  ],
+  "chop": [
+    "썰다, 쪼개다",
+    "Please chop the onions into small pieces before frying them.",
+    "양파를 볶기 전에 잘게 썰어 주세요."
+  ],
+  "pie": [
+    "파이",
+    "Grandma baked an apple pie for the family reunion.",
+    "할머니는 가족 모임을 위해 사과 파이를 구우셨다."
+  ],
+  "expose": [
+    "드러내다; 노출시키다",
+    "Do not expose the photos to direct sunlight, or they will fade.",
+    "사진을 직사광선에 노출시키지 마라, 색이 바랜다."
+  ],
+  "oppose": [
+    "반대하다, 맞서다",
+    "Many residents oppose the plan to build a road through the park.",
+    "많은 주민이 공원을 가로지르는 도로를 짓는 계획에 반대한다."
+  ],
+  "post": [
+    "우편; 게시하다; 지위",
+    "Teachers will post the exam results on the school website tomorrow.",
+    "선생님들이 내일 학교 누리집에 시험 결과를 게시할 것이다.",
+    "poster 포스터, 벽보"
+  ],
+  "ambulance": [
+    "구급차",
+    "An ambulance arrived within minutes and took the injured man away.",
+    "몇 분 만에 구급차가 도착해 다친 남자를 데려갔다."
+  ],
+  "conflict": [
+    "갈등, 충돌; 충돌하다",
+    "A conflict between the two neighbors began over a broken fence.",
+    "두 이웃 사이의 갈등은 부서진 울타리 때문에 시작되었다."
+  ],
+  "scare": [
+    "겁주다; 놀람",
+    "Loud thunder can scare small dogs and make them hide.",
+    "큰 천둥소리는 작은 개들을 겁먹게 해 숨게 만든다."
+  ],
+  "gun": [
+    "총",
+    "The museum displays a gun that soldiers used in an old war.",
+    "박물관에는 옛 전쟁에서 병사들이 썼던 총이 전시되어 있다."
+  ],
+  "boil": [
+    "끓이다; 끓다",
+    "You should boil the water for ten minutes before drinking it.",
+    "그 물은 마시기 전에 십 분 동안 끓여야 한다."
+  ],
+  "flame": [
+    "불꽃, 불길",
+    "The candle flame shook gently whenever someone opened the door.",
+    "누군가 문을 열 때마다 촛불의 불꽃이 살며시 흔들렸다."
+  ],
+  "rush": [
+    "서두르다; 돌진; 혼잡",
+    "Commuters rush to the subway when the morning bell rings.",
+    "아침 종이 울리면 통근자들이 지하철로 서둘러 달려간다."
+  ],
+  "technique": [
+    "기법, 기술",
+    "The painter used a special technique to make the colors look soft.",
+    "화가는 색이 부드러워 보이도록 특별한 기법을 썼다."
+  ],
+  "technology": [
+    "기술, 과학 기술",
+    "New technology has changed the way people study and work.",
+    "새로운 기술은 사람들이 공부하고 일하는 방식을 바꿔 놓았다."
+  ],
+  "slight": [
+    "약간의, 사소한",
+    "There was a slight chance of rain, so we took umbrellas.",
+    "비가 올 가능성이 약간 있어서 우리는 우산을 챙겼다."
+  ],
+  "bug": [
+    "벌레; 오류",
+    "A tiny bug in the program caused the whole app to crash.",
+    "프로그램의 작은 오류 하나 때문에 앱 전체가 멈췄다."
+  ],
+  "strange": [
+    "이상한; 낯선",
+    "A strange noise woke me up in the middle of the night.",
+    "한밤중에 이상한 소리가 나서 잠에서 깼다."
+  ],
+  "indeed": [
+    "실로, 정말로",
+    "It was indeed a difficult decision, but she made it calmly.",
+    "그것은 정말 어려운 결정이었지만 그녀는 침착하게 내렸다."
+  ],
+  "advantage": [
+    "장점, 이점; 유리함",
+    "Being tall gives a player a clear advantage in basketball.",
+    "키가 크면 농구에서 분명한 이점이 있다.",
+    "disadvantage 단점, 불리함"
+  ],
+  "ever": [
+    "언젠가; 지금까지; 항상",
+    "Have you ever seen a rainbow at night?",
+    "밤에 무지개를 본 적이 있니?"
+  ],
+  "level": [
+    "수준, 단계; 평평한",
+    "The water level in the dam dropped sharply during the dry season.",
+    "건기 동안 댐의 수위가 급격히 내려갔다."
+  ],
+  "fever": [
+    "열; 열기, 열광",
+    "The child stayed home from school because she had a high fever.",
+    "그 아이는 열이 높아서 학교에 가지 않고 집에 있었다."
+  ],
+  "contain": [
+    "담고 있다; 억누르다",
+    "This bottle can contain up to two liters of water.",
+    "이 병에는 물을 최대 이 리터까지 담을 수 있다."
+  ],
+  "content": [
+    "내용; 만족하는",
+    "The content of the speech was clear, but the delivery was dull.",
+    "연설의 내용은 분명했지만 전달 방식은 지루했다."
+  ],
+  "continue": [
+    "계속하다; 이어지다",
+    "The rain is expected to continue until late tomorrow evening.",
+    "비는 내일 저녁 늦게까지 계속될 것으로 예상된다."
+  ],
+  "entertain": [
+    "즐겁게 하다; 대접하다",
+    "The band played songs to entertain the guests during dinner.",
+    "밴드는 저녁 식사 중에 손님들을 즐겁게 하려고 노래를 연주했다."
+  ],
+  "maintain": [
+    "유지하다; 주장하다",
+    "It takes daily effort to maintain a healthy body and mind.",
+    "건강한 몸과 마음을 유지하려면 매일의 노력이 필요하다."
+  ],
+  "own": [
+    "자신의; 소유하다",
+    "She wants to own a bookstore in a quiet town someday.",
+    "그녀는 언젠가 조용한 마을에 서점을 갖고 싶어 한다."
+  ],
+  "settle": [
+    "정착하다; 해결하다",
+    "After years abroad, the family decided to settle in a quiet town.",
+    "수년간 해외에서 지낸 뒤 그 가족은 조용한 소도시에 정착하기로 했다."
+  ],
+  "scream": [
+    "비명을 지르다; 비명",
+    "The crowd began to scream as the roller coaster dropped.",
+    "롤러코스터가 곤두박질치자 사람들이 비명을 지르기 시작했다."
+  ],
+  "maximum": [
+    "최대(의), 최고(의)",
+    "The elevator can carry a maximum of eight people at once.",
+    "그 엘리베이터는 한 번에 최대 여덟 명을 태울 수 있다."
+  ],
+  "pile": [
+    "더미; 쌓아 올리다",
+    "A pile of dirty dishes was waiting in the kitchen sink.",
+    "설거지통에 더러운 그릇 더미가 쌓여 있었다."
+  ],
+  "factor": [
+    "요인, 요소",
+    "Hard work was one important factor in her success at school.",
+    "성실함은 그녀가 학교에서 성공한 중요한 요인 중 하나였다."
+  ],
+  "factory": [
+    "공장",
+    "My uncle works at a car factory that employs over two thousand people.",
+    "삼촌은 이천 명 넘게 고용한 자동차 공장에서 일한다."
+  ],
+  "fashion": [
+    "유행, 패션; 방식",
+    "Short jackets were in fashion among teenagers last winter.",
+    "짧은 재킷이 지난겨울 십대들 사이에서 유행했다."
+  ],
+  "feature": [
+    "특징, 특색; 특집으로 다루다",
+    "The most striking feature of the house is its enormous glass roof.",
+    "그 집의 가장 눈에 띄는 특징은 거대한 유리 지붕이다."
+  ],
+  "brilliant": [
+    "눈부신; 뛰어난",
+    "What a brilliant idea to hold the meeting outdoors!",
+    "회의를 야외에서 열자니 정말 뛰어난 생각이다!"
+  ],
+  "square": [
+    "정사각형; 광장; 제곱",
+    "Children were playing football in the square in front of the church.",
+    "아이들이 교회 앞 광장에서 축구를 하고 있었다."
+  ],
+  "opinion": [
+    "의견, 견해",
+    "In my opinion, the second movie was better than the first.",
+    "내 생각에는 두 번째 영화가 첫 번째보다 더 좋았다."
+  ],
+  "function": [
+    "기능, 역할; 작동하다",
+    "The main function of the heart is to pump blood through the body.",
+    "심장의 주된 기능은 온몸으로 피를 보내는 것이다."
+  ],
+  "due": [
+    "~하기로 되어 있는; 마땅한",
+    "The report is due on Friday, so I must start tonight.",
+    "보고서 제출 기한이 금요일이라서 오늘 밤부터 시작해야 한다."
+  ],
+  "trouble": [
+    "곤란, 문제; 괴롭히다",
+    "He got into trouble for forgetting his homework three times.",
+    "그는 숙제를 세 번이나 잊어서 곤란한 처지에 놓였다."
+  ],
+  "depress": [
+    "우울하게 하다; 침체시키다",
+    "Gray, rainy days can depress even the most cheerful people.",
+    "흐리고 비 오는 날은 가장 쾌활한 사람마저 우울하게 할 수 있다."
+  ],
+  "express": [
+    "표현하다; 급행의",
+    "Music helps many people express feelings they cannot say in words.",
+    "음악은 많은 사람이 말로 할 수 없는 감정을 표현하도록 돕는다."
+  ],
+  "impress": [
+    "깊은 인상을 주다, 감동시키다",
+    "Her calm speech managed to impress even the strictest judges.",
+    "그녀의 침착한 연설은 가장 엄격한 심사위원들에게도 깊은 인상을 남겼다."
+  ],
+  "press": [
+    "누르다; 언론; 압박",
+    "Press the green button to start the machine.",
+    "기계를 작동시키려면 초록색 버튼을 눌러라."
+  ],
+  "senior": [
+    "손위의; 상급자; 졸업반",
+    "The senior students led the younger ones around the new campus.",
+    "상급생들이 후배들을 새 캠퍼스 곳곳으로 안내했다."
+  ],
+  "chain": [
+    "사슬; 연쇄; 체인점",
+    "A heavy chain kept the gate locked through the night.",
+    "무거운 사슬이 밤새 대문을 잠가 두었다."
+  ],
+  "unless": [
+    "~하지 않는다면",
+    "The picnic will go ahead unless it rains heavily.",
+    "비가 많이 오지 않는 한 소풍은 예정대로 갈 것이다."
+  ],
+  "dentist": [
+    "치과 의사",
+    "The dentist told me to brush my teeth after every meal.",
+    "치과 의사는 내게 식사 후마다 이를 닦으라고 말했다."
+  ],
+  "flow": [
+    "흐르다; 흐름",
+    "Many rivers begin in the mountains and flow toward the western sea.",
+    "많은 강은 산에서 시작해 서쪽 바다를 향해 흐른다."
+  ],
+  "vote": [
+    "투표하다; 투표",
+    "Citizens over eighteen are allowed to vote in the election.",
+    "만 18세가 넘는 시민은 선거에서 투표할 수 있다."
+  ],
+  "process": [
+    "과정; 처리하다",
+    "Making cheese is a slow process that takes many weeks.",
+    "치즈를 만드는 일은 몇 주가 걸리는 느린 과정이다."
+  ],
+  "succeed": [
+    "성공하다; 뒤를 잇다",
+    "Hard work will help you succeed even if the road is long.",
+    "길이 멀더라도 열심히 노력하면 성공하는 데 도움이 된다."
+  ],
+  "success": [
+    "성공",
+    "The success of the festival surprised even the organizers.",
+    "축제의 성공은 주최 측조차 놀라게 했다."
+  ],
+  "remind": [
+    "상기시키다, 생각나게 하다",
+    "This old song will always remind me of my summer at the beach.",
+    "이 옛 노래는 늘 해변에서 보낸 여름을 떠올리게 할 것이다."
+  ],
+  "tide": [
+    "조수, 밀물과 썰물; 흐름",
+    "At low tide, children can walk far out onto the sandy beach.",
+    "썰물 때는 아이들이 모래사장 멀리까지 걸어 나갈 수 있다.",
+    "tidy 깔끔한; 정돈하다"
+  ],
+  "odd": [
+    "이상한, 홀수의",
+    "It was odd that the shop was closed on a busy Friday.",
+    "붐비는 금요일에 가게가 문을 닫은 것은 이상한 일이었다."
+  ],
+  "cottage": [
+    "작은 시골집, 오두막",
+    "They spent the summer in a quiet cottage near the lake.",
+    "그들은 호숫가의 조용한 오두막에서 여름을 보냈다."
+  ],
+  "interrupt": [
+    "방해하다, 중단시키다",
+    "It is rude to interrupt someone while they are still speaking.",
+    "다른 사람이 말하고 있는 도중에 끼어드는 것은 무례하다."
+  ],
+  "blame": [
+    "탓하다; 책임",
+    "It is unfair to blame the new player for the team's loss.",
+    "팀의 패배를 신입 선수 탓으로 돌리는 것은 부당하다."
+  ],
+  "disgust": [
+    "역겨움; 역겹게 하다",
+    "She turned away in disgust at the smell of the rotten fruit.",
+    "그녀는 썩은 과일 냄새에 역겨워하며 고개를 돌렸다."
+  ],
+  "except": [
+    "~을 제외하고",
+    "The shop is open every day except Sunday.",
+    "그 가게는 일요일을 제외하고 매일 문을 연다."
+  ],
+  "receive": [
+    "받다, 받아들이다",
+    "Students who receive the scholarship must keep their grades high.",
+    "장학금을 받는 학생은 성적을 높게 유지해야 한다.",
+    "reception 환영회; 접수; 반응"
+  ],
+  "recipe": [
+    "조리법; 비결",
+    "My grandmother gave me her secret recipe for pumpkin soup.",
+    "할머니는 나에게 호박 수프의 비밀 조리법을 알려 주셨다."
+  ],
+  "debt": [
+    "빚, 부채",
+    "He worked two jobs to pay off his debt to the bank.",
+    "그는 은행에 진 빚을 갚으려고 일자리를 두 개 뛰었다."
+  ],
+  "swing": [
+    "흔들다; 그네",
+    "The children laughed as they swing higher and higher in the park.",
+    "아이들은 공원에서 그네를 점점 더 높이 타며 웃었다."
+  ],
+  "thus": [
+    "따라서; 이렇게",
+    "The data were incomplete, and thus the report was delayed.",
+    "자료가 불완전해서 보고서가 늦어졌다."
+  ],
+  "even": [
+    "~조차; 평평한; 짝수의",
+    "It was so cold that even the river froze solid.",
+    "날이 너무 추워서 강마저 꽁꽁 얼었다."
+  ],
+  "amaze": [
+    "몹시 놀라게 하다, 감탄하게 하다",
+    "The magician's last trick never fails to amaze the audience.",
+    "마술사의 마지막 묘기는 언제나 관객을 깜짝 놀라게 한다."
+  ],
+  "flag": [
+    "깃발, 기",
+    "Students raised the school flag in front of the main building.",
+    "학생들이 본관 앞에서 교기를 게양했다."
+  ],
+  "pole": [
+    "극, 막대기",
+    "Penguins live near the south pole, where it is extremely cold.",
+    "펭귄은 극도로 추운 남극 가까이에 산다.",
+    "polar 극지의, 정반대의"
+  ],
+  "respond": [
+    "응답하다; 반응하다",
+    "The company did not respond to the complaints for several weeks.",
+    "회사는 몇 주 동안 그 불만에 응답하지 않았다."
+  ],
+  "responsible": [
+    "책임이 있는; 책임감 있는",
+    "Parents are responsible for keeping their children safe at home.",
+    "부모는 집에서 자녀를 안전하게 지킬 책임이 있다."
+  ],
+  "sponsor": [
+    "후원하다; 후원자",
+    "A local bakery agreed to sponsor the school's art contest.",
+    "동네 빵집이 학교 미술 대회를 후원하기로 했다."
+  ],
+  "steel": [
+    "강철",
+    "Modern bridges are built with steel because it is both strong and light.",
+    "현대의 다리는 강철이 튼튼하면서도 가볍기 때문에 강철로 짓는다."
+  ],
+  "bless": [
+    "축복하다",
+    "The old priest raised his hand to bless the newly married couple.",
+    "늙은 사제는 손을 들어 갓 결혼한 부부를 축복했다."
+  ],
+  "heaven": [
+    "하늘, 천국",
+    "After the long exam, a quiet afternoon at home felt like heaven.",
+    "긴 시험이 끝난 뒤 집에서 보내는 조용한 오후는 천국 같았다."
+  ],
+  "chat": [
+    "수다 떨다; 담소",
+    "We stayed up late to chat about our plans for the future.",
+    "우리는 미래 계획에 대해 이야기하느라 늦게까지 깨어 있었다."
+  ],
+  "bloom": [
+    "꽃이 피다; 꽃",
+    "Cherry trees bloom in early April across most of the country.",
+    "벚나무는 4월 초에 나라 대부분 지역에서 꽃을 피운다."
+  ],
+  "belief": [
+    "믿음, 신념",
+    "Her belief in hard work never changed throughout her life.",
+    "노력에 대한 그녀의 믿음은 평생 변하지 않았다."
+  ],
+  "category": [
+    "범주, 부류",
+    "Books in this category are for readers who are over fifteen.",
+    "이 범주의 책들은 열다섯 살이 넘은 독자를 위한 것이다."
+  ],
+  "comfort": [
+    "편안함; 위로하다",
+    "She sat down beside him to comfort him after the bad news.",
+    "그녀는 나쁜 소식을 들은 그의 곁에 앉아 위로해 주었다.",
+    "comfortable 편안한"
+  ],
+  "effort": [
+    "노력",
+    "It took a great deal of effort to move the piano upstairs.",
+    "피아노를 위층으로 옮기는 데는 엄청난 노력이 들었다."
+  ],
+  "force": [
+    "힘, 폭력; 강요하다",
+    "Strong winds can force the airline to cancel the afternoon flight.",
+    "강풍은 항공사가 오후 항공편을 취소하게 만들 수 있다.",
+    "enforce 시행하다, 강제하다"
+  ],
+  "accent": [
+    "억양, 말씨; 강세",
+    "You can tell from her accent that she grew up in the south.",
+    "말씨를 들으면 그녀가 남부에서 자랐다는 것을 알 수 있다."
+  ],
+  "imagine": [
+    "상상하다, 생각하다",
+    "Can you imagine living on a planet with two suns?",
+    "태양이 두 개인 행성에서 사는 것을 상상할 수 있겠니?"
+  ],
+  "foreign": [
+    "외국의, 낯선",
+    "She speaks three foreign languages and hopes to learn a fourth.",
+    "그녀는 외국어를 세 개 하고 네 번째를 배우고 싶어 한다."
+  ],
+  "list": [
+    "목록; 목록을 만들다",
+    "Write a list of the things you need before going shopping.",
+    "쇼핑하러 가기 전에 필요한 물건의 목록을 적어라."
+  ],
+  "boom": [
+    "붐, 호황; 쾅 울리다",
+    "The city enjoyed a boom in tourism after the festival began.",
+    "축제가 시작된 뒤 그 도시는 관광 호황을 누렸다."
+  ],
+  "cheer": [
+    "환호하다; 격려하다",
+    "Fans began to cheer as soon as the players ran onto the field.",
+    "선수들이 경기장에 뛰어나오자마자 팬들은 환호하기 시작했다."
+  ],
+  "throw": [
+    "던지다",
+    "Please do not throw trash into the river.",
+    "강에 쓰레기를 던지지 마세요."
+  ],
+  "circumstance": [
+    "상황, 환경",
+    "She stayed calm despite the difficult circumstance she was in.",
+    "그녀는 어려운 상황에 처했는데도 침착함을 잃지 않았다."
+  ],
+  "constant": [
+    "끊임없는; 일정한",
+    "The constant hum of the machines made it hard to sleep.",
+    "기계가 끊임없이 윙윙거려서 잠들기 어려웠다."
+  ],
+  "distance": [
+    "거리; 먼 곳",
+    "The distance between the two towns is about thirty kilometers.",
+    "두 마을 사이의 거리는 약 삼십 킬로미터이다."
+  ],
+  "establish": [
+    "설립하다; 확립하다",
+    "The two friends decided to establish a small bakery in town.",
+    "두 친구는 마을에 작은 빵집을 차리기로 했다."
+  ],
+  "instant": [
+    "즉각적인; 순간",
+    "The new app gives you an instant answer to any spelling question.",
+    "새 앱은 철자에 관한 어떤 질문에도 즉각 답을 준다."
+  ],
+  "annual": [
+    "해마다의, 연간의",
+    "The annual science fair attracts hundreds of visitors from nearby towns.",
+    "해마다 열리는 과학 박람회에는 인근 마을에서 수백 명이 찾아온다."
+  ],
+  "slide": [
+    "미끄러지다; 슬라이드; 미끄럼틀",
+    "The children took turns to slide down the playground slope.",
+    "아이들은 차례로 놀이터의 비탈을 미끄러져 내려왔다."
+  ],
+  "tour": [
+    "여행, 관광; 순회하다",
+    "We took a guided tour of the castle and learned about its history.",
+    "우리는 안내를 받아 성을 둘러보며 그곳의 역사를 알게 되었다."
+  ],
+  "physical": [
+    "신체의, 물리적인",
+    "Physical exercise helps students stay alert during long lessons.",
+    "신체 운동은 학생들이 긴 수업 중에도 정신을 차리고 있도록 돕는다."
+  ],
+  "volunteer": [
+    "자원봉사자; 자원하다",
+    "A volunteer read stories to the children at the hospital every Friday.",
+    "한 자원봉사자가 매주 금요일 병원에서 아이들에게 이야기를 읽어 주었다."
+  ],
+  "employ": [
+    "고용하다; 이용하다",
+    "The factory plans to employ fifty new workers this spring.",
+    "그 공장은 이번 봄에 신규 직원 쉰 명을 고용할 계획이다."
+  ],
+  "reply": [
+    "대답하다; 답장",
+    "He did not reply to the message until late that evening.",
+    "그는 그날 늦은 저녁에야 메시지에 답했다."
+  ],
+  "simple": [
+    "간단한, 단순한; 소박한",
+    "The instructions were simple enough for a child to follow.",
+    "설명은 아이도 따라 할 만큼 간단했다."
+  ],
+  "bit": [
+    "조금; 조각",
+    "Could you move over a little bit so I can sit down?",
+    "내가 앉을 수 있게 조금만 옆으로 가 주겠니?"
+  ],
+  "spy": [
+    "스파이, 첩자; 염탐하다",
+    "The old film is about a spy who steals secret plans.",
+    "그 오래된 영화는 비밀 계획을 훔치는 스파이에 관한 이야기다."
+  ],
+  "license": [
+    "면허(증), 허가",
+    "You need a license to drive a car on public roads.",
+    "공공 도로에서 차를 운전하려면 면허가 필요하다."
+  ],
+  "terrible": [
+    "끔찍한, 심한",
+    "A terrible storm destroyed most of the crops last summer.",
+    "지난여름 끔찍한 폭풍이 작물 대부분을 망쳐 놓았다."
+  ],
+  "neat": [
+    "깔끔한, 정돈된",
+    "Her desk is always neat, with every book in its place.",
+    "그녀의 책상은 책이 모두 제자리에 있어서 늘 깔끔하다."
+  ],
+  "therefore": [
+    "그러므로, 따라서",
+    "The road was closed; therefore, we had to take a longer route.",
+    "길이 막혀서 우리는 더 먼 길로 돌아가야 했다."
+  ],
+  "sharp": [
+    "날카로운; 급격한; 예리한",
+    "Be careful with this sharp knife when you cut the vegetables.",
+    "채소를 썰 때 이 날카로운 칼을 조심해라."
+  ],
+  "experience": [
+    "경험; 겪다",
+    "Working abroad was a valuable experience for the young designer.",
+    "해외에서 일한 것은 그 젊은 디자이너에게 값진 경험이었다."
+  ],
+  "experiment": [
+    "실험(하다)",
+    "The students repeated the experiment three times to be sure.",
+    "학생들은 확실히 하려고 실험을 세 번 되풀이했다."
+  ],
+  "expert": [
+    "전문가; 숙련된",
+    "She is an expert on the history of the Korean alphabet.",
+    "그녀는 한글의 역사에 관한 전문가이다."
+  ],
+  "sail": [
+    "항해하다; 돛",
+    "They plan to sail across the bay at the first light of dawn.",
+    "그들은 동틀 무렵에 만을 가로질러 항해할 계획이다."
+  ],
+  "chase": [
+    "뒤쫓다; 추격",
+    "The puppy ran in circles trying to chase its own tail.",
+    "강아지는 제 꼬리를 쫓으려고 빙글빙글 돌았다."
+  ],
+  "skill": [
+    "기술, 솜씨",
+    "Playing the violin well requires patience and years of skill building.",
+    "바이올린을 잘 연주하려면 인내와 수년간의 기량 쌓기가 필요하다."
+  ],
+  "sweep": [
+    "쓸다; 휩쓸다",
+    "Please sweep the floor before the guests come to the house.",
+    "손님이 집에 오기 전에 바닥을 쓸어 주세요."
+  ],
+  "shame": [
+    "수치심; 애석한 일",
+    "He felt shame for forgetting his promise to his younger sister.",
+    "그는 여동생과의 약속을 잊은 것이 부끄러웠다."
+  ],
+  "gather": [
+    "모이다, 모으다",
+    "Villagers gather in the square every autumn to celebrate the harvest.",
+    "마을 사람들은 매년 가을 광장에 모여 수확을 축하한다."
+  ],
+  "interest": [
+    "관심, 흥미; 이자",
+    "Her interest in astronomy began when she saw a comet as a child.",
+    "천문학에 대한 그녀의 관심은 어릴 때 혜성을 본 데서 시작되었다."
+  ],
+  "current": [
+    "현재의; 흐름, 해류; 전류",
+    "The current price of the ticket is much higher than last year's.",
+    "그 표의 현재 가격은 작년보다 훨씬 높다."
+  ],
+  "occur": [
+    "일어나다, 생기다; 떠오르다",
+    "Earthquakes often occur near the edges of the large plates.",
+    "지진은 큰 판의 가장자리 근처에서 자주 일어난다.",
+    "occurrence 발생, 일어난 일"
+  ],
+  "chew": [
+    "씹다",
+    "You should chew your food slowly to help your stomach.",
+    "위를 편하게 하려면 음식을 천천히 씹어야 한다."
+  ],
+  "deny": [
+    "부인하다; 거부하다",
+    "The driver continued to deny that he had broken the traffic rules.",
+    "운전자는 계속해서 교통 법규를 어기지 않았다고 부인했다."
+  ],
+  "record": [
+    "기록하다; 기록, 음반",
+    "Scientists record the temperature of the lake every morning at seven.",
+    "과학자들은 매일 아침 일곱 시에 호수의 수온을 기록한다."
+  ],
+  "crisis": [
+    "위기",
+    "The company faced a serious crisis when its main factory closed.",
+    "그 회사는 주력 공장이 문을 닫자 심각한 위기를 맞았다."
+  ],
+  "piece": [
+    "조각, 한 개",
+    "Would you like another piece of cake with your tea?",
+    "차와 함께 케이크를 한 조각 더 드시겠어요?"
+  ],
+  "expand": [
+    "확장하다; 팽창하다",
+    "Metal tends to expand when it is heated.",
+    "금속은 열을 받으면 팽창하는 경향이 있다."
+  ],
+  "victim": [
+    "피해자, 희생자",
+    "The victim of the robbery gave the police a clear description.",
+    "강도 사건의 피해자는 경찰에게 자세한 인상착의를 알려 주었다."
+  ],
+  "whether": [
+    "~인지 아닌지",
+    "We have not decided whether to travel by train or by bus.",
+    "우리는 기차로 갈지 버스로 갈지 아직 정하지 못했다."
+  ],
+  "policy": [
+    "정책, 방침",
+    "The school has a strict policy against cheating on exams.",
+    "학교에는 시험 부정행위를 금하는 엄격한 방침이 있다."
+  ],
+  "politics": [
+    "정치",
+    "Politics is often a topic of heated debate at family dinners.",
+    "정치는 가족 저녁 식사에서 종종 뜨거운 토론 주제가 된다."
+  ],
+  "industry": [
+    "산업; 근면",
+    "The tourism industry grew rapidly after the new airport opened.",
+    "새 공항이 문을 연 뒤 관광 산업이 빠르게 성장했다."
+  ],
+  "shower": [
+    "샤워; 소나기",
+    "A short shower cooled the air and washed the dust from the road.",
+    "짧은 소나기가 공기를 식히고 길의 먼지를 씻어 냈다."
+  ],
+  "nerve": [
+    "신경; 용기",
+    "A damaged nerve in his arm made it hard to hold a pen.",
+    "팔의 신경이 손상되어 그는 펜을 잡기가 어려웠다.",
+    "nervous 긴장한, 불안한"
+  ],
+  "magic": [
+    "마법, 마술; 마법의",
+    "The street performer amazed the crowd with his clever magic tricks.",
+    "거리의 공연가는 능숙한 마술로 사람들을 놀라게 했다."
+  ],
+  "rather": [
+    "오히려, 꽤; 차라리",
+    "I would rather stay home than go out in this cold wind.",
+    "이런 찬바람 속에 나가느니 차라리 집에 있겠다."
+  ],
+  "planet": [
+    "행성",
+    "Mars is the planet that people most hope to explore next.",
+    "화성은 사람들이 다음에 가장 탐사하고 싶어 하는 행성이다."
+  ],
+  "truth": [
+    "진실, 사실",
+    "The truth finally came out when a witness spoke up.",
+    "한 목격자가 입을 열자 마침내 진실이 드러났다."
+  ],
+  "health": [
+    "건강",
+    "Walking for thirty minutes a day is good for your health.",
+    "하루 삼십 분 걷는 것은 건강에 좋다.",
+    "healthy 건강한, 건강에 좋은"
+  ],
+  "accident": [
+    "사고; 우연",
+    "The accident on the highway caused a long traffic jam this morning.",
+    "고속도로 사고로 오늘 아침 차가 길게 막혔다."
+  ],
+  "occasion": [
+    "경우, 때; 행사",
+    "Formal clothes are expected on an occasion such as a wedding.",
+    "결혼식 같은 행사에서는 정장을 입는 것이 보통이다."
+  ],
+  "which": [
+    "어느 (것); ~하는 (것)",
+    "Which of these two routes is shorter to the museum?",
+    "박물관까지 이 두 길 중 어느 쪽이 더 가깝습니까?"
+  ],
+  "giant": [
+    "거대한; 거인",
+    "A giant tree fell across the road during the storm.",
+    "폭풍우 속에서 거대한 나무 한 그루가 길을 가로질러 쓰러졌다."
+  ],
+  "spell": [
+    "철자를 쓰다; 주문",
+    "Can you spell your last name for me, please?",
+    "성의 철자를 말씀해 주시겠어요?"
+  ],
+  "metal": [
+    "금속",
+    "Copper is a metal that carries electricity very well.",
+    "구리는 전기를 매우 잘 전달하는 금속이다."
+  ],
+  "awkward": [
+    "어색한; 불편한",
+    "There was an awkward silence after he forgot her name.",
+    "그가 그녀의 이름을 잊어버린 뒤 어색한 침묵이 흘렀다."
+  ],
+  "trade": [
+    "무역, 거래; 직업",
+    "Trade between the two countries has doubled in just five years.",
+    "두 나라 사이의 무역은 불과 5년 만에 두 배가 되었다."
+  ],
+  "dozen": [
+    "열두 개, 다스",
+    "She bought a dozen eggs and a loaf of bread.",
+    "그녀는 달걀 열두 개와 빵 한 덩이를 샀다."
+  ],
+  "defense": [
+    "방어, 수비; 변호",
+    "The team's defense was so strong that nobody could score.",
+    "그 팀의 수비가 워낙 탄탄해서 아무도 득점하지 못했다."
+  ],
+  "resource": [
+    "자원, 재원; 자료",
+    "Water is a precious resource in dry regions of the world.",
+    "세계의 건조한 지역에서 물은 귀중한 자원이다."
+  ],
+  "source": [
+    "근원, 원천; 출처",
+    "Milk is a good source of calcium for growing children.",
+    "우유는 자라는 아이들에게 좋은 칼슘 공급원이다."
+  ],
+  "blonde": [
+    "금발의",
+    "The girl with long blonde hair waved from across the street.",
+    "긴 금발 머리의 소녀가 길 건너에서 손을 흔들었다."
+  ],
+  "bar": [
+    "막대; 술집; 가로막다",
+    "A metal bar across the window kept the thieves from getting in.",
+    "창문을 가로지른 쇠막대가 도둑이 들어오지 못하게 막았다."
+  ],
+  "blow": [
+    "불다; 강타",
+    "The wind began to blow harder as the storm approached.",
+    "폭풍이 다가오자 바람이 더 세게 불기 시작했다."
+  ],
+  "rest": [
+    "휴식; 나머지; 쉬다",
+    "Take a rest and eat the rest of the cake tomorrow.",
+    "좀 쉬고 케이크의 나머지는 내일 먹어라."
+  ],
+  "justice": [
+    "정의, 공정; 재판",
+    "Citizens demanded justice for the families who lost their homes.",
+    "시민들은 집을 잃은 가족들을 위한 정의를 요구했다."
+  ],
+  "sweet": [
+    "달콤한; 다정한",
+    "The sweet smell of baking cookies filled the whole house.",
+    "쿠키 굽는 달콤한 냄새가 온 집 안에 가득 찼다."
+  ],
+  "smart": [
+    "똑똑한; 세련된",
+    "The smart student found a quicker way to solve the problem.",
+    "똑똑한 학생은 그 문제를 푸는 더 빠른 방법을 찾아냈다."
+  ],
+  "trap": [
+    "덫; 가두다",
+    "The farmer set a trap to catch the fox that attacked his hens.",
+    "농부는 닭을 습격한 여우를 잡으려고 덫을 놓았다."
+  ],
+  "manufacture": [
+    "제조하다; 제조",
+    "The company will manufacture electric cars at its new plant.",
+    "그 회사는 새 공장에서 전기 자동차를 제조할 것이다."
+  ],
+  "perfect": [
+    "완벽한; 완성하다",
+    "The weather was perfect for a picnic by the river.",
+    "날씨는 강가에서 소풍을 즐기기에 완벽했다."
+  ],
+  "profit": [
+    "이익, 수익",
+    "The small shop made a profit for the first time this year.",
+    "그 작은 가게는 올해 처음으로 이익을 냈다."
+  ],
+  "satisfy": [
+    "만족시키다; 충족하다",
+    "A simple bowl of soup can satisfy a hungry traveler.",
+    "간단한 수프 한 그릇이 배고픈 여행자를 만족시킬 수 있다."
+  ],
+  "develop": [
+    "발전하다; 개발하다; 현상하다",
+    "Engineers hope to develop a battery that lasts for a week.",
+    "기술자들은 일주일 동안 가는 배터리를 개발하기를 바란다."
+  ],
+  "legal": [
+    "법적인, 합법적인",
+    "Signing a contract without reading it can cause legal trouble.",
+    "계약서를 읽지 않고 서명하면 법적인 문제가 생길 수 있다."
+  ],
+  "emphasize": [
+    "강조하다",
+    "The teacher likes to emphasize the importance of reading every day.",
+    "선생님은 날마다 책을 읽는 일의 중요성을 강조하신다."
+  ],
+  "blind": [
+    "눈먼; 못 보는",
+    "A guide dog helps a blind person walk safely through busy streets.",
+    "안내견은 앞을 못 보는 사람이 붐비는 거리를 안전하게 걷도록 돕는다."
+  ],
+  "somewhat": [
+    "다소, 약간",
+    "The new rule seemed somewhat unfair to the younger players.",
+    "새 규칙은 어린 선수들에게 다소 불공평해 보였다."
+  ],
+  "wrap": [
+    "싸다, 포장하다",
+    "Wrap the gift in colorful paper and tie a ribbon around it.",
+    "선물을 알록달록한 종이로 싸고 리본을 묶어라."
+  ],
+  "complete": [
+    "완전한; 완성하다",
+    "It took three years to complete the new subway line.",
+    "새 지하철 노선을 완성하는 데 삼 년이 걸렸다."
+  ],
+  "plenty": [
+    "풍부함, 많음",
+    "There is plenty of time, so please do not rush.",
+    "시간이 충분하니 서두르지 마세요."
+  ],
+  "supply": [
+    "공급하다; 공급(량); 물자",
+    "Solar panels can supply enough power for a small village.",
+    "태양광 패널은 작은 마을이 쓸 만큼의 전력을 공급할 수 있다."
+  ],
+  "create": [
+    "만들어 내다, 창조하다",
+    "Artists create works that make people see the world differently.",
+    "예술가들은 사람들이 세상을 다르게 보게 하는 작품을 만들어 낸다.",
+    "creature 생물, 피조물"
+  ],
+  "iron": [
+    "철, 다리미; 다림질하다",
+    "The old bridge was built with iron instead of steel.",
+    "그 오래된 다리는 강철이 아니라 철로 만들어졌다."
+  ],
+  "seat": [
+    "좌석; 앉히다",
+    "Would you mind giving your seat to the elderly woman?",
+    "그 노부인께 자리를 양보해 주시겠어요?"
+  ],
+  "claim": [
+    "주장하다; 요구하다; 주장",
+    "Some people claim that cats can sense an approaching earthquake.",
+    "일부 사람들은 고양이가 다가오는 지진을 감지할 수 있다고 주장한다."
+  ],
+  "apart": [
+    "떨어져; 따로",
+    "The two houses stand about fifty meters apart on the hill.",
+    "두 집은 언덕 위에서 오십 미터쯤 떨어져 서 있다."
+  ],
+  "strike": [
+    "치다; 파업; 갑자기 떠오르다",
+    "Workers decided to strike until the company raised their pay.",
+    "노동자들은 회사가 임금을 올릴 때까지 파업하기로 했다."
+  ],
+  "then": [
+    "그때; 그러고 나서",
+    "Wash your hands first, then sit down at the table.",
+    "먼저 손을 씻고 나서 식탁에 앉아라."
+  ],
+  "context": [
+    "문맥; 배경, 맥락",
+    "You can often guess a new word from the context of the sentence.",
+    "문장의 문맥으로 새 단어를 짐작할 수 있는 경우가 많다."
+  ],
+  "text": [
+    "글, 본문; 문자 메시지",
+    "Read the text carefully before you answer the questions below.",
+    "아래 질문에 답하기 전에 글을 주의 깊게 읽어라."
+  ],
+  "quality": [
+    "질, 품질; 우수한",
+    "This shop is famous for selling goods of excellent quality at fair prices.",
+    "이 가게는 우수한 품질의 물건을 적정한 가격에 파는 것으로 유명하다.",
+    "qualify 자격을 얻다[주다]"
+  ],
+  "spin": [
+    "돌다, 회전시키다; 실을 잣다",
+    "The dancers spin around the stage in time with the music.",
+    "무용수들은 음악에 맞춰 무대 위를 빙글빙글 돈다."
+  ],
+  "straight": [
+    "곧은; 곧장; 솔직한",
+    "Walk straight ahead and you will see the bakery on your left.",
+    "곧장 앞으로 걸어가면 왼쪽에 빵집이 보일 것이다."
+  ],
+  "bond": [
+    "유대; 접착; 채권",
+    "Cooking together strengthened the bond between the two brothers.",
+    "함께 요리하면서 두 형제 사이의 유대가 더 단단해졌다."
+  ],
+  "pollute": [
+    "오염시키다",
+    "Waste from the factory began to pollute the clean river.",
+    "공장의 폐기물이 깨끗한 강을 오염시키기 시작했다."
+  ],
+  "click": [
+    "클릭하다; 딸깍 소리",
+    "Click on the icon in the corner to open the settings menu.",
+    "구석에 있는 아이콘을 클릭하면 설정 메뉴가 열린다."
+  ],
+  "faith": [
+    "믿음, 신뢰; 신앙",
+    "The patients had great faith in the young doctor's skill.",
+    "환자들은 그 젊은 의사의 실력을 크게 믿었다."
+  ],
+  "bind": [
+    "묶다; 구속하다",
+    "The nurse used a long strip of cloth to bind his injured arm.",
+    "간호사는 긴 천으로 그의 다친 팔을 묶었다."
+  ],
+  "detect": [
+    "감지하다, 발견하다",
+    "Special sensors can detect smoke long before people notice it.",
+    "특수한 감지기는 사람이 알아채기 훨씬 전에 연기를 감지할 수 있다."
+  ],
+  "protect": [
+    "보호하다, 지키다",
+    "Thick forests protect the soil from being washed away by heavy rain.",
+    "울창한 숲은 폭우에 흙이 쓸려 내려가지 않도록 지켜 준다."
+  ],
+  "alive": [
+    "살아 있는",
+    "Rescuers were relieved to find the hikers alive after three days.",
+    "구조대원들은 사흘 만에 등산객들이 살아 있는 것을 보고 안도했다."
+  ],
+  "delay": [
+    "지연시키다; 지연",
+    "Heavy fog caused a long delay for all morning flights.",
+    "짙은 안개 때문에 오전 항공편이 모두 오래 지연되었다."
+  ],
+  "arrest": [
+    "체포하다; 막다",
+    "Police were able to arrest the thief at the train station.",
+    "경찰은 기차역에서 그 도둑을 체포할 수 있었다."
+  ],
+  "tip": [
+    "끝; 조언; 팁",
+    "Here is a useful tip for remembering new words quickly.",
+    "새 단어를 빨리 외우는 데 유용한 요령이 하나 있다."
+  ],
+  "narrow": [
+    "좁은; 간신히 이룬",
+    "The narrow path along the cliff is dangerous in bad weather.",
+    "절벽을 따라 난 좁은 길은 날씨가 나쁘면 위험하다."
+  ],
+  "recover": [
+    "회복하다; 되찾다",
+    "It took her three weeks to recover from the flu completely.",
+    "그녀가 독감에서 완전히 회복되는 데 3주가 걸렸다."
+  ],
+  "crack": [
+    "금, 갈라지다; 깨다",
+    "A long crack ran across the ceiling after the earthquake.",
+    "지진 뒤에 천장을 가로질러 긴 금이 생겼다."
+  ],
+  "hotel": [
+    "호텔, 숙박 시설",
+    "We booked a hotel near the beach for the three-day trip.",
+    "우리는 삼 일간의 여행을 위해 해변 근처 호텔을 예약했다."
+  ],
+  "assess": [
+    "평가하다, 가늠하다",
+    "Engineers will assess the damage to the bridge before it reopens.",
+    "기술자들은 다리를 다시 열기 전에 손상 정도를 평가할 것이다."
+  ],
+  "possess": [
+    "소유하다, 지니다",
+    "The museum can possess several rare paintings from the sixteenth century.",
+    "그 박물관은 16세기의 희귀한 그림 몇 점을 소장할 수 있다."
+  ],
+  "session": [
+    "회기, 시간; 수업",
+    "The first training session starts at nine and lasts two hours.",
+    "첫 훈련 시간은 아홉 시에 시작해 두 시간 동안 이어진다."
+  ],
+  "role": [
+    "역할; 배역",
+    "Teachers play an important role in shaping young people's values.",
+    "교사는 젊은이들의 가치관을 형성하는 데 중요한 역할을 한다."
+  ],
+  "risk": [
+    "위험; 위험을 무릅쓰다",
+    "Smoking greatly increases the risk of serious lung disease.",
+    "흡연은 심각한 폐 질환의 위험을 크게 높인다."
+  ],
+  "fold": [
+    "접다, 포개다",
+    "Please fold the paper in half before you cut along the line.",
+    "선을 따라 자르기 전에 종이를 반으로 접어 주세요."
+  ],
+  "notice": [
+    "알아차리다; 공지, 주의",
+    "Did you notice that the clock in the hall stopped at noon?",
+    "복도의 시계가 정오에 멈춘 것을 알아챘니?"
+  ],
+  "salary": [
+    "월급, 급료",
+    "Her monthly salary is enough to pay for rent and food.",
+    "그녀의 월급은 집세와 식비를 내기에 충분하다."
+  ],
+  "attack": [
+    "공격(하다); 발작",
+    "The enemy planned a surprise attack at dawn.",
+    "적은 새벽에 기습 공격을 할 계획을 세웠다."
+  ],
+  "shoulder": [
+    "어깨",
+    "The little boy fell asleep on his mother's shoulder in the car.",
+    "어린 소년은 차 안에서 엄마의 어깨에 기대어 잠들었다."
+  ],
+  "correct": [
+    "올바른; 바로잡다",
+    "The teacher will correct your essays and return them on Monday.",
+    "선생님이 에세이를 고쳐서 월요일에 돌려주실 것이다."
+  ],
+  "direct": [
+    "직접적인; 지휘하다; 길을 안내하다",
+    "A direct flight to Tokyo takes only two hours.",
+    "도쿄행 직항편은 두 시간밖에 걸리지 않는다."
+  ],
+  "region": [
+    "지역, 지방",
+    "This region is known for its mild winters and fertile soil.",
+    "이 지역은 온화한 겨울과 비옥한 토양으로 알려져 있다."
+  ],
+  "master": [
+    "숙달하다; 주인, 대가",
+    "It takes years of practice to master a difficult language.",
+    "어려운 언어를 완전히 익히려면 여러 해의 연습이 필요하다."
+  ],
+  "while": [
+    "~하는 동안; 반면에; 잠시",
+    "Please keep quiet while the others are taking the exam.",
+    "다른 학생들이 시험을 보는 동안 조용히 해 주세요."
+  ],
+  "shift": [
+    "옮기다; 변화; 교대 근무",
+    "A sudden shift in the wind forced the boats to change direction.",
+    "바람이 갑자기 바뀌어 배들은 방향을 틀어야 했다."
+  ],
+  "enemy": [
+    "적",
+    "The soldiers hid in the forest to avoid the enemy.",
+    "병사들은 적을 피하려고 숲에 숨었다."
+  ],
+  "pack": [
+    "짐을 싸다; 꾸러미",
+    "We need to pack our bags tonight because the bus leaves early.",
+    "버스가 일찍 떠나므로 우리는 오늘 밤 짐을 싸야 한다."
+  ],
+  "flood": [
+    "홍수; 범람하다",
+    "Heavy rain caused a flood that covered several streets in the town.",
+    "폭우로 홍수가 나서 마을의 여러 거리가 물에 잠겼다."
+  ],
+  "knock": [
+    "두드리다, 노크하다",
+    "Please knock on the door before you walk into the office.",
+    "사무실에 들어가기 전에 문을 두드려 주세요."
+  ],
+  "destroy": [
+    "파괴하다",
+    "A single careless spark can destroy an entire forest.",
+    "부주의한 불꽃 하나가 숲 전체를 태워 없앨 수 있다."
+  ],
+  "instruct": [
+    "가르치다; 지시하다",
+    "The coach will instruct the new players on how to pass the ball.",
+    "코치는 새 선수들에게 공을 패스하는 방법을 가르칠 것이다."
+  ],
+  "instrument": [
+    "악기; 도구, 기구",
+    "Learning a musical instrument teaches children patience and focus.",
+    "악기를 배우는 것은 아이들에게 인내와 집중력을 가르쳐 준다."
+  ],
+  "structure": [
+    "구조; 구조물",
+    "Scientists study the structure of cells under a powerful microscope.",
+    "과학자들은 성능 좋은 현미경으로 세포의 구조를 연구한다."
+  ],
+  "suit": [
+    "정장; 어울리다; 소송",
+    "The blue color does not suit her pale skin very well.",
+    "파란색은 그녀의 창백한 피부에 별로 어울리지 않는다."
+  ],
+  "belong": [
+    "~에 속하다; ~의 것이다",
+    "This umbrella must belong to someone who left it behind.",
+    "이 우산은 두고 간 누군가의 것임이 틀림없다."
+  ],
+  "folk": [
+    "민속의; 사람들",
+    "The festival features folk dances that have been passed down for centuries.",
+    "그 축제에서는 수 세기 동안 전해 내려온 민속춤을 볼 수 있다."
+  ],
+  "fantastic": [
+    "환상적인, 굉장한",
+    "The view from the top of the tower was absolutely fantastic.",
+    "탑 꼭대기에서 보는 경치는 정말 환상적이었다."
+  ],
+  "anger": [
+    "분노, 화",
+    "He tried to hide his anger when the referee made the call.",
+    "그는 심판의 판정에 화가 났지만 그것을 감추려고 애썼다."
+  ],
+  "pride": [
+    "자부심, 긍지; 오만",
+    "He took great pride in the garden he had built himself.",
+    "그는 자신이 직접 가꾼 정원에 큰 자부심을 가졌다."
+  ],
+  "tray": [
+    "쟁반",
+    "The waiter carried a tray of cold drinks to the table.",
+    "종업원이 차가운 음료를 담은 쟁반을 식탁으로 날랐다."
+  ],
+  "van": [
+    "승합차, 밴",
+    "The delivery van stopped in front of the bakery at dawn.",
+    "배달용 승합차가 새벽에 빵집 앞에 멈췄다."
+  ],
+  "native": [
+    "토박이의, 원주민; 태생의",
+    "Kangaroos are native to Australia and live nowhere else in the wild.",
+    "캥거루는 호주 토종이며 야생에서는 다른 곳에 살지 않는다."
+  ],
+  "soldier": [
+    "군인, 병사",
+    "The young soldier wrote a letter to his family every week.",
+    "젊은 병사는 매주 가족에게 편지를 썼다."
+  ],
+  "crash": [
+    "충돌(하다); 요란하게 부서지다",
+    "The car crash on the bridge injured three passengers.",
+    "다리 위에서 일어난 차량 충돌로 승객 세 명이 다쳤다."
+  ],
+  "flat": [
+    "평평한; 바람이 빠진",
+    "The farmers grow rice on the flat land along the river.",
+    "농부들은 강을 따라 펼쳐진 평평한 땅에서 벼를 키운다."
+  ],
+  "forever": [
+    "영원히",
+    "He promised that he would remember their kindness forever.",
+    "그는 그들의 친절을 영원히 기억하겠다고 약속했다."
+  ],
+  "lawyer": [
+    "변호사",
+    "The lawyer explained the contract to us line by line.",
+    "변호사는 계약서를 한 줄씩 우리에게 설명해 주었다."
+  ],
+  "catalog": [
+    "목록, 카탈로그",
+    "The library has put its whole catalog of rare books online.",
+    "도서관은 희귀본 전체 목록을 온라인에 올렸다."
+  ],
+  "arrange": [
+    "정리하다; 마련하다",
+    "Please arrange the chairs in a circle before the meeting starts.",
+    "회의가 시작되기 전에 의자를 둥글게 배치해 주세요."
+  ],
+  "nut": [
+    "견과, 땅콩류; 너트",
+    "A squirrel carried a nut up the tree and hid it there.",
+    "다람쥐가 견과 하나를 나무 위로 물고 올라가 숨겨 두었다."
+  ],
+  "total": [
+    "전체의, 합계; 모두 합하다",
+    "The total cost of the trip was higher than we had planned.",
+    "여행의 총비용은 우리가 계획한 것보다 높았다."
+  ],
+  "confirm": [
+    "확인하다; 확정하다",
+    "Please call the hotel to confirm your reservation for Saturday.",
+    "토요일 예약을 확인하려면 호텔에 전화해 주세요."
+  ],
+  "cotton": [
+    "면, 목화",
+    "Cotton shirts are cool and comfortable to wear in summer.",
+    "면 셔츠는 여름에 입으면 시원하고 편하다."
+  ],
+  "bacon": [
+    "베이컨",
+    "My father fried bacon and eggs for breakfast on Sunday.",
+    "아버지는 일요일 아침으로 베이컨과 달걀을 부치셨다."
+  ],
+  "decorate": [
+    "장식하다; 훈장을 주다",
+    "We spent the evening helping to decorate the hall for the party.",
+    "우리는 저녁 내내 파티를 위해 강당을 꾸미는 일을 도왔다."
+  ],
+  "throat": [
+    "목구멍, 목",
+    "I have a sore throat, so I can hardly sing today.",
+    "목이 아파서 오늘은 노래를 거의 못 부르겠다."
+  ],
+  "attitude": [
+    "태도, 자세",
+    "A positive attitude can help you get through difficult times.",
+    "긍정적인 태도는 힘든 시기를 넘기는 데 도움이 된다."
+  ],
+  "relief": [
+    "안도; 구호, 완화",
+    "She let out a sigh of relief when the exam was finally over.",
+    "시험이 마침내 끝나자 그녀는 안도의 한숨을 내쉬었다."
+  ],
+  "solid": [
+    "고체의; 단단한; 견실한",
+    "The pond was frozen solid, so the children could skate on it.",
+    "연못이 단단히 얼어서 아이들은 그 위에서 스케이트를 탈 수 있었다."
+  ],
+  "identity": [
+    "정체성, 신원",
+    "The police asked him to prove his identity with a card.",
+    "경찰은 그에게 신분증으로 신원을 증명하라고 요구했다.",
+    "identify 확인하다, 동일시하다"
+  ],
+  "vehicle": [
+    "탈것, 차량; 수단",
+    "No vehicle is allowed to enter the old town center.",
+    "구시가지 중심에는 어떤 차량도 들어갈 수 없다."
+  ],
+  "joy": [
+    "기쁨",
+    "The puppy jumped with joy when its owner came home.",
+    "주인이 집에 오자 강아지는 기뻐서 펄쩍펄쩍 뛰었다.",
+    "enjoy 즐기다"
+  ],
+  "darling": [
+    "사랑하는 사람, 소중한 이",
+    "Come here, darling, and let me tie your shoes.",
+    "이리 오렴, 얘야. 내가 신발 끈을 묶어 줄게."
+  ],
+  "toilet": [
+    "변기; 화장실",
+    "Please keep the toilet clean for the next person to use.",
+    "다음 사람이 쓸 수 있도록 화장실을 깨끗이 해 주세요."
+  ],
+  "island": [
+    "섬",
+    "A small ferry carries tourists to the island twice a day.",
+    "작은 여객선이 하루에 두 번 관광객을 그 섬으로 실어 나른다."
+  ],
+  "probable": [
+    "있음직한, 개연성 있는",
+    "With dark clouds gathering, rain is highly probable this evening.",
+    "먹구름이 모여들고 있어 오늘 저녁에는 비가 올 가능성이 매우 높다.",
+    "probably 아마도"
+  ],
+  "replace": [
+    "대체하다, 교체하다",
+    "We need to replace the old tires before the long trip.",
+    "장거리 여행 전에 낡은 타이어를 교체해야 한다."
+  ],
+  "grand": [
+    "웅장한, 거창한",
+    "The grand palace was built to show the power of the king.",
+    "그 웅장한 궁전은 왕의 권력을 보여 주려고 지어졌다."
+  ],
+  "boss": [
+    "상사, 사장",
+    "My boss allowed me to leave early to see the dentist.",
+    "상사는 치과에 가도록 나를 일찍 퇴근시켜 주었다."
+  ],
+  "combine": [
+    "결합하다, 합치다",
+    "Combine the flour and sugar in a large bowl before adding eggs.",
+    "달걀을 넣기 전에 큰 그릇에 밀가루와 설탕을 섞어라."
+  ],
+  "attempt": [
+    "시도(하다)",
+    "His first attempt to climb the wall ended in a fall.",
+    "담을 오르려던 그의 첫 시도는 추락으로 끝났다."
+  ],
+  "wire": [
+    "철사; 전선",
+    "A thin wire connects the lamp to the battery.",
+    "가는 전선이 램프와 배터리를 연결한다."
+  ],
+  "knee": [
+    "무릎",
+    "The little boy scraped his knee when he fell off the swing.",
+    "그 어린 소년은 그네에서 떨어져 무릎이 까졌다."
+  ],
+  "wound": [
+    "상처; 부상을 입히다",
+    "The nurse cleaned the wound and covered it with a bandage.",
+    "간호사는 상처를 닦고 붕대로 덮었다."
+  ],
+  "major": [
+    "주요한; 전공; 전공하다",
+    "Air pollution is a major problem in many large cities.",
+    "대기 오염은 많은 대도시에서 주요한 문제다.",
+    "majority 대다수, 과반수"
+  ],
+  "crown": [
+    "왕관; 왕위",
+    "The king placed the golden crown on his young son's head.",
+    "왕은 어린 아들의 머리에 금관을 씌웠다."
+  ],
+  "bite": [
+    "물다; 한 입",
+    "The dog will not bite you if you stay calm.",
+    "침착하게 있으면 그 개는 당신을 물지 않을 것이다."
+  ],
+  "bench": [
+    "벤치; 작업대",
+    "We ate our sandwiches on a bench beside the pond.",
+    "우리는 연못 옆 벤치에서 샌드위치를 먹었다."
+  ],
+  "nail": [
+    "못; 손톱",
+    "He hit the nail with a hammer until it was firmly in the wood.",
+    "그는 못이 나무에 단단히 박힐 때까지 망치로 쳤다."
+  ],
+  "bend": [
+    "구부리다; 굽은 곳",
+    "You should bend your knees when you lift something heavy.",
+    "무거운 것을 들 때는 무릎을 굽혀야 한다."
+  ],
+  "bush": [
+    "덤불, 관목",
+    "A rabbit jumped out from behind the bush and ran away.",
+    "토끼 한 마리가 덤불 뒤에서 튀어나와 달아났다."
+  ],
+  "ignore": [
+    "무시하다, 모르는 체하다",
+    "Drivers who ignore the red light put everyone on the road in danger.",
+    "빨간 불을 무시하는 운전자는 도로 위 모두를 위험에 빠뜨린다."
+  ],
+  "lamb": [
+    "어린 양, 양고기",
+    "The lamb followed its mother across the green hill.",
+    "새끼 양이 어미를 따라 푸른 언덕을 건너갔다."
+  ],
+  "quit": [
+    "그만두다, 끊다",
+    "After ten years in the city, he decided to quit his job and farm.",
+    "도시에서 십 년을 보낸 뒤 그는 일을 그만두고 농사를 짓기로 했다."
+  ],
+  "demonstrate": [
+    "증명하다; 시연하다; 시위하다",
+    "The chef will demonstrate how to make fresh pasta by hand.",
+    "요리사가 생면을 손으로 만드는 법을 시연해 보일 것이다."
+  ],
+  "screen": [
+    "화면; 가리다; 가려내다",
+    "Looking at a bright screen late at night can make sleeping harder.",
+    "밤늦게 밝은 화면을 보면 잠들기가 더 어려워질 수 있다."
+  ],
+  "leaf": [
+    "나뭇잎, 잎",
+    "A single red leaf drifted down from the maple tree.",
+    "붉은 잎 한 장이 단풍나무에서 천천히 떨어졌다."
+  ],
+  "either": [
+    "둘 중 어느 하나(의); ~도 또한 아니다",
+    "You can take either bus, because both stop at the museum.",
+    "두 버스 다 박물관에 서니 어느 쪽을 타도 된다."
+  ],
+  "flash": [
+    "번쩍이다; 번쩍임, 순간",
+    "A flash of lightning lit up the whole sky for a moment.",
+    "번쩍이는 번개가 잠시 하늘 전체를 환히 밝혔다."
+  ],
+  "storm": [
+    "폭풍; 몰아치다",
+    "The storm knocked down several trees and cut the power for hours.",
+    "폭풍으로 나무 여러 그루가 쓰러지고 몇 시간 동안 전기가 끊겼다."
+  ],
+  "challenge": [
+    "도전; 이의를 제기하다",
+    "Climbing the mountain in winter was a real challenge for the team.",
+    "겨울에 그 산을 오르는 것은 팀에게 진짜 도전이었다."
+  ],
+  "patient": [
+    "환자; 참을성 있는",
+    "The nurse stayed calm and patient with every frightened child.",
+    "간호사는 겁먹은 모든 아이에게 침착하고 참을성 있게 대했다."
+  ],
+  "chairman": [
+    "의장, 회장",
+    "The chairman opened the meeting by thanking all the members.",
+    "의장은 모든 회원에게 감사 인사를 하며 회의를 열었다."
+  ],
+  "gear": [
+    "장비, 기어",
+    "Before the hike, we checked all of our camping gear carefully.",
+    "하이킹 전에 우리는 야영 장비를 모두 꼼꼼히 점검했다."
+  ],
+  "mill": [
+    "방앗간, 제분소; 공장",
+    "The old mill by the river once ground wheat for the whole village.",
+    "강가의 오래된 방앗간은 한때 온 마을의 밀을 빻았다."
+  ],
+  "till": [
+    "~까지; 경작하다",
+    "The shop stays open till midnight on weekends.",
+    "그 가게는 주말에 자정까지 문을 연다."
+  ],
+  "brain": [
+    "뇌; 두뇌",
+    "The human brain uses about a fifth of the body's energy.",
+    "사람의 뇌는 몸이 쓰는 에너지의 약 오분의 일을 쓴다."
+  ],
+  "loud": [
+    "시끄러운, 큰 소리의",
+    "The music next door was so loud that I could not study.",
+    "옆집 음악이 너무 시끄러워서 나는 공부할 수 없었다."
+  ],
+  "retire": [
+    "은퇴하다, 퇴직하다",
+    "My uncle plans to retire at sixty and travel around the world.",
+    "삼촌은 예순에 은퇴해서 세계를 여행할 계획이다."
+  ],
+  "title": [
+    "제목; 직함; 자격",
+    "The title of the novel hints at the sadness of its ending.",
+    "그 소설의 제목은 결말의 슬픔을 암시한다.",
+    "entitle 자격을 주다; 제목을 붙이다"
+  ],
+  "muscle": [
+    "근육",
+    "Swimming builds strong muscle without putting stress on the joints.",
+    "수영은 관절에 부담을 주지 않으면서 튼튼한 근육을 만들어 준다."
+  ],
+  "angel": [
+    "천사",
+    "In the story, an angel appears to guide the lost child home.",
+    "이야기 속에서 천사가 나타나 길 잃은 아이를 집으로 이끈다."
+  ],
+  "examine": [
+    "조사하다; 검사하다",
+    "The doctor will examine your throat with a small light.",
+    "의사가 작은 불빛으로 당신의 목을 살펴볼 것이다.",
+    "examination 시험; 검사",
+    "exam 시험"
+  ],
+  "parade": [
+    "행진, 퍼레이드",
+    "Bands and dancers marched down the street in the holiday parade.",
+    "악대와 무용수들이 명절 퍼레이드에서 거리를 행진했다."
+  ],
+  "lift": [
+    "들어 올리다; 승강기",
+    "It took four men to lift the heavy stone out of the field.",
+    "그 무거운 돌을 밭에서 들어내는 데 남자 네 명이 필요했다."
+  ],
+  "rope": [
+    "밧줄, 로프",
+    "The sailors tied the boat to the dock with a strong rope.",
+    "선원들은 튼튼한 밧줄로 배를 부두에 묶었다."
+  ],
+  "approach": [
+    "다가가다; 접근법",
+    "A different approach to the problem might save us a lot of time.",
+    "그 문제에 다르게 접근하면 시간을 많이 아낄 수 있을지도 모른다."
+  ],
+  "real": [
+    "진짜의, 실제의",
+    "Is this a real diamond, or just a clever piece of glass?",
+    "이것은 진짜 다이아몬드인가, 아니면 정교한 유리 조각인가?",
+    "realize 깨닫다; 실현하다",
+    "realise 깨닫다(영국식)"
+  ],
+  "oak": [
+    "참나무",
+    "A huge oak stands in the middle of the old schoolyard.",
+    "오래된 학교 운동장 한가운데에 거대한 참나무 한 그루가 서 있다."
+  ],
+  "perform": [
+    "수행하다; 공연하다",
+    "The band will perform live at the school festival on Friday.",
+    "그 밴드는 금요일 학교 축제에서 생공연을 할 것이다."
+  ],
+  "tax": [
+    "세금; 부담을 주다",
+    "Shoppers pay a small tax on almost everything they buy.",
+    "소비자는 거의 모든 구매품에 소액의 세금을 낸다."
+  ],
+  "traffic": [
+    "교통(량), 통행",
+    "Heavy traffic made us twenty minutes late for the concert.",
+    "교통 체증 때문에 우리는 음악회에 20분 늦었다."
+  ],
+  "count": [
+    "세다; 중요하다",
+    "Every vote will count in such a close election.",
+    "이처럼 접전인 선거에서는 모든 표가 중요하다.",
+    "discount 할인",
+    "counter 계산대; 맞서다"
+  ],
+  "dump": [
+    "내버리다; 쓰레기 폐기장",
+    "It is illegal to dump waste into the river.",
+    "강에 폐기물을 내버리는 것은 불법이다."
+  ],
+  "shape": [
+    "모양; 형성하다",
+    "The clay can be pressed into any shape you like.",
+    "점토는 원하는 어떤 모양으로든 빚을 수 있다."
+  ],
+  "grab": [
+    "움켜잡다, 붙잡다",
+    "He had to grab the railing to keep from falling on the ice.",
+    "그는 얼음 위에서 넘어지지 않으려고 난간을 움켜잡아야 했다."
+  ],
+  "furniture": [
+    "가구",
+    "We bought new furniture for the living room last weekend.",
+    "우리는 지난 주말에 거실에 놓을 새 가구를 샀다."
+  ],
+  "brief": [
+    "짧은, 간단한",
+    "The speaker gave a brief introduction before showing the first slide.",
+    "연사는 첫 번째 슬라이드를 보여 주기 전에 짧게 소개를 했다."
+  ],
+  "shave": [
+    "면도하다; 깎다",
+    "My father likes to shave before he goes to work.",
+    "아버지는 출근하기 전에 면도하는 것을 좋아하신다."
+  ],
+  "band": [
+    "밴드; 무리; 띠",
+    "The school band practices in the music room every Wednesday.",
+    "학교 밴드는 매주 수요일 음악실에서 연습한다."
+  ],
+  "judge": [
+    "판단하다; 판사; 심판",
+    "You should not judge a book by its cover alone.",
+    "표지만 보고 책을 판단해서는 안 된다."
+  ],
+  "block": [
+    "덩어리; 막다; 구역",
+    "A fallen tree can block the road after a heavy storm.",
+    "폭풍이 심하게 지나간 뒤에는 쓰러진 나무가 길을 막을 수 있다."
+  ],
+  "glue": [
+    "풀, 접착제; 붙이다",
+    "Use a little glue to attach the paper wings to the model plane.",
+    "종이 날개를 모형 비행기에 붙일 때는 풀을 조금 써라."
+  ],
+  "glory": [
+    "영광, 명예",
+    "The soldiers returned home with glory after winning the long war.",
+    "병사들은 긴 전쟁에서 이기고 영광스럽게 고향으로 돌아왔다."
+  ],
+  "guest": [
+    "손님, 투숙객",
+    "We prepared a warm bed for the guest who was arriving that night.",
+    "우리는 그날 밤 도착할 손님을 위해 따뜻한 잠자리를 마련했다."
+  ],
+  "shell": [
+    "껍데기; 포탄",
+    "The turtle pulled its head back into its hard shell.",
+    "거북이는 머리를 딱딱한 등딱지 속으로 집어넣었다."
+  ],
+  "bowl": [
+    "그릇, 사발",
+    "She filled a large bowl with fresh strawberries for the guests.",
+    "그녀는 손님들을 위해 큰 그릇에 신선한 딸기를 가득 담았다."
+  ],
+  "bin": [
+    "쓰레기통; 통",
+    "Please put the empty bottles in the recycling bin by the door.",
+    "빈 병은 문 옆의 재활용 통에 넣어 주세요."
+  ],
+  "doubt": [
+    "의심(하다); 의문",
+    "I have no doubt that she will pass the exam.",
+    "나는 그녀가 시험에 합격하리라는 데 의심이 없다."
+  ],
+  "spare": [
+    "아끼다; 여분의",
+    "Do you have a spare pen I could borrow for the test?",
+    "시험 볼 때 빌릴 여분의 펜이 있니?"
+  ],
+  "concert": [
+    "연주회, 콘서트",
+    "The school orchestra will give a concert in the hall on Friday.",
+    "학교 오케스트라가 금요일에 강당에서 연주회를 열 것이다."
+  ],
+  "string": [
+    "끈, 줄; 현",
+    "He tied the package with a string and wrote her name on it.",
+    "그는 꾸러미를 끈으로 묶고 거기에 그녀의 이름을 적었다."
+  ],
+  "matter": [
+    "문제, 일; 중요하다; 물질",
+    "It does not matter who wins, as long as everyone plays fairly.",
+    "모두가 공정하게 경기하기만 한다면 누가 이기는지는 중요하지 않다.",
+    "material 재료, 자료; 물질의"
+  ],
+  "tower": [
+    "탑, 높은 건물",
+    "From the top of the tower you can see the entire city.",
+    "탑 꼭대기에서는 도시 전체가 내려다보인다."
+  ],
+  "noise": [
+    "소음, 시끄러운 소리",
+    "The noise from the construction site kept us awake all night.",
+    "공사장의 소음 때문에 우리는 밤새 잠을 이루지 못했다."
+  ],
+  "snake": [
+    "뱀",
+    "A snake slid silently through the tall grass near the stream.",
+    "뱀 한 마리가 개울 근처의 키 큰 풀숲을 소리 없이 지나갔다."
+  ],
+  "wipe": [
+    "닦다, 훔치다",
+    "Wipe the table with a damp cloth after you eat.",
+    "식사 후에는 젖은 천으로 식탁을 닦아라."
+  ],
+  "convince": [
+    "납득시키다, 확신시키다",
+    "It took hours to convince him that the plan was safe.",
+    "그 계획이 안전하다고 그를 납득시키는 데 몇 시간이 걸렸다."
+  ],
+  "recent": [
+    "최근의",
+    "Recent studies suggest that sleep affects memory more than we thought.",
+    "최근 연구는 수면이 우리 생각보다 기억에 더 큰 영향을 준다고 시사한다."
+  ],
+  "once": [
+    "한 번; 한때; 일단 ~하면",
+    "Once you understand the rule, the rest of the lesson is easy.",
+    "일단 규칙을 이해하면 나머지 수업은 쉽다."
+  ],
+  "roof": [
+    "지붕",
+    "Heavy snow piled up on the roof and the beams began to creak.",
+    "지붕에 눈이 많이 쌓여 대들보가 삐걱거리기 시작했다."
+  ],
+  "whistle": [
+    "휘파람; 호루라기; 휘파람 불다",
+    "The referee blew his whistle to stop the game.",
+    "심판이 호루라기를 불어 경기를 멈췄다."
+  ],
+  "fright": [
+    "공포, 깜짝 놀람",
+    "The loud noise gave the cat such a fright that it ran away.",
+    "큰 소리에 고양이가 몹시 놀라 달아나 버렸다."
+  ],
+  "lose": [
+    "잃다; 지다",
+    "Be careful not to lose your ticket before the show starts.",
+    "공연이 시작되기 전에 표를 잃어버리지 않도록 조심해라."
+  ],
+  "mean": [
+    "의미하다; 못된; 평균",
+    "What does this strange word on the sign mean?",
+    "표지판에 적힌 이 낯선 단어는 무슨 뜻이니?"
+  ],
+  "mark": [
+    "표시; 점수; 표시하다",
+    "The teacher put a red mark next to each wrong answer.",
+    "선생님은 틀린 답마다 옆에 빨간 표시를 했다."
+  ],
+  "twist": [
+    "비틀다; 꼬다; 반전",
+    "The story has a surprising twist at the very end.",
+    "그 이야기는 맨 끝에 놀라운 반전이 있다."
+  ],
+  "frame": [
+    "틀, 액자; 틀에 넣다",
+    "He put the old photograph in a simple wooden frame.",
+    "그는 오래된 사진을 단순한 나무 액자에 넣었다."
+  ],
+  "bean": [
+    "콩",
+    "Each bean must be roasted slowly before it is ground into coffee.",
+    "커피콩은 갈기 전에 한 알 한 알 천천히 볶아야 한다."
+  ]
+}

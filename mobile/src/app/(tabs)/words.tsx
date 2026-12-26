@@ -16,7 +16,7 @@ import { colors } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import { createDeck, findDeckBySource, saveCard } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
-import { entryToLine } from "@/import/builtin";
+import { entryToLine, nameOf, sortDirectories } from "@/import/builtin";
 import {
   type Entry,
   fetchDirectories,
@@ -48,7 +48,8 @@ export default function Words() {
 
   useEffect(() => {
     fetchDirectories()
-      .then((list) => {
+      .then((found) => {
+        const list = sortDirectories(found);
         setDirs(list);
         setDir(list[0] ?? null);
       })
@@ -81,7 +82,7 @@ export default function Words() {
     setAdding(true);
     try {
       const id = await createDeck(db, {
-        title: dir,
+        title: nameOf(dir),
         sourceType: "builtin",
         sourceId: dir,
         lines: entries.map(entryToLine),
@@ -110,7 +111,7 @@ export default function Words() {
             style={[styles.chip, d === dir && styles.chipOn]}
           >
             <Text style={[styles.chipText, d === dir && styles.chipTextOn]}>
-              {d}
+              {nameOf(d)}
             </Text>
           </Pressable>
         ))}
@@ -119,7 +120,7 @@ export default function Words() {
         <View style={styles.deckBar}>
           {savedDeckId ? (
             <Button
-              title={`${dir} 내 단어장에서 보기`}
+              title={`${nameOf(dir)} 내 단어장에서 보기`}
               variant="plain"
               onPress={() =>
                 router.push({ pathname: "/deck/[id]", params: { id: savedDeckId } })
@@ -127,7 +128,11 @@ export default function Words() {
             />
           ) : (
             <Button
-              title={adding ? "담는 중…" : `${dir} ${entries.length}단어 통째로 담기`}
+              title={
+                adding
+                  ? "담는 중…"
+                  : `${nameOf(dir)} ${entries.length}단어 통째로 담기`
+              }
               variant="plain"
               onPress={addDeck}
               disabled={adding}
@@ -166,15 +171,26 @@ export default function Words() {
             </View>
           )}
           ListFooterComponent={
-            <Button
-              title="다른 10개 보기"
-              variant="plain"
-              onPress={() =>
-                setToday(
-                  pickWords(entries, Math.floor(Math.random() * entries.length)),
-                )
-              }
-            />
+            <View style={styles.footer}>
+              <Button
+                title="다른 10개 보기"
+                variant="plain"
+                onPress={() =>
+                  setToday(
+                    pickWords(
+                      entries,
+                      Math.floor(Math.random() * entries.length),
+                    ),
+                  )
+                }
+              />
+              {/* ETS 가 상표를 쓸 때 넣으라고 하는 문구(www.ets.org/legal/trademarks.html) */}
+              <Text style={styles.notice}>
+                TOEIC·TOEFL·TEPS·SAT 는 각 시험 기관의 상표이고, 이 앱은 그
+                기관과 관계가 없습니다. This product is not endorsed or approved
+                by ETS.
+              </Text>
+            </View>
           }
         />
       )}
@@ -200,6 +216,8 @@ const styles = StyleSheet.create({
   chipTextOn: { color: colors.surface },
   status: { marginTop: 32, textAlign: "center", color: colors.muted },
   list: { paddingHorizontal: 16, paddingBottom: 24, gap: 8 },
+  footer: { gap: 12 },
+  notice: { fontSize: 11, lineHeight: 16, color: colors.muted },
   row: { backgroundColor: colors.surface, borderRadius: 12, padding: 14, gap: 4 },
   termRow: {
     flexDirection: "row",

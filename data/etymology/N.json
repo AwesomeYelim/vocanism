@@ -2,573 +2,785 @@
   {
     "rank": 1,
     "root": "naked",
-    "meaning": ["벌거벗은", "naked"],
-    "origin": ["nacod", "næcad"],
+    "meaning": ["벌거벗은"],
+    "origin": ["nacod"],
     "from": "OldEnglish",
-    "ex": { "naked": "벌거벗은", "nakedness": "벌거숭이" }
+    "ex": {
+      "naked": "벌거벗은",
+      "nakedness": "벌거벗은 상태"
+    },
+    "why": {
+      "naked": "nacod(옷을 벗은) → 몸에 걸친 것이 없는"
+    }
   },
   {
     "rank": 2,
     "root": "name",
-    "meaning": ["이름", "name"],
-    "origin": ["nama", "noma", "namian", "genamian"],
+    "meaning": ["이름"],
+    "origin": ["nama"],
     "from": "OldEnglish",
-    "ex": { "name": "이름", "named": "지명된", "namely": "즉" }
+    "ex": {
+      "name": "이름, 이름을 짓다",
+      "namely": "즉, 다시 말해",
+      "named": "지명된"
+    },
+    "why": {
+      "name": "nama(이름) → 사람이나 물건을 부르는 말",
+      "namely": "name(이름) + ly → 이름을 대어 말하자면 → 즉"
+    }
   },
   {
     "rank": 3,
-    "root": "narr",
-    "meaning": ["말하다", "tell"],
+    "root": "narr(narr-)",
+    "meaning": ["이야기하다"],
     "origin": ["narrare"],
     "from": "Latin",
-    "ex": { "narrative": "묘사[기술/이야기]" }
+    "ex": {
+      "narrative": "이야기, 서술"
+    },
+    "why": {
+      "narrative": "narr(이야기하다) + ative(~하는) → 이야기하는 글 → 이야기"
+    }
   },
   {
     "rank": 4,
     "root": "narrow",
-    "meaning": ["좁은", "narrow"],
-    "origin": ["nearu", "nearwian"],
+    "meaning": ["좁은"],
+    "origin": ["nearu"],
     "from": "OldEnglish",
-    "ex": { "narrow": "좁은" }
+    "ex": {
+      "narrow": "좁은"
+    },
+    "why": {
+      "narrow": "nearu(좁은) → 폭이 좁은"
+    }
   },
   {
     "rank": 5,
-    "root": "nati(nati-, nasc-, nat-)",
-    "meaning": ["출생", "생식", "born"],
-    "origin": ["natura", "natus", "nascere", "nasci", "gnasci"],
+    "root": "nat(nat-, nasc-, gn-)",
+    "meaning": ["태어나다"],
+    "origin": ["nasci", "natus"],
     "from": "Latin",
     "ex": {
-      "alternate": "번갈아생기는[나오는]",
-      "alternatively": "그대신에",
-      "innate": "타고난",
+      "innate": "타고난, 선천적인",
       "international": "국제적인",
       "internationally": "국제적으로",
-      "naive": "순진해빠진",
-      "nat": "태어나다",
-      "nation": "국가",
-      "national": "국가의",
-      "nationality": "국적",
-      "native": "태어난곳의",
-      "natural": "자연[천연]의",
-      "naturalist": "동식물연구가",
-      "naturally": "물론",
-      "nature": "",
-      "naturism": "자연주의",
-      "naturist": "자연주의자",
-      "naturopath": "자연요법의사",
-      "naturopathy": "자연요법",
+      "nation": "국가, 국민",
+      "national": "국가의, 전국적인",
+      "native": "태어난 곳의, 토박이의",
+      "natural": "자연의, 자연스러운",
+      "naturalist": "동식물 연구가, 박물학자",
+      "naturally": "자연스럽게, 당연히",
+      "nature": "자연, 본성",
       "pregnancy": "임신",
-      "pregnant": "임신[수태]한",
-      "renaissance": "문예부흥기[르네상스]",
-      "spareness": "",
-      "unnatural": "비정상적인"
-    }
+      "pregnant": "임신한",
+      "naive": "순진한, 세상 물정 모르는",
+      "nationality": "국적",
+      "naturism": "나체주의",
+      "naturist": "나체주의자",
+      "naturopath": "자연 요법 치료사",
+      "naturopathy": "자연 요법",
+      "renaissance": "르네상스, 문예 부흥",
+      "unnatural": "부자연스러운, 비정상적인"
+    },
+    "why": {
+      "innate": "in(안에) + nat(태어나다) → 태어날 때부터 속에 있는",
+      "international": "inter(사이의) + nation(나라) + al(~의) → 나라와 나라 사이의",
+      "internationally": "international(국제적인) + ly → 국제적으로",
+      "naive": "nativus(태어난 그대로의) → 꾸밈없는 → 순진한",
+      "nation": "nat(태어나다) + ion(명사) → 한 땅에서 태어난 사람들 → 국민",
+      "national": "nation(나라) + al(~의) → 나라의",
+      "native": "nat(태어나다) + ive(~한) → 거기서 태어난",
+      "natural": "nature(자연) + al(~의) → 자연의",
+      "naturalist": "natural(자연의) + ist(사람) → 자연을 연구하는 사람",
+      "naturally": "natural(자연스러운) + ly → 자연스럽게",
+      "nature": "nat(태어나다) + ure(것) → 태어난 그대로의 것 → 자연, 본성",
+      "pregnancy": "pregnant(임신한) + cy(상태) → 임신",
+      "pregnant": "pre(앞) + gn(태어나다) + ant(~한) → 태어나기 전의 아이를 품은"
+    },
+    "far": ["naive"]
   },
   {
     "rank": 6,
     "root": "naut(naut-, naus-)",
-    "meaning": ["배", "ship"],
+    "meaning": ["배", "뱃사람"],
     "origin": ["naus", "nautes"],
     "from": "Greek",
     "ex": {
-      "aeronaut": "열기구[비행선]조종사",
+      "astronaut": "우주 비행사",
+      "nausea": "메스꺼움",
+      "aeronaut": "열기구 조종사",
       "aeronautics": "항공학",
-      "astronaut": "우주비행사",
-      "cosmonaut": "우주비행사",
-      "nausea": "욕지기",
-      "naut": "배",
-      "nautical": "선박의",
-      "noise": "소리",
-      "noisily": "요란하게",
-      "noisy": "시끄러운[떠들썩한]"
+      "cosmonaut": "(러시아) 우주 비행사",
+      "nautical": "선박의"
+    },
+    "why": {
+      "astronaut": "astro(별) + naut(뱃사람) → 별 사이를 항해하는 사람",
+      "nausea": "naus(배) + ea(명사) → 뱃멀미 → 메스꺼움"
     }
   },
   {
     "rank": 7,
-    "root": "nav",
-    "meaning": ["배", "ship"],
-    "origin": ["navis", "navigia", "navigium", "navigo", "navia"],
+    "root": "nav(nav-, navi-)",
+    "meaning": ["배"],
+    "origin": ["navis", "navigare"],
     "from": "Latin",
     "ex": {
-      "circumnavigate": "세계일주를하다",
-      "nav": "배",
       "naval": "해군의",
-      "nave": "본당",
-      "navigate": "길을찾다[방향을읽다]",
-      "navigation": "항해[운항/조종]",
-      "navy": "해군"
+      "navigate": "길을 찾다, 항해하다",
+      "navy": "해군",
+      "circumnavigate": "배로 세계를 일주하다",
+      "nave": "(교회의) 신도석",
+      "navigation": "항해, 길 찾기"
+    },
+    "why": {
+      "naval": "nav(배) + al(~의) → 배의 → 해군의",
+      "navigate": "nav(배) + ig(몰다) + ate(하다) → 배를 몰다 → 길을 찾아가다",
+      "navy": "nav(배) + y(무리) → 배의 무리 → 해군"
     }
   },
   {
     "rank": 8,
-    "root": "near",
-    "meaning": ["가까운", "near", "sufficient"],
-    "origin": ["near", "neah", "neh", "noh"],
+    "root": "near(near, neigh-)",
+    "meaning": ["가까운"],
+    "origin": ["neah"],
     "from": "OldEnglish",
     "ex": {
-      "enough": "필요한만큼의[충분한]유의어",
-      "near": "가까운",
+      "near": "가까운, 가까이",
       "nearly": "거의",
       "neighbor": "이웃",
-      "neighboring": "이웃의",
       "neighbour": "이웃",
+      "neighboring": "이웃의",
       "neighbouring": "이웃한"
+    },
+    "why": {
+      "near": "neah(가까운)의 비교급 near(더 가까운) → 가까운",
+      "nearly": "near(가까운) + ly → 다 된 것에 가깝게 → 거의",
+      "neighbor": "neigh(가까운) + bor(사는 사람) → 가까이 사는 사람",
+      "neighbour": "neigh(가까운) + bour(사는 사람) → 가까이 사는 사람"
     }
   },
   {
     "rank": 9,
     "root": "neat",
-    "meaning": ["neat"],
-    "origin": ["nitidus", "nitere"],
+    "meaning": ["윤이 나는", "깔끔한"],
+    "origin": ["nitidus"],
     "from": "Latin",
-    "ex": { "neat": "정돈된", "neatly": "깔끔하게", "neatness": "정돈됨" }
+    "ex": {
+      "neat": "깔끔한, 정돈된",
+      "neatly": "깔끔하게",
+      "neatness": "정돈됨"
+    },
+    "why": {
+      "neat": "nitidus(윤이 나는) → 반짝일 만큼 깨끗한 → 깔끔한"
+    }
   },
   {
     "rank": 10,
-    "root": "necr(necr-, nec-)",
-    "meaning": ["죽음", "dead"],
-    "origin": ["nekros", "nekrosis"],
+    "root": "necr(necr-, necro-, nec-)",
+    "meaning": ["죽음"],
+    "origin": ["nekros"],
     "from": "Greek",
-    "ex": { "nectar": "꿀" }
+    "ex": {
+      "nectar": "꿀, 신들의 음료"
+    },
+    "why": {
+      "nectar": "nec(죽음) + tar(이기다) → 죽음을 이기게 하는 신들의 음료 → 꿀"
+    },
+    "far": ["nectar"]
   },
   {
     "rank": 11,
-    "root": "nect",
-    "meaning": ["묶다", "bind", "fasten"],
+    "root": "nect(nect-, nex-)",
+    "meaning": ["묶다", "잇다"],
     "origin": ["nectere", "nexus"],
     "from": "Latin",
     "ex": {
-      "annex": "합병하다",
-      "connect": "잇다",
-      "connected": "관련이있는",
-      "connection": "",
-      "connective": "연결[결합]하는",
-      "connectivity": "연결",
-      "disconnect": "연결[접속]을끊다",
-      "interconnect": "서로연결하다[관련되다]",
-      "interconnected": "상호연락[연결]된",
-      "interconnection": "상호접속",
-      "nect": "묶다",
-      "nexus": "결합[연쇄]",
-      "unconnected": "관련[상관]이없는"
+      "annex": "합병하다, 별관",
+      "connect": "연결하다, 잇다",
+      "connection": "연결, 관련",
+      "disconnect": "연결을 끊다",
+      "nexus": "연결 고리, 중심",
+      "connected": "연결된, 관련이 있는",
+      "connective": "연결하는",
+      "connectivity": "연결성",
+      "interconnect": "서로 연결하다",
+      "interconnected": "서로 연결된",
+      "interconnection": "상호 연결",
+      "unconnected": "관련이 없는"
+    },
+    "why": {
+      "annex": "an(~에) + nex(묶다) → ~에 이어 붙이다 → 합치다",
+      "connect": "con(함께) + nect(묶다) → 함께 묶어 잇다",
+      "connection": "connect(연결하다) + ion(명사) → 연결",
+      "disconnect": "dis(반대) + connect(연결하다) → 연결을 끊다",
+      "nexus": "nex(묶다) + us(것) → 여럿을 하나로 묶는 고리"
     }
   },
   {
     "rank": 12,
-    "root": "neg",
-    "meaning": ["부정(否定)", "not"],
-    "origin": ["negare", "nec", "ne-", "ne", "neg-"],
+    "root": "neg(neg-, ne-, nec-)",
+    "meaning": ["아니다", "부정하다"],
+    "origin": ["negare", "ne-"],
     "from": "Latin",
     "ex": {
-      "denial": "부인[부정]",
-      "denier": "부정[거부]하는사람",
-      "deny": "사실이아니라고말하다",
-      "necessarily": "어쩔수없이",
-      "necessary": "필요한",
-      "necessity": "필요",
-      "neg": "아니다[아님]",
-      "negate": "무효화하다",
-      "negation": "정반대",
-      "negative": "부정적인",
+      "denial": "부인, 거부",
+      "deny": "부인하다, 거부하다",
+      "negate": "무효화하다, 부정하다",
+      "negative": "부정적인, 음성의",
+      "neglect": "방치하다, 소홀히 하다",
+      "necessarily": "반드시, 필연적으로",
+      "necessary": "필요한, 필수적인",
+      "necessity": "필요, 필수품",
+      "negotiate": "협상하다",
+      "negotiation": "협상, 교섭",
+      "nice": "좋은, 친절한",
+      "unnecessary": "불필요한",
+      "denier": "부인하는 사람",
+      "negation": "부정, 부인",
       "negatively": "부정적으로",
-      "negativity": "부정적[비관적]성향",
-      "neglect": "방치하다",
-      "negotiate": "협상[교섭]하다",
-      "negotiation": "협상",
-      "nescience": "무지",
-      "nice": "좋은",
-      "unnecessary": "불필요한"
-    }
+      "negativity": "부정적인 태도",
+      "nescience": "무지"
+    },
+    "why": {
+      "denial": "deny(부인하다) + al(명사) → 부인",
+      "deny": "de(완전히) + ny(아니라고 하다) → 아니라고 잘라 말하다",
+      "necessarily": "necessary(필수적인) + ly → 반드시",
+      "necessary": "ne(아니다) + cess(물러나다) + ary(~한) → 피할 수 없는",
+      "necessity": "ne(아니다) + cess(물러나다) + ity(명사) → 피할 수 없음 → 필요",
+      "negate": "neg(아니다) + ate(하다) → 아닌 것으로 하다",
+      "negative": "negat(부정하다) + ive(~하는) → 아니라고 하는",
+      "neglect": "neg(아니다) + lect(골라 모으다) → 챙기지 않고 버려두다",
+      "negotiate": "neg(아니다) + oti(여가) + ate(하다) → 쉬지 않고 거래하다",
+      "negotiation": "negotiate(협상하다) + ion(명사) → 협상",
+      "nice": "ne(아니다) + sci(알다) → 모르는 → 어리석은 → 까다로운 → 좋은",
+      "unnecessary": "un(아닌) + necessary(필요한) → 필요하지 않은"
+    },
+    "far": [
+      "necessarily",
+      "necessary",
+      "necessity",
+      "negotiate",
+      "negotiation",
+      "nice",
+      "unnecessary"
+    ]
   },
   {
     "rank": 13,
-    "root": "nerv",
-    "meaning": ["힘줄", "신경", "nerve"],
-    "origin": ["nervus", "neuros"],
+    "root": "nerv(nerv-)",
+    "meaning": ["힘줄", "신경"],
+    "origin": ["nervus"],
     "from": "Latin",
     "ex": {
-      "nerve": "신경",
-      "nervous": "불안해[초조해/두려워]하는",
-      "nervously": "신경질적으로",
-      "nervousness": "신경과민"
+      "nerve": "신경, 용기",
+      "nervous": "불안해하는, 초조한",
+      "nervously": "초조하게, 불안하게",
+      "nervousness": "초조함, 불안함"
+    },
+    "why": {
+      "nerve": "nervus(힘줄) → 온몸에 뻗은 줄 → 신경",
+      "nervous": "nerv(신경) + ous(~한) → 신경이 곤두선 → 초조한"
     }
   },
   {
     "rank": 14,
     "root": "net",
-    "meaning": ["망사", "net"],
+    "meaning": ["그물"],
     "origin": ["net"],
     "from": "OldEnglish",
-    "ex": { "net": "망사", "network": "망" }
+    "ex": {
+      "net": "그물, 망",
+      "network": "네트워크, 망"
+    },
+    "why": {
+      "net": "net(그물) → 실을 얽어 짠 그물",
+      "network": "net(그물) + work(만든 것) → 그물처럼 얽힌 짜임새"
+    }
   },
   {
     "rank": 15,
-    "root": "nether",
-    "meaning": ["below", "beneath", "down"],
-    "origin": [
-      "niþera",
-      "neoþera",
-      "neothera",
-      "niþer",
-      "niþor",
-      "nithan",
-      "neothan",
-      "neoðan"
-    ],
+    "root": "nether(nether, -neath)",
+    "meaning": ["아래에"],
+    "origin": ["neothan", "nithera"],
     "from": "OldEnglish",
-    "ex": { "beneath": "아래[밑]에" }
+    "ex": {
+      "beneath": "~ 아래에, 밑에"
+    },
+    "why": {
+      "beneath": "be(~에) + neath(아래) → 아래쪽에"
+    }
   },
   {
     "rank": 16,
-    "root": "neuro",
-    "meaning": ["신경", "nerve"],
+    "root": "neuro(neur-, neuro-)",
+    "meaning": ["신경"],
     "origin": ["neuron"],
     "from": "Greek",
     "ex": {
-      "neuro": "신경과관련된",
-      "neurolog": "신경학문",
+      "neuron": "뉴런, 신경 세포",
       "neurological": "신경의",
       "neurologist": "신경학자",
       "neurology": "신경학",
-      "neuron": "뉴런",
-      "neuroplasticity": "신경가소성",
+      "neuroplasticity": "신경 가소성",
       "neuroscience": "신경과학",
       "neuroscientist": "신경과학자"
+    },
+    "why": {
+      "neuron": "neuron(힘줄, 신경) → 신경을 이루는 세포"
     }
   },
   {
     "rank": 17,
     "root": "neuter(neuter-, neutr-)",
-    "meaning": ["중성의", "neuter"],
+    "meaning": ["어느 쪽도 아닌", "중성의"],
     "origin": ["neuter"],
     "from": "Latin",
     "ex": {
-      "neuter": "거세하다",
-      "neutral": "중립적인",
+      "neutral": "중립적인, 중성의",
+      "neuter": "중성의, 거세하다",
       "neutrally": "중립적으로",
       "neutron": "중성자"
+    },
+    "why": {
+      "neutral": "neutr(어느 쪽도 아닌) + al(~의) → 어느 편도 들지 않는"
     }
   },
   {
     "rank": 18,
     "root": "new",
-    "meaning": ["새로운", "new"],
-    "origin": ["niwe", "neowe", "niowe"],
+    "meaning": ["새로운"],
+    "origin": ["niwe"],
     "from": "OldEnglish",
     "ex": {
-      "new-born": "갓난",
-      "newcomer": "신입자",
-      "newly": "최근에",
-      "news": "소식",
-      "newsletter": "소식지[회보]",
+      "newcomer": "새로 온 사람, 신입",
+      "newly": "새로, 최근에",
+      "news": "소식, 뉴스",
+      "newsletter": "소식지, 회보",
       "newspaper": "신문",
-      "renew": "재개하다",
-      "renewable": "재생가능한",
-      "renewables": "재생가능에너지"
+      "renew": "갱신하다, 재개하다",
+      "renewable": "재생 가능한, 갱신할 수 있는",
+      "new-born": "갓난",
+      "renewables": "재생 가능 에너지"
+    },
+    "why": {
+      "newcomer": "new(새로) + come(오다) + er(사람) → 새로 온 사람",
+      "newly": "new(새로운) + ly → 새로",
+      "news": "new(새로운) + s(것들) → 새로운 일들 → 소식",
+      "newsletter": "news(소식) + letter(편지) → 소식을 전하는 편지",
+      "newspaper": "news(소식) + paper(종이) → 소식을 실은 종이",
+      "renew": "re(다시) + new(새로운) → 다시 새것으로 만들다",
+      "renewable": "renew(새롭게 하다) + able(할 수 있는) → 다시 새로 쓸 수 있는"
     }
   },
   {
     "rank": 19,
     "root": "nine",
-    "meaning": ["아홉", "nine"],
-    "origin": ["nigen", "nigon"],
+    "meaning": ["아홉"],
+    "origin": ["nigon"],
     "from": "OldEnglish",
-    "ex": { "nineteen": "19" }
+    "ex": {
+      "nineteen": "19, 열아홉"
+    },
+    "why": {
+      "nineteen": "nine(아홉) + teen(열을 더한) → 열아홉"
+    }
   },
   {
     "rank": 20,
-    "root": "nitro",
-    "meaning": ["질산·질소"],
+    "root": "nitro(nitr-, nitro-)",
+    "meaning": ["초석(질산칼륨)", "질소"],
     "origin": ["nitron"],
     "from": "Greek",
-    "ex": { "nitrogen": "질소" }
+    "ex": {
+      "nitrogen": "질소"
+    },
+    "why": {
+      "nitrogen": "nitro(초석) + gen(낳다) → 초석을 만드는 원소 → 질소"
+    }
   },
   {
     "rank": 21,
-    "root": "no",
-    "meaning": ["아님", "no", "not"],
-    "origin": ["na", "ne", "non", "nan"],
+    "root": "no(no-, ne-)",
+    "meaning": ["아니다", "없다"],
+    "origin": ["na", "ne"],
     "from": "OldEnglish",
     "ex": {
-      "naught": "영",
-      "neither": "어느것도…아니다",
-      "never": "결코[절대/한번도]…않다",
-      "nevertheless": "그렇기는하지만",
-      "nobody": "아무도…않다",
-      "none": "아무[하나]도",
-      "not": "…아니다[않다]",
-      "nothing": "아무것도[단하나도]",
-      "notwithstanding": "그럼에도불구하고",
-      "nowhere": "아무데도[어디에도]"
+      "neither": "어느 것도 ~ 아니다",
+      "never": "결코 ~ 않다",
+      "nevertheless": "그렇기는 하지만, 그래도",
+      "nobody": "아무도 ~ 않다",
+      "none": "아무도 ~ 않다, 하나도 없다",
+      "not": "~ 아니다, ~ 않다",
+      "nothing": "아무것도 ~ 아니다",
+      "notwithstanding": "~에도 불구하고",
+      "nowhere": "아무 데도 ~ 없다",
+      "naught": "영(0), 무"
+    },
+    "why": {
+      "neither": "n(아니다) + either(둘 중 하나) → 둘 중 어느 것도 아니다",
+      "never": "n(아니다) + ever(언제든) → 언제라도 ~ 않다",
+      "nevertheless": "never(결코 않다) + the less(덜) → 조금도 덜하지 않게 → 그래도",
+      "nobody": "no(없다) + body(사람) → 아무도 없다",
+      "none": "n(아니다) + one(하나) → 하나도 없다",
+      "not": "naught(아무것도 아님)가 줄어든 말 → ~ 아니다",
+      "nothing": "no(없다) + thing(것) → 아무것도 없다",
+      "notwithstanding": "not(아니다) + withstanding(막아서는) → 막지 못하고 → 그래도",
+      "nowhere": "no(없다) + where(곳) → 어디에도 없다"
     }
   },
   {
     "rank": 22,
-    "root": "noc",
-    "meaning": ["해치는", "해로운", "harm"],
+    "root": "noc(noc-, nox-)",
+    "meaning": ["해치다"],
     "origin": ["nocere"],
     "from": "Latin",
-    "ex": { "innocence": "결백", "innocent": "아무잘못[죄]이없는" }
+    "ex": {
+      "innocence": "결백, 순진함",
+      "innocent": "결백한, 순진한"
+    },
+    "why": {
+      "innocence": "in(아닌) + noc(해치다) + ence(명사) → 해를 끼치지 않음 → 결백",
+      "innocent": "in(아닌) + noc(해치다) + ent(~하는) → 남을 해치지 않은"
+    }
   },
   {
     "rank": 23,
-    "root": "nod",
-    "meaning": ["덩어리", "knot"],
-    "origin": ["-"],
+    "root": "nod(nod-)",
+    "meaning": ["매듭", "혹"],
+    "origin": ["nodus"],
     "from": "Latin",
-    "ex": { "nodule": "작은혹[마디]" }
+    "ex": {
+      "nodule": "작은 혹, 결절"
+    }
   },
   {
     "rank": 24,
-    "root": "nomin(nomen-, nomin-)",
-    "meaning": ["이름", "name"],
+    "root": "nomin(nomin-, nomen-, noun)",
+    "meaning": ["이름"],
     "origin": ["nomen", "nominis"],
     "from": "Latin",
     "ex": {
-      "nominate": "지명[추천]하다",
-      "nomination": "지명",
-      "nominee": "지명[추천]된사람",
+      "nominate": "지명하다, 추천하다",
+      "nomination": "지명, 추천",
+      "nominee": "지명된 사람, 후보",
       "noun": "명사",
       "renown": "명성",
-      "renowned": "유명한",
-      "surname": "성"
+      "renowned": "유명한, 명성 있는",
+      "surname": "성, 성씨"
+    },
+    "why": {
+      "nominate": "nomin(이름) + ate(하다) → 이름을 불러 뽑다",
+      "nomination": "nominate(지명하다) + ion(명사) → 지명",
+      "nominee": "nomin(이름) + ee(~된 사람) → 이름이 불린 사람",
+      "noun": "nomen(이름) → 사물의 이름을 나타내는 말 → 명사",
+      "renown": "re(거듭) + nown(이름) → 이름이 자꾸 불림 → 명성",
+      "renowned": "renown(명성) + ed(~을 가진) → 명성을 가진",
+      "surname": "sur(위에) + name(이름) → 이름에 더 얹은 이름 → 성씨"
     }
   },
   {
     "rank": 25,
-    "root": "nomy(nom-, -nomy)",
-    "meaning": ["법칙", "law"],
+    "root": "nom(nom-, -nomy)",
+    "meaning": ["법칙", "다스리다"],
     "origin": ["nomos"],
     "from": "Greek",
     "ex": {
       "astronomer": "천문학자",
       "astronomy": "천문학",
-      "autonomy": "자치권",
+      "autonomy": "자치권, 자율성",
       "economic": "경제의",
-      "economical": "경제적인",
-      "economically": "경제의측면에서",
-      "economics": "경제학",
+      "economical": "경제적인, 절약하는",
+      "economically": "경제적으로",
       "economist": "경제학자",
-      "economy": "경기",
-      "gastronomy": "미식",
-      "nomy": "…학",
-      "taphonomy": "화석생성"
+      "economy": "경제, 절약",
+      "gastronomy": "미식, 요리법",
+      "taphonomy": "화석 생성론",
+      "economics": "경제학"
+    },
+    "why": {
+      "astronomer": "astro(별) + nom(법칙) + er(사람) → 별의 법칙을 연구하는 사람",
+      "astronomy": "astro(별) + nomy(법칙) → 별의 법칙을 다루는 학문",
+      "autonomy": "auto(스스로) + nomy(다스리다) → 스스로 다스림",
+      "economic": "economy(경제) + ic(~의) → 경제의",
+      "economical": "economy(살림) + ical(~한) → 살림을 알뜰히 하는",
+      "economically": "economical(경제적인) + ly → 경제적으로",
+      "economist": "economy(경제) + ist(사람) → 경제를 연구하는 사람",
+      "economy": "eco(집) + nomy(다스리다) → 집안 살림을 꾸림 → 경제",
+      "gastronomy": "gastro(위장) + nomy(법칙) → 배를 즐겁게 하는 법 → 미식",
+      "taphonomy": "tapho(무덤) + nomy(법칙) → 묻힌 것이 화석이 되는 법칙"
     }
   },
   {
     "rank": 26,
-    "root": "nonu(nonu-, non-)",
-    "meaning": ["9의"],
+    "root": "nona(nona-, non-)",
+    "meaning": ["아홉째"],
     "origin": ["nonus"],
     "from": "Latin",
-    "ex": { "afternoon": "오후", "noon": "정오" }
-  },
-  {
-    "rank": 27,
-    "root": "nore",
-    "meaning": ["알다", "know", "aware"],
-    "origin": ["noscere", "gnoscere", "nobilis", "gnobilis", "gnarus"],
-    "from": "Latin",
     "ex": {
-      "ennoble": "귀족에봉하다",
-      "ennoblement": "",
-      "Ignorance": "무지",
-      "ignorant": "무지한",
-      "ignore": "무시하다",
-      "noble": "고결한",
-      "nore": "알다"
-    }
+      "afternoon": "오후",
+      "noon": "정오, 낮 12시"
+    },
+    "why": {
+      "afternoon": "after(뒤) + noon(정오) → 정오가 지난 뒤",
+      "noon": "nona(해 뜬 뒤 아홉째 시각, 오후 3시) → 점차 앞당겨져 → 정오"
+    },
+    "far": ["afternoon", "noon"]
   },
   {
     "rank": 28,
-    "root": "norm",
-    "meaning": ["규칙", "rule", "pattern"],
+    "root": "norm(norm-)",
+    "meaning": ["기준", "표준"],
     "origin": ["norma"],
     "from": "Latin",
     "ex": {
       "abnormal": "비정상적인",
-      "abnormality": "기형",
-      "enorm": "방대한",
-      "enormity": "엄청남[막대함]",
-      "enormous": "막대한",
+      "abnormality": "이상, 기형",
+      "enormous": "거대한, 막대한",
       "enormously": "엄청나게",
-      "norm": "표준",
-      "normal": "보통의",
-      "normalise": "정상화되다",
-      "normality": "정상상태",
-      "normally": "보통"
+      "norm": "표준, 규범",
+      "normal": "보통의, 정상적인",
+      "normally": "보통, 정상적으로",
+      "enormity": "엄청남, 심각함",
+      "normalise": "정상화하다",
+      "normality": "정상 상태"
+    },
+    "why": {
+      "abnormal": "ab(벗어나) + norm(기준) + al(~한) → 기준에서 벗어난",
+      "abnormality": "abnormal(비정상적인) + ity(상태) → 정상이 아님",
+      "enormous": "e(밖으로) + norm(기준) + ous(~한) → 기준을 훌쩍 넘는",
+      "enormously": "enormous(막대한) + ly → 엄청나게",
+      "norm": "norma(목수의 직각자) → 재는 기준 → 표준",
+      "normal": "norm(기준) + al(~의) → 기준에 맞는",
+      "normally": "normal(보통의) + ly → 보통"
     }
   },
   {
     "rank": 29,
-    "root": "North",
-    "meaning": ["북쪽", "North"],
-    "origin": ["norð-", "norð"],
+    "root": "north",
+    "meaning": ["북쪽"],
+    "origin": ["north"],
     "from": "OldEnglish",
-    "ex": { "northern": "북쪽[북부]에위치한" }
+    "ex": {
+      "northern": "북쪽의, 북부의"
+    },
+    "why": {
+      "northern": "north(북쪽) + ern(~쪽의) → 북쪽의"
+    }
   },
   {
     "rank": 30,
     "root": "nost(nost-)",
-    "meaning": ["귀향", "gethome"],
-    "origin": ["nostos", "neomai"],
+    "meaning": ["집으로 돌아감"],
+    "origin": ["nostos"],
     "from": "Greek",
-    "ex": { "nostalgia": "향수", "nostalgic": "향수" }
+    "ex": {
+      "nostalgia": "향수, 그리움",
+      "nostalgic": "향수를 느끼는, 그리워하는"
+    },
+    "why": {
+      "nostalgia": "nost(집으로 돌아감) + algia(아픔) → 돌아가고 싶어 앓는 마음"
+    }
   },
   {
     "rank": 31,
-    "root": "note(note-, not-)",
-    "meaning": ["글자.표시", "mark"],
-    "origin": ["notare", "notus", "notorius"],
+    "root": "note(not-, note-)",
+    "meaning": ["표시하다", "알다"],
+    "origin": ["notare", "notus"],
     "from": "Latin",
     "ex": {
-      "connotation": "함축",
-      "notable": "주목할만한",
-      "notably": "특히",
-      "note": "메모",
-      "notice": "신경씀",
-      "noticeable": "뚜렷한",
-      "notify": "알리다[통고/통지하다]",
-      "notion": "개념",
+      "connotation": "함축, 숨은 뜻",
+      "notable": "주목할 만한, 유명한",
+      "notably": "특히, 뚜렷이",
+      "note": "메모, 적어 두다",
+      "notice": "알아차리다, 공지",
+      "noticeable": "뚜렷한, 눈에 띄는",
+      "notify": "알리다, 통지하다",
+      "notion": "개념, 생각",
       "notoriety": "악명",
-      "notorious": "악명높은",
-      "notoriously": "악명높게"
+      "notorious": "악명 높은",
+      "notoriously": "악명 높게"
+    },
+    "why": {
+      "connotation": "con(함께) + not(표시하다) + ation(명사) → 겉뜻에 딸린 속뜻",
+      "notable": "not(표시하다) + able(할 만한) → 적어 둘 만한",
+      "notably": "notable(주목할 만한) + ly → 눈에 띄게",
+      "note": "nota(표시) → 잊지 않게 해 둔 표시 → 메모",
+      "notice": "not(알다) + ice(명사) → 알게 됨, 알리는 글",
+      "noticeable": "notice(알아차리다) + able(할 수 있는) → 쉽게 알아차리는",
+      "notify": "not(알다) + ify(하게 하다) → 알게 하다",
+      "notion": "not(알다) + ion(명사) → 알고 있는 것 → 생각",
+      "notoriety": "notorious(악명 높은) + ety(상태) → 악명",
+      "notorious": "notus(알려진) → 널리 알려진 → 나쁜 쪽으로 유명한"
     }
   },
   {
     "rank": 32,
-    "root": "nounce(nunci-, nounc-)",
-    "meaning": ["보고", "announce"],
+    "root": "nounce(nounc-, nunci-)",
+    "meaning": ["알리다"],
     "origin": ["nuntiare", "nuntius"],
     "from": "Latin",
     "ex": {
-      "announce": "발표하다",
-      "announcement": "발표",
-      "denounce": "맹렬히비난하다",
-      "nounce": "~대하여말로이야기하다",
-      "nuncio": "로마교황대사",
-      "pronounce": "발음하다",
-      "pronunciation": "발음"
+      "announce": "발표하다, 알리다",
+      "announcement": "발표, 공고",
+      "denounce": "맹렬히 비난하다",
+      "pronounce": "발음하다, 선언하다",
+      "pronunciation": "발음",
+      "nuncio": "교황 대사"
+    },
+    "why": {
+      "announce": "an(~에게) + nounc(알리다) → 사람들에게 알리다",
+      "announcement": "announce(발표하다) + ment(명사) → 발표",
+      "denounce": "de(아래로) + nounc(알리다) → 나쁘다고 대놓고 알리다",
+      "pronounce": "pro(앞으로) + nounc(알리다) → 소리 내어 말하다",
+      "pronunciation": "pro(앞으로) + nunci(알리다) + ation(명사) → 소리 내어 말함"
     }
   },
   {
     "rank": 33,
     "root": "nov(nov-)",
-    "meaning": ["새로운것", "newthings"],
-    "origin": ["novus", "novella"],
+    "meaning": ["새로운"],
+    "origin": ["novus"],
     "from": "Latin",
     "ex": {
-      "innovate": "혁신[쇄신]하다",
+      "innovate": "혁신하다",
       "innovation": "혁신",
-      "innovative": "획기적인",
+      "innovative": "혁신적인, 획기적인",
+      "novel": "소설, 새로운",
+      "novelty": "새로움, 신기한 것",
       "innovator": "혁신자",
-      "nov": "세로운",
-      "nova": "신성",
-      "novel": "소설",
-      "novelist": "소설가",
-      "novelty": "새로움"
+      "nova": "신성(갑자기 밝아지는 별)",
+      "novelist": "소설가"
+    },
+    "why": {
+      "innovate": "in(안으로) + nov(새로운) + ate(하다) → 새것을 들여오다",
+      "innovation": "innovate(혁신하다) + ion(명사) → 혁신",
+      "innovative": "innovate(혁신하다) + ive(~하는) → 새롭게 바꾸는",
+      "novel": "nov(새로운) + el(작은 것) → 새로 지은 짧은 이야기 → 소설",
+      "novelty": "novel(새로운) + ty(성질) → 새로움"
     }
   },
   {
     "rank": 34,
     "root": "now",
-    "meaning": ["지금", "now"],
+    "meaning": ["지금"],
     "origin": ["nu"],
     "from": "OldEnglish",
-    "ex": { "now": "지금", "nowadays": "요즘에는" }
+    "ex": {
+      "now": "지금",
+      "nowadays": "요즘에는"
+    },
+    "why": {
+      "now": "nu(지금) → 바로 이때",
+      "nowadays": "now(지금) + a(~에) + days(날들) → 지금 이 날들에 → 요즘"
+    }
   },
   {
     "rank": 35,
-    "root": "nuc",
-    "meaning": ["핵", "kernel"],
-    "origin": ["nux", "nucis", "nucleus", "nucula"],
+    "root": "nuc(nuc-, nucle-)",
+    "meaning": ["견과 알맹이", "핵"],
+    "origin": ["nux", "nucleus"],
     "from": "Latin",
-    "ex": { "nuclear": "원자력의", "nucleus": "핵" }
+    "ex": {
+      "nuclear": "핵의, 원자력의",
+      "nucleus": "핵, 중심"
+    },
+    "why": {
+      "nuclear": "nucle(핵) + ar(~의) → 핵의",
+      "nucleus": "nuc(견과) + leus(작은 것) → 견과 속 작은 알맹이 → 핵"
+    }
   },
   {
     "rank": 36,
-    "root": "nud",
-    "meaning": ["알몸의", "naked"],
-    "origin": ["-"],
+    "root": "nud(nud-)",
+    "meaning": ["벌거벗은"],
+    "origin": ["nudus"],
     "from": "Latin",
     "ex": {
-      "nude": "누드[나체]의",
-      "nudist": "나체주의자",
-      "nudity": "벌거벗은상태"
+      "nudity": "나체 상태",
+      "nude": "나체의, 누드",
+      "nudist": "나체주의자"
+    },
+    "why": {
+      "nudity": "nud(벌거벗은) + ity(상태) → 벌거벗은 상태"
     }
   },
   {
     "rank": 37,
-    "root": "numer(numer-, number-)",
-    "meaning": ["숫자", "number"],
+    "root": "numer(numer-, number)",
+    "meaning": ["수"],
     "origin": ["numerus"],
     "from": "Latin",
     "ex": {
-      "number": "수",
-      "numer": "수[숫자]",
-      "numeracy": "산술능력",
-      "numeral": "",
-      "numerous": "많은"
+      "number": "수, 번호",
+      "numerous": "많은, 수많은",
+      "numeracy": "산술 능력",
+      "numeral": "숫자"
+    },
+    "why": {
+      "number": "numerus(수) → 세어서 나타낸 수",
+      "numerous": "numer(수) + ous(~이 많은) → 수가 많은"
     }
   },
   {
     "rank": 38,
     "root": "nut",
-    "meaning": ["견과", "nut"],
+    "meaning": ["견과"],
     "origin": ["hnutu"],
     "from": "OldEnglish",
-    "ex": { "nutty": "견과맛이나는" }
-  },
-  {
-    "rank": 39,
-    "root": "nutri(nutri-, nutr-)",
-    "meaning": ["양육", "기르다", "nourish"],
-    "origin": ["nutrire"],
-    "from": "Latin",
     "ex": {
-      "nourish": "영양분을공급하다",
-      "nurse": "간호사",
-      "nurture": "양육하다[보살피다]",
-      "nutri": "영양분을주다",
-      "nutrient": "영양소",
-      "nutrition": "영양",
-      "nutritional": "영양상의",
-      "nutritionally": "영양상으로",
-      "nutritious": "식품이영양분이많은"
+      "nutty": "견과 맛이 나는, 엉뚱한"
+    },
+    "why": {
+      "nutty": "nut(견과) + y(~한) → 견과 맛이 나는"
     }
   },
   {
-    "like": 0,
+    "rank": 39,
+    "root": "nutri(nutri-, nutr-, nur-, nour-)",
+    "meaning": ["기르다", "영양을 주다"],
+    "origin": ["nutrire"],
+    "from": "Latin",
+    "ex": {
+      "nourish": "영양분을 주다, 기르다",
+      "nurse": "간호사, 돌보다",
+      "nurture": "양육하다, 보살피다",
+      "nutrient": "영양소",
+      "nutrition": "영양",
+      "nutritional": "영양의, 영양상의",
+      "nutritionally": "영양상으로",
+      "nutritious": "영양분이 많은"
+    },
+    "why": {
+      "nourish": "nour(기르다) + ish(하다) → 먹여서 기르다",
+      "nurse": "nutrix(젖을 먹여 기르는 사람) → 아이와 환자를 돌보는 사람",
+      "nurture": "nurt(기르다) + ure(명사) → 먹이고 보살펴 기름",
+      "nutrient": "nutri(기르다) + ent(~하는 것) → 몸을 기르는 것",
+      "nutrition": "nutri(기르다) + tion(명사) → 먹여서 몸을 기름 → 영양",
+      "nutritional": "nutrition(영양) + al(~의) → 영양의"
+    }
+  },
+  {
     "rank": 40,
-    "root": "narco",
-    "meaning": ["돌려(turn)", "꼬아서(twist)", "잠(sleep)"],
-    "origin": ["narco", "\"turn or twist or sleep\""],
-    "ex": { "narcotic": "졸리게" },
-    "role": ["Root"],
-    "moreEx": [
-      "돌려(turn) 꼬아서(twist) 만든 올가미(noose)로 동물을 묶으면, 피가 안통해서 무감각하거나(numb) 자게(sleep) 된다.",
-      "narcotic 졸리게 하는, 최면 효과가 있는, 수면제",
-      "narcissus / narcolepsy / narcosis / snare"
-    ]
+    "root": "narco(narc-, narco-)",
+    "meaning": ["마비", "잠"],
+    "origin": ["narke"],
+    "from": "Greek",
+    "ex": {
+      "narcotic": "마약, 마취제"
+    }
   },
   {
-    "like": 0,
     "rank": 41,
-    "root": "ness",
-    "meaning": ["상태(state)", "특성(quality)"],
-    "origin": ["ness", "'state or quality'"],
-    "ex": { "friendiness": "우정", "kindness": "친절" },
-    "role": ["Suffix"],
-    "moreEx": ["friendiness 우정 / kindness 친절"]
-  },
-  {
-    "like": 0,
-    "rank": 42,
-    "root": "nom",
-    "meaning": "이름을(name) 소리쳐(shout) 숫자(number)를  불러서 나누어 주다 (deal out)",
-    "origin": ["nom", "nomy", "law or shout or deal out    [from Latin nomos]"],
-    "ex": { "economy": "집을" },
-    "role": ["Root"],
-    "moreEx": ["economy 집을 관리하는 법을 배우는 '경제'"]
+    "root": "-ness(-ness)",
+    "meaning": ["상태", "성질"],
+    "origin": ["-nes"],
+    "from": "OldEnglish",
+    "ex": {
+      "kindness": "친절"
+    },
+    "why": {
+      "kindness": "kind(친절한) + ness(성질) → 친절함"
+    }
   }
 ]

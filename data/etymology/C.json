@@ -2,433 +2,656 @@
   {
     "rank": 1,
     "root": "cabin",
-    "meaning": ["오두막", "cabin"],
+    "meaning": ["오두막", "작은 방"],
     "origin": ["capanna", "cavanna"],
     "from": "Latin",
-    "ex": { "cabinet": "내각" }
+    "ex": {
+      "cabinet": "내각, 보관장"
+    },
+    "why": {
+      "cabinet": "cabin(작은 방) + et(작은 것) → 왕이 신하와 의논하던 방 → 내각"
+    },
+    "far": ["cabinet"]
   },
   {
     "rank": 2,
-    "root": "cad(cad-, cas-, cid-)",
-    "meaning": ["던지다", "fall"],
+    "root": "cad(cad-, cas-, cid-, chance)",
+    "meaning": ["떨어지다", "일이 닥치다"],
     "origin": ["cadere", "casus"],
     "from": "Latin",
     "ex": {
-      "accident": "사고[재해]",
+      "accident": "사고, 우연",
       "accidental": "우연한",
-      "accidentally": "우연히",
-      "cadence": "억양",
-      "cadent": "리듬있는",
-      "cascade": "작은폭포",
-      "case": "경우",
-      "casual": "태평스러운",
-      "casually": "우연히",
-      "casualty": "사상자",
-      "chance": "가능성",
-      "cheat": "속이다",
-      "chute": "활송장치",
-      "coincide": "동시에일어나다",
-      "coincidence": "우연의일치",
+      "accidentally": "우연히, 실수로",
+      "cascade": "작은 폭포, 쏟아지다",
+      "case": "경우, 사건, 사례",
+      "coincide": "동시에 일어나다, 일치하다",
+      "decay": "썩다, 부패",
+      "incidence": "발생 정도, 발생률",
+      "incident": "사건, 일",
+      "occasion": "때, 기회, 행사",
+      "occasional": "가끔의",
+      "occasionally": "가끔",
+      "parachute": "낙하산",
+      "casual": "격식 없는, 무심한, 우연한",
+      "casually": "무심코, 격식 없이",
+      "casualty": "사상자, 피해자",
+      "chance": "기회, 가능성, 우연",
+      "cheat": "속이다, 부정행위를 하다",
+      "cadence": "억양, 리듬",
+      "cadent": "떨어지는, 리듬 있는",
+      "chute": "미끄럼 통로, 활송 장치",
+      "coincidence": "우연의 일치",
       "coincident": "일치하는",
       "decadence": "타락",
       "decadent": "타락한",
-      "decay": "부패",
-      "escheat": "복귀",
-      "incidence": "발생정도[영향범위]",
-      "incident": "일[사건]",
-      "occasion": "때[기회/경우]",
-      "occasional": "가끔의",
-      "occasionally": "가끔",
-      "occident": "서양",
-      "parachute": "낙하산"
-    }
+      "escheat": "(상속인 없는) 재산의 귀속",
+      "occident": "서양"
+    },
+    "why": {
+      "accident": "ac(~에) + cid(떨어지다) + ent(것) → 느닷없이 닥친 일",
+      "accidental": "accident(우연한 일) + al(~의) → 우연한",
+      "accidentally": "accidental(우연한) + ly → 우연히",
+      "cascade": "casc(떨어지다) + ade(명사) → 층층이 떨어지는 물",
+      "case": "casus(떨어짐) → 우리에게 닥친 일 → 경우, 사건",
+      "casual": "cas(일이 닥치다) + ual(~한) → 우연히 닥친 → 작정하지 않은",
+      "casually": "casual(무심한) + ly → 무심코",
+      "casualty": "casual(우연히 닥친) + ty(일) → 뜻밖의 사고 → 사상자",
+      "chance": "cadentia(떨어짐) → 주사위가 떨어져 나온 결과 → 우연, 기회",
+      "cheat": "escheat(영주에게 떨어진 땅)에서 온 말 → 빼앗다 → 속이다",
+      "coincide": "co(함께) + in(위에) + cid(떨어지다) → 같은 때에 닥치다",
+      "decay": "de(아래로) + cay(떨어지다) → 나빠져서 무너져 내리다",
+      "incidence": "in(위에) + cid(떨어지다) + ence(명사) → 일이 닥치는 정도",
+      "incident": "in(위에) + cid(떨어지다) + ent(것) → 우리에게 닥친 일",
+      "occasion": "oc(~쪽으로) + cas(떨어지다) + ion(명사) → 마침 닥친 때",
+      "occasional": "occasion(때) + al(~의) → 때때로 있는",
+      "occasionally": "occasional(가끔의) + ly → 가끔",
+      "parachute": "para(막다) + chute(떨어짐) → 떨어지는 충격을 막는 것"
+    },
+    "far": ["casual", "casually", "casualty", "chance", "cheat"]
   },
   {
     "rank": 3,
-    "root": "cael",
-    "meaning": ["천국", "하늘", "heaven", "sky"],
-    "origin": ["caelum"],
+    "root": "celest(celest-)",
+    "meaning": ["하늘"],
+    "origin": ["caelum", "caelestis"],
     "from": "Latin",
-    "ex": { "celestial": "하늘의", "cerulean": "푸른빛의" }
+    "ex": {
+      "celestial": "하늘의, 천체의"
+    },
+    "why": {
+      "celestial": "celest(하늘) + ial(~의) → 하늘의"
+    }
   },
   {
     "rank": 4,
     "root": "cage",
-    "meaning": ["우리", "cage"],
+    "meaning": ["속이 빈 곳"],
     "origin": ["cavea"],
     "from": "Latin",
-    "ex": { "cage": "우리" }
+    "ex": {
+      "cage": "우리, 새장"
+    },
+    "why": {
+      "cage": "cavea(속이 빈 곳) → 짐승을 가두는 빈 곳 → 우리"
+    }
   },
   {
     "rank": 5,
     "root": "cake",
-    "meaning": ["납작한빵", "cake"],
-    "origin": ["kaka"],
+    "meaning": ["납작한 빵"],
+    "origin": ["kaka", "koek"],
     "from": "OldNorse",
-    "ex": { "cake": "케이크", "cookie": "쿠키" }
+    "ex": {
+      "cake": "케이크",
+      "cookie": "쿠키"
+    },
+    "why": {
+      "cake": "kaka(납작한 빵) → 달게 구운 빵 → 케이크",
+      "cookie": "koek(케이크) + je(작은 것) → 작은 케이크 → 쿠키"
+    }
   },
   {
     "rank": 6,
     "root": "cal(cal-, calend-, class-)",
-    "meaning": ["부르다", "call"],
-    "origin": ["calare", "classis", "calendarium"],
+    "meaning": ["부르다", "외치다"],
+    "origin": ["calare", "calendae", "classis"],
     "from": "Latin",
     "ex": {
       "calendar": "달력",
-      "calendric": "달력의",
-      "calends": "초하루",
-      "class": "학급[반]",
-      "classic": "일류의",
-      "classical": "고전주의의",
+      "class": "학급, 계층, 수업",
+      "classic": "고전적인, 일류의",
+      "classical": "고전의, 클래식의",
       "classification": "분류",
-      "classify": "분류[구분]하다",
-      "intercalate": "윤일[달"
-    }
+      "classify": "분류하다",
+      "calendric": "달력의",
+      "calends": "(고대 로마의) 초하루",
+      "intercalate": "윤달·윤일을 끼워 넣다"
+    },
+    "why": {
+      "calendar": "calend(외쳐서 알리던 초하루) + ar → 날짜를 적어 둔 것 → 달력",
+      "class": "classis(불러 모은 무리) → 같은 무리로 묶은 사람들",
+      "classic": "class(등급) + ic(~의) → 가장 높은 등급의 → 일류의",
+      "classical": "classic(고전적인) + al(~의) → 고전의",
+      "classification": "classify(분류하다) + cation(명사) → 분류",
+      "classify": "class(무리, 등급) + ify(만들다) → 무리로 나누다"
+    },
+    "far": [
+      "calendar",
+      "class",
+      "classic",
+      "classical",
+      "classification",
+      "classify"
+    ]
   },
   {
     "rank": 7,
-    "root": "calc",
-    "meaning": ["tread", "pressin"],
+    "root": "culc(culc-, calc-)",
+    "meaning": ["밟다", "누르다"],
     "origin": ["calcare"],
     "from": "Latin",
     "ex": {
-      "cockatrice": "계사",
-      "decal": "판박이그림",
-      "decalcomania": "도안/그림등의전사",
-      "inculcate": "심어주다"
-    }
+      "decal": "판박이 그림",
+      "inculcate": "(생각·습관을) 심어 주다",
+      "recalcitrant": "반항하는, 고집 센",
+      "cockatrice": "닭과 뱀이 섞인 전설의 괴물",
+      "decalcomania": "그림을 눌러 옮기는 기법"
+    },
+    "why": {
+      "decal": "de(떼어) + cal(누르다) → 눌러서 옮겨 붙이는 그림",
+      "inculcate": "in(안에) + culc(밟다) + ate(하다) → 머릿속에 꾹꾹 밟아 넣다",
+      "recalcitrant": "re(뒤로) + calcitr(발꿈치로 차다) + ant(~하는) → 뒷발질하며 버티는"
+    },
+    "far": ["recalcitrant"]
   },
   {
     "rank": 8,
-    "root": "calc(calc-, calcul-, cal-)",
-    "meaning": ["석회암", "생각", "compute"],
-    "origin": ["calx", "calcis", "calculus", "calculare"],
+    "root": "calc(calc-, calcul-, chalk)",
+    "meaning": ["석회", "셈하는 작은 돌"],
+    "origin": ["calx", "calculus"],
     "from": "Latin",
     "ex": {
-      "cach": "낚시",
-      "calc": "석회석[암]",
-      "calcaneus": "종골",
-      "calcite": "방해석",
-      "calcitrant": "고집센",
       "calcium": "칼슘",
       "calculate": "계산하다",
       "calculation": "계산",
       "calculus": "미적분학",
-      "chalk": "백악",
-      "recalcitrant": "저항[반항]하는"
+      "calcite": "방해석",
+      "chalk": "분필, 백악"
+    },
+    "why": {
+      "calcium": "calc(석회) + ium(원소 이름) → 석회에 들어 있는 원소",
+      "calculate": "calcul(셈하는 작은 돌) + ate(하다) → 조약돌로 셈하다",
+      "calculation": "calculate(계산하다) + ion(명사) → 계산",
+      "calculus": "calculus(셈하는 작은 돌) → 계산하는 방법 → 미적분학"
     }
   },
   {
     "rank": 9,
-    "root": "cale(cale-, cal-)",
-    "meaning": ["열", "heat"],
-    "origin": ["calere", "calor", "caloris"],
+    "root": "calor(calor-, cale-, cald-)",
+    "meaning": ["열", "뜨거운"],
+    "origin": ["calere", "calor"],
     "from": "Latin",
     "ex": {
-      "caldarium": "온탕욕실",
-      "caldera": "칼데라",
-      "calefacient": "발온",
+      "caloric": "열량의, 칼로리의",
+      "calorie": "칼로리(열량 단위)",
+      "calorific": "열량의, 칼로리가 높은",
+      "chafe": "쓸려서 아프다, 쓸리다",
+      "caldarium": "(고대 로마의) 온탕 욕실",
+      "caldera": "칼데라(크게 꺼진 분화구)",
+      "calefacient": "몸을 덥히는",
       "calefaction": "가열",
-      "calefactory": "난방[가열]용의",
-      "calendrical": "달력의",
-      "calendula": "금잔화",
-      "calenture": "열대성열병",
-      "calescent": "차차더워[뜨거워]지는",
+      "calefactory": "열을 내는, 난방용의",
+      "calenture": "열대 열병",
+      "calescent": "점점 뜨거워지는",
       "calid": "뜨거운",
-      "calor": "열",
-      "calore": "열",
-      "caloric": "열의",
-      "calorie": "열량",
-      "calorifacient": "열을발생하는",
-      "calorific": "칼로리의",
-      "calorigenic": "열량생산적",
+      "calorifacient": "열을 내는",
+      "calorigenic": "열을 내는",
       "calorimeter": "열량계",
-      "caudle": "죽에달걀/향신료를넣은따뜻한자양유동식",
-      "cauldron": "가마솥",
-      "chafe": "쓸리다[까이다]"
-    }
+      "caudle": "(옛날의) 따뜻한 영양 음료",
+      "cauldron": "가마솥"
+    },
+    "why": {
+      "caloric": "calor(열) + ic(~의) → 열의",
+      "calorie": "calor(열) + ie(명사) → 열의 양을 재는 단위",
+      "calorific": "calor(열) + ific(만드는) → 열을 내는",
+      "chafe": "calefacere(따뜻하게 하다) → 문질러 열을 내다 → 쓸리다"
+    },
+    "far": ["chafe"]
   },
   {
     "rank": 10,
     "root": "call",
-    "meaning": ["부르다", "call"],
+    "meaning": ["외치다", "부르다"],
     "origin": ["kalla"],
     "from": "OldNorse",
-    "ex": { "call": "이름을지어주다", "called": "…라는이름의" }
+    "ex": {
+      "call": "부르다, 전화하다",
+      "called": "~라고 불리는"
+    },
+    "why": {
+      "call": "kalla(크게 외치다) → 소리쳐 부르다"
+    }
   },
   {
     "rank": 11,
-    "root": "calli(calli-, calo-, cal, kal-)",
-    "meaning": ["beautiful", "아름다움"],
-    "origin": ["kalos", "kallos", "kallistos"],
+    "root": "calli(calli-, kal-)",
+    "meaning": ["아름다운"],
+    "origin": ["kalos", "kallos"],
     "from": "Greek",
     "ex": {
-      "calisthenics": "미용체조법",
-      "calli": "아름다음",
-      "calligraphy": "서도",
-      "calliope": "증기오르간",
-      "callipygian": "예쁜엉덩이를가진",
+      "calligraphy": "서예, 캘리그래피",
+      "calisthenics": "맨손 체조, 미용 체조",
+      "calliope": "증기 오르간",
+      "callipygian": "엉덩이가 예쁜",
       "Callista": "칼리스타",
       "Callisto": "칼리스토",
       "calomel": "감홍",
       "kaleidoscope": "만화경",
-      "kalon": "완벽한아름다움"
+      "kalon": "완전한 아름다움"
+    },
+    "why": {
+      "calligraphy": "calli(아름다운) + graphy(쓰기) → 아름답게 쓴 글씨"
     }
   },
   {
     "rank": 12,
-    "root": "calum(calum-, calv-)",
-    "meaning": ["속임수", "거짓"],
-    "origin": ["calumnia", "calvi"],
+    "root": "calumn(calumn-, challeng-)",
+    "meaning": ["거짓 고발"],
+    "origin": ["calumnia"],
     "from": "Latin",
-    "ex": { "challenge": "도전[시험대]" }
+    "ex": {
+      "challenge": "도전, 이의를 제기하다"
+    },
+    "why": {
+      "challenge": "calumnia(거짓 고발) → 따지고 덤비다 → 맞붙자고 하다"
+    },
+    "far": ["challenge"]
   },
   {
     "rank": 13,
-    "root": "cameria(cameria-)",
-    "meaning": ["아치형지붕", "vault"],
+    "root": "camer(camer-, chamber)",
+    "meaning": ["방", "둥근 천장"],
     "origin": ["camera"],
     "from": "Latin",
-    "ex": { "camaraderie": "동지애", "camera": "카메라", "chamber": "회의실" }
+    "ex": {
+      "chamber": "방, 회의실",
+      "camera": "카메라",
+      "camaraderie": "동지애, 우정"
+    },
+    "why": {
+      "camera": "camera obscura(어두운 방)를 줄인 말 → 어두운 상자로 찍는 기계",
+      "chamber": "camera(방)가 프랑스어를 거친 꼴 → 방"
+    },
+    "far": ["camera"]
   },
   {
     "rank": 14,
-    "root": "camp",
-    "meaning": ["들판", "field"],
-    "origin": ["campus", "campania"],
+    "root": "camp(camp-, champ-)",
+    "meaning": ["들판"],
+    "origin": ["campus"],
     "from": "Latin",
     "ex": {
-      "camp": "야영지",
-      "campaign": "캠페인",
-      "campaigner": "운동가[활동가]",
+      "camp": "야영지, 캠프",
+      "campus": "대학 교정",
+      "encamp": "야영하다, 진을 치다",
+      "encampment": "야영지, 진지",
+      "campaign": "캠페인, 선거 운동",
+      "champion": "챔피언, 우승자",
+      "championship": "선수권 대회",
+      "campaigner": "운동가, 활동가",
       "camping": "캠핑",
       "campsite": "야영지",
-      "campus": "교정[구내]",
-      "champertous": "소송을원조하기로약속한",
-      "champerty": "소송원조[대리]",
-      "champignon": "샴피뇽",
-      "champion": "챔피언",
-      "championship": "선수권대회",
-      "decamp": "서둘러떠나다",
-      "encamp": "야영하다",
-      "encampment": "야영지"
-    }
+      "champertous": "소송 비용을 대 주기로 한",
+      "champerty": "소송 비용을 대고 이익을 나눔",
+      "champignon": "샴피뇽, 양송이",
+      "decamp": "서둘러 떠나다"
+    },
+    "why": {
+      "camp": "campus(들판) → 들판에 친 막사 → 야영지",
+      "campaign": "campagne(넓은 들) → 들판에 나가 벌이는 싸움 → 조직적 운동",
+      "campus": "campus(들판) → 학교 안의 넓은 뜰 → 교정",
+      "champion": "camp(결투가 벌어지는 들판) + ion(사람) → 싸우는 용사 → 우승자",
+      "championship": "champion(우승자) + ship(자격) → 우승자를 가리는 대회",
+      "encamp": "en(안에) + camp(막사) → 막사를 치고 머물다",
+      "encampment": "encamp(야영하다) + ment(것) → 야영하는 곳"
+    },
+    "far": ["campaign", "champion", "championship"]
   },
   {
     "rank": 15,
     "root": "can",
-    "meaning": ["할수있다", "알다", "can"],
+    "meaning": ["알다"],
     "origin": ["cunnan"],
     "from": "OldEnglish",
-    "ex": { "can": "…할수있다" }
+    "ex": {
+      "can": "~할 수 있다"
+    },
+    "why": {
+      "can": "cunnan(알다) → 할 줄 알다 → 할 수 있다"
+    }
   },
   {
     "rank": 16,
     "root": "cancel",
-    "meaning": ["취소", "cancel"],
-    "origin": ["cancellare", "cancelli", "cancellus"],
+    "meaning": ["격자", "창살"],
+    "origin": ["cancelli", "cancellare"],
     "from": "Latin",
-    "ex": { "cancel": "취소하다" }
+    "ex": {
+      "cancel": "취소하다"
+    },
+    "why": {
+      "cancel": "cancelli(격자) → 글 위에 격자로 줄을 긋다 → 취소하다"
+    },
+    "far": ["cancel"]
   },
   {
     "rank": 17,
     "root": "cancer",
-    "meaning": ["암", "cancer"],
+    "meaning": ["게"],
     "origin": ["cancer"],
-    "from": "OldEnglish",
-    "ex": { "cancer": "암", "cancerous": "암의" }
+    "from": "Latin",
+    "ex": {
+      "cancer": "암",
+      "cancerous": "암의, 암에 걸린"
+    },
+    "why": {
+      "cancer": "cancer(게) → 혹 둘레의 핏줄이 게 다리처럼 보여 붙은 이름",
+      "cancerous": "cancer(암) + ous(~한) → 암의"
+    },
+    "far": ["cancer", "cancerous"]
   },
   {
     "rank": 18,
     "root": "cand(cand-, cend-)",
-    "meaning": ["빛나는", "무지갯빛의", "glowing"],
+    "meaning": ["빛나다", "하얀"],
     "origin": ["candere"],
     "from": "Latin",
     "ex": {
-      "cand": "빛나다",
-      "candid": "솔직한",
-      "candidate": "입후보자[출마자]",
       "candle": "양초",
-      "incendiary": "방화의"
-    }
+      "incendiary": "방화의, 선동적인",
+      "candid": "솔직한",
+      "candidate": "후보자, 지원자"
+    },
+    "why": {
+      "candid": "cand(하얗게 빛나는) + id(~한) → 티 없이 하얀 → 숨김없는",
+      "candidate": "candid(하얀) + ate(사람) → 흰옷을 입고 나선 로마의 공직 후보",
+      "candle": "cand(빛나다) + le(것) → 빛을 내는 것",
+      "incendiary": "in(안에) + cend(불타다) + iary(~의) → 불을 붙이는"
+    },
+    "far": ["candid", "candidate"]
   },
   {
     "rank": 19,
-    "root": "cane",
-    "meaning": ["막대", "갈대", "reed"],
-    "origin": ["kanna", "kanne", "kanon"],
+    "root": "cane(can-, cann-, chan-)",
+    "meaning": ["갈대", "관"],
+    "origin": ["kanna", "canna"],
     "from": "Greek",
     "ex": {
-      "can": "통조림",
-      "canal": "운하",
-      "cane": "줄기",
-      "canebrake": "등나무숲",
-      "canister": "통",
       "cannon": "대포",
-      "cannula": "캐뉼라",
-      "canon": "성당참사회회원",
-      "canonize": "성인으로공표하다[시성하다]",
-      "canyon": "협곡",
-      "caramel": "캐러멜",
-      "channel": "채널"
-    }
+      "channel": "수로, 해협, 채널",
+      "canonize": "성인으로 공표하다",
+      "canal": "운하, 수로",
+      "cane": "줄기, 지팡이",
+      "canebrake": "대나무 덤불숲",
+      "canister": "(뚜껑 달린) 통",
+      "cannula": "캐뉼라(몸에 꽂는 관)",
+      "canon": "규범, 정본 목록"
+    },
+    "why": {
+      "cannon": "cann(관) + on(큰 것) → 커다란 관 → 대포",
+      "canonize": "canon(갈대 자 → 규범, 명부) + ize(하다) → 성인 명부에 올리다",
+      "channel": "canalis(관, 수로) → 물길 → 신호가 흐르는 길, 채널"
+    },
+    "far": ["canonize"]
   },
   {
     "rank": 20,
     "root": "cannibal",
-    "meaning": ["식인", "육식", "cannibal"],
-    "origin": ["canibal", "caribal", "Canibales"],
+    "meaning": ["식인종"],
+    "origin": ["canibal", "caribal"],
     "from": "Spanish",
-    "ex": { "cannibalism": "동족끼리잡아먹기" }
+    "ex": {
+      "cannibalism": "식인, 동족 포식"
+    },
+    "why": {
+      "cannibalism": "cannibal(식인종) + ism(행위) → 제 무리를 잡아먹는 일"
+    }
   },
   {
     "rank": 21,
-    "root": "cant(cant-, cent-)",
-    "meaning": ["노래하다", "sing"],
-    "origin": ["canere", "cantus"],
+    "root": "cant(cant-, chant, cent-)",
+    "meaning": ["노래하다"],
+    "origin": ["canere", "cantare"],
     "from": "Latin",
     "ex": {
-      "accent": "말씨[악센트]",
-      "cant": "노래하다",
-      "chant": "구호",
-      "charm": "매력",
-      "enchant": "황홀하게[넋을잃게]만들다",
-      "enchantment": "황홀감",
-      "incentive": "장려[우대]책"
-    }
+      "accent": "억양, 말씨, 강세",
+      "chant": "구호, 성가, 외치다",
+      "cant": "위선적인 말, 은어",
+      "charm": "매력, 부적",
+      "incentive": "장려책, 동기",
+      "enchant": "황홀하게 만들다",
+      "enchantment": "황홀감, 마법"
+    },
+    "why": {
+      "accent": "ac(~에) + cent(노래) → 말에 얹은 가락 → 억양",
+      "cant": "cantare(노래하다) → 구걸하며 읊는 노랫가락 → 입에 발린 말",
+      "chant": "cantare(노래하다) → 가락을 붙여 되풀이해 외치다",
+      "charm": "carmen(주문을 외는 노래) → 사람을 홀리는 힘 → 매력",
+      "incentive": "in(안에) + cent(노래하다) + ive → 먼저 가락을 잡아 부추기는 것"
+    },
+    "far": ["cant", "charm", "incentive"]
   },
   {
     "rank": 22,
-    "root": "cap",
-    "meaning": ["머리", "head"],
-    "origin": ["caput", "capitis", "cappa"],
+    "root": "cap(cap-, capit-, chief, chef)",
+    "meaning": ["머리", "우두머리"],
+    "origin": ["caput", "capitis"],
     "from": "Latin",
     "ex": {
-      "achieve": "달성하다",
-      "achievement": "업적",
-      "anticipate": "예상하다",
-      "cad": "비열한인간[놈]",
-      "caddie": "캐디",
-      "cadet": "간부[사관]후보생",
-      "cap": "모자",
-      "cape": "망토",
-      "capital": "수도",
-      "capitalisation": "대문자사용",
+      "capital": "수도, 자본, 대문자",
+      "capitalization": "대문자 사용, 자본화",
+      "captain": "선장, 주장, 대장",
+      "chef": "요리사, 주방장",
+      "chief": "주된, 우두머리",
+      "achieve": "달성하다, 이루다",
+      "achievement": "업적, 성취",
+      "cadet": "사관생도, 간부 후보생",
       "capitalism": "자본주의",
-      "capitalist": "자본주의자",
-      "capitalization": "대문자사용",
-      "capitular": "성당[교회]의참사회원",
-      "capitulate": "굴복하다",
-      "captain": "선장",
-      "cattle": "소",
-      "chapter": "장",
-      "chef": "요리사",
-      "chief": "주된",
-      "escape": "달아나다",
-      "recap": "개요를말하다",
-      "recapitulate": "개요를말하다"
-    }
+      "capitalist": "자본가, 자본주의자",
+      "capitulate": "항복하다, 굴복하다",
+      "cattle": "소, 가축",
+      "chapter": "장(章)",
+      "recapitulate": "요약하다",
+      "cad": "비열한 남자",
+      "caddie": "캐디(골프 도우미)",
+      "capitalisation": "대문자 사용, 자본화",
+      "capitular": "성당 참사회의",
+      "recap": "요점을 다시 말하다"
+    },
+    "why": {
+      "achieve": "a(~에) + chieve(머리, 끝) → 끝에 이르다 → 이루다",
+      "achievement": "achieve(이루다) + ment(것) → 이루어 낸 것",
+      "cadet": "capitellum(작은 머리) → 작은 우두머리 → 장교가 될 생도",
+      "capital": "capit(머리) + al(~의) → 으뜸가는 도시, 으뜸 밑천",
+      "capitalism": "capital(자본) + ism(주의) → 자본을 중심에 두는 제도",
+      "capitalist": "capital(자본) + ist(사람) → 자본을 가진 사람",
+      "capitalization": "capitalize(대문자로 쓰다) + ation(명사) → 대문자로 씀",
+      "capitulate": "capitul(작은 제목) + ate(하다) → 조건을 조목조목 적다 → 항복하다",
+      "captain": "capt(머리) + ain(사람) → 무리의 우두머리",
+      "cattle": "capital(재산)과 한 뿌리 → 재산으로 치던 가축 → 소",
+      "chapter": "chapt(머리) + er(작은 것) → 글 첫머리의 제목 → 장",
+      "chef": "chef(우두머리) → 주방의 우두머리",
+      "chief": "caput(머리)이 프랑스어를 거친 꼴 → 우두머리",
+      "recapitulate": "re(다시) + capitul(작은 제목) + ate(하다) → 제목만 다시 훑다"
+    },
+    "far": [
+      "achieve",
+      "achievement",
+      "capitalism",
+      "capitalist",
+      "capitulate",
+      "cattle",
+      "recapitulate",
+      "cadet",
+      "chapter"
+    ]
   },
   {
     "rank": 23,
-    "root": "caps",
-    "meaning": ["상자", "box", "case"],
-    "origin": ["capsa", "capere"],
+    "root": "caps(caps-, cas-, cash)",
+    "meaning": ["상자"],
+    "origin": ["capsa"],
     "from": "Latin",
     "ex": {
-      "caps": "상자",
-      "capsule": "캡슐",
-      "case": "상자",
+      "case": "상자, 케이스",
       "cash": "현금",
-      "cashless": "현금이없는[불필요한]",
+      "capsule": "캡슐",
+      "cashless": "현금이 필요 없는",
       "cassette": "카세트"
-    }
+    },
+    "why": {
+      "case": "capsa(상자) → 물건을 담는 상자",
+      "cash": "capsa(상자) → 돈을 넣는 상자 → 그 안의 돈 → 현금"
+    },
+    "far": ["cash"]
   },
   {
     "rank": 24,
-    "root": "capt(capt-, ceive-, cept-)",
-    "meaning": ["쥐다", "take"],
-    "origin": ["capere", "cipere", "captus", "capax"],
+    "root": "capt(capt-, cap-, cept-, ceiv-, cip-, cup-)",
+    "meaning": ["잡다"],
+    "origin": ["capere", "captus"],
     "from": "Latin",
     "ex": {
       "accept": "받아들이다",
-      "acceptance": "받아들임[수락]",
-      "cable": "케이블",
-      "capability": "능력",
-      "capable": "~을할수있는",
+      "acceptance": "받아들임, 수락",
+      "cable": "케이블, 굵은 줄",
+      "capability": "능력, 역량",
+      "capable": "~할 수 있는, 유능한",
       "capacious": "널찍한",
-      "capacity": "용량",
-      "capt": "취하다",
-      "caption": "캡션",
-      "captious": "흠잡기잘하는",
-      "captivate": "…의마음을사로잡다[매혹하다]",
-      "captive": "사로잡힌",
-      "captivity": "감금",
-      "capture": "포로로잡다",
-      "catch": "잡다[받다]",
-      "catching": "잘옮는[전염되는]",
-      "cater": "음식을공급하다",
-      "chase": "뒤쫓다",
-      "conceit": "자만심",
-      "conceive": "마음속으로하다[품다]",
+      "capacity": "용량, 능력",
+      "captious": "흠잡기 잘하는",
+      "captive": "포로, 사로잡힌",
+      "captivity": "감금, 포로 상태",
+      "capture": "붙잡다, 포획",
+      "catch": "잡다, 받다",
+      "chase": "뒤쫓다, 추격",
+      "conceive": "마음에 품다, 임신하다",
       "concept": "개념",
-      "conception": "구상",
-      "contracept": "수태시키지않다",
-      "contraception": "피임",
-      "cop": "경찰관",
-      "deceit": "속임수",
-      "deceitfully": "속여서",
+      "conception": "구상, 개념, 임신",
+      "deceit": "속임수, 사기",
       "deceive": "속이다",
-      "deception": "속임",
-      "deceptive": "기만적인",
-      "except": "제외하고는[외에는]",
+      "deceptive": "속이는, 오해하기 쉬운",
+      "except": "~을 제외하고",
       "exception": "예외",
-      "exceptional": "이례적일정도로우수한",
-      "exceptionally": "유난히",
-      "incapable": "…을할수없는",
-      "incipient": "막시작된",
-      "intercept": "가로막다[가로채다]",
-      "interdisciplinary": "학제간의",
-      "occupation": "직업",
-      "occupy": "차지하다",
+      "exceptional": "이례적인, 매우 뛰어난",
+      "intercept": "가로채다, 가로막다",
+      "occupation": "직업, 점령",
+      "occupy": "차지하다, 점령하다",
       "participant": "참가자",
-      "participate": "참가[참여]하다",
-      "participation": "참가",
-      "perceive": "감지[인지]하다",
-      "percept": "지각된것",
-      "perception": "지각",
-      "pre-conceived": "사전에형성된",
-      "pre-conception": "예상",
-      "receipt": "영수증",
+      "participate": "참가하다, 참여하다",
+      "participation": "참가, 참여",
+      "perceive": "감지하다, 인지하다",
+      "perception": "지각, 인식",
+      "receipt": "영수증, 수령",
       "receive": "받다",
-      "receiver": "수화기",
-      "receptor": "감각기관",
-      "recipe": "조리[요리]법",
-      "recipient": "받는사람",
-      "unacceptable": "받아들일[용납할/인정할]수없는"
-    }
+      "receiver": "받는 사람, 수화기",
+      "receptor": "감각 기관, 수용체",
+      "recipient": "받는 사람, 수령인",
+      "anticipate": "예상하다",
+      "caption": "(사진·그림의) 설명 글",
+      "cater": "음식을 공급하다",
+      "conceit": "자만심",
+      "incipient": "막 시작된, 초기의",
+      "recipe": "조리법",
+      "captivate": "마음을 사로잡다",
+      "catching": "옮기 쉬운, 전염되는",
+      "contracept": "피임하다",
+      "contraception": "피임",
+      "deceitfully": "속여서, 거짓으로",
+      "deception": "속임",
+      "exceptionally": "유난히, 특별히",
+      "incapable": "~할 수 없는",
+      "percept": "지각된 것",
+      "pre-conceived": "미리 생각한, 선입견의",
+      "pre-conception": "선입견, 예상",
+      "unacceptable": "받아들일 수 없는"
+    },
+    "why": {
+      "accept": "ac(~쪽으로) + cept(잡다) → 제 쪽으로 받아 쥐다",
+      "acceptance": "accept(받아들이다) + ance(명사) → 받아들임",
+      "cable": "capulum(소를 잡아매는 밧줄) → 굵은 줄",
+      "capability": "capable(할 수 있는) + ity(상태) → 해낼 수 있음",
+      "capable": "cap(잡다) + able(할 수 있는) → 손에 쥘 수 있는 → 해낼 만한",
+      "capacious": "capac(많이 담는) + ious(~한) → 많이 담을 수 있는",
+      "capacity": "capac(많이 담는) + ity(상태) → 담을 수 있는 양",
+      "caption": "capt(잡다) + ion(명사) → 체포 기록의 머리말 → 그림 설명",
+      "captious": "capt(잡다) + ious(~하는) → 말꼬리를 잡고 늘어지는",
+      "captive": "capt(잡다) + ive(~된) → 붙잡힌",
+      "captivity": "captive(사로잡힌) + ity(상태) → 붙잡혀 있음",
+      "capture": "capt(잡다) + ure(명사) → 붙잡음",
+      "catch": "captare(잡으려 하다)가 프랑스어를 거친 꼴 → 잡다",
+      "cater": "ac(~쪽으로) + capt(잡다) → 사들이다 → 음식을 대 주다",
+      "chase": "captare(잡으려 하다) → 잡으려고 뒤쫓다",
+      "conceit": "conceive(품다)에서 온 말 → 스스로를 좋게 품은 생각",
+      "conceive": "con(함께) + ceiv(잡다) → 마음이나 몸속에 받아 품다",
+      "concept": "con(함께) + cept(잡다) → 마음속에 모아 잡은 생각",
+      "conception": "con(함께) + cept(잡다) + ion(명사) → 마음에 품은 생각",
+      "deceit": "de(빗나가게) + ceit(잡다) → 덫으로 잡음 → 속임수",
+      "deceive": "de(빗나가게) + ceiv(잡다) → 덫으로 잡다 → 속이다",
+      "deceptive": "de(빗나가게) + cept(잡다) + ive(~하는) → 속이는",
+      "except": "ex(밖으로) + cept(잡다) → 밖으로 집어내고",
+      "exception": "except(제외하다) + ion(명사) → 빼놓은 것",
+      "exceptional": "exception(예외) + al(~의) → 예외라 할 만큼 뛰어난",
+      "incipient": "in(안에) + cip(잡다) + ient(~하는) → 이제 막 손에 잡은",
+      "intercept": "inter(사이에서) + cept(잡다) → 중간에서 잡아채다",
+      "occupation": "oc(~에) + cup(잡다) + ation(명사) → 시간과 자리를 차지함",
+      "occupy": "oc(~에) + cup(잡다) + y → 자리를 붙잡다",
+      "participant": "parti(부분) + cip(잡다) + ant(사람) → 한 부분을 맡은 사람",
+      "participate": "parti(부분) + cip(잡다) + ate(하다) → 한 부분을 맡다",
+      "participation": "participate(참여하다) + ion(명사) → 참여",
+      "perceive": "per(완전히) + ceiv(잡다) → 꽉 붙잡다 → 알아차리다",
+      "perception": "per(완전히) + cept(잡다) + ion(명사) → 알아차림",
+      "receipt": "re(도로) + ceipt(잡다) → 돈을 받았다는 표",
+      "receive": "re(도로) + ceiv(잡다) → 건네받아 쥐다",
+      "receiver": "receive(받다) + er(사람, 것) → 받는 사람이나 물건",
+      "receptor": "re(도로) + cept(잡다) + or(것) → 자극을 받아들이는 것",
+      "recipe": "recipe(받으시오) → 처방전의 첫마디 → 만드는 법",
+      "recipient": "re(도로) + cip(잡다) + ient(~하는 사람) → 받는 사람",
+      "anticipate": "anti(미리) + cip(잡다) → 앞일을 미리 잡아 보다 → 예상하다"
+    },
+    "far": ["caption", "cater", "conceit", "recipe", "incipient"]
   },
   {
     "rank": 25,
-    "root": "car",
-    "meaning": ["마차", "(차에)싣다", "car"],
-    "origin": ["carrus", "carra", "carrum", "carricare"],
+    "root": "car(car-, carr-, charg-)",
+    "meaning": ["수레", "싣다"],
+    "origin": ["carrus", "carricare"],
     "from": "Latin",
     "ex": {
-      "car": "승용차",
-      "career": "직업",
+      "car": "자동차, 승용차",
       "cargo": "화물",
-      "carriage": "객차",
-      "carry": "들고[데리고]있다",
-      "cart": "수레",
-      "charge": "요금",
-      "discharge": "떠나는것을허락하다"
-    }
+      "carriage": "마차, 객차",
+      "carry": "나르다, 들고 있다",
+      "career": "직업, 경력",
+      "charge": "요금, 청구하다",
+      "discharge": "내보내다, 방출하다"
+    },
+    "why": {
+      "car": "carrus(수레) → 스스로 굴러가는 수레 → 자동차",
+      "career": "carraria(수레가 달리는 길) → 평생 걸어온 일의 길 → 경력",
+      "cargo": "carg(수레에 싣다) → 수레에 실은 짐 → 화물",
+      "carriage": "carry(나르다) + age(것) → 사람을 실어 나르는 탈것",
+      "carry": "carr(수레) → 수레에 실어 옮기다 → 나르다",
+      "charge": "charg(수레에 싣다) → 짐을 지우다 → 돈을 물리다 → 요금",
+      "discharge": "dis(반대로) + charge(싣다) → 실은 것을 내리다 → 내보내다"
+    },
+    "far": ["career", "charge", "discharge"]
   },
   {
     "rank": 26,
     "root": "carbo(carbo-, carb-)",
-    "meaning": ["탄소", "carbon"],
+    "meaning": ["숯", "탄소"],
     "origin": ["carbo", "carbonis"],
     "from": "Latin",
     "ex": {
@@ -436,850 +659,1205 @@
       "carbon": "탄소",
       "carbonate": "탄산염",
       "carborundum": "카보런덤",
-      "decarbonise": "탄소를제거하다",
-      "decarbonize": "탄소를제거하다",
-      "radiocarbon": "방사성탄소"
+      "decarbonise": "탄소를 제거하다",
+      "decarbonize": "탄소를 제거하다",
+      "radiocarbon": "방사성 탄소"
+    },
+    "why": {
+      "carbohydrate": "carbo(탄소) + hydrate(물과 합친 것) → 탄소와 물로 된 영양소",
+      "carbon": "carbo(숯) → 숯을 이루는 원소 → 탄소"
     }
   },
   {
     "rank": 27,
     "root": "cardio(cardio-)",
-    "meaning": ["심장", "heart"],
+    "meaning": ["심장"],
     "origin": ["kardia", "kardiakos"],
     "from": "Greek",
     "ex": {
-      "cardiac": "심장",
-      "cardio": "심장",
-      "cardiogram": "심박동곡선",
-      "cardiologist": "심장병전문의",
-      "cardiology": "심장",
+      "cardiac": "심장의",
+      "cardiogram": "심전도",
+      "cardiologist": "심장병 전문의",
+      "cardiology": "심장학",
       "cardiovascular": "심혈관의"
     }
   },
   {
     "rank": 28,
     "root": "care",
-    "meaning": ["돌보다", "care"],
+    "meaning": ["마음을 쓰다", "돌보다"],
     "origin": ["carian", "cearian", "caru", "cearu"],
     "from": "OldEnglish",
     "ex": {
-      "care": "돌봄",
-      "careful": "조심하는",
-      "carefully": "주의하여",
+      "care": "돌봄, 보살피다",
+      "careful": "조심하는, 주의 깊은",
+      "carefully": "조심스럽게, 주의하여",
       "careless": "부주의한",
       "carer": "간병인",
       "caring": "배려하는"
+    },
+    "why": {
+      "care": "옛 영어 caru(근심, 마음 씀) → 마음을 써 주다 → 돌봄",
+      "careful": "care(마음 씀) + ful(가득한) → 마음을 많이 쓰는 → 조심하는",
+      "carefully": "careful(조심하는) + ly(~하게) → 조심스럽게",
+      "careless": "care(마음 씀) + less(없는) → 마음을 쓰지 않는 → 부주의한"
     }
   },
   {
     "rank": 29,
-    "root": "carn",
-    "meaning": ["flesh"],
+    "root": "carn(carn-, carni-)",
+    "meaning": ["살", "고기"],
     "origin": ["caro", "carn-"],
     "from": "Latin",
-    "ex": { "carnivore": "육식동물" }
+    "ex": {
+      "carnivore": "육식 동물"
+    },
+    "why": {
+      "carnivore": "carni(고기) + vore(먹는 것) → 고기를 먹는 동물"
+    }
   },
   {
     "rank": 30,
     "root": "cast",
-    "meaning": ["던지다", "cast", "throw"],
+    "meaning": ["던지다"],
     "origin": ["kasta"],
     "from": "OldNorse",
     "ex": {
       "broadcast": "방송하다",
-      "cast": "던지다[보내다]",
-      "caster": "던지는사람"
+      "cast": "던지다, (시선을) 보내다",
+      "caster": "던지는 사람"
+    },
+    "why": {
+      "broadcast": "broad(널리) + cast(던지다) → 소식을 널리 뿌리다 → 방송하다",
+      "cast": "옛 노르드어 kasta(던지다)에서 온 말 → 던지다"
     }
   },
   {
     "rank": 31,
-    "root": "cast(cast-)",
-    "meaning": ["슌수", "자르다", "cut", "pure"],
-    "origin": ["castrare", "castigatus", "castus", "carere", "castrum"],
+    "root": "chast(chast-, cast-, -cest)",
+    "meaning": ["순수한", "깨끗한"],
+    "origin": ["castus", "castigare"],
     "from": "Latin",
     "ex": {
-      "cast-": "깨끗한",
-      "caste": "카스트[계급]",
-      "castigate": "크게책망하다",
-      "castle": "성",
-      "castrate": "거세하다",
-      "chaste": "순결한",
-      "chasten": "잘못을깨닫게하다",
-      "chastise": "꾸짖다",
-      "chastity": "순결",
-      "incest": "근친상간"
-    }
+      "chaste": "순결한, 정숙한",
+      "incest": "근친상간",
+      "caste": "카스트, 신분 계급",
+      "castigate": "크게 꾸짖다, 혹평하다",
+      "chasten": "잘못을 깨닫게 하다",
+      "chastise": "꾸짖다, 벌하다",
+      "chastity": "순결"
+    },
+    "why": {
+      "caste": "casta(피가 섞이지 않은) → 순수하게 이어 온 핏줄 → 신분 계급",
+      "castigate": "cast(깨끗한) + igate(하게 하다) → 바로잡으려 벌하다 → 꾸짖다",
+      "chaste": "castus(깨끗한) → 몸가짐이 깨끗한 → 순결한",
+      "chasten": "chast(깨끗한) + en(하게 하다) → 벌을 주어 바르게 하다",
+      "chastise": "chast(깨끗한) + ise(하게 하다) → 바르게 하려고 벌하다",
+      "incest": "in(아닌) + cest(깨끗한) → 깨끗하지 못한 관계 → 근친상간"
+    },
+    "far": ["caste", "castigate", "chasten", "chastise"]
   },
   {
     "rank": 32,
     "root": "cata(cata-, cath-, cat-)",
-    "meaning": ["아래(down)", "반(反)"],
+    "meaning": ["아래로", "완전히"],
     "origin": ["kata"],
     "from": "Greek",
     "ex": {
-      "catabolic": "이화",
-      "catabolism": "이화작용",
-      "catacomb": "지하묘지",
       "catalog": "목록",
-      "catalogue": "목록",
-      "catalysis": "촉매작용",
-      "catalyst": "촉매",
-      "catastrophe": "참사",
-      "catastrophic": "대변동[큰재앙]의",
+      "catalogue": "목록, 카탈로그",
+      "catalyst": "촉매, 기폭제",
+      "catastrophe": "대참사, 재앙",
+      "catastrophic": "대참사의, 파멸적인",
+      "category": "범주, 부문",
+      "catabolic": "이화 작용의",
+      "catabolism": "이화 작용",
+      "catalysis": "촉매 작용",
       "catatonia": "긴장증",
       "cathode": "음극",
       "cation": "양이온"
-    }
-  },
-  {
-    "rank": 33,
-    "root": "category",
-    "meaning": ["범주", "category"],
-    "origin": ["kategoria", "kategorein"],
-    "from": "Greek",
-    "ex": { "category": "범주" }
+    },
+    "why": {
+      "catalog": "cata(아래로) + log(세다) → 위에서 아래로 죽 적은 것 → 목록",
+      "catalogue": "cata(아래로) + logue(세다) → 위에서 아래로 죽 적은 것 → 목록",
+      "catalyst": "cata(완전히) + lyst(푸는 것) → 막힌 반응을 풀어 주는 것 → 촉매",
+      "catastrophe": "cata(아래로) + strophe(뒤집힘) → 한꺼번에 뒤집혀 무너짐 → 재앙",
+      "catastrophic": "catastrophe(대참사) + ic(~의) → 재앙을 부르는",
+      "category": "cat(~에 대고) + egor(말하다) → 딱 집어 이름 붙이다 → 범주"
+    },
+    "far": ["category"]
   },
   {
     "rank": 34,
-    "root": "caus(caus, cuse)",
-    "meaning": ["이유", "cause", "motive"],
+    "root": "caus(caus-, cause, cus-, cuse)",
+    "meaning": ["이유", "소송"],
     "origin": ["causa"],
     "from": "Latin",
     "ex": {
-      "accusation": "혐의",
-      "accuse": "고발[기소/비난]하다",
-      "because": "…때문에",
-      "causal": "인과관계의",
-      "causality": "인과관계",
-      "causation": "야기",
-      "causative": "원인이되는",
-      "cause": "원인",
-      "causing": "~을일으키는",
-      "excuse": "용서하다[봐주다]",
-      "recuse": "기피하다",
-      "ruse": "계략"
+      "accusation": "고발, 비난",
+      "accuse": "고발하다, 비난하다",
+      "because": "~ 때문에",
+      "causal": "원인이 되는, 인과 관계의",
+      "cause": "원인, 일으키다",
+      "excuse": "용서하다, 변명",
+      "causality": "인과 관계",
+      "causation": "야기, 인과 관계",
+      "causative": "원인이 되는",
+      "causing": "~을 일으키는",
+      "recuse": "(재판에서) 스스로 물러나다"
+    },
+    "why": {
+      "accusation": "accuse(고발하다) + ation(명사) → 고발",
+      "accuse": "ac(~에게) + cuse(소송) → 재판에 불러 이유를 따지다 → 고발하다",
+      "because": "be(~로) + cause(이유) → ~라는 이유로 → ~ 때문에",
+      "causal": "caus(이유) + al(~의) → 원인과 결과로 이어진",
+      "cause": "causa(이유) → 일이 일어난 까닭 → 원인",
+      "excuse": "ex(밖으로) + cuse(소송, 탓) → 탓할 일에서 빼 주다 → 용서하다"
     }
   },
   {
     "rank": 35,
     "root": "caust(caust-, calm-)",
-    "meaning": ["태우다", "타다", "burn"],
-    "origin": ["kaiein", "kaustos", "kautos", "kaustikos)", "kausis", "kauma"],
+    "meaning": ["태우다"],
+    "origin": ["kaiein", "kaustos", "kauma"],
     "from": "Greek",
     "ex": {
-      "calm": "침착한",
-      "calmly": "고요히",
-      "caust": "태우다",
-      "caustic": "가성의",
-      "ink": "잉크"
-    }
+      "caustic": "부식성의, 신랄한",
+      "calm": "차분한, 고요한",
+      "ink": "잉크",
+      "calmly": "차분하게, 침착하게"
+    },
+    "why": {
+      "calm": "kauma(한낮의 타는 더위) → 모두 일을 쉬는 때 → 고요한",
+      "caustic": "caust(태우다) + ic(~한) → 살을 태우듯 파고드는 → 신랄한",
+      "ink": "en(안에) + caust(태우다) → 불에 달궈 스며들게 한 물감 → 잉크"
+    },
+    "far": ["calm", "ink"]
   },
   {
     "rank": 36,
     "root": "caut",
-    "meaning": ["주의", "caution"],
-    "origin": ["cautio", "cavere"],
+    "meaning": ["조심하다"],
+    "origin": ["cavere", "cautus"],
     "from": "Latin",
-    "ex": { "caution": "조심", "cautious": "조심스러운" }
-  },
-  {
-    "rank": 37,
-    "root": "cease",
-    "meaning": ["중단", "cease"],
-    "origin": ["cessare"],
-    "from": "Latin",
-    "ex": { "cease": "중단되다" }
+    "ex": {
+      "caution": "조심, 주의",
+      "cautious": "조심스러운, 신중한"
+    },
+    "why": {
+      "caution": "caut(조심하다) + ion(명사) → 조심함",
+      "cautious": "caut(조심하다) + ious(~한) → 조심하는"
+    }
   },
   {
     "rank": 38,
-    "root": "cede(cede-, cess-)",
-    "meaning": ["가다", "go"],
+    "root": "ced(ced-, cede, ceed, cess-)",
+    "meaning": ["가다", "물러나다"],
     "origin": ["cedere", "cessus"],
     "from": "Latin",
     "ex": {
-      "accede": "응하다",
-      "access": "입장[접근]",
-      "accessibility": "접근",
-      "accessible": "접근[입장/이용]가능한",
-      "accessory": "부대용품",
+      "accede": "응하다, 동의하다",
+      "access": "접근, 이용하다",
+      "accessible": "접근할 수 있는, 이용하기 쉬운",
       "ancestor": "조상",
-      "ancestral": "조상의",
-      "antecedent": "선행사건",
-      "cede": "가다",
-      "cession": "이양[양도]",
-      "concede": "인정하다[수긍하다]",
-      "concession": "양보[양해]",
+      "ancestral": "조상의, 조상 대대로의",
+      "antecedent": "선행 사건, 앞선",
+      "cession": "양도, 할양",
+      "concede": "인정하다, 양보하다",
+      "concession": "양보, 양해",
       "decease": "사망",
-      "deceased": "사망한",
-      "exceed": "넘다[초과하다/초월하다]",
-      "excess": "지나침",
-      "excessive": "지나친",
-      "necessarily": "어쩔수없이",
+      "exceed": "넘다, 초과하다",
+      "excess": "지나침, 초과",
+      "excessive": "지나친, 과도한",
+      "precede": "앞서다, 선행하다",
+      "procedure": "절차, 방법",
+      "proceed": "나아가다, 진행하다",
+      "process": "과정, 처리하다",
+      "procession": "행렬, 행진",
+      "processor": "처리 장치, 가공업자",
+      "successive": "연속적인, 잇따른",
+      "successor": "후임자, 계승자",
+      "unprecedented": "전례 없는",
+      "cease": "그치다, 중단하다",
+      "accessory": "부속품, 액세서리",
+      "necessarily": "반드시, 어쩔 수 없이",
       "necessary": "필요한",
-      "necessity": "필요",
-      "precede": "…에앞서다[선행하다]",
-      "precedence": "우선",
-      "procedure": "절차[방법]",
-      "proceed": "진행하다[되다]",
-      "process": "과정[절차]",
-      "processed": "가공",
-      "procession": "행진",
-      "processor": "가공처리용기계",
-      "recede": "물러나다[멀어지다]",
-      "recess": "휴회기간",
-      "succeed": "성공하다",
+      "necessity": "필요, 필수품",
+      "succeed": "성공하다, 뒤를 잇다",
       "success": "성공",
-      "successful": "성공한",
+      "successful": "성공한, 성공적인",
       "successfully": "성공적으로",
-      "successive": "연속적인",
-      "successor": "후임자",
       "unnecessary": "불필요한",
-      "unprecedented": "전례없는",
-      "unsuccessful": "성공하지못한"
-    }
+      "unsuccessful": "성공하지 못한, 실패한",
+      "accessibility": "접근성, 이용하기 쉬움",
+      "cede": "양도하다, 넘겨주다",
+      "deceased": "사망한",
+      "precedence": "우선, 우선권",
+      "processed": "가공된",
+      "recede": "물러나다, 멀어지다",
+      "recess": "휴회, 쉬는 시간"
+    },
+    "why": {
+      "accede": "ac(~쪽으로) + cede(가다) → 상대 쪽으로 다가가다 → 응하다",
+      "access": "ac(~쪽으로) + cess(가다) → 다가감 → 접근",
+      "accessible": "access(접근) + ible(할 수 있는) → 다가갈 수 있는",
+      "accessory": "access(다가가 붙다) + ory(것) → 옆에 덧붙인 것 → 부속품",
+      "ancestor": "an(앞서) + cest(가다) + or(사람) → 먼저 살다 간 사람 → 조상",
+      "ancestral": "ancestor(조상) + al(~의) → 조상에게서 내려온",
+      "antecedent": "ante(앞에) + ced(가다) + ent(~하는) → 앞서간 일",
+      "cease": "cessare(자꾸 물러나다) → 하던 일에서 물러나다 → 그치다",
+      "cession": "cess(물러나다) + ion(명사) → 물러나며 내줌 → 양도",
+      "concede": "con(완전히) + cede(물러나다) → 한 걸음 물러서 주다 → 인정하다",
+      "concession": "con(완전히) + cess(물러나다) + ion(명사) → 물러서 줌 → 양보",
+      "decease": "de(떠나) + cess(가다) → 이 세상을 떠남 → 사망",
+      "exceed": "ex(밖으로) + ceed(가다) → 정해진 선 밖으로 나가다 → 넘다",
+      "excess": "ex(밖으로) + cess(가다) → 한도 밖으로 나감 → 지나침",
+      "excessive": "excess(지나침) + ive(~한) → 도를 넘은",
+      "necessarily": "necessary(꼭 필요한) + ly(~하게) → 반드시",
+      "necessary": "ne(아닌) + cess(물러나다) → 물러설 수 없는 → 꼭 필요한",
+      "necessity": "necess(꼭 필요한) + ity(상태) → 없어서는 안 됨 → 필요",
+      "precede": "pre(앞에) + cede(가다) → 앞서가다",
+      "procedure": "proceed(나아가다) + ure(명사) → 일을 해 나가는 차례 → 절차",
+      "proceed": "pro(앞으로) + ceed(가다) → 앞으로 나아가다",
+      "process": "pro(앞으로) + cess(가다) → 일이 나아가는 길 → 과정",
+      "procession": "pro(앞으로) + cess(가다) + ion(명사) → 줄지어 나아감 → 행렬",
+      "processor": "process(처리하다) + or(것) → 처리하는 장치",
+      "succeed": "suc(뒤이어) + ceed(가다) → 뒤를 이어 끝까지 가다 → 성공하다",
+      "success": "suc(뒤이어) + cess(가다) → 노력에 뒤따라온 좋은 결과 → 성공",
+      "successful": "success(성공) + ful(가득한) → 성공을 이룬",
+      "successfully": "successful(성공적인) + ly(~하게) → 성공적으로",
+      "successive": "suc(뒤이어) + cess(가다) + ive(~한) → 뒤이어 가는 → 잇따른",
+      "successor": "suc(뒤이어) + cess(가다) + or(사람) → 뒤를 잇는 사람",
+      "unnecessary": "un(아닌) + necessary(필요한) → 필요하지 않은",
+      "unprecedented": "un(없는) + precedent(앞선 예) + ed(~한) → 앞선 예가 없는",
+      "unsuccessful": "un(아닌) + successful(성공한) → 성공하지 못한"
+    },
+    "far": [
+      "accessory",
+      "necessarily",
+      "necessary",
+      "necessity",
+      "succeed",
+      "success",
+      "successful",
+      "successfully",
+      "unnecessary",
+      "unsuccessful"
+    ]
   },
   {
     "rank": 39,
-    "root": "cel(cel-)",
-    "meaning": ["hide", "작은방", "숨기다"],
+    "root": "cel(cel-, cell-, clan-)",
+    "meaning": ["숨기다", "덮다"],
     "origin": ["cella", "celare", "clam"],
     "from": "Latin",
     "ex": {
-      "ceil": "…에천장반자를붙이다",
-      "ceiling": "천장",
-      "cell": "숨기다",
-      "cellar": "지하저장고",
+      "clandestine": "은밀한, 비밀리에 하는",
+      "conceal": "감추다, 숨기다",
+      "cell": "세포, 작은 방",
+      "cellar": "지하 저장고",
       "cellular": "세포의",
-      "cellule": "작은세포",
+      "cellule": "작은 세포",
       "cellulite": "셀룰라이트",
       "cellulose": "셀룰로오스",
-      "clandestine": "비밀리에하는",
-      "conceal": "감추다",
-      "occult": "비술[주술]적인"
-    }
+      "occult": "주술적인, 초자연적인"
+    },
+    "why": {
+      "cell": "cella(남의 눈에서 가려진 작은 방) → 몸을 이루는 작은 방 → 세포",
+      "clandestine": "clam(몰래) → 남이 모르게 하는 → 은밀한",
+      "conceal": "con(완전히) + ceal(숨기다) → 감쪽같이 감추다"
+    },
+    "far": ["cell"]
   },
   {
     "rank": 40,
     "root": "celebr",
-    "meaning": ["영광스런", "honoured"],
-    "origin": ["celebratus", "celebrare", "celeber"],
+    "meaning": ["사람이 모이는", "유명한"],
+    "origin": ["celeber", "celebrare"],
     "from": "Latin",
     "ex": {
-      "celeb": "명사",
-      "celebr": "빈번한",
-      "celebrate": "기념하다",
-      "celebration": "기념[축하]행사",
-      "celebrity": "유명인사"
+      "celebrate": "기념하다, 축하하다",
+      "celebration": "기념행사, 축하",
+      "celebrity": "유명 인사, 명성",
+      "celeb": "유명인"
+    },
+    "why": {
+      "celebrate": "celebr(사람이 모이는) + ate(하다) → 많이 모여 기리다 → 축하하다",
+      "celebration": "celebrate(축하하다) + ion(명사) → 축하",
+      "celebrity": "celebr(유명한) + ity(상태) → 널리 알려짐 → 유명 인사"
     }
   },
   {
     "rank": 41,
     "root": "celer(celer-)",
-    "meaning": ["촉진", "quick"],
-    "origin": ["celerare", "celer"],
+    "meaning": ["빠른"],
+    "origin": ["celer", "celerare"],
     "from": "Latin",
     "ex": {
-      "accelerable": "촉진할수있는",
-      "accelerate": "가속화되다",
-      "acceleration": "가속",
+      "accelerate": "가속하다, 빨라지다",
+      "acceleration": "가속, 가속도",
+      "celerity": "민첩함, 신속함",
+      "accelerable": "가속할 수 있는",
       "accelerative": "가속적인",
-      "accelerator": "액셀러레이터",
-      "celer": "신속한",
-      "celerity": "민첩함",
-      "decelerate": "속도를줄이다",
+      "accelerator": "가속 장치, 액셀",
+      "decelerate": "속도를 줄이다",
       "deceleration": "감속"
+    },
+    "why": {
+      "accelerate": "ac(~쪽으로) + celer(빠른) + ate(하다) → 더 빠르게 하다",
+      "acceleration": "accelerate(빨라지다) + ion(명사) → 빨라짐",
+      "celerity": "celer(빠른) + ity(성질) → 재빠름"
     }
   },
   {
     "rank": 42,
     "root": "cens(cens-)",
-    "meaning": ["assess"],
+    "meaning": ["평가하다", "세금을 매기다"],
     "origin": ["censere", "census"],
     "from": "Latin",
-    "ex": { "censure": "견책", "census": "인구조사" }
+    "ex": {
+      "census": "인구 조사",
+      "censor": "검열하다",
+      "censure": "견책, 비난"
+    },
+    "why": {
+      "census": "cens(세금을 매기다) → 세금을 매기려고 사람을 세던 일 → 인구 조사",
+      "censor": "cens(평가하다) + or(사람) → 내용을 따져 걸러 내는 사람 → 검열관"
+    }
   },
   {
     "rank": 43,
     "root": "cent(cent-, centi-)",
-    "meaning": ["백(100)", "100분의1", "hundred"],
+    "meaning": ["백(100)", "100분의 1"],
     "origin": ["centuria", "centum"],
     "from": "Latin",
     "ex": {
-      "bicentenary": "200주년기념해[일]의",
-      "cent": "센트",
+      "cent": "센트(100분의 1달러)",
+      "centennial": "100주년, 100년마다의",
+      "centimeter": "센티미터",
+      "century": "100년, 세기",
+      "percent": "퍼센트",
+      "percentage": "백분율, 비율",
+      "bicentenary": "200주년의, 200주년",
       "centenary": "100주년",
-      "centennial": "100주년",
       "centiare": "센티아르",
       "centigram": "센티그램",
-      "centimeter": "센티미터",
       "centipede": "지네",
-      "century": "년",
-      "percent": "퍼센트",
-      "percentage": "백분율",
       "tercentenary": "300주년"
+    },
+    "why": {
+      "cent": "cent(백) → 1달러를 100으로 나눈 하나",
+      "centennial": "cent(백) + enn(해) + ial(~의) → 백 년째의",
+      "centimeter": "centi(100분의 1) + meter(미터) → 1미터의 100분의 1",
+      "century": "centuria(백 개 묶음) → 백 년 묶음 → 세기",
+      "percent": "per(~마다) + cent(백) → 백마다 몇인지 → 퍼센트",
+      "percentage": "percent(퍼센트) + age(명사) → 백을 기준으로 잰 비율"
     }
   },
   {
     "rank": 44,
-    "root": "center(center-, centri-, centr-)",
-    "meaning": ["중심", "center"],
+    "root": "centr(centr-, center-, centri-)",
+    "meaning": ["중심"],
     "origin": ["kentron"],
     "from": "Greek",
     "ex": {
-      "acentric": "중심이없는",
-      "anthropocentric": "인간중심주의의",
-      "biocentric": "생명을중심으로하는",
-      "center": "중심",
-      "central": "중심되는",
+      "center": "중심, 중앙",
+      "central": "중심의, 중앙의",
+      "centrifugal": "원심력의, 중심에서 멀어지는",
+      "centrifuge": "원심 분리기",
+      "centripetal": "구심력의, 중심으로 향하는",
+      "concentrate": "집중하다, 농축하다",
+      "concentration": "집중, 농도",
+      "eccentric": "별난, 괴짜인",
+      "acentric": "중심이 없는",
+      "anthropocentric": "인간 중심적인",
+      "biocentric": "생명 중심의",
       "centre": "중심",
-      "centred": "중심을잃지않는",
+      "centred": "중심을 둔, 안정된",
       "centric": "중심의",
-      "centrifugal": "원심",
-      "centrifuge": "원심분리기",
-      "centripetal": "구심",
-      "centroid": "중심",
+      "centroid": "무게 중심",
       "centromere": "동원체",
-      "centromeric": "중심절",
-      "centrosphere": "지구의중심부",
+      "centromeric": "동원체의",
+      "centrosphere": "지구의 중심부",
       "centrum": "중심",
-      "concentrate": "집중하다[집중시키다]",
-      "concentration": "정신집중",
-      "concentric": "중심이같은",
-      "eccentric": "괴짜인"
+      "concentric": "중심이 같은"
+    },
+    "why": {
+      "center": "kentron(컴퍼스의 뾰족한 끝) → 원의 한가운데 점 → 중심",
+      "central": "centr(중심) + al(~의) → 한가운데의",
+      "centrifugal": "centri(중심) + fug(달아나다) + al(~한) → 중심에서 달아나는",
+      "centrifuge": "centri(중심) + fuge(달아나다) → 중심에서 밀어내 가르는 기계",
+      "centripetal": "centri(중심) + pet(향해 가다) + al(~한) → 중심을 향하는",
+      "concentrate": "con(함께) + centr(중심) + ate(하다) → 한가운데로 모으다",
+      "concentration": "concentrate(집중하다) + ion(명사) → 한데 모음",
+      "eccentric": "ec(밖으로) + centr(중심) + ic(~한) → 중심에서 벗어난 → 별난"
     }
   },
   {
     "rank": 45,
-    "root": "cern(cer-, cern-, cert-)",
-    "meaning": ["구분", "변화", "separate"],
-    "origin": ["cernere", "certus", "certare", "criminis"],
+    "root": "cern(cern-, cert-, cret-, crim-)",
+    "meaning": ["가려내다", "구분하다"],
+    "origin": ["cernere", "certus", "crimen"],
     "from": "Latin",
     "ex": {
-      "cern": "나누다",
-      "cert": "확실한일",
-      "certain": "확실한",
-      "certainly": "틀림없이",
-      "certainty": "확실한것",
-      "certificate": "증서",
-      "certified": "보증[증명]된",
-      "certify": "증명하다",
-      "concern": "영향을미치다[관련되다]",
-      "concerned": "걱정[염려]하는",
-      "concert": "연주회",
-      "concerted": "합심한",
+      "certain": "확실한, 어떤",
+      "certainly": "틀림없이, 확실히",
+      "certainty": "확실성, 확실한 것",
+      "certificate": "증명서, 자격증",
+      "certify": "증명하다, 보증하다",
+      "decree": "법령, 포고하다",
+      "discern": "알아차리다, 분간하다",
+      "discreet": "신중한, 조심스러운",
+      "discretion": "재량, 신중함",
+      "discretionary": "재량에 따른, 임의의",
+      "discriminate": "차별하다, 구별하다",
+      "discrimination": "차별, 구별",
+      "excrete": "배설하다, 분비하다",
+      "indiscriminate": "무분별한, 마구잡이의",
+      "indiscriminately": "무분별하게, 마구잡이로",
+      "secret": "비밀, 비밀의",
+      "secretly": "몰래, 비밀히",
+      "uncertain": "불확실한, 확신이 없는",
+      "concern": "관련되다, 걱정",
+      "concerned": "걱정하는, 관련된",
       "crime": "범죄",
-      "criminal": "범죄의",
-      "decree": "법령",
-      "discern": "알아차리다[파악하다/포착하다]",
-      "discreet": "신중한",
-      "discretion": "재량",
-      "discretionary": "자유재량에의한",
-      "discriminate": "식별[구별]하다",
-      "discrimination": "차별",
+      "criminal": "범죄의, 범인",
+      "secretary": "비서",
+      "certified": "증명된, 공인된",
       "excrement": "대변",
-      "excrete": "배설[분비]하다",
-      "excretion": "배설[배출",
-      "indiscriminate": "무분별한[무차별적인]",
-      "indiscriminately": "무비판적으로",
-      "secret": "비밀의",
-      "secretive": "비밀스러운",
-      "secretly": "비밀히",
-      "uncertain": "확신이없는"
-    }
+      "excretion": "배설, 배출",
+      "secretive": "비밀스러운"
+    },
+    "why": {
+      "certain": "cert(가려낸) + ain(~한) → 가려내어 정해진 → 확실한",
+      "certainly": "certain(확실한) + ly(~하게) → 확실히",
+      "certainty": "certain(확실한) + ty(상태) → 확실함",
+      "certificate": "cert(확실한) + ificate(만든 것) → 확실함을 보여 주는 문서",
+      "certify": "cert(확실한) + ify(만들다) → 확실하다고 밝히다",
+      "concern": "con(함께) + cern(가려내다) → 함께 놓고 살피다 → 관계되다",
+      "concerned": "concern(걱정) + ed(~한) → 걱정하는",
+      "crime": "crimen(가려낸 판정) → 재판에서 밝혀낸 잘못 → 범죄",
+      "criminal": "crimin(범죄) + al(~의) → 범죄와 관련된",
+      "decree": "de(떼어) + cree(가려내다) → 가려서 내린 결정 → 법령",
+      "discern": "dis(따로) + cern(가려내다) → 따로 갈라 알아보다",
+      "discreet": "dis(따로) + creet(가려낸) → 할 말과 못 할 말을 가리는 → 신중한",
+      "discretion": "dis(따로) + cret(가려내다) → 스스로 가려 정하는 힘 → 재량",
+      "discretionary": "discretion(재량) + ary(~의) → 스스로 판단해 정하는",
+      "discriminate": "dis(따로) + crimin(가르다) + ate(하다) → 갈라서 달리 대하다",
+      "discrimination": "discriminate(차별하다) + ion(명사) → 차별",
+      "excrete": "ex(밖으로) + crete(가려내다) → 걸러서 밖으로 내보내다",
+      "indiscriminate": "in(아닌) + discriminate(가려내는) → 가리지 않는 → 마구잡이의",
+      "indiscriminately": "indiscriminate(가리지 않는) + ly(~하게) → 마구잡이로",
+      "secret": "se(떼어) + cret(가려내다) → 따로 떼어 놓은 → 비밀의",
+      "secretly": "secret(비밀의) + ly(~하게) → 몰래",
+      "uncertain": "un(아닌) + certain(확실한) → 확실하지 않은",
+      "secretary": "secret(비밀) + ary → 비밀을 맡아 다루는 사람"
+    },
+    "far": ["concern", "concerned", "crime", "criminal", "secretary"]
   },
   {
     "rank": 46,
     "root": "change",
-    "meaning": ["교환", "barter"],
+    "meaning": ["바꾸다"],
     "origin": ["cambire", "cambiare"],
     "from": "Latin",
     "ex": {
-      "change": "변하다",
-      "changeable": "바뀔수도있는",
-      "changer": "체인저",
-      "exchange": "교환",
+      "change": "변하다, 바꾸다",
+      "exchange": "교환하다, 교환",
+      "unchanged": "바뀌지 않은, 그대로인",
+      "changeable": "바뀔 수 있는, 변덕스러운",
+      "changer": "교환 장치, 바꾸는 사람",
       "interchange": "교환",
-      "unchangeable": "바꿀[변경할]수없는",
-      "unchanged": "바뀌지않은"
+      "unchangeable": "바꿀 수 없는"
+    },
+    "why": {
+      "change": "cambire(맞바꾸다) → 다른 것으로 바꾸다 → 변하다",
+      "exchange": "ex(밖으로) + change(바꾸다) → 내주고 다른 것을 받다 → 교환하다",
+      "unchanged": "un(아닌) + change(바꾸다) + ed(~된) → 바뀌지 않은"
     }
   },
   {
     "rank": 47,
     "root": "chaos(chaos, chaot-, gas)",
-    "meaning": ["chaos", "gas"],
-    "origin": ["khaos", "chaos"],
+    "meaning": ["텅 빈 틈", "혼돈"],
+    "origin": ["khaos"],
     "from": "Greek",
     "ex": {
-      "chaos": "혼돈",
-      "chaotic": "혼돈[혼란]상태인",
-      "gas": "기체",
-      "gasoline": "휘발유"
-    }
+      "chaos": "혼돈, 혼란",
+      "gas": "기체, 가스",
+      "gasoline": "휘발유",
+      "chaotic": "혼란스러운"
+    },
+    "why": {
+      "chaos": "khaos(끝없이 텅 빈 틈) → 세상이 생기기 전의 뒤섞임 → 혼돈",
+      "gas": "khaos(텅 빈 틈)를 본떠 지은 말 → 모양 없이 떠도는 것 → 기체",
+      "gasoline": "gas(기체) + ol(기름) + ine(물질) → 잘 날아가는 기름 → 휘발유"
+    },
+    "far": ["gas", "gasoline"]
   },
   {
     "rank": 48,
     "root": "character",
-    "meaning": ["성격", "character"],
-    "origin": ["kharakterizein", "kharakter", "kharassein", "kharax"],
+    "meaning": ["새긴 표시"],
+    "origin": ["kharakter", "kharassein"],
     "from": "Greek",
     "ex": {
-      "character": "성격",
-      "characterise": "특징이되다",
-      "characteristic": "특징"
-    }
+      "characteristic": "특징, 특유의",
+      "character": "성격, 등장인물",
+      "characterise": "특징짓다"
+    },
+    "why": {
+      "character": "kharakter(새긴 표시) → 남과 구별되는 표 → 성격",
+      "characteristic": "character(구별되는 표) + istic(~한) → 그것만이 지닌 → 특징"
+    },
+    "far": ["character"]
   },
   {
     "rank": 49,
-    "root": "chart(chart, card)",
-    "meaning": ["종이", "chart", "card"],
+    "root": "chart(chart, card, cart-)",
+    "meaning": ["종이"],
     "origin": ["khartes"],
     "from": "Greek",
-    "ex": { "card": "두꺼운종이", "cartoon": "만화", "chart": "도표" }
+    "ex": {
+      "card": "카드, 두꺼운 종이",
+      "chart": "도표, 차트",
+      "cartoon": "만화"
+    },
+    "why": {
+      "card": "khartes(파피루스 종이) → 두꺼운 종잇조각 → 카드",
+      "chart": "khartes(종이) → 정보를 그려 넣은 종이 → 도표"
+    }
   },
   {
     "rank": 50,
     "root": "chatter",
-    "meaning": ["새소리", "twitter", "chirp"],
-    "origin": ["-"],
-    "from": "Greek",
-    "ex": { "chat": "담소[이야기]를나누다", "chatty": "수다스러운" }
+    "meaning": ["재잘거리다"],
+    "origin": ["chateren"],
+    "from": "imitative/echoic",
+    "ex": {
+      "chat": "담소하다, 수다 떨다",
+      "chatty": "수다스러운"
+    },
+    "why": {
+      "chat": "chatter(재잘거리다)를 줄인 말 → 가볍게 이야기하다"
+    }
   },
   {
     "rank": 51,
     "root": "check",
-    "meaning": ["check"],
+    "meaning": ["막다", "확인하다"],
     "origin": ["shah", "sah"],
     "from": "Persian",
-    "ex": { "checker": "계산대직원" }
+    "ex": {
+      "checker": "계산대 직원, 검사하는 사람"
+    }
   },
   {
     "rank": 52,
     "root": "cheer",
-    "meaning": ["cheer"],
+    "meaning": ["얼굴빛", "기분"],
     "origin": ["kara"],
     "from": "Greek",
-    "ex": { "cheerful": "발랄한", "cheerleader": "치어리더" }
+    "ex": {
+      "cheerful": "쾌활한, 발랄한",
+      "cheerleader": "치어리더"
+    }
   },
   {
     "rank": 53,
     "root": "chem(chem-, chemo-, chemi-, chemico-)",
-    "meaning": ["화학", "연금술의"],
+    "meaning": ["화학", "연금술"],
     "origin": ["khemeia"],
     "from": "Greek",
     "ex": {
       "alchemy": "연금술",
-      "biochemical": "생화학의",
-      "chem": "화학",
-      "chemic": "화학의",
-      "chemical": "화학의",
-      "chemicals": "화학약품",
-      "chemicophysics": "물리화학",
-      "chemist": "약사",
+      "chemical": "화학의, 화학 물질",
       "chemistry": "화학",
-      "chemotherapy": "화학요법",
-      "chemurgy": "농산",
-      "geochemist": "지구화학자",
-      "immunohistochemical": "면역조직화학"
+      "chemotherapy": "화학 요법",
+      "biochemical": "생화학의",
+      "chemic": "화학의",
+      "chemicals": "화학 약품",
+      "chemicophysics": "화학 물리학",
+      "chemist": "화학자, 약사",
+      "chemurgy": "농산 화학",
+      "geochemist": "지구 화학자",
+      "immunohistochemical": "면역 조직 화학의"
+    },
+    "why": {
+      "alchemy": "al(아랍어의 관사) + chem(금속을 다루는 기술) → 금을 만들려던 기술",
+      "chemical": "chem(화학) + ical(~의) → 화학의",
+      "chemistry": "chemist(화학자) + ry(하는 일) → 물질의 변화를 다루는 학문",
+      "chemotherapy": "chemo(화학 약품) + therapy(치료) → 약으로 암세포를 없애는 치료"
     }
   },
   {
     "rank": 54,
     "root": "child",
-    "meaning": ["아이", "child"],
+    "meaning": ["아이"],
     "origin": ["cild"],
     "from": "OldEnglish",
     "ex": {
-      "child": "아이",
-      "childhood": "어린시절",
-      "childish": "어린애같은",
-      "childless": "자식[아이]이없는",
-      "childlike": "아이같은"
+      "child": "아이, 어린이",
+      "childhood": "어린 시절",
+      "childless": "자식이 없는",
+      "childish": "어린애 같은, 유치한",
+      "childlike": "아이 같은, 순진한"
+    },
+    "why": {
+      "child": "옛 영어 cild(아이)에서 온 말",
+      "childhood": "child(아이) + hood(시절) → 아이였던 때",
+      "childless": "child(아이) + less(없는) → 아이가 없는"
     }
   },
   {
     "rank": 55,
     "root": "chill",
-    "meaning": ["차가운", "chill"],
+    "meaning": ["차가운"],
     "origin": ["ciele", "cele"],
     "from": "OldEnglish",
-    "ex": { "chill": "아주춥게만들다", "chilly": "쌀쌀한" }
+    "ex": {
+      "chill": "냉기, 춥게 하다",
+      "chilly": "쌀쌀한"
+    },
+    "why": {
+      "chill": "옛 영어 ciele(차가움)에서 온 말 → 싸늘한 기운",
+      "chilly": "chill(냉기) + y(~한) → 냉기가 도는 → 쌀쌀한"
+    }
   },
   {
     "rank": 56,
     "root": "chol(chol-, chole-, cholo-)",
-    "meaning": ["담즙", "gall", "bile"],
+    "meaning": ["담즙"],
     "origin": ["chole", "cholos", "khole"],
     "from": "Greek",
-    "ex": { "cholesterol": "콜레스테롤" }
+    "ex": {
+      "cholesterol": "콜레스테롤"
+    },
+    "why": {
+      "cholesterol": "chole(담즙) + ster(굳은) + ol(물질) → 담석에서 처음 찾은 물질"
+    }
   },
   {
     "rank": 57,
-    "root": "chord",
-    "meaning": ["노끈", "밧줄"],
+    "root": "chord(chord-, cord)",
+    "meaning": ["줄", "끈"],
     "origin": ["khorde"],
     "from": "Greek",
-    "ex": { "chord": "화음", "cord": "끈" }
+    "ex": {
+      "cord": "끈, 줄",
+      "chord": "악기의 줄, 현"
+    },
+    "why": {
+      "cord": "khorde(악기에 매던 줄) → 꼬아 만든 줄 → 끈"
+    }
   },
   {
     "rank": 58,
-    "root": "chore(chore, choreo)",
-    "meaning": ["춤", "dance"],
-    "origin": ["khoreia", "khoros"],
+    "root": "chor(chor-, choreo-)",
+    "meaning": ["춤"],
+    "origin": ["khoros", "khoreia"],
     "from": "Greek",
-    "ex": { "choreo": "춤", "choreograph": "안무를하다", "chorus": "후렴" }
+    "ex": {
+      "choir": "합창단",
+      "chorus": "합창, 후렴",
+      "choreograph": "안무하다"
+    },
+    "why": {
+      "chorus": "khoros(춤추며 노래하는 무리) → 여럿이 함께 부르는 노래 → 합창",
+      "choir": "chor(춤추고 노래하는 무리) → 함께 노래하는 사람들 → 합창단"
+    },
+    "far": ["chorus"]
   },
   {
     "rank": 59,
     "root": "chrom(chrom-, -chroous, -chroic)",
-    "meaning": ["색깔의", "color"],
+    "meaning": ["색"],
     "origin": ["khroma"],
     "from": "Greek",
     "ex": {
-      "achromat": "색",
-      "chrom": "색",
+      "chromosome": "염색체",
+      "achromat": "색지움 렌즈",
       "chroma": "채도",
-      "chromatic": "반음계의",
+      "chromatic": "색채의, 반음계의",
       "chromatin": "염색질",
       "chrome": "크롬",
       "chromium": "크롬",
-      "chromophobia": "난염성",
+      "chromophobia": "색 공포증, 난염성",
       "chromophore": "발색단",
-      "chromosome": "염색체",
       "dichroic": "이색성의",
       "dichroism": "2색성",
-      "dichromatic": "두색을가진",
+      "dichromatic": "두 가지 색의",
       "monochromatic": "단색의",
       "monochrome": "흑백의",
-      "photochromy": "천연색사진술",
-      "trichromatic": "3색"
+      "photochromy": "천연색 사진술",
+      "trichromatic": "세 가지 색의"
+    },
+    "why": {
+      "chromosome": "chromo(색) + some(몸) → 물감에 잘 물드는 알갱이 → 염색체"
     }
   },
   {
     "rank": 60,
-    "root": "chrono(chron-. chrono-)",
-    "meaning": ["시간", "time"],
+    "root": "chron(chron-, chrono-)",
+    "meaning": ["시간"],
     "origin": ["khronos"],
     "from": "Greek",
     "ex": {
-      "anachronism": "시대착오적인사람[관습/생각]",
-      "asynchronous": "동시에존재[발생]하지않는",
-      "biochronology": "생물연대학",
-      "chronic": "만성적인",
-      "chrono": "때",
-      "chronological": "발생[시간]순서대로된",
-      "chronology": "연대순",
-      "chronometer": "크로노미터",
-      "geochronology": "지질연대학",
-      "synchronic": "공시적인",
-      "synchronize": "동시에발생하다[움직이다]",
-      "synchronous": "동시발생[존재]하는"
+      "anachronism": "시대착오",
+      "chronic": "만성적인, 고질적인",
+      "chronological": "시간 순서대로 된, 연대순의",
+      "chronology": "연대순, 연대기",
+      "geochronology": "지질 연대학",
+      "synchronize": "동시에 일어나다, 시간을 맞추다",
+      "synchronous": "동시에 일어나는",
+      "chronicle": "연대기",
+      "diachronic": "통시적인",
+      "asynchronous": "동시에 일어나지 않는",
+      "biochronology": "생물 연대학",
+      "chronometer": "정밀 시계, 크로노미터",
+      "synchronic": "공시적인"
+    },
+    "why": {
+      "anachronism": "ana(거슬러) + chron(시간) + ism(현상) → 시간을 거스른 일",
+      "chronic": "chron(시간) + ic(~한) → 오랜 시간 이어지는 → 만성적인",
+      "chronicle": "chronic(시간의) + le(것) → 일을 시간 순서로 적은 책 → 연대기",
+      "chronological": "chronology(연대순) + ical(~의) → 시간 순서를 따른",
+      "chronology": "chrono(시간) + logy(말한 것) → 시간 순서로 늘어놓은 것",
+      "diachronic": "dia(가로질러) + chron(시간) + ic(~한) → 시간의 흐름을 따라가는",
+      "geochronology": "geo(땅) + chrono(시간) + logy(학문) → 땅의 나이를 재는 학문",
+      "synchronize": "syn(함께) + chron(시간) + ize(하다) → 시간을 같게 하다",
+      "synchronous": "syn(함께) + chron(시간) + ous(~한) → 같은 때에 일어나는"
     }
   },
   {
     "rank": 61,
-    "root": "cide",
-    "meaning": ["끊다", "cut", "죽이다"],
-    "origin": ["caedere", "caementa", "cidere", "caesus", "cidium"],
+    "root": "cid(cid-, cide, cis-)",
+    "meaning": ["자르다", "죽이다"],
+    "origin": ["caedere", "caesus"],
     "from": "Latin",
     "ex": {
-      "cement": "시멘트",
-      "cementation": "침탄",
-      "cementite": "시멘타이트",
-      "cementitious": "시멘트질",
-      "chisel": "끌",
-      "cide": "죽임",
-      "circumcise": "할례를하다[성기의거죽끝을자르다]",
+      "circumcise": "할례를 하다",
       "concise": "간결한",
       "decide": "결정하다",
-      "decision": "결정",
-      "decisive": "결정적인",
-      "ecocide": "생태계[환경]파괴",
-      "excide": "",
-      "fungicide": "살진균제",
-      "genocide": "집단[종족]학살",
+      "decision": "결정, 판단",
+      "decisive": "결정적인, 결단력 있는",
+      "ecocide": "생태계 파괴, 환경 파괴",
+      "genocide": "집단 학살",
       "homicide": "살인",
       "insecticide": "살충제",
-      "pesticide": "살충제",
-      "precise": "정확한",
-      "precisely": "바로",
-      "precision": "정확",
-      "scissor": "가위로자르다",
+      "pesticide": "살충제, 농약",
+      "precise": "정확한, 정밀한",
+      "precisely": "정확히, 바로",
+      "precision": "정확, 정밀",
       "scissors": "가위",
-      "suicide": "자살"
+      "suicide": "자살",
+      "cement": "시멘트",
+      "cementation": "시멘트 접합, 침탄",
+      "cementite": "시멘타이트",
+      "cementitious": "시멘트질의",
+      "chisel": "끌",
+      "excide": "잘라 내다",
+      "fungicide": "살진균제",
+      "scissor": "가위로 자르다"
+    },
+    "why": {
+      "circumcise": "circum(둘레) + cise(자르다) → 둘레를 잘라 내다 → 할례를 하다",
+      "concise": "con(완전히) + cise(자르다) → 군더더기를 다 잘라 낸 → 간결한",
+      "decide": "de(떼어) + cide(자르다) → 망설임을 딱 잘라 끊다 → 결정하다",
+      "decision": "de(떼어) + cis(자르다) + ion(명사) → 딱 잘라 정함 → 결정",
+      "decisive": "de(떼어) + cis(자르다) + ive(~하는) → 딱 잘라 정하는",
+      "ecocide": "eco(생태계) + cide(죽이다) → 생태계를 죽임",
+      "genocide": "geno(종족) + cide(죽이다) → 한 종족을 죽임 → 집단 학살",
+      "homicide": "homi(사람) + cide(죽이다) → 사람을 죽임 → 살인",
+      "insecticide": "insecti(곤충) + cide(죽이다) → 벌레를 죽이는 약",
+      "pesticide": "pesti(해충) + cide(죽이다) → 해충을 죽이는 약",
+      "precise": "pre(앞을) + cise(자르다) → 남는 끝을 딱 잘라 맞춘 → 정확한",
+      "precisely": "precise(정확한) + ly(~하게) → 정확히",
+      "precision": "precise(정확한) + ion(명사) → 정확함",
+      "scissors": "cisoria(자르는 도구) → 가위",
+      "suicide": "sui(자기 자신) + cide(죽이다) → 스스로를 죽임 → 자살"
     }
   },
   {
     "rank": 62,
     "root": "cigar",
-    "meaning": ["담배", "cigar"],
+    "meaning": ["시가", "담배"],
     "origin": ["cigare"],
     "from": "French",
-    "ex": { "cigarette": "담배" }
+    "ex": {
+      "cigarette": "담배"
+    },
+    "why": {
+      "cigarette": "cigar(시가) + ette(작은 것) → 작은 시가 → 담배"
+    }
   },
   {
     "rank": 63,
-    "root": "circ(circ-)",
-    "meaning": ["원", "circle"],
-    "origin": ["circulari", "circus"],
+    "root": "circ(circ-, circul-, circum-)",
+    "meaning": ["원", "둘레"],
+    "origin": ["circus", "circum"],
     "from": "Latin",
     "ex": {
-      "circ": "원",
-      "circle": "원형",
-      "circular": "원형의",
-      "circulate": "순환하다",
-      "circulation": "순환",
-      "circus": "서커스단"
+      "circle": "원, 동그라미",
+      "circular": "원형의, 둥근",
+      "circulate": "순환하다, 퍼지다",
+      "circulation": "순환, 유통",
+      "circus": "서커스, 곡예단"
+    },
+    "why": {
+      "circle": "circ(둥근 고리) + le(작은 것) → 작은 고리 → 동그라미",
+      "circular": "circul(원) + ar(~의) → 원 모양의",
+      "circulate": "circul(원) + ate(하다) → 둥글게 돌다 → 순환하다",
+      "circulation": "circulate(돌다) + ion(명사) → 돌고 돎 → 순환",
+      "circus": "circus(둥근 고리) → 둥근 경기장 → 그 안에서 벌이는 곡예"
     }
   },
   {
     "rank": 64,
-    "root": "cite(cite-, cit-)",
-    "meaning": ["부르다", "call"],
-    "origin": ["ciere", "citare", "citus"],
+    "root": "cit(cit-, cite)",
+    "meaning": ["부르다", "움직이게 하다"],
+    "origin": ["ciere", "citare"],
     "from": "Latin",
     "ex": {
-      "cite": "들다[끌어대다]",
-      "excite": "흥분시키다[들뜨게만들다]",
-      "excitement": "흥분",
+      "cite": "인용하다, 예로 들다",
+      "excite": "흥분시키다, 들뜨게 하다",
+      "excitement": "흥분, 신남",
+      "incite": "선동하다, 부추기다",
+      "solicit": "간청하다, 구하다",
       "exciting": "신나는",
-      "incite": "선동[조장]하다",
-      "incitement": "선동[조장]",
-      "recital": "발표회",
-      "recite": "암송[낭송/낭독]하다",
-      "solicit": "간청[요청]하다",
+      "incitement": "선동, 조장",
+      "recital": "연주회, 낭독",
+      "recite": "암송하다, 낭독하다",
       "solicitude": "배려"
-    }
+    },
+    "why": {
+      "cite": "citare(불러내다) → 남의 말이나 예를 불러오다 → 인용하다",
+      "excite": "ex(밖으로) + cite(부르다) → 숨은 감정을 불러일으키다",
+      "excitement": "excite(흥분시키다) + ment(상태) → 들뜬 상태 → 흥분",
+      "incite": "in(안으로) + cite(움직이게 하다) → 마음을 들쑤시다 → 부추기다",
+      "solicit": "solli(온통) + cit(움직이게 하다) → 마구 흔들어 대다 → 간청하다"
+    },
+    "far": ["solicit"]
   },
   {
     "rank": 65,
     "root": "civ(civ-, civil-, cit-)",
-    "meaning": ["시민", "citizen"],
-    "origin": ["civis", "civilis", "civitas"],
+    "meaning": ["시민", "도시"],
+    "origin": ["civis", "civitas"],
     "from": "Latin",
     "ex": {
-      "citadel": "성채[요새]",
-      "citify": "도시화하다",
-      "citizen": "시민",
-      "citizenship": "시민[공민]권",
+      "citadel": "성채, 요새",
+      "citizen": "시민, 국민",
+      "citizenship": "시민권",
       "city": "도시",
-      "civic": "시의",
-      "civil": "시민",
+      "civil": "시민의, 민간의",
       "civilian": "민간인",
+      "civilization": "문명",
+      "citify": "도시화하다",
+      "civic": "시민의, 시의",
       "civilisation": "문명",
       "civility": "정중함",
-      "civilization": "문명",
-      "civilize": "개화[교화]하다",
+      "civilize": "문명화하다, 교화하다",
       "civilized": "문명화된",
-      "uncivil": "정중하지못한",
-      "uncivilized": "예의없는"
+      "uncivil": "무례한, 정중하지 못한",
+      "uncivilized": "미개한, 예의 없는"
+    },
+    "why": {
+      "citadel": "cittadella(작은 도시) → 도시를 지키려고 쌓은 작은 성 → 요새",
+      "citizen": "city(도시) + zen(사람) → 도시에 속한 사람 → 시민",
+      "citizenship": "citizen(시민) + ship(자격) → 시민의 자격",
+      "city": "civitas(시민이 모인 곳) → 도시",
+      "civil": "civ(시민) + il(~의) → 시민의",
+      "civilian": "civil(시민의) + ian(사람) → 군인이 아닌 보통 시민",
+      "civilization": "civilize(도시 사람답게 하다) + ation(명사) → 문명"
     }
   },
   {
     "rank": 66,
-    "root": "clam(clam-)",
-    "meaning": ["부르다", "요구", "cryout"],
+    "root": "clam(clam-, claim)",
+    "meaning": ["외치다"],
     "origin": ["clamare"],
     "from": "Latin",
     "ex": {
-      "claim": "주장하다",
-      "declaim": "말하다[읊다]",
-      "declamation": "열변[웅변]",
-      "exclaim": "소리치다",
+      "claim": "주장하다, 요구하다",
+      "exclaim": "소리치다, 외치다",
+      "proclaim": "선언하다, 선포하다",
+      "declaim": "열변을 토하다, 낭독하다",
+      "declamation": "열변, 웅변",
       "exclamation": "외침",
-      "proclaim": "선언[선포]하다",
-      "reclaim": "되찾다[돌려달라고하다]"
+      "reclaim": "되찾다, 돌려 달라고 하다"
+    },
+    "why": {
+      "claim": "clamare(외치다) → 제 것이라고 외치다 → 주장하다",
+      "exclaim": "ex(밖으로) + claim(외치다) → 큰 소리로 외치다",
+      "proclaim": "pro(앞으로) + claim(외치다) → 사람들 앞에서 외치다 → 선언하다"
     }
   },
   {
     "rank": 67,
     "root": "clan",
-    "meaning": ["씨족[문중]", "clan"],
+    "meaning": ["자손", "씨족"],
     "origin": ["cland"],
     "from": "OldIrish",
-    "ex": { "clan": "씨족[문중]" }
-  },
-  {
-    "rank": 68,
-    "root": "clar(clar-)",
-    "meaning": ["밝음", "clear"],
-    "origin": ["clarus", "clarare"],
-    "from": "Latin",
     "ex": {
-      "clarification": "깨끗하게함",
-      "clarify": "명확하게하다",
-      "clarity": "명료성",
-      "clear": "알아듣기[보기]쉬운",
-      "clearly": "또렷하게",
-      "declaration": "선언문[서]",
-      "declare": "선언[선포/공표]하다"
+      "clan": "씨족, 문중"
+    },
+    "why": {
+      "clan": "cland(자손) → 한 조상에게서 난 무리 → 씨족"
     }
   },
   {
-    "rank": 69,
-    "root": "clast",
-    "meaning": ["부서진", "broken"],
-    "origin": ["klastos"],
-    "from": "Greek",
-    "ex": { "clast": "부서진" }
+    "rank": 68,
+    "root": "clar(clar-, clear)",
+    "meaning": ["밝은", "분명한"],
+    "origin": ["clarus", "clarare"],
+    "from": "Latin",
+    "ex": {
+      "clarify": "명확하게 하다",
+      "clarity": "명료함, 선명함",
+      "clear": "분명한, 맑은",
+      "clearly": "분명히, 또렷하게",
+      "declaration": "선언, 선언문",
+      "declare": "선언하다, 공표하다",
+      "clarification": "해명, 명확하게 함"
+    },
+    "why": {
+      "clarify": "clar(분명한) + ify(만들다) → 분명하게 하다",
+      "clarity": "clar(밝은) + ity(상태) → 환히 잘 보임 → 명료함",
+      "clear": "clarus(밝은) → 환히 잘 보이는 → 분명한",
+      "clearly": "clear(분명한) + ly(~하게) → 분명히",
+      "declaration": "declare(선언하다) + ation(명사) → 선언",
+      "declare": "de(완전히) + clar(분명한) → 분명히 밝혀 말하다 → 선언하다"
+    }
   },
   {
     "rank": 70,
     "root": "clean",
-    "meaning": ["clean"],
+    "meaning": ["깨끗한"],
     "origin": ["clæne"],
     "from": "OldEnglish",
-    "ex": { "clean": "깨끗한", "cleanliness": "청결", "cleanly": "" }
+    "ex": {
+      "clean": "깨끗한, 청소하다",
+      "cleanliness": "청결",
+      "cleanly": "깨끗이, 깔끔하게"
+    },
+    "why": {
+      "clean": "옛 영어 clæne(깨끗한)에서 온 말",
+      "cleanliness": "cleanly(깔끔한) + ness(상태) → 깨끗함 → 청결"
+    }
   },
   {
     "rank": 71,
-    "root": "clerk",
-    "meaning": ["사무원", "clerk"],
+    "root": "cler(cler-, clerk)",
+    "meaning": ["성직자"],
     "origin": ["klerikos", "kleros"],
     "from": "Greek",
-    "ex": { "clerk": "사무원[점원]으로일하다" }
-  },
-  {
-    "rank": 72,
-    "root": "climate",
-    "meaning": ["기후", "climate"],
-    "origin": ["klima"],
-    "from": "Greek",
-    "ex": { "climate": "기후", "climatologist": "기후학자" }
+    "ex": {
+      "clerk": "점원, 사무원"
+    },
+    "why": {
+      "clerk": "klerikos(성직자) → 글을 아는 사람 → 기록 맡은 사람 → 사무원"
+    },
+    "far": ["clerk"]
   },
   {
     "rank": 73,
     "root": "clin(clin-)",
-    "meaning": ["임상", "침대", "bed"],
+    "meaning": ["침대"],
     "origin": ["kline"],
     "from": "Greek",
     "ex": {
-      "clinic": "병원[병동]",
-      "clinical": "임상의",
-      "clinician": "임상의"
+      "clinic": "병원, 진료소",
+      "clinical": "임상의, 진료의",
+      "clinician": "임상 의사"
+    },
+    "why": {
+      "clinic": "clin(침대) + ic(~의) → 침대에 누운 환자를 보는 곳 → 병원",
+      "clinical": "clinic(병상) + al(~의) → 환자를 곁에서 직접 보는"
     }
   },
   {
     "rank": 74,
-    "root": "cline(cline, clin-)",
-    "meaning": ["굽다.bend"],
-    "origin": ["clinare"],
+    "root": "cline(cline, clin-, cliv-, clim-)",
+    "meaning": ["기울다", "굽히다"],
+    "origin": ["clinare", "klinein"],
     "from": "Latin",
     "ex": {
-      "cline": "구부리다",
-      "decline": "감소[하락/축소]",
-      "inclination": "의향[뜻]",
-      "incline": "~쪽으로기울다[기울어지게하다]",
-      "recline": "비스듬히기대다[눕다]"
-    }
-  },
-  {
-    "rank": 75,
-    "root": "clip",
-    "meaning": ["꽉쥐다"],
-    "origin": ["-"],
-    "from": "Latin",
-    "ex": {
-      "clamber": "",
-      "cliff": "절벽",
-      "cliffhanger": "",
-      "cliffsman": "",
-      "cliffy": "",
-      "climb": "오르다"
-    }
+      "decline": "감소하다, 거절하다",
+      "inclination": "성향, 의향",
+      "incline": "기울다, 마음이 쏠리다",
+      "recline": "비스듬히 기대다, 눕다",
+      "acclivity": "오르막",
+      "declivity": "내리막",
+      "disinclination": "내키지 않음, 꺼림",
+      "proclivity": "성향, 기질",
+      "inclined": "~하고 싶은",
+      "climate": "기후",
+      "climatologist": "기후학자",
+      "climax": "절정, 최고조",
+      "cline": "점진적 변화, 연속 변이"
+    },
+    "why": {
+      "acclivity": "ac(~쪽으로) + cliv(기울다) + ity(명사) → 위로 비스듬한 길",
+      "climate": "klima(기울기) → 해가 비치는 기울기가 같은 지역 → 그곳의 기후",
+      "climatologist": "climate(기후) + logist(학자) → 기후를 연구하는 사람",
+      "climax": "klimax(비스듬히 세운 사다리) → 맨 위 칸 → 절정",
+      "declivity": "de(아래로) + cliv(기울다) + ity(명사) → 아래로 비스듬한 길",
+      "decline": "de(아래로) + cline(기울다) → 아래로 기울다 → 줄어들다",
+      "disinclination": "dis(아닌) + inclination(마음이 기욺) → 마음이 내키지 않음",
+      "inclination": "in(~쪽으로) + clin(기울다) + ation(명사) → 마음이 기욺",
+      "incline": "in(~쪽으로) + cline(기울다) → 한쪽으로 기울다",
+      "proclivity": "pro(앞으로) + cliv(기울다) + ity(명사) → 앞으로 쏠린 마음",
+      "recline": "re(뒤로) + cline(기울다) → 몸을 뒤로 기울이다 → 기대다",
+      "inclined": "in(~쪽으로) + clin(기울다) → 마음이 그쪽으로 기운"
+    },
+    "far": ["climate", "climatologist", "climax"]
   },
   {
     "rank": 76,
     "root": "clone",
-    "meaning": ["클론", "복제", "clone"],
+    "meaning": ["잔가지", "복제"],
     "origin": ["klon"],
     "from": "Greek",
-    "ex": { "cloning": "클로닝" }
+    "ex": {
+      "cloning": "복제, 복제 기술"
+    }
   },
   {
     "rank": 77,
     "root": "cloth",
-    "meaning": ["천", "옷", "cloth"],
+    "meaning": ["천", "옷"],
     "origin": ["claþ"],
     "from": "OldEnglish",
     "ex": {
-      "cloth": "옷감",
-      "clothe": "옷을입히다",
+      "cloth": "천, 옷감",
+      "clothe": "옷을 입히다",
       "clothes": "옷",
-      "clothing": "옷[의복]"
+      "clothing": "옷, 의류"
+    },
+    "why": {
+      "cloth": "옛 영어 clath(천)에서 온 말 → 천",
+      "clothe": "clath(천, 옷) → 옷을 걸쳐 주다 → 옷을 입히다",
+      "clothes": "cloth(천)의 옛 복수형 → 천으로 지은 것들 → 옷",
+      "clothing": "clothe(옷을 입히다) + ing(것) → 몸에 입는 것 → 의류"
     }
   },
   {
     "rank": 78,
     "root": "cloud",
-    "meaning": ["구름", "cloud"],
+    "meaning": ["구름"],
     "origin": ["clud"],
     "from": "OldEnglish",
-    "ex": { "cloud": "구름", "cloudy": "흐린" }
+    "ex": {
+      "cloud": "구름",
+      "cloudy": "흐린, 구름 낀"
+    },
+    "why": {
+      "cloud": "옛 영어 clud(바윗덩어리) → 하늘에 뭉쳐 있는 덩어리 → 구름",
+      "cloudy": "cloud(구름) + y(~한) → 구름이 낀 → 흐린"
+    }
   },
   {
     "rank": 79,
     "root": "club",
-    "meaning": ["곤봉", "club"],
+    "meaning": ["곤봉"],
     "origin": ["klubba"],
     "from": "OldNorse",
-    "ex": { "club": "클럽" }
+    "ex": {
+      "club": "동호회, 클럽"
+    },
+    "why": {
+      "club": "klubba(곤봉) → 곤봉 머리처럼 한데 뭉친 무리 → 모임"
+    },
+    "far": ["club"]
   },
   {
     "rank": 80,
-    "root": "clude(clude-)",
-    "meaning": ["닫다", "shut", "close"],
+    "root": "clud(clud-, clude, clus-, clos-)",
+    "meaning": ["닫다"],
     "origin": ["claudere", "clausus"],
     "from": "Latin",
     "ex": {
-      "clause": "절",
-      "close": "닫다[치다]",
-      "closely": "접근하여",
-      "closure": "토론종결의표결에붙이다",
-      "conclude": "…결론[판단]을내리다",
-      "conclusion": "결론",
-      "exclude": "제외[배제]하다",
-      "exclusion": "제외",
-      "exclusive": "독점적인",
+      "close": "닫다, 가까운",
+      "closely": "가까이, 면밀히",
+      "closure": "폐쇄, 종결",
+      "conclude": "결론을 내리다, 끝내다",
+      "conclusion": "결론, 결말",
+      "exclude": "제외하다, 배제하다",
+      "exclusion": "제외, 배제",
+      "exclusive": "독점적인, 배타적인",
       "include": "포함하다",
-      "included": "함유된",
-      "including": "…을포함하여",
-      "inclusive": "일체의경비가포함된[…이포함된]",
-      "inclusivity": "포용력",
-      "occlude": "가리다[막다]",
-      "occlusion": "폐색",
-      "preclude": "들여보내지않다",
+      "inclusive": "포함하는, 포괄적인",
       "recluse": "은둔자",
-      "seclude": "은둔하다",
+      "seclude": "격리하다, 은둔시키다",
+      "clause": "절, 조항",
+      "included": "포함된",
+      "including": "~을 포함하여",
+      "inclusivity": "포용성",
+      "occlude": "막다, 가리다",
+      "occlusion": "폐색",
+      "preclude": "막다, 못 하게 하다",
       "sluice": "수문"
-    }
+    },
+    "why": {
+      "clause": "claus(닫다) → 말을 닫는 끝맺음 → 끝맺은 한 도막의 글 → 절",
+      "close": "clos(닫다) → 틈을 막다 → 닫다, 틈이 없이 가까운",
+      "closely": "close(틈 없이 가까운) + ly(~하게) → 바짝 → 면밀히",
+      "closure": "clos(닫다) + ure(명사) → 문을 닫음 → 폐쇄",
+      "conclude": "con(완전히) + clude(닫다) → 이야기를 완전히 닫다 → 끝맺다",
+      "conclusion": "con(완전히) + clus(닫다) + ion(명사) → 끝맺음 → 결론",
+      "exclude": "ex(밖으로) + clude(닫다) → 밖에 두고 문을 닫다 → 제외하다",
+      "exclusion": "ex(밖으로) + clus(닫다) + ion(명사) → 밖에 두고 닫음",
+      "exclusive": "ex(밖으로) + clus(닫다) + ive(~하는) → 남을 못 들어오게 닫는",
+      "include": "in(안에) + clude(닫다) → 안에 넣고 닫다 → 포함하다",
+      "inclusive": "in(안에) + clus(닫다) + ive(~하는) → 안에 다 넣는",
+      "recluse": "re(강조) + cluse(닫다) → 문을 꼭 닫고 사는 사람 → 은둔자",
+      "seclude": "se(따로) + clude(닫다) → 따로 떼어 문을 닫다 → 격리하다"
+    },
+    "far": ["clause"]
   },
   {
     "rank": 81,
     "root": "coach",
-    "meaning": ["코치", "coach"],
+    "meaning": ["마차"],
     "origin": ["kocsi", "Kocs"],
     "from": "Hungarian",
-    "ex": { "coach": "코치" }
+    "ex": {
+      "coach": "코치, 지도하다"
+    },
+    "why": {
+      "coach": "kocsi(마차) → 목적지까지 실어다 주듯 이끄는 사람 → 코치"
+    },
+    "far": ["coach"]
   },
   {
     "rank": 82,
     "root": "coal",
-    "meaning": ["석탄", "coal"],
+    "meaning": ["숯", "석탄"],
     "origin": ["col"],
     "from": "OldEnglish",
-    "ex": { "coal": "석탄", "collie": "콜리" }
+    "ex": {
+      "coal": "석탄"
+    },
+    "why": {
+      "coal": "옛 영어 col(불붙은 숯) → 불을 때는 검은 덩이 → 석탄"
+    }
   },
   {
     "rank": 83,
-    "root": "coc",
-    "meaning": ["cook", "요리하다"],
-    "origin": ["cocus", "coquus", "coquere"],
+    "root": "coc(coc-, coct-, cook, -cuit)",
+    "meaning": ["요리하다", "익히다"],
+    "origin": ["coquere", "coctus"],
     "from": "Latin",
     "ex": {
       "biscuit": "비스킷",
       "cook": "요리하다",
-      "cooking": "요리용의",
-      "uncooked": "익히지않은"
+      "cooking": "요리, 요리용의",
+      "uncooked": "익히지 않은"
+    },
+    "why": {
+      "biscuit": "bis(두 번) + cuit(익힌) → 두 번 구운 과자 → 비스킷",
+      "cook": "coquere(불에 익히다) → 음식을 익혀 만들다 → 요리하다"
     }
   },
   {
@@ -1287,446 +1865,629 @@
     "root": "cocco",
     "meaning": ["열매", "씨앗"],
     "origin": ["kokkos"],
-    "from": "Latin",
-    "ex": { "coccus": "구균" }
-  },
-  {
-    "rank": 85,
-    "root": "cock",
-    "meaning": ["cock"],
-    "origin": ["cocc", "cocken"],
-    "from": "OldEnglish",
-    "ex": { "chicken": "닭", "cocktail": "칵테일" }
+    "from": "Greek",
+    "ex": {
+      "coccus": "구균"
+    }
   },
   {
     "rank": 86,
     "root": "code",
-    "meaning": ["암호", "부호", "code"],
+    "meaning": ["암호", "법전"],
     "origin": ["codex", "caudex"],
     "from": "Latin",
-    "ex": { "encode": "암호로바꾸다" }
+    "ex": {
+      "encode": "암호로 바꾸다, 부호화하다"
+    },
+    "why": {
+      "encode": "en(~이 되게 하다) + code(암호) → 암호로 만들다"
+    }
   },
   {
     "rank": 87,
-    "root": "coffee",
-    "meaning": ["커피", "coffee"],
+    "root": "coffee(coffee, caffe-)",
+    "meaning": ["커피"],
     "origin": ["qahwah"],
     "from": "Arabic",
-    "ex": { "caffeine": "카페인", "coffee": "커피" }
+    "ex": {
+      "caffeine": "카페인",
+      "coffee": "커피"
+    },
+    "why": {
+      "caffeine": "caffe(커피) + ine(물질) → 커피에 든 성분 → 카페인",
+      "coffee": "아랍어 qahwah(커피)에서 온 말"
+    }
   },
   {
     "rank": 88,
-    "root": "cogn(cogn-, cognit-)",
-    "meaning": ["알다", "인식하다", "learn"],
-    "origin": ["cognoscere", "cognitus", "cognit"],
+    "root": "cogn(cogn-, cognit-, quaint)",
+    "meaning": ["알다", "알아보다"],
+    "origin": ["cognoscere", "cognitus"],
     "from": "Latin",
     "ex": {
-      "acquaint": "익히다",
-      "acquaintance": "아는사람",
-      "cogn": "알게되다",
+      "cognitive": "인지의, 인식의",
+      "connoisseur": "감정가, 전문가",
+      "recognition": "알아봄, 인정",
+      "recognize": "알아보다, 인정하다",
+      "quaint": "예스럽고 독특한",
+      "acquaint": "익히 알게 하다, 숙지시키다",
+      "acquaintance": "아는 사람, 지인",
       "cognition": "인식",
-      "cognitive": "인식[인지]의",
       "cognizance": "인지",
       "cognize": "인식하다",
-      "connoisseur": "감정가[전문가]",
-      "quaint": "별스러워재미있는",
-      "recognisable": "",
-      "recognise": "알아보다[알다]",
-      "recognition": "알아봄",
-      "recognizable": "알[알아볼]수있는",
-      "recognizably": "",
-      "recognizant": "",
-      "recognize": "알아보다[알다]",
-      "unrecognised": "의식[자각]되지못하는",
-      "unrecognized": "의식[자각]되지못하는"
-    }
+      "recognisable": "알아볼 수 있는",
+      "recognise": "알아보다, 인정하다",
+      "recognizable": "알아볼 수 있는",
+      "recognizably": "알아볼 수 있게",
+      "recognizant": "인식하고 있는",
+      "unrecognised": "인정받지 못한, 알아채지 못한",
+      "unrecognized": "인정받지 못한, 알아채지 못한"
+    },
+    "why": {
+      "cognitive": "cognit(알다) + ive(~의) → 아는 일과 관련된 → 인지의",
+      "connoisseur": "connoiss(알다) + eur(사람) → 작품을 깊이 아는 사람",
+      "quaint": "cognitus(잘 아는) → 솜씨 있게 꾸민 → 독특한 멋이 있는",
+      "recognition": "re(다시) + cognit(알다) + ion(명사) → 다시 알아봄",
+      "recognize": "re(다시) + cogn(알다) + ize(하다) → 보고 다시 알다 → 알아보다"
+    },
+    "far": ["quaint"]
   },
   {
     "rank": 89,
-    "root": "cohort",
-    "meaning": ["집단", "울타리", "cohort"],
-    "origin": ["cohortem", "cohors", "cohort", "cortina", "cortem", "cors"],
+    "root": "cohort(cohort, court, cort-)",
+    "meaning": ["울타리 친 뜰", "무리"],
+    "origin": ["cohors", "cohortem"],
     "from": "Latin",
     "ex": {
-      "cohort": "집단",
-      "court": "법정",
-      "courteous": "공손한",
-      "courtesy": "공손함",
+      "cohort": "집단, 또래 집단",
+      "court": "법정, 궁정",
+      "courtesy": "공손함, 예의",
       "curtain": "커튼",
-      "discourteous": "예의없는"
-    }
+      "courteous": "공손한",
+      "discourteous": "예의 없는, 무례한"
+    },
+    "why": {
+      "cohort": "cohors(울타리 친 뜰) → 그 안에 모인 부대 → 한 무리",
+      "court": "cohors(울타리 친 뜰) → 궁궐 안뜰 → 왕이 재판하던 자리 → 법정",
+      "courtesy": "court(궁정) + esy(명사) → 궁정에서 지키던 예절 → 공손함",
+      "curtain": "cortina(뜰에 두른 막) → 둘러쳐 가리는 천 → 커튼"
+    },
+    "far": ["court", "courtesy", "curtain"]
   },
   {
     "rank": 90,
-    "root": "col",
-    "meaning": ["접착(제)", "glue"],
+    "root": "colla(col-, colla-)",
+    "meaning": ["접착제", "풀"],
     "origin": ["kolla"],
     "from": "Greek",
-    "ex": { "protocol": "외교의례" }
+    "ex": {
+      "protocol": "외교 의례, 규약"
+    },
+    "why": {
+      "protocol": "proto(맨 앞) + col(풀로 붙이다) → 문서에 붙인 첫 장 → 규약"
+    },
+    "far": ["protocol"]
   },
   {
     "rank": 91,
     "root": "coll",
-    "meaning": ["목", "neck"],
+    "meaning": ["목"],
     "origin": ["collum"],
     "from": "Latin",
-    "ex": { "collar": "칼라" }
+    "ex": {
+      "collar": "옷깃, 칼라"
+    },
+    "why": {
+      "collar": "coll(목) + ar(~에 관한 것) → 목에 두르는 부분 → 옷깃"
+    }
   },
   {
     "rank": 92,
     "root": "color",
-    "meaning": ["색상", "color"],
-    "origin": ["color", "colos"],
+    "meaning": ["색"],
+    "origin": ["color"],
     "from": "Latin",
     "ex": {
-      "colorful": "색채가풍부한",
-      "colour": "…에색칠[채색/염색]하다",
-      "colouring": "색소"
+      "colorful": "다채로운, 색채가 풍부한",
+      "colour": "색, 색칠하다",
+      "colouring": "색소, 색칠"
+    },
+    "why": {
+      "colorful": "color(색) + ful(가득한) → 색이 가득한 → 다채로운",
+      "colour": "라틴어 color(색)에서 온 말 → 색"
     }
   },
   {
     "rank": 93,
-    "root": "com",
-    "meaning": ["흥청대다", "revel"],
+    "root": "com(com-, comed-)",
+    "meaning": ["흥겨운 잔치"],
     "origin": ["komos"],
     "from": "Greek",
-    "ex": { "comedy": "코미디", "comic": "웃기는" }
+    "ex": {
+      "comedy": "희극, 코미디",
+      "comic": "웃기는, 희극의"
+    },
+    "why": {
+      "comedy": "com(흥겨운 잔치) + edy(노래) → 잔치에서 부르던 우스운 노래 → 희극",
+      "comic": "com(흥겨운 잔치) + ic(~의) → 잔치처럼 우스운 → 웃기는"
+    }
   },
   {
     "rank": 94,
     "root": "come",
-    "meaning": ["오다", "come"],
+    "meaning": ["오다"],
     "origin": ["cuman"],
     "from": "OldEnglish",
     "ex": {
-      "become": "…",
-      "becoming": "생성",
-      "come": "오다[움직이다]",
-      "income": "소득",
-      "outcome": "결과"
+      "become": "~이 되다",
+      "come": "오다",
+      "income": "소득, 수입",
+      "outcome": "결과",
+      "becoming": "어울리는, 알맞은"
+    },
+    "why": {
+      "become": "be(강조) + come(오다) → 어떤 상태에 이르다 → ~이 되다",
+      "come": "옛 영어 cuman(오다)에서 온 말",
+      "income": "in(안으로) + come(오다) → 안으로 들어오는 돈 → 소득",
+      "outcome": "out(밖으로) + come(오다) → 밖으로 나온 것 → 결과"
     }
   },
   {
     "rank": 95,
-    "root": "commun(commun-, comun-)",
-    "meaning": ["보통의", "공공의", "common", "public"],
+    "root": "commun(commun-, common)",
+    "meaning": ["함께 나누는", "공통의"],
     "origin": ["communis"],
     "from": "Latin",
     "ex": {
-      "common": "흔한",
-      "commonly": "흔히",
-      "commun": "보통의",
-      "communicate": "연락을주고받다",
-      "communication": "의사소통",
-      "communicator": "의사를전달하는사람",
-      "miscommunication": "의사소통오류",
-      "uncommon": "흔하지않은"
+      "common": "흔한, 공통의",
+      "commonly": "흔히, 보통",
+      "communicate": "의사소통하다, 전달하다",
+      "communication": "의사소통, 전달",
+      "community": "지역 사회",
+      "communist": "공산주의의",
+      "communicator": "전달자, 소통하는 사람",
+      "miscommunication": "의사소통 오류",
+      "uncommon": "흔하지 않은, 드문"
+    },
+    "why": {
+      "common": "com(함께) + mon(나누어 맡다) → 함께 나누는 → 공통의 → 흔한",
+      "commonly": "common(흔한) + ly(~하게) → 흔히",
+      "communicate": "commun(함께 나누는) + icate(하다) → 생각을 함께 나누다",
+      "communication": "communicate(생각을 나누다) + ion(명사) → 의사소통",
+      "community": "com(함께) + mun(나누다) → 함께 나누는 사람들 → 공동체",
+      "communist": "commun(공동의) + ist(사람) → 재산을 함께 갖자는 사람 → 공산주의자"
     }
   },
   {
     "rank": 96,
-    "root": "concil(concil-, counsil-)",
-    "meaning": ["모임", "meeting"],
-    "origin": ["concilium", "conciliatus", "conciliare"],
+    "root": "concil(concil-, council)",
+    "meaning": ["불러 모으다", "모임"],
+    "origin": ["concilium", "conciliare"],
     "from": "Latin",
     "ex": {
-      "concil": "모임",
-      "conciliable": "달랠[회유할]수있는",
-      "conciliate": "달래다",
+      "conciliate": "달래다, 회유하다",
+      "conciliation": "화해, 조정",
+      "council": "의회, 협의회",
+      "councilor": "의원, 고문관",
+      "reconcile": "화해시키다, 조화시키다",
+      "reconciliation": "화해, 조화",
+      "conciliable": "달랠 수 있는, 화해할 수 있는",
       "conciliatingly": "누그러뜨리며",
-      "conciliation": "위로",
-      "conciliator": "달래는사람",
-      "council": "의회",
-      "councillor": "의원",
-      "councilor": "고문관",
-      "reconcile": "조화시키다",
-      "reconciliation": "화해"
+      "conciliator": "조정자, 달래는 사람",
+      "councillor": "의원"
+    },
+    "why": {
+      "conciliate": "concili(불러 모으다) + ate(하다) → 틀어진 사이를 모으다 → 달래다",
+      "conciliation": "conciliate(달래다) + ion(명사) → 달래어 화해시킴",
+      "council": "concilium(불러 모은 모임) → 모여서 의논하는 곳 → 의회",
+      "councilor": "council(의회) + or(사람) → 의회에 속한 사람 → 의원",
+      "reconcile": "re(다시) + concile(모으다) → 갈라진 사이를 다시 모으다",
+      "reconciliation": "reconcile(화해시키다) + iation(명사) → 화해"
     }
-  },
-  {
-    "rank": 97,
-    "root": "conlang",
-    "meaning": ["conlang"],
-    "origin": ["-"],
-    "from": "Latin",
-    "ex": { "conlanging": "인공어만들기" }
   },
   {
     "rank": 98,
-    "root": "contra(contra-, contro-)",
-    "meaning": ["뒤", "against"],
+    "root": "contra(contra-, contro-, counter-)",
+    "meaning": ["반대로", "맞서"],
     "origin": ["contra"],
     "from": "Latin",
     "ex": {
-      "contra": "…에",
-      "contracept": "수태시키지않다",
-      "contraception": "피임",
-      "contradict": "부정[부인]하다",
-      "contradiction": "모순",
+      "contradict": "반박하다, 모순되다",
+      "contradiction": "모순, 반박",
       "contradictory": "모순되는",
-      "contraindicate": "사용을금하다",
-      "contrast": "차이",
-      "contravene": "위반[위배]하다",
-      "control": "지배",
-      "controversial": "논란이많은",
-      "controversy": "논란",
-      "controvert": "반박[반증]하다",
-      "counter": "반박[논박]하다",
-      "country": "국가",
-      "encounter": "맞닥뜨리다[부딪히다]",
-      "out-of-control": "통제불능의",
-      "uncontrolled": "억제[제어]되지않는"
-    }
+      "contrast": "대조, 차이",
+      "contravene": "위반하다, 어기다",
+      "controversial": "논란이 많은",
+      "controversy": "논란, 논쟁",
+      "controvert": "반박하다, 반증하다",
+      "counter": "반박하다, 맞서다",
+      "encounter": "마주치다, 맞닥뜨리다",
+      "contraband": "밀수품",
+      "contrary": "반대의, 정반대",
+      "incontrovertible": "반박할 수 없는, 명백한",
+      "counterpart": "(같은 위치의) 상대",
+      "control": "통제하다, 지배",
+      "country": "나라, 시골",
+      "contracept": "피임하다",
+      "contraception": "피임",
+      "contraindicate": "(약의) 사용을 금하다",
+      "out-of-control": "통제 불능의",
+      "uncontrolled": "통제되지 않는"
+    },
+    "why": {
+      "contraband": "contra(반대로) + band(포고령) → 법령을 어긴 물건 → 밀수품",
+      "contradict": "contra(반대로) + dict(말하다) → 반대로 말하다 → 반박하다",
+      "contradiction": "contradict(반대로 말하다) + ion(명사) → 말이 서로 어긋남",
+      "contradictory": "contradict(반대로 말하다) + ory(~한) → 말이 서로 어긋나는",
+      "contrary": "contra(반대로) + ary(~한) → 반대되는",
+      "contrast": "contra(맞서) + st(서다) → 마주 세워 견주어 봄 → 대조",
+      "contravene": "contra(반대로) + vene(오다) → 규칙과 반대로 가다 → 어기다",
+      "control": "contra(맞서) + rol(두루마리) → 장부를 맞대어 확인하다 → 통제하다",
+      "controversial": "controversy(논란) + al(~한) → 논란을 부르는",
+      "controversy": "contro(맞서) + versy(돌아섬) → 서로 돌아서서 다툼 → 논쟁",
+      "controvert": "contro(반대로) + vert(돌리다) → 말을 되받아 돌리다 → 반박하다",
+      "counter": "contra(맞서) → 상대 말에 맞서다 → 반박하다",
+      "country": "contrata(맞은편에 펼쳐진 땅) → 눈앞에 보이는 지방 → 시골, 나라",
+      "encounter": "en(안에) + counter(맞서) → 서로 맞은편에서 만나다",
+      "incontrovertible": "in(아닌) + controvertible(반박할 수 있는) → 반박할 수 없는",
+      "counterpart": "counter(맞은편) + part(쪽) → 맞은편에 있는 짝 → 상대, 대응물"
+    },
+    "far": ["control", "country"]
   },
   {
     "rank": 99,
     "root": "cool",
-    "meaning": ["시원한", "cool"],
+    "meaning": ["시원한"],
     "origin": ["col", "colian"],
     "from": "OldEnglish",
-    "ex": { "cooler": "냉장고[냉장박스]", "cooling": "냉각" }
+    "ex": {
+      "cooler": "냉각기, 아이스박스",
+      "cooling": "냉각"
+    },
+    "why": {
+      "cooler": "cool(시원한) + er(것) → 시원하게 해 주는 것 → 냉각기"
+    }
   },
   {
     "rank": 100,
-    "root": "cord(cord-)",
-    "meaning": ["진심", "heart"],
+    "root": "cord(cord-, cor-, cour-)",
+    "meaning": ["마음", "심장"],
     "origin": ["cordis", "cor"],
     "from": "Latin",
     "ex": {
-      "accord": "합의",
-      "accordance": "일치",
-      "accordant": "일치[조화]하여",
-      "according": "…에따라서[응해서/준하여]",
-      "accordingly": "부응해서",
+      "accord": "합의, 일치하다",
+      "accordance": "일치, 부합",
+      "core": "핵심, 속",
+      "courage": "용기",
+      "discord": "불화, 불일치",
+      "discourage": "낙담시키다, 말리다",
+      "encourage": "격려하다, 북돋우다",
+      "accordingly": "그에 따라, 그래서",
+      "record": "기록하다, 기록",
+      "accordant": "일치하는, 조화하는",
+      "according": "~에 따라",
       "concord": "화합",
       "cordial": "화기애애한",
       "cordiality": "진심",
-      "core": "속[심]",
-      "courage": "용기",
-      "discord": "불화",
-      "discourage": "막다[말리다]",
-      "encourage": "격려[고무]하다",
-      "encouragement": "격려[고무]",
-      "encouraging": "격려[장려]의",
-      "record": "기록"
-    }
+      "encouragement": "격려, 장려",
+      "encouraging": "힘을 북돋우는, 고무적인"
+    },
+    "why": {
+      "accord": "ac(~쪽으로) + cord(마음) → 마음이 한쪽으로 모임 → 합의",
+      "accordance": "accord(일치하다) + ance(명사) → 서로 맞음 → 일치",
+      "accordingly": "according(맞추어) + ly(~하게) → 거기에 맞추어 → 그에 따라",
+      "core": "cor(심장) → 한가운데 있는 것 → 속, 핵심",
+      "courage": "cour(심장, 마음) + age(명사) → 굳센 마음 → 용기",
+      "discord": "dis(따로) + cord(마음) → 마음이 서로 갈라짐 → 불화",
+      "discourage": "dis(없애다) + courage(용기) → 용기를 꺾다 → 말리다",
+      "encourage": "en(불어넣다) + courage(용기) → 용기를 불어넣다 → 격려하다",
+      "record": "re(다시) + cord(마음) → 마음에 다시 떠올리려고 적어 둠 → 기록"
+    },
+    "far": ["accordingly", "record"]
   },
   {
     "rank": 101,
     "root": "corn",
-    "meaning": ["뿔", "horn"],
+    "meaning": ["뿔"],
     "origin": ["cornu"],
     "from": "Latin",
-    "ex": { "corner": "모서리", "scorn": "경멸[멸시]", "unicorn": "일각수" }
+    "ex": {
+      "corner": "모서리, 구석",
+      "unicorn": "유니콘, 일각수"
+    },
+    "why": {
+      "corner": "corn(뿔) + er(명사) → 뿔처럼 뾰족하게 나온 끝 → 모서리"
+    }
   },
   {
     "rank": 102,
-    "root": "coron(coron-, coroll-)",
-    "meaning": ["crown"],
-    "origin": ["corona", "coronare", "corolla"],
+    "root": "coron(coron-, coroll-, crown)",
+    "meaning": ["관", "화관"],
+    "origin": ["corona", "corolla"],
     "from": "Latin",
     "ex": {
-      "corolla": "화관[꽃부리]",
-      "corollary": "필연적인결과",
-      "corona": "광환[코로나]",
-      "coronal": "왕관",
-      "coronary": "관상동맥의",
-      "coronate": "…에관을씌우다",
+      "coronal": "왕관 모양의, 화관",
+      "coronary": "관상 동맥의",
+      "crown": "왕관",
+      "corollary": "필연적인 결과, 따름 정리",
+      "corolla": "꽃부리, 화관",
+      "corona": "코로나, 광환",
+      "coronate": "왕관을 씌우다",
       "coronation": "대관식",
       "coronavirus": "코로나바이러스",
-      "coronet": "작은관",
-      "crown": "왕관"
-    }
+      "coronet": "작은 관"
+    },
+    "why": {
+      "corollary": "corolla(작은 화관) → 덤으로 주던 꽃 관 → 덤으로 따라오는 결론",
+      "coronal": "coron(관) + al(~의) → 머리에 쓰는 관의",
+      "coronary": "coron(관) + ary(~의) → 심장을 관처럼 둘러싼 핏줄의",
+      "crown": "corona(머리에 쓰는 관)에서 온 말 → 왕관"
+    },
+    "far": ["corollary"]
   },
   {
     "rank": 103,
     "root": "corp(corp-, corpor-)",
-    "meaning": ["육체", "body"],
+    "meaning": ["몸"],
     "origin": ["corpus", "corporis"],
     "from": "Latin",
     "ex": {
-      "corporal": "상등병",
-      "corporate": "기업[회사]의",
-      "corporation": "기업[회사]",
-      "corporative": "법인[단체]의",
-      "corps": "군단",
+      "corporal": "신체의, 육체의",
+      "corporate": "기업의, 법인의",
+      "corporation": "기업, 법인",
+      "corps": "군단, 부대",
+      "corpulent": "뚱뚱한, 비만한",
+      "corpus": "말뭉치, 전집",
+      "incorporate": "포함하다, 통합하다",
+      "incorporation": "통합, 법인 설립",
+      "corporative": "법인의, 단체의",
       "corpse": "시체",
-      "corpulent": "뚱뚱한",
-      "corpus": "말뭉치",
       "corpuscle": "혈구",
-      "disincorporate": "자격을박탈하다",
-      "incorporate": "포함하다",
-      "incorporation": "법인격부여"
+      "disincorporate": "법인 자격을 박탈하다"
+    },
+    "why": {
+      "corporal": "corpor(몸) + al(~의) → 몸의",
+      "corporate": "corpor(몸) + ate(~된) → 한 몸으로 뭉친 → 법인의",
+      "corporation": "corporate(한 몸으로 뭉친) + ion(명사) → 한 몸처럼 움직이는 단체",
+      "corps": "corpus(몸) → 한 몸처럼 움직이는 무리 → 부대",
+      "corpulent": "corp(몸) + ulent(많은) → 몸집이 큰 → 뚱뚱한",
+      "corpus": "corpus(몸) → 글을 한 몸으로 모아 놓은 것 → 말뭉치",
+      "incorporate": "in(안에) + corpor(몸) + ate(하다) → 한 몸 안에 넣다",
+      "incorporation": "incorporate(한 몸으로 만들다) + ion(명사) → 통합"
     }
   },
   {
     "rank": 104,
-    "root": "costa(costa-, cost-)",
-    "meaning": ["늑골", "rib"],
+    "root": "cost(cost-, costa, coast)",
+    "meaning": ["갈비뼈", "옆구리"],
     "origin": ["costa"],
     "from": "Latin",
     "ex": {
-      "accost": "다가가말을걸다",
       "coast": "해안",
-      "coastal": "해안[연안]의",
-      "costa": "늑골",
+      "coastal": "해안의, 연안의",
+      "accost": "다가가 말을 걸다",
       "costal": "늑골의",
-      "costate": "늑골이있는",
-      "entrecote": "스테이크용갈빗살"
-    }
+      "costate": "늑골이 있는",
+      "entrecote": "스테이크용 갈빗살"
+    },
+    "why": {
+      "coast": "costa(옆구리) → 땅의 옆구리 → 바다와 맞닿은 가장자리 → 해안",
+      "coastal": "coast(해안) + al(~의) → 해안의"
+    },
+    "far": ["coast", "coastal"]
   },
   {
     "rank": 105,
     "root": "cot",
-    "meaning": ["cot"],
+    "meaning": ["오두막"],
     "origin": ["kot"],
     "from": "OldNorse",
-    "ex": { "cottage": "작은집" }
+    "ex": {
+      "cottage": "작은 집, 오두막"
+    },
+    "why": {
+      "cottage": "cot(오두막) + age(명사) → 시골의 작은 집"
+    }
   },
   {
     "rank": 106,
     "root": "count",
-    "meaning": ["계산", "count"],
+    "meaning": ["셈하다", "세다"],
     "origin": ["computare"],
     "from": "Latin",
     "ex": {
-      "account": "계좌",
-      "accountability": "책임",
-      "accountable": "책임이있는",
-      "accountant": "회계원",
+      "account": "계좌, 설명",
+      "accountant": "회계사, 회계원",
       "count": "세다",
-      "counter": "계산대",
+      "counter": "계산대, 판매대",
+      "accountability": "책임, 책무",
+      "accountable": "책임이 있는",
+      "recount": "이야기하다",
       "countless": "무수한",
-      "recount": "이야기하다[말하다]",
-      "uncountable": "셀수없는"
-    }
+      "uncountable": "셀 수 없는"
+    },
+    "why": {
+      "account": "ac(~에) + count(셈하다) → 돈을 셈해 적어 둔 것 → 계좌",
+      "accountability": "accountable(책임이 있는) + ity(상태) → 책임",
+      "accountable": "account(셈하다) + able(할 만한) → 셈을 밝혀야 할 → 책임이 있는",
+      "accountant": "account(셈하다) + ant(사람) → 돈을 셈하는 사람 → 회계사",
+      "count": "computare(셈하다)에서 온 말 → 수를 세다",
+      "counter": "count(셈하다) + er(~하는 곳) → 돈을 세던 탁자 → 계산대",
+      "recount": "re(다시) + count(세다) → 하나하나 짚어 가며 말하다 → 이야기하다"
+    },
+    "far": ["accountability", "accountable", "recount"]
   },
   {
     "rank": 107,
     "root": "cover",
-    "meaning": ["덮다", "cover"],
-    "origin": ["coperire", "cooperire"],
+    "meaning": ["덮다"],
+    "origin": ["cooperire"],
     "from": "Latin",
     "ex": {
-      "cover": "씌우다[가리다]",
-      "covert": "비밀의",
+      "cover": "덮다, 씌우다",
+      "covert": "비밀의, 은밀한",
       "discover": "발견하다",
       "discovery": "발견",
-      "recover": "회복되다",
-      "recovery": "회복",
-      "rediscover": "재발견하다",
-      "uncover": "덮개를벗기다"
+      "uncover": "덮개를 벗기다, 폭로하다",
+      "rediscover": "재발견하다"
+    },
+    "why": {
+      "cover": "cooperire(완전히 덮다)에서 온 말 → 덮다",
+      "covert": "covert(덮인) → 덮어서 가린 → 비밀의",
+      "discover": "dis(벗기다) + cover(덮다) → 덮인 것을 벗기다 → 발견하다",
+      "discovery": "discover(발견하다) + y(명사) → 발견",
+      "uncover": "un(되돌리다) + cover(덮다) → 덮개를 벗기다"
     }
   },
   {
     "rank": 108,
     "root": "crab",
-    "meaning": ["게", "crab"],
+    "meaning": ["게"],
     "origin": ["crabba"],
     "from": "OldEnglish",
-    "ex": { "crab": "게" }
-  },
-  {
-    "rank": 109,
-    "root": "crack",
-    "meaning": ["crack"],
-    "origin": ["cracian", "cearcian"],
-    "from": "OldEnglish",
-    "ex": { "chirp": "짹짹[찍찍]거리다" }
+    "ex": {
+      "crab": "게"
+    }
   },
   {
     "rank": 110,
-    "root": "cracy(cracy-)",
-    "meaning": ["지배", "rule"],
-    "origin": ["kratein", "kratos", "kratia"],
+    "root": "cracy(-cracy, -crat)",
+    "meaning": ["다스리다", "힘"],
+    "origin": ["kratos", "kratein"],
     "from": "Greek",
     "ex": {
-      "autocracy": "전제[독재]정치",
-      "autocrat": "전제군주",
-      "bureaucracy": "요식체계",
-      "cracy": "「…의지배",
+      "autocracy": "독재 정치, 전제 정치",
+      "autocrat": "독재자, 전제 군주",
+      "bureaucracy": "관료제, 관료주의",
       "democracy": "민주주의",
-      "democratic": "민주주의의",
-      "theocracy": "신권정체"
+      "democratic": "민주주의의, 민주적인",
+      "theocracy": "신권 정치"
+    },
+    "why": {
+      "autocracy": "auto(혼자) + cracy(다스리다) → 혼자 마음대로 다스림",
+      "autocrat": "auto(혼자) + crat(다스리는 사람) → 혼자 다스리는 사람",
+      "bureaucracy": "bureau(사무실) + cracy(다스리다) → 관청이 다스리는 제도",
+      "democracy": "demo(민중) + cracy(다스리다) → 국민이 다스림 → 민주주의",
+      "democratic": "demo(민중) + crat(다스리다) + ic(~의) → 국민이 다스리는"
     }
   },
   {
     "rank": 111,
     "root": "craze",
-    "meaning": ["craze", "열풍"],
+    "meaning": ["금이 가다", "깨뜨리다"],
     "origin": ["crasen", "craisen"],
     "from": "MiddleEnglish",
-    "ex": { "crazy": "정상이아닌" }
+    "ex": {
+      "crazy": "미친, 정상이 아닌"
+    },
+    "why": {
+      "crazy": "craze(금이 가다) + y(~한) → 정신에 금이 간 → 미친"
+    },
+    "far": ["crazy"]
   },
   {
     "rank": 112,
-    "root": "crea(crea-)",
-    "meaning": ["만들다", "create"],
-    "origin": ["creare", "creatus", ""],
+    "root": "crea(crea-, creat-)",
+    "meaning": ["만들다"],
+    "origin": ["creare", "creatus"],
     "from": "Latin",
     "ex": {
-      "create": "창조[창작/창출]하다",
-      "creation": "창조",
-      "creative": "창조적인",
-      "creativity": "창조적임",
-      "creator": "창조[창안/창작]자",
-      "creature": "생명이있는존재",
-      "recreate": "되살리다[재현하다]",
-      "re-create": "다시만들다",
-      "recreation": "레크리에이션"
-    }
+      "create": "창조하다, 만들다",
+      "creation": "창조, 창작물",
+      "creative": "창의적인, 창조적인",
+      "creativity": "창의성, 창의력",
+      "creature": "생물, 생명체",
+      "recreate": "되살리다, 재현하다",
+      "recreation": "휴양, 오락",
+      "creator": "창조자, 창작자",
+      "re-create": "다시 만들다, 재현하다"
+    },
+    "why": {
+      "create": "creat(만들다) → 없던 것을 만들어 내다 → 창조하다",
+      "creation": "create(만들다) + ion(명사) → 만들어 냄 → 창조",
+      "creative": "creat(만들다) + ive(~하는) → 새것을 만들어 내는",
+      "creativity": "creative(창의적인) + ity(성질) → 창의성",
+      "creature": "creat(만들다) + ure(것) → 만들어진 존재 → 생물",
+      "recreate": "re(다시) + create(만들다) → 다시 만들어 내다 → 되살리다",
+      "recreation": "re(다시) + creation(만듦) → 기운을 새로 만들어 냄 → 휴양"
+    },
+    "far": ["recreation"]
   },
   {
     "rank": 113,
     "root": "cred",
-    "meaning": ["신용", "믿다", "believe"],
-    "origin": ["credere", "creditus", "credulus"],
+    "meaning": ["믿다"],
+    "origin": ["credere", "creditus"],
     "from": "Latin",
     "ex": {
-      "accredit": "…가한것으로믿다[간주하다]",
-      "accreditation": "승인",
-      "cred": "신뢰하다",
-      "credal": "교의",
-      "credence": "신빙성",
-      "credential": "신임장",
-      "credentials": "자격",
-      "credibility": "신뢰성",
-      "credible": "믿을[신뢰할]수있는",
-      "credit": "신용거래",
-      "creditable": "칭찬할만한",
+      "credential": "자격 증명, 신임장",
+      "credibility": "신뢰성, 신용",
+      "credible": "믿을 수 있는",
+      "credit": "신용, 외상",
+      "creditable": "칭찬할 만한, 훌륭한",
       "creditor": "채권자",
+      "credulity": "쉽게 믿음, 잘 속음",
+      "credulous": "잘 믿는, 잘 속는",
+      "incredible": "믿을 수 없는, 놀라운",
+      "incredibly": "믿을 수 없을 만큼, 대단히",
+      "accredit": "공인하다, 인가하다",
+      "accreditation": "공인, 인가",
+      "credal": "교리의, 신조의",
+      "credence": "신빙성",
+      "credentials": "자격",
       "credo": "신조",
-      "credulity": "쉽게[잘]믿음",
-      "credulous": "잘믿는[속는]",
-      "creed": "교리",
-      "incredible": "믿을수없는",
-      "incredibly": "믿을수없을정도로"
+      "creed": "교리"
+    },
+    "why": {
+      "credential": "credent(믿는) + ial(~의 것) → 믿게 해 주는 문서 → 자격 증명",
+      "credibility": "credible(믿을 수 있는) + ity(성질) → 믿을 만함",
+      "credible": "cred(믿다) + ible(할 수 있는) → 믿을 수 있는",
+      "credit": "credit(믿고 맡긴 것) → 갚으리라 믿고 내줌 → 신용",
+      "creditable": "credit(믿음, 인정) + able(할 만한) → 인정받을 만한",
+      "creditor": "credit(믿고 빌려주다) + or(사람) → 돈을 빌려준 사람",
+      "credulity": "credul(쉽게 믿는) + ity(성질) → 쉽게 믿는 성질",
+      "credulous": "cred(믿다) + ulous(~하기 쉬운) → 쉽게 믿는",
+      "incredible": "in(아닌) + credible(믿을 수 있는) → 믿을 수 없는",
+      "incredibly": "incredible(믿을 수 없는) + ly(~하게) → 믿기 힘들 만큼"
     }
   },
   {
     "rank": 114,
     "root": "creep",
-    "meaning": ["기다", "creep"],
+    "meaning": ["기다"],
     "origin": ["creopan"],
     "from": "OldEnglish",
-    "ex": { "creepy": "오싹하게하는" }
+    "ex": {
+      "creepy": "오싹한, 소름 끼치는"
+    }
   },
   {
     "rank": 115,
-    "root": "cresc",
-    "meaning": ["커지다", "grow", "rise"],
-    "origin": ["crescere", "crescens"],
+    "root": "cresc(cresc-, crease, cret-, cru-)",
+    "meaning": ["자라다", "늘어나다"],
+    "origin": ["crescere", "cretus"],
     "from": "Latin",
     "ex": {
-      "concrete": "콘크리트로된",
-      "crescent": "초승달모양",
-      "crew": "승무원",
-      "decrease": "줄다[감소하다]",
-      "increase": "증가하다",
-      "increasingly": "점점더",
-      "recruit": "모집하다[뽑다]",
-      "recruitment": "신병모집"
-    }
+      "crescent": "초승달, 초승달 모양",
+      "decrease": "줄다, 감소하다",
+      "increase": "증가하다, 늘리다",
+      "increasingly": "점점 더, 갈수록",
+      "concrete": "구체적인, 콘크리트로 된",
+      "crew": "승무원, 선원",
+      "recruit": "모집하다, 신입",
+      "recruitment": "모집, 채용"
+    },
+    "why": {
+      "concrete": "con(함께) + crete(자라다) → 한데 엉겨 굳은 → 형체가 뚜렷한",
+      "crescent": "cresc(자라다) + ent(~하는) → 점점 커지는 달 → 초승달",
+      "crew": "crew(늘어남) → 새로 보충한 병사들 → 함께 일하는 무리 → 승무원",
+      "decrease": "de(반대로) + crease(늘어나다) → 줄어들다",
+      "increase": "in(~위에) + crease(늘어나다) → 더 늘어나다 → 증가하다",
+      "increasingly": "increasing(늘어나는) + ly(~하게) → 점점 더",
+      "recruit": "re(다시) + cruit(자라다) → 줄어든 인원을 다시 늘리다 → 모집하다",
+      "recruitment": "recruit(모집하다) + ment(명사) → 모집"
+    },
+    "far": ["concrete", "crew", "recruit", "recruitment"]
   },
   {
     "rank": 116,
@@ -1734,468 +2495,524 @@
     "meaning": ["귀뚜라미"],
     "origin": ["criquet", "criquer"],
     "from": "French",
-    "ex": { "cricket": "귀뚜라미" }
+    "ex": {
+      "cricket": "귀뚜라미"
+    }
   },
   {
     "rank": 117,
     "root": "crisp",
-    "meaning": ["곱슬털의", "curled"],
+    "meaning": ["곱슬곱슬한"],
     "origin": ["crispus"],
     "from": "Latin",
-    "ex": { "crisp": "바삭바삭한" }
+    "ex": {
+      "crisp": "바삭한, 아삭한"
+    },
+    "why": {
+      "crisp": "crispus(곱슬곱슬한) → 구우면 쪼글쪼글해짐 → 바삭한"
+    },
+    "far": ["crisp"]
   },
   {
     "rank": 118,
-    "root": "crit(crit-, crisi)",
-    "meaning": ["구분", "판단", "judge"],
-    "origin": ["krinein", "krisis", "krima"],
+    "root": "crit(crit-, cris-)",
+    "meaning": ["판단하다", "가르다"],
+    "origin": ["krinein", "krisis"],
     "from": "Greek",
     "ex": {
       "crisis": "위기",
       "criterion": "기준",
-      "critic": "비평가",
-      "critical": "비판적인",
-      "criticise": "비판[비난]하다",
-      "criticism": "비판",
-      "criticize": "비판[비난]하다",
-      "critique": "비평한글",
-      "diacritic": "발음구별부호",
-      "diacritical": "구별을위한",
-      "hypercritical": "혹평하는",
+      "critic": "비평가, 평론가",
+      "critical": "비판적인, 중대한",
+      "criticise": "비판하다, 비난하다",
+      "criticism": "비판, 비평",
+      "criticize": "비판하다, 비난하다",
+      "critique": "비평, 평론",
+      "hypercritical": "지나치게 비판적인",
       "hypocrisy": "위선",
-      "hypocrite": "위선자"
-    }
+      "hypocrite": "위선자",
+      "diacritic": "발음 구별 부호",
+      "diacritical": "구별을 위한"
+    },
+    "why": {
+      "crisis": "cris(가르다) + is(명사) → 좋고 나쁨이 갈리는 고비 → 위기",
+      "criterion": "crit(판단하다) + erion(수단) → 판단할 때 쓰는 잣대 → 기준",
+      "critic": "crit(판단하다) + ic(사람) → 좋고 나쁨을 판단하는 사람",
+      "critical": "critic(판단하는 사람) + al(~의) → 잘잘못을 따지는 → 비판적인",
+      "criticise": "critic(판단하는 사람) + ise(하다) → 잘잘못을 따지다",
+      "criticism": "critic(판단하는 사람) + ism(행위) → 잘잘못을 따짐 → 비판",
+      "criticize": "critic(판단하는 사람) + ize(하다) → 잘잘못을 따지다",
+      "critique": "crit(판단하다) + ique(기술) → 따져 판단한 글 → 비평",
+      "hypercritical": "hyper(지나치게) + critical(비판적인) → 혹평하는",
+      "hypocrisy": "hypo(아래) + crisy(가려 답함) → 무대에서 하는 연기 → 위선",
+      "hypocrite": "hypo(아래) + crite(가려 답하는 이) → 무대 배우 → 착한 척하는 이"
+    },
+    "far": ["hypocrisy", "hypocrite"]
   },
   {
     "rank": 119,
-    "root": "crook",
-    "meaning": ["갈고리", "crook"],
+    "root": "crook(crook, -croach)",
+    "meaning": ["갈고리"],
     "origin": ["krokr", "krakr"],
     "from": "OldNorse",
-    "ex": { "encroach": "침해하다" }
+    "ex": {
+      "encroach": "침해하다, 잠식하다"
+    },
+    "why": {
+      "encroach": "en(안에) + croach(갈고리) → 갈고리로 걸어 끌어오다 → 침해하다"
+    }
   },
   {
     "rank": 120,
     "root": "crowd",
-    "meaning": ["가득메우다"],
-    "origin": ["-"],
-    "from": "OldNorse",
-    "ex": { "crowded": "붐비는" }
+    "meaning": ["밀다", "몰려들다"],
+    "origin": ["crudan"],
+    "from": "OldEnglish",
+    "ex": {
+      "crowded": "붐비는"
+    }
   },
   {
     "rank": 121,
-    "root": "crud",
-    "meaning": ["날것", "crude", "raw"],
-    "origin": ["crudus", "cruor", "crudelis"],
+    "root": "crud(crud-, cru-)",
+    "meaning": ["날것의", "거친"],
+    "origin": ["crudus", "crudelis"],
     "from": "Latin",
-    "ex": { "cruel": "잔혹한", "cruelly": "잔혹하게" }
+    "ex": {
+      "cruel": "잔인한",
+      "cruelly": "잔인하게"
+    },
+    "why": {
+      "cruel": "crudelis(날것처럼 거친) → 마음이 거칠고 인정 없는 → 잔인한",
+      "cruelly": "cruel(잔인한) + ly(~하게) → 잔인하게"
+    }
   },
   {
     "rank": 122,
-    "root": "cruise",
-    "meaning": ["횡단", "순항", "cross"],
-    "origin": ["crucem", "crux", "crucis"],
+    "root": "cruc(cruc-, crus-, cruis-, cross)",
+    "meaning": ["십자가", "가로지르다"],
+    "origin": ["crux", "crucis"],
     "from": "Latin",
     "ex": {
-      "across": "건너서",
-      "cross": "십자기호",
-      "crucial": "중대한",
+      "across": "건너서, 가로질러",
+      "cross": "십자가, 건너다",
+      "crucify": "십자가에 못 박다",
+      "cruise": "유람선 여행, 순항하다",
+      "crusade": "십자군, (개혁) 운동",
+      "crucial": "결정적인, 중대한",
       "crucially": "결정적으로",
-      "crucifix": "십자가상",
-      "crucify": "십자가에매달아죽이다",
-      "cruise": "유람선여행",
-      "crusade": "운동"
-    }
+      "crucifix": "십자가상"
+    },
+    "why": {
+      "across": "a(~에) + cross(십자) → 십자로 엇갈려 → 가로질러",
+      "cross": "crux(십자가) → 십자로 엇갈리다 → 가로질러 건너다",
+      "crucial": "cruc(십자) + ial(~의) → 갈림길 푯말처럼 길을 정하는 → 결정적인",
+      "crucify": "cruc(십자가) + ify(하다) → 십자가에 매달다",
+      "cruise": "kruisen(가로질러 다니다) → 바다를 이리저리 오가다 → 유람하다",
+      "crusade": "crus(십자가) + ade(행동) → 십자가를 달고 나선 싸움 → 개혁 운동"
+    },
+    "far": ["crucial"]
   },
   {
     "rank": 123,
     "root": "crunch",
-    "meaning": ["바삭바삭", "crunch"],
+    "meaning": ["바삭거리다"],
     "origin": ["crunch"],
     "from": "imitative/echoic",
-    "ex": { "crunchy": "아삭아삭한" }
+    "ex": {
+      "crunchy": "아삭아삭한"
+    }
   },
   {
     "rank": 124,
     "root": "cry",
-    "meaning": ["울다", "cry"],
-    "origin": ["-"],
-    "from": "imitative/echoic",
-    "ex": { "crying": "울음소리", "outcry": "격렬한반응[항의]" }
+    "meaning": ["외치다", "울다"],
+    "origin": ["quiritare"],
+    "from": "Latin",
+    "ex": {
+      "outcry": "격렬한 항의, 아우성",
+      "crying": "울음, 우는"
+    },
+    "why": {
+      "outcry": "out(밖으로) + cry(외치다) → 밖으로 터져 나온 외침 → 항의"
+    }
   },
   {
     "rank": 125,
-    "root": "crypt(crypt-)",
-    "meaning": ["비밀"],
-    "origin": ["kryptos", "kruptein", "kruptos"],
+    "root": "crypt(crypt-, grot-)",
+    "meaning": ["숨긴"],
+    "origin": ["kryptos", "kryptein"],
     "from": "Greek",
     "ex": {
-      "crypt": "지하실",
-      "cryptic": "수수께끼같은",
-      "cryptocurrency": "암호화폐",
-      "cryptogram": "암호",
-      "cryptograph": "암호쓰는법",
-      "cryptographer": "암호사용자",
-      "cryptography": "암호작성[해독]술",
-      "cryptology": "암호작성[해독]술",
-      "cryptonym": "익명",
-      "Cryptozoology": "미확인생물의연구",
-      "decrypt": "해독[복호]하다",
+      "cryptic": "수수께끼 같은, 아리송한",
+      "crypt": "지하 묘실",
+      "cryptocurrency": "암호 화폐",
+      "cryptogram": "암호문",
+      "cryptograph": "암호문, 암호 장치",
+      "cryptographer": "암호 전문가",
+      "cryptography": "암호 작성술, 암호학",
+      "cryptology": "암호학",
+      "cryptonym": "암호명, 가명",
+      "Cryptozoology": "미확인 생물 연구",
+      "decrypt": "암호를 해독하다",
       "encrypt": "암호화하다",
-      "encryption": "부호매김",
-      "grotesque": "터무니없는",
-      "grotto": "작은동굴",
+      "encryption": "암호화",
+      "grotesque": "기괴한, 괴상한",
+      "grotto": "작은 동굴",
       "krypton": "크립톤"
+    },
+    "why": {
+      "cryptic": "crypt(숨긴) + ic(~한) → 뜻이 숨겨진 → 수수께끼 같은"
     }
   },
   {
     "rank": 126,
-    "root": "cub",
-    "meaning": ["cube"],
+    "root": "cub(cub-, cube)",
+    "meaning": ["정육면체"],
     "origin": ["kubos"],
     "from": "Greek",
-    "ex": { "cube": "세제곱하다", "cuboid": "직육면체" }
+    "ex": {
+      "cube": "정육면체, 세제곱하다",
+      "cuboid": "직육면체"
+    },
+    "why": {
+      "cube": "kubos(주사위) → 여섯 면이 똑같은 도형 → 정육면체"
+    }
   },
   {
     "rank": 127,
-    "root": "cult(col-, cult-)",
-    "meaning": ["경작", "농장", "거주"],
-    "origin": ["colere", "cultus", "cultivate", "colonia"],
+    "root": "cult(cult-, col-)",
+    "meaning": ["경작하다", "돌보다"],
+    "origin": ["colere", "cultus"],
     "from": "Latin",
     "ex": {
-      "acculturate": "다른문화에성공적으로동화되다[동화시키다]",
-      "acculturation": "문화변용",
       "agriculture": "농업",
-      "bracelet": "농업의",
-      "colonial": "식민",
-      "colonise": "식민지로만들다",
-      "colonize": "식민지로만들다",
+      "colonial": "식민지의",
+      "colonize": "식민지로 만들다",
       "colony": "식민지",
-      "cult": "돌보다",
-      "cultivable": "경작할수있는",
-      "cultivate": "경작하다",
-      "cultivation": "경작",
-      "cultural": "문화와관련된",
+      "cultivate": "경작하다, 기르다",
+      "cult": "사이비 종교, 숭배",
+      "cultural": "문화의, 문화적인",
       "culture": "문화",
-      "domicile": "거주지[주소]",
+      "acculturate": "다른 문화에 동화되다",
+      "acculturation": "문화 변용",
+      "colonise": "식민지로 만들다",
+      "cultivable": "경작할 수 있는",
+      "cultivation": "경작",
       "horticulture": "원예학"
-    }
+    },
+    "why": {
+      "agriculture": "agri(밭) + cult(경작하다) + ure(명사) → 밭을 가꾸는 일",
+      "colonial": "colony(식민지) + al(~의) → 식민지의",
+      "colonize": "colony(식민지) + ize(만들다) → 식민지로 만들다",
+      "colony": "colon(경작하는 사람) + y(명사) → 옮겨 가 땅을 일군 곳 → 식민지",
+      "cult": "cultus(정성껏 돌봄) → 신을 정성껏 섬김 → 숭배 집단",
+      "cultivate": "cultiv(일군) + ate(하다) → 땅을 일구다 → 기르다",
+      "cultural": "culture(문화) + al(~의) → 문화의",
+      "culture": "cult(경작하다) + ure(명사) → 밭을 가꾸듯 정신을 가꿈 → 문화"
+    },
+    "far": ["cult", "cultural", "culture"]
   },
   {
     "rank": 128,
     "root": "cumul",
-    "meaning": ["mound", "heap"],
-    "origin": ["cumulatus", "cumulare", "cumulus"],
+    "meaning": ["더미", "쌓다"],
+    "origin": ["cumulus", "cumulare"],
     "from": "Latin",
     "ex": {
-      "accumulate": "모으다",
-      "accumulation": "축적",
-      "cumulate": "포개어쌓다"
+      "accumulate": "모으다, 축적하다",
+      "accumulation": "축적, 누적",
+      "cumulate": "쌓아 올리다"
+    },
+    "why": {
+      "accumulate": "ac(~에) + cumul(더미) + ate(하다) → 더미 위에 쌓아 올리다",
+      "accumulation": "accumulate(쌓다) + ion(명사) → 쌓임 → 축적"
     }
   },
   {
     "rank": 129,
-    "root": "cur",
-    "meaning": ["보살피다"],
-    "origin": ["curare", "cura"],
+    "root": "cur(cur-, cure, curat-)",
+    "meaning": ["마음 쓰다", "돌보다"],
+    "origin": ["cura", "curare"],
     "from": "Latin",
     "ex": {
-      "accuracy": "정확",
+      "accuracy": "정확, 정확성",
       "accurate": "정확한",
       "accurately": "정확히",
-      "curable": "치유가능한",
-      "curate": "목사보",
-      "curator": "큐레이터",
-      "cure": "낫게하다",
-      "curio": "작고특이한수집품",
-      "curiosity": "호기심",
-      "curious": "궁금한",
+      "curator": "큐레이터, 학예사",
+      "cure": "치료하다, 치료법",
       "inaccurate": "부정확한",
-      "proctor": "시험감독관",
-      "procurator": "대리인",
-      "procure": "구하다[입수하다]",
-      "proxy": "대리[위임]",
-      "secure": "안심하는",
-      "security": "보안"
-    }
+      "secure": "안전한, 확보하다",
+      "security": "보안, 안전",
+      "curiosity": "호기심",
+      "curious": "궁금한, 호기심이 많은",
+      "procure": "구하다, 입수하다",
+      "proxy": "대리인, 대리권",
+      "curable": "치료할 수 있는",
+      "curate": "목사보",
+      "curio": "골동품, 진기한 물건",
+      "proctor": "시험 감독관",
+      "procurator": "대리인"
+    },
+    "why": {
+      "accuracy": "accurate(정확한) + cy(상태) → 정확함",
+      "accurate": "ac(~에) + cur(마음 쓰다) + ate(~한) → 꼼꼼히 챙긴 → 정확한",
+      "accurately": "accurate(정확한) + ly(~하게) → 정확히",
+      "curator": "curat(돌보다) + or(사람) → 전시품을 돌보는 사람 → 학예사",
+      "cure": "cura(돌봄) → 아픈 사람을 돌보다 → 낫게 하다",
+      "curiosity": "curious(궁금한) + ity(성질) → 궁금해하는 마음 → 호기심",
+      "curious": "cur(마음 쓰다) + ious(~한) → 하나하나 마음이 가는 → 궁금한",
+      "inaccurate": "in(아닌) + accurate(정확한) → 정확하지 않은",
+      "procure": "pro(대신하여) + cure(마음 쓰다) → 남을 대신해 애쓰다 → 구해 오다",
+      "proxy": "procuracy(대신 돌보는 일)가 줄어든 말 → 대리",
+      "secure": "se(없이) + cure(마음 쓰다) → 마음 졸일 일이 없는 → 안전한",
+      "security": "secure(안전한) + ity(상태) → 안전함 → 보안"
+    },
+    "far": ["curiosity", "curious", "procure", "proxy"]
   },
   {
     "rank": 130,
     "root": "curl",
-    "meaning": ["곱슬곱슬", "curl"],
+    "meaning": ["곱슬곱슬한"],
     "origin": ["krul"],
     "from": "MiddleDutch",
-    "ex": { "curling": "곱슬곱슬함" }
+    "ex": {
+      "curling": "곱슬곱슬함"
+    }
   },
   {
     "rank": 131,
-    "root": "curr",
-    "meaning": ["흐르다", "달리다", "run"],
-    "origin": ["currens", "currere", "cursus"],
+    "root": "curr(curr-, curs-, cur-, cours-)",
+    "meaning": ["달리다", "흐르다"],
+    "origin": ["currere", "cursus"],
     "from": "Latin",
     "ex": {
+      "currency": "통화, 화폐",
+      "current": "현재의, 흐름",
+      "currently": "현재, 지금",
+      "cursory": "대충 하는, 피상적인",
+      "excursion": "여행, 소풍",
+      "intercourse": "교류, 교제",
+      "precursor": "선구자, 전조",
+      "recur": "되풀이되다, 재발하다",
+      "recurring": "되풀이되는",
       "corridor": "복도",
-      "course": "강의",
-      "cryptocurrency": "암호화폐",
-      "currency": "통화",
-      "current": "현재의",
-      "currently": "현재",
-      "curriculum": "교육과정",
-      "cursive": "필기체인",
-      "cursor": "커서",
-      "cursory": "대충하는",
-      "discourse": "담론",
-      "excursion": "여행",
-      "incur": "초래하다[처하게되다]",
-      "intercourse": "교류[교제/소통]",
-      "occur": "일어나다",
-      "precursor": "선도자",
-      "recur": "되돌아가다",
-      "recurring": "되풀이하여발생하는"
-    }
+      "course": "강의, 과정",
+      "curriculum": "교육 과정",
+      "discourse": "담론, 이야기",
+      "incur": "초래하다, (비용을) 물게 되다",
+      "occur": "일어나다, 생기다",
+      "cryptocurrency": "암호 화폐",
+      "cursive": "필기체의",
+      "cursor": "커서"
+    },
+    "why": {
+      "corridor": "corri(달리다) + dor(~하는 것) → 길게 달려 나간 통로 → 복도",
+      "course": "cours(달리다) → 달려가는 길 → 배워 나가는 길 → 과정",
+      "currency": "curr(흐르다) + ency(상태) → 사람들 사이를 흘러 다니는 돈",
+      "current": "curr(흐르다) + ent(~하는) → 지금 흐르고 있는 → 현재의",
+      "currently": "current(현재의) + ly(~하게) → 지금",
+      "curriculum": "curr(달리다) + iculum(것) → 달리는 길 → 배워 나가는 과정",
+      "cursory": "curs(달리다) + ory(~한) → 달리면서 훑어보는 → 대충 하는",
+      "discourse": "dis(이리저리) + course(달리다) → 말이 이리저리 오감 → 담론",
+      "excursion": "ex(밖으로) + curs(달리다) + ion(명사) → 밖으로 나섬 → 소풍",
+      "incur": "in(안으로) + cur(달리다) → 나쁜 일로 뛰어들다 → 초래하다",
+      "intercourse": "inter(사이에) + course(달리다) → 서로 사이를 오감 → 교류",
+      "occur": "oc(~쪽으로) + cur(달리다) → 이쪽으로 달려와 닥치다 → 일어나다",
+      "precursor": "pre(앞에) + curs(달리다) + or(사람) → 앞서 달린 사람 → 선구자",
+      "recur": "re(다시) + cur(달리다) → 다시 달려오다 → 되풀이되다",
+      "recurring": "recur(되풀이되다) + ing(~하는) → 되풀이되는"
+    },
+    "far": ["corridor", "course", "curriculum", "discourse", "incur", "occur"]
   },
   {
     "rank": 132,
     "root": "curse",
     "meaning": ["저주"],
-    "origin": ["-"],
-    "from": "Latin",
-    "ex": { "accursed": "", "curse": "욕", "cuss": "" }
+    "origin": ["curs"],
+    "from": "OldEnglish",
+    "ex": {
+      "curse": "저주, 욕",
+      "accursed": "저주받은",
+      "cuss": "욕하다"
+    },
+    "why": {
+      "curse": "옛 영어 curs(저주하는 말)에서 온 말 → 저주, 욕"
+    }
   },
   {
     "rank": 133,
     "root": "curt",
-    "meaning": ["cut", "short"],
+    "meaning": ["짧은"],
     "origin": ["curtus"],
     "from": "Latin",
-    "ex": { "curtail": "축소[삭감/단축]시키다" }
+    "ex": {
+      "curtail": "줄이다, 단축하다"
+    }
   },
   {
     "rank": 134,
-    "root": "cust(cust-, custo-)",
-    "meaning": ["수호자", "guardian"],
+    "root": "cust(cust-, custod-)",
+    "meaning": ["지키다"],
     "origin": ["custos", "custodia"],
     "from": "Latin",
-    "ex": { "custodian": "관리인", "custody": "양육권" }
-  },
-  {
-    "rank": 135,
-    "root": "cuth(cuth, couth, can)",
-    "meaning": ["알다", "할수있다", "know"],
-    "origin": ["cuð", "cunnan"],
-    "from": "OldEnglish",
-    "ex": { "cuddly": "꼭껴안고싶은" }
+    "ex": {
+      "custody": "양육권, 보호 관리",
+      "custodian": "관리인"
+    },
+    "why": {
+      "custody": "custod(지키는 사람) + y(명사) → 맡아서 지킴 → 보호, 양육권"
+    }
   },
   {
     "rank": 136,
-    "root": "cycle(cycl-)",
-    "meaning": ["순환", "반복"],
-    "origin": ["kyklos", "kuklos", "kyklon", "kuklikos"],
+    "root": "cycl(cycl-, cycle)",
+    "meaning": ["바퀴", "원"],
+    "origin": ["kyklos"],
     "from": "Greek",
     "ex": {
-      "anticyclonic": "역선풍의",
       "bicycle": "자전거",
-      "cycle": "자전거",
-      "cyclic": "순환하는",
-      "cycling": "자전거타기",
-      "cyclist": "자전거타는사람",
-      "cyclone": "사이클론",
-      "epicycle": "작은원",
-      "recycle": "재활용[재생]하다",
+      "cycle": "순환, 주기",
+      "cyclic": "순환하는, 주기적인",
+      "cyclist": "자전거 타는 사람",
+      "cyclone": "사이클론, 큰 폭풍",
+      "recycle": "재활용하다",
+      "anticyclonic": "고기압성의",
+      "cycling": "자전거 타기",
+      "epicycle": "주전원(원 위를 도는 작은 원)",
       "recycling": "재활용"
+    },
+    "why": {
+      "bicycle": "bi(둘) + cycle(바퀴) → 바퀴가 둘인 탈것 → 자전거",
+      "cycle": "kyklos(바퀴, 원) → 한 바퀴 돎 → 순환",
+      "cyclic": "cycl(원) + ic(~한) → 빙빙 도는 → 순환하는",
+      "cyclist": "cycle(자전거) + ist(사람) → 자전거 타는 사람",
+      "cyclone": "kyklon(빙빙 도는) → 소용돌이치는 바람 → 사이클론",
+      "recycle": "re(다시) + cycle(돌다) → 다시 돌려 쓰다 → 재활용하다"
     }
   },
   {
     "rank": 137,
     "root": "cyst",
-    "meaning": ["cyst", "낭(囊)", "포낭"],
-    "origin": ["-"],
+    "meaning": ["주머니"],
+    "origin": ["kystis"],
     "from": "Greek",
-    "ex": { "cholecyst": "", "cyst": "낭포", "cystic": "포낭이있는" }
+    "ex": {
+      "cystic": "낭포가 있는, 낭포성의",
+      "cholecyst": "쓸개, 담낭",
+      "cyst": "낭포"
+    },
+    "why": {
+      "cystic": "cyst(물주머니) + ic(~한) → 물주머니 같은 혹이 있는"
+    }
   },
   {
     "rank": 138,
-    "root": "cyte",
+    "root": "cyt(cyt-, cyto-, -cyte)",
     "meaning": ["세포"],
     "origin": ["kutos"],
     "from": "Greek",
-    "ex": { "leucocyte": "", "oocyte": "난모" }
-  },
-  {
-    "like": 0,
-    "rank": 139,
-    "root": "chron",
-    "meaning": "시간 (time)",
-    "origin": ["chron", "\"time\""],
     "ex": {
-      "synchronize": "동시에",
-      "chronic": "오랫동안",
-      "chronicle": "연대기",
-      "anachronism": "시대착오",
-      "diachronic": "통시적인"
-    },
-    "role": ["Root"],
-    "moreEx": [
-      "synchronize 동시에 발생하다",
-      "chronic 오랫동안 지속되는, 습관적인 / chronicle 연대기 / chronology연대학, 연대순 배열",
-      "anachronism 시대착오 / diachronic 통시적인"
-    ]
+      "leucocyte": "백혈구",
+      "oocyte": "난모세포"
+    }
   },
   {
-    "like": 0,
-    "rank": 140,
-    "root": "circum",
-    "meaning": ["동그랗게 주위를(around)", "회전(circle)"],
-    "origin": ["circum", "circl", "\"circle or around\""],
-    "ex": {},
-    "moreEx": [
-      "circum(=around) + duc(=lead) + t + ion(=suffix) -> 몸축을 중심으로 동그랗게 회전하는 것 -> 회전"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 141,
-    "root": "cl",
-    "meaning": ["굽혀서(bend)", "기울다(lean)"],
-    "origin": [
-      "cl",
-      "clim",
-      "clin",
-      "\"bend or lean\"  [etymology dict: Proto-Indo-European root meaning \"to lean\"]"
-    ],
-    "ex": {
-      "decline": "아래로",
-      "acclivity": "오르막길",
-      "declivity": "내리막길",
-      "disinclination": "마음이"
-    },
-    "role": ["Root"],
-    "moreEx": [
-      "어근 clim, clin, cliv은 원래 출발은 같지만, 엄격하게 말하면 각각의 라틴어의 의미는 klima(=zone), clinare(bend), clivus(hill)이다.",
-      "그러나, 의미상 유사하므로 학습을 위하여 편의상 통합을 한다.",
-      "언덕을(hill) 오르기 위하여, 몸을 기울이고(bend/lean), 정상에 올라가 영역을(region/zone) 확인하는 것을 연상한다.",
-      "climax 최고조, 절정",
-      "decline 아래로 기울이다 / recline 기대다, 눕다",
-      "acclivity 오르막길 / declivity 내리막길 / proclivity 경향, 기호",
-      "disinclination 마음이 내키지 않음 / inclination 성향, 의향 / recline 기대다, 눕다"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 142,
-    "root": "co",
-    "meaning": [
-      "[접두사] 모두 함께 (together)",
-      "더불어",
-      "강조",
-      "완전히(completely)"
-    ],
-    "origin": [
-      "co",
-      "con",
-      "com",
-      "col",
-      "cor",
-      "\"together or with or intensive\"         [refer to the other suffixes in this dict.]"
-    ],
-    "ex": { "coerce": "강요하다", "cogent": "설득력", "cognate": "같은" },
-    "role": ["Prefix"],
-    "moreEx": [
-      "co라는 어근으로 뒤따라 오는 다른 어근와 결합시, 그 어근의 첫 번째 철자와 같은 것을 취한다. 예로 correct = co(r) + rect",
-      "coalesce 합체하다, 합동하다 / coerce 강요하다 / cogent 설득력 있는 / cognate 같은 조상의, 동족의"
-    ]
-  },
-  {
-    "like": 0,
     "rank": 143,
-    "root": "con",
-    "meaning": ["[접두사] 완전히", "모두 함께 (together)"],
-    "origin": [
-      "con",
-      "com",
-      "co",
-      "\"together\" [refer to the other suffixes in this dict.]"
-    ],
+    "root": "con(con-, co-, com-, col-, cor-)",
+    "meaning": ["함께", "완전히"],
+    "origin": ["com"],
+    "from": "Latin",
     "ex": {
-      "connect": "연결하다",
-      "condone": "용서하다",
-      "congeal": "굳어지게",
-      "congenial": "같은",
-      "conglomerate": "복합",
-      "conjure": "불러일으키다",
+      "connect": "연결하다, 잇다",
+      "congeal": "굳다, 엉기다",
+      "conglomerate": "복합 기업, 대기업",
+      "consecrate": "신성하게 하다, 봉헌하다",
+      "constrain": "강요하다, 제약하다",
+      "contentious": "논쟁을 좋아하는, 다투는",
+      "convoluted": "복잡한, 뒤얽힌",
+      "coalesce": "합치다, 합쳐지다",
+      "coerce": "강요하다",
+      "cogent": "설득력 있는",
+      "cognate": "같은 어원의, 동족의",
+      "condone": "용납하다, 눈감아 주다",
+      "conjure": "마술로 불러내다, 떠올리다",
+      "contrition": "뉘우침, 회개",
+      "congenial": "마음이 맞는, 취향이 같은",
       "conscientious": "양심적인",
-      "consecrate": "신성하게",
-      "consonate": "일치하는",
-      "constrain": "강요하다",
-      "contentious": "논쟁을",
-      "convalescence": "회복"
+      "consonate": "화음을 이루다, 일치하다",
+      "convalescence": "회복",
+      "conjugal": "결혼의, 부부간의"
     },
-    "role": ["Prefix"],
-    "moreEx": [
-      "connect 연결하다",
-      "conciliate 달래다, 회유하다 / condone 용서하다 / congeal 굳어지게 하다 / congenial 같은 취향인 / conglomerate 복합 기업",
-      "conglomerate 복합 기업 / conjure 불러일으키다 / conjugal 결혼의, 부부간의 / conscientious 양심적인 /",
-      "consecrate 신성하게 만들다 / consonate 일치하는 / constrain 강요하다 / contentious 논쟁을 좋아하는 /",
-      "contrition 후회, 뉘우침 / convalescence 회복 / convoluted 복잡한, 뒤얽힌"
-    ]
+    "why": {
+      "coalesce": "co(함께) + alesce(자라다) → 함께 자라 하나가 되다",
+      "coerce": "co(함께) + erce(가두다) → 꼼짝 못 하게 몰아넣다 → 강요하다",
+      "cogent": "co(함께) + gent(몰아가는) → 한쪽으로 몰아가는 → 설득력 있는",
+      "cognate": "co(함께) + gnate(태어난) → 한 조상에게서 태어난",
+      "condone": "con(완전히) + done(주다) → 탓하지 않고 넘겨주다 → 용납하다",
+      "congeal": "con(함께) + geal(얼다) → 한데 얼어붙다 → 굳다",
+      "conglomerate": "con(함께) + glomer(공) + ate(~된) → 공처럼 한데 뭉친 것",
+      "conjure": "con(함께) + jure(맹세하다) → 주문을 걸어 부르다 → 불러내다",
+      "connect": "con(함께) + nect(묶다) → 서로 묶다 → 잇다",
+      "consecrate": "con(완전히) + secr(신성한) + ate(하다) → 신성하게 만들다",
+      "constrain": "con(함께) + strain(팽팽히 당기다) → 꽉 조이다 → 제약하다",
+      "contentious": "con(함께) + tent(당기다) + ious(~한) → 서로 맞서 당기는",
+      "contrition": "con(완전히) + trit(갈다) + ion(명사) → 마음이 갈려 부서짐",
+      "convoluted": "con(함께) + volut(말다) + ed(~된) → 둘둘 말려 뒤얽힌"
+    },
+    "far": ["condone", "conjure", "contrition"]
   },
   {
-    "like": 0,
-    "rank": 144,
-    "root": "contr",
-    "meaning": ["반대하고(opposite)", "대항하여(against)"],
-    "origin": ["contr", "contra", "counter", "\"against or opposite\""],
-    "ex": {
-      "contrary": "반대하는",
-      "contraband": "밀수품",
-      "contradict": "반박하다",
-      "contravene": "역행하다",
-      "incontrovertible": "논의하기가"
-    },
-    "role": ["Prefix"],
-    "moreEx": [
-      "contrary 반대하는 / contrast (반대로 놓아서) 대조하다",
-      "contraband 밀수품 / contradict 반박하다 / contravene 역행하다 / incontrovertible 논의하기가 불가능한, 명백한"
-    ]
-  },
-  {
-    "like": 0,
     "rank": 145,
-    "root": "cor",
-    "meaning": "피부 (skin)",
-    "origin": ["cor", "cori", "cuir", "\"skin\""],
-    "role": ["Root"],
-    "ex": { "corium": "진피", "corious": "가죽의", "cuirass": "갑옷" },
-    "moreEx": [
-      "corium 진피 (복수형) / coria 진피(단수형) / corious 가죽의 / cuirass 갑옷"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 146,
-    "root": "cr",
-    "meaning": "분리하다",
-    "origin": "to sieve, to separate",
-    "ex": {}
-  },
-  {
-    "like": 0,
-    "rank": 147,
-    "root": "cumb",
-    "meaning": ["몸을 굽혀(bend) 기울여(recline)", "눕다(lie down)"],
-    "origin": ["cumb", "cumber", "cub", "'to bend or recline or lie down'"],
+    "root": "cori(cori-, cuir-)",
+    "meaning": ["피부", "가죽"],
+    "origin": ["corium"],
+    "from": "Latin",
     "ex": {
-      "incubate": "알을",
-      "cubicle": "칸막이한",
-      "cumbersome": "다루기",
-      "recumbent": "누워",
-      "succumb": "복종하다"
+      "corium": "진피(단수형)",
+      "corious": "가죽의",
+      "cuirass": "갑옷",
+      "coria": "진피(복수형)"
+    }
+  },
+  {
+    "rank": 147,
+    "root": "cumb(cumb-, cub-)",
+    "meaning": ["눕다", "기대다"],
+    "origin": ["cubare", "cumbere"],
+    "from": "Latin",
+    "ex": {
+      "incubate": "알을 품다, 부화하다",
+      "cubicle": "칸막이한 작은 방",
+      "recumbent": "누워 있는, 기댄",
+      "incumbent": "현직의, 재임 중인",
+      "succumb": "굴복하다, 쓰러지다"
     },
-    "role": ["Root"],
-    "moreEx": [
-      "cube 입방체, 정육면체 / succumb (아래로 몸을 기울여) 복종하다",
-      "incubate 알을 품다, 부화하다 / incumbent (몸을 기울여) 기대는",
-      "cubicle 칸막이한 작은 방 / cumbersome 다루기 어려운, 부담되는 / recumbent 누워 있는 / succumb 복종하다"
-    ]
+    "why": {
+      "cubicle": "cub(눕다) + icle(~하는 곳) → 누워 자던 방 → 칸막이한 작은 방",
+      "incubate": "in(위에) + cub(눕다) + ate(하다) → 알 위에 엎드리다 → 품다",
+      "incumbent": "in(위에) + cumb(기대다) + ent(~하는) → 자리를 차지한 → 현직의",
+      "recumbent": "re(뒤로) + cumb(눕다) + ent(~하는) → 뒤로 누운"
+    },
+    "far": ["incumbent"]
+  },
+  {
+    "rank": 148,
+    "root": "cav(cav-)",
+    "meaning": ["속이 빈", "파인"],
+    "origin": ["cavus"],
+    "from": "Latin",
+    "ex": {
+      "cavity": "구멍, 충치",
+      "excavate": "발굴하다, 파다",
+      "concave": "오목한",
+      "cave": "동굴"
+    },
+    "why": {
+      "cavity": "cav(파인) + ity → 파인 자리",
+      "excavate": "ex(밖으로) + cav(파인) → 파내다",
+      "concave": "con(완전히) + cav(파인) → 안으로 파인",
+      "cave": "cav(속이 빈) → 땅속이 비어 있는 곳 → 동굴"
+    }
   }
 ]

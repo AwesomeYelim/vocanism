@@ -2,115 +2,161 @@
   {
     "rank": 1,
     "root": "ear",
-    "meaning": ["귀", "ear"],
+    "meaning": ["귀"],
     "origin": ["eare"],
     "from": "OldEnglish",
-    "ex": { "ear": "귀" }
+    "ex": {
+      "ear": "귀"
+    },
+    "why": {
+      "ear": "옛 영어 eare(귀)에서 온 말"
+    }
   },
   {
     "rank": 2,
     "root": "earn",
-    "meaning": ["earn"],
-    "origin": ["earnian", "esne"],
+    "meaning": ["벌다", "얻다"],
+    "origin": ["earnian"],
     "from": "OldEnglish",
-    "ex": { "earning": "벌기", "earnings": "소득" }
+    "ex": {
+      "earning": "벌기",
+      "earnings": "소득"
+    }
   },
   {
     "rank": 3,
     "root": "earth",
-    "meaning": ["땅", "earth"],
+    "meaning": ["땅", "흙"],
     "origin": ["eorþe", "eorthe"],
     "from": "OldEnglish",
-    "ex": { "earthen": "흙으로된" }
+    "ex": {
+      "earthen": "흙으로 만든"
+    },
+    "why": {
+      "earthen": "earth(흙) + en(~로 만든) → 흙으로 만든"
+    }
   },
   {
     "rank": 4,
     "root": "ease",
-    "meaning": ["쉬움", "easy"],
-    "origin": ["aise", "aiser"],
+    "meaning": ["편안함"],
+    "origin": ["aise"],
     "from": "French",
     "ex": {
       "disease": "질병",
-      "ease": "쉬움",
+      "ease": "쉬움, 편안함",
       "easily": "쉽게",
-      "easy": "쉬운",
+      "easy": "쉬운, 편안한",
       "uneasy": "불안한"
+    },
+    "why": {
+      "disease": "dis(반대) + ease(편안함) → 몸이 편치 않음 → 질병",
+      "ease": "aise(편안함) → 힘들지 않고 편함",
+      "easily": "easy(쉬운) + ly → 쉽게",
+      "easy": "ease(편안함) + y(~한) → 힘들지 않은 → 쉬운"
     }
   },
   {
     "rank": 5,
     "root": "east",
-    "meaning": ["동쪽", "east"],
+    "meaning": ["동쪽"],
     "origin": ["east", "eastan", "east-"],
     "from": "OldEnglish",
-    "ex": { "eastern": "동쪽에[으로]위치한[향한]" }
+    "ex": {
+      "eastern": "동쪽의"
+    },
+    "why": {
+      "eastern": "east(동쪽) + ern(~쪽의) → 동쪽의"
+    }
   },
   {
     "rank": 6,
     "root": "ech(ech-)",
-    "meaning": ["소리", "sound"],
-    "origin": ["ekhein", "echo", "ekhe"],
+    "meaning": ["울리는 소리"],
+    "origin": ["ekhe", "ekho"],
     "from": "Greek",
-    "ex": { "echo": "울림" }
+    "ex": {
+      "echo": "메아리, 울림"
+    },
+    "why": {
+      "echo": "ekho(울리는 소리) → 부딪쳐 되돌아온 소리 → 메아리"
+    }
   },
   {
     "rank": 7,
     "root": "eco(eco-)",
-    "meaning": ["집", "환경", "house"],
+    "meaning": ["집", "환경"],
     "origin": ["oikos"],
     "from": "Greek",
     "ex": {
-      "eco": "환경/생태",
-      "ecocide": "생태계[환경]파괴",
-      "ecological": "생태계[학]의",
-      "ecologist": "생태학자",
-      "ecology": "생태",
+      "ecocide": "환경 파괴",
+      "ecological": "생태학의, 생태계의",
+      "ecology": "생태학, 생태계",
       "economic": "경제의",
-      "economical": "경제적인",
-      "economically": "경제의측면에서",
-      "economics": "경제학",
+      "economical": "절약하는, 경제적인",
+      "economically": "경제적으로",
       "economist": "경제학자",
-      "economy": "경기",
+      "economy": "경제, 절약",
+      "ecologist": "생태학자",
+      "economics": "경제학",
       "ecosystem": "생태계",
-      "ecotherapy": "친환경치료요법"
-    }
+      "ecotherapy": "자연 치유 요법"
+    },
+    "why": {
+      "ecocide": "eco(환경) + cide(죽임) → 환경을 죽이는 일",
+      "ecological": "ecology(생태학) + ical(~의) → 생태학의",
+      "ecology": "eco(집) + logy(학문) → 생물이 사는 집을 살피는 학문",
+      "economic": "economy(경제) + ic(~의) → 경제의",
+      "economical": "economy(살림) + ical(~한) → 살림을 알뜰히 하는",
+      "economically": "economical(경제적인) + ly → 경제적으로",
+      "economist": "economy(경제) + ist(사람) → 경제를 연구하는 사람",
+      "economy": "eco(집) + nomy(관리) → 집안 살림 → 나라 살림 → 경제"
+    },
+    "far": ["economic", "economical", "economically", "economist", "economy"]
   },
   {
     "rank": 8,
-    "root": "eder(ed-, es-, eder-)",
-    "meaning": ["먹다", "생산하다", "eat", ""],
-    "origin": ["edere", "esus", "editus", "edax"],
+    "root": "eder(ed-, es-)",
+    "meaning": ["먹다"],
+    "origin": ["edere", "esus"],
     "from": "Latin",
     "ex": {
-      "comedo": "여드름",
-      "comestible": "먹을수있는",
-      "edacious": "탐식",
-      "edacity": "왕성한식욕",
-      "eder-": "~을낳다",
-      "edible": "먹을수있는",
-      "edit": "수정[가필]하다",
-      "edition": "판",
-      "editor": "편집장",
-      "editorial": "편집의",
+      "edible": "먹을 수 있는",
       "obese": "비만인",
-      "obesity": "비만"
+      "obesity": "비만",
+      "comedo": "여드름",
+      "comestible": "먹을 수 있는",
+      "edacious": "게걸스럽게 먹는",
+      "edacity": "왕성한 식욕"
+    },
+    "why": {
+      "edible": "ed(먹다) + ible(~할 수 있는) → 먹을 수 있는",
+      "obese": "ob(온통) + es(먹다) → 다 먹어 치워 살찐 → 비만인",
+      "obesity": "obese(비만인) + ity(상태) → 비만"
     }
   },
   {
     "rank": 9,
     "root": "Egypt",
-    "meaning": ["이집트", "Egypt"],
+    "meaning": ["이집트"],
     "origin": ["Egypte"],
     "from": "French",
-    "ex": { "Egyptian": "이집트사람", "Egyptologist": "이집트학자" }
+    "ex": {
+      "Egyptian": "이집트 사람, 이집트의",
+      "Egyptologist": "이집트학자"
+    }
   },
   {
     "rank": 10,
     "root": "eight",
-    "meaning": ["여덟", "8", "eight"],
+    "meaning": ["여덟"],
     "origin": ["eahta", "æhta"],
     "from": "OldEnglish",
-    "ex": { "eighteen": "18", "eighteenth": "제18의", "eighth": "제8" }
+    "ex": {
+      "eighteen": "열여덟",
+      "eighteenth": "열여덟 번째의",
+      "eighth": "여덟 번째의"
+    }
   },
   {
     "rank": 11,
@@ -119,517 +165,577 @@
     "origin": ["elektron"],
     "from": "Greek",
     "ex": {
-      "electr": "전기의",
       "electric": "전기의",
       "electrical": "전기의",
-      "electrician": "전기기사[기술자]",
+      "electrician": "전기 기사",
       "electricity": "전기",
-      "electro": "전기",
-      "electrode": "전극",
-      "electrolysis": "전기분해요법",
       "electron": "전자",
       "electronic": "전자의",
-      "electronically": "전자",
+      "electronically": "전자적으로, 전자 장치로",
+      "electrode": "전극",
+      "electrolysis": "전기 분해",
       "electronics": "전자공학"
+    },
+    "why": {
+      "electric": "elektron(호박) → 문지르면 정전기가 이는 보석 → 전기의",
+      "electrical": "electric(전기의) + al(~의) → 전기에 관한",
+      "electrician": "electric(전기의) + ian(~하는 사람) → 전기를 다루는 사람",
+      "electricity": "electric(전기의) + ity(명사) → 전기",
+      "electron": "electr(전기) + on(알갱이) → 전기를 띤 작은 알갱이 → 전자",
+      "electronic": "electron(전자) + ic(~의) → 전자의",
+      "electronically": "electronic(전자의) + ally(~하게) → 전자 장치를 써서"
     }
   },
   {
     "rank": 12,
     "root": "element",
-    "meaning": ["요소", "element"],
+    "meaning": ["기본 요소"],
     "origin": ["elementum"],
     "from": "Latin",
-    "ex": { "element": "요소", "elementary": "초보의" }
+    "ex": {
+      "element": "요소, 성분",
+      "elementary": "초보의, 기본적인"
+    },
+    "why": {
+      "element": "elementum(만물의 기본이 되는 것) → 전체를 이루는 요소",
+      "elementary": "element(기본 요소) + ary(~의) → 맨 기본을 다루는 → 초보의"
+    }
   },
   {
     "rank": 13,
-    "root": "emer(emer-, em-, empt-)",
-    "meaning": ["사다", "buy"],
+    "root": "emer(em-, empt-, -eem)",
+    "meaning": ["집어 가지다", "사다"],
     "origin": ["emere", "emptus"],
     "from": "Latin",
     "ex": {
-      "example": "예[사례/보기]",
-      "exempt": "면제되는",
-      "premium": "보험료",
-      "prompt": "",
-      "redeem": "보완[벌충/상쇄]하다",
-      "sample": "표본",
-      "vintage": "어느일정한수확에서얻어지는포도주"
-    }
+      "exempt": "면제된, 면제하다",
+      "redeem": "되찾다, 만회하다",
+      "example": "예, 본보기",
+      "premium": "보험료, 할증금",
+      "prompt": "즉각적인, 촉구하다",
+      "sample": "표본, 견본",
+      "vintage": "빈티지, 포도주 생산 연도"
+    },
+    "why": {
+      "example": "ex(밖으로) + em(집다) → 여럿에서 꺼내 보인 것 → 예",
+      "exempt": "ex(밖으로) + empt(집다) → 의무에서 빼낸 → 면제된",
+      "premium": "pre(먼저) + em(가지다) → 먼저 챙기는 몫 → 덤으로 붙는 돈",
+      "prompt": "pro(앞으로) + empt(집다) → 바로 쓰게 꺼내 둔 → 즉각적인",
+      "redeem": "red(다시) + eem(사다) → 값을 치르고 되사다 → 되찾다",
+      "sample": "example(꺼내 보인 것)의 앞이 떨어진 말 → 표본",
+      "vintage": "vin(포도) + d(떼어) + em(집다) → 포도 따기 → 그해에 빚은 포도주"
+    },
+    "far": ["example", "premium", "prompt", "sample", "vintage"]
   },
   {
     "rank": 14,
     "root": "end",
-    "meaning": ["끝", "end"],
+    "meaning": ["끝"],
     "origin": ["ende"],
     "from": "OldEnglish",
-    "ex": { "ending": "결말", "endlessly": "끝없이" }
+    "ex": {
+      "ending": "결말",
+      "endlessly": "끝없이"
+    }
   },
   {
     "rank": 15,
     "root": "endo",
-    "meaning": ["안", "내부"],
+    "meaning": ["안쪽"],
     "origin": ["endon"],
     "from": "Greek",
-    "ex": { "endogenous": "내생", "endothelial": "내피" }
-  },
-  {
-    "rank": 16,
-    "root": "entom(entom-, entomo-)",
-    "meaning": ["곤충"],
-    "origin": ["entomon"],
-    "from": "Greek",
-    "ex": { "entomo": "곤충" }
+    "ex": {
+      "endogenous": "안에서 생기는",
+      "endothelial": "내피의"
+    }
   },
   {
     "rank": 17,
     "root": "environ",
-    "meaning": ["둘러싸다", "environ"],
-    "origin": ["environer", "environ", "viron", "virer"],
+    "meaning": ["둘러싸다"],
+    "origin": ["environ", "virer"],
     "from": "French",
     "ex": {
       "environ": "둘러싸다",
       "environment": "환경",
-      "environmental": "환경의[환경과관련된]",
-      "environmentalist": "환경운동가",
+      "environmental": "환경의",
+      "environmentalist": "환경 운동가",
       "environmentally": "환경적으로"
+    },
+    "why": {
+      "environ": "en(안에) + viron(둘레) → 둘레 안에 넣다 → 둘러싸다",
+      "environment": "environ(둘러싸다) + ment(것) → 나를 둘러싼 것 → 환경",
+      "environmental": "environment(환경) + al(~의) → 환경의",
+      "environmentalist": "environmental(환경의) + ist(사람) → 환경을 지키려는 사람",
+      "environmentally": "environmental(환경의) + ly → 환경 면에서"
     }
   },
   {
     "rank": 18,
-    "root": "equ",
-    "meaning": ["동등한", "equal"],
+    "root": "equ(equ-, equi-, -iqu-)",
+    "meaning": ["같은", "고른"],
     "origin": ["aequus", "aequare"],
     "from": "Latin",
     "ex": {
-      "adequate": "충분한[적절한]",
-      "equ-": "동등",
-      "equal": "동일한[같은]",
+      "adequate": "충분한, 적절한",
+      "equal": "같은, 동등한",
       "equality": "평등",
-      "equally": "똑같이",
+      "equally": "똑같이, 동등하게",
       "equate": "동일시하다",
-      "equation": "방정식",
-      "equator": "적도",
-      "equity": "자기자본",
-      "equivalent": "동등한[맞먹는]",
+      "equation": "방정식, 등식",
+      "equity": "공평, 자기 자본",
+      "equivalent": "동등한, 맞먹는",
       "equivocal": "모호한",
       "inequality": "불평등",
-      "iniquity": "부당성",
+      "iniquity": "부당함, 죄악",
+      "equator": "적도",
       "unequal": "불공평한"
+    },
+    "why": {
+      "adequate": "ad(~에) + equ(같은) + ate(~한) → 필요한 만큼과 같은 → 충분한",
+      "equal": "equ(같은) + al(~한) → 크기나 수가 같은",
+      "equality": "equal(같은) + ity(상태) → 서로 같음 → 평등",
+      "equally": "equal(같은) + ly → 똑같이",
+      "equate": "equ(같은) + ate(하다) → 둘을 같다고 보다",
+      "equation": "equate(같게 놓다) + ion(명사) → 양쪽을 같게 놓은 식",
+      "equity": "equ(고른) + ity(성질) → 한쪽으로 치우치지 않음 → 공평",
+      "equivalent": "equi(같은) + val(가치) + ent(~한) → 가치가 같은 → 맞먹는",
+      "equivocal": "equi(같은) + voc(목소리) → 두 뜻이 똑같이 들리는 → 모호한",
+      "inequality": "in(아닌) + equality(평등) → 평등하지 않음",
+      "iniquity": "in(아닌) + iqu(고른) + ity(성질) → 고르지 못함 → 부당함"
     }
   },
   {
     "rank": 19,
-    "root": "erg(erg-, org-, urg-)",
-    "meaning": ["일하다", "work"],
-    "origin": ["wergon", "ergon", "ergates"],
+    "root": "erg(erg-)",
+    "meaning": ["일", "작용"],
+    "origin": ["ergon"],
     "from": "Greek",
     "ex": {
       "allergy": "알레르기",
+      "energetic": "활동적인, 기운찬",
+      "energy": "힘, 에너지",
+      "surgery": "수술",
       "argon": "아르곤",
-      "energetic": "정력[활동]적인",
-      "energise": "열기[열정]를돋우다",
-      "energize": "열기[열정]를돋우다",
-      "energy": "정력",
-      "erg": "일[작업]"
+      "energise": "기운을 북돋우다",
+      "energize": "기운을 북돋우다",
+      "erg": "에르그(일의 단위)"
+    },
+    "why": {
+      "allergy": "all(다른) + erg(작용) → 남과 다르게 일어나는 작용 → 알레르기",
+      "energetic": "energy(힘) + etic(~한) → 힘이 넘치는",
+      "energy": "en(안에) + erg(일) + y(명사) → 안에 든 일할 힘 → 에너지",
+      "surgery": "chiro(손) + erg(일하다) → 손으로 하는 치료, 수술"
     }
   },
   {
     "rank": 20,
-    "root": "err",
-    "meaning": ["길을잃은", "stray"],
+    "root": "err(err-)",
+    "meaning": ["헤매다", "벗어나다"],
     "origin": ["errare"],
     "from": "Latin",
-    "ex": { "error": "실수[오류]" }
+    "ex": {
+      "error": "실수, 오류"
+    },
+    "why": {
+      "error": "err(벗어나다) + or(명사) → 바른길에서 벗어남 → 잘못"
+    }
   },
   {
     "rank": 21,
-    "root": "esse(esse, ess-)",
-    "meaning": ["존재", "tobe"],
-    "origin": ["esse", "futurus", "futura"],
+    "root": "esse(ess-, -sent, -est)",
+    "meaning": ["있다"],
+    "origin": ["esse", "futurus"],
     "from": "Latin",
     "ex": {
-      "absence": "부재",
-      "absent": "결석한",
-      "essence": "본질",
-      "essential": "필수적인",
-      "essentially": "근본[기본/본질]적으로",
+      "absence": "부재, 결석",
+      "absent": "결석한, 없는",
+      "essence": "본질, 핵심",
+      "essential": "필수적인, 본질적인",
+      "essentially": "본질적으로, 근본적으로",
       "future": "미래",
-      "futuristic": "초현대적인",
       "futurologist": "미래학자",
+      "interest": "관심, 이자",
+      "Interestingly": "흥미롭게도",
+      "futuristic": "초현대적인",
       "futurology": "미래학",
-      "interest": "관심",
-      "interested": "관심[흥미]있어하는",
-      "interesting": "재미있는",
-      "Interestingly": "흥미있게"
-    }
+      "interested": "관심 있는",
+      "interesting": "재미있는"
+    },
+    "why": {
+      "absence": "ab(떨어져) + sence(있음) → 그 자리에 있지 않음 → 부재",
+      "absent": "ab(떨어져) + sent(있는) → 다른 데 가 있는 → 결석한",
+      "essence": "ess(있다) + ence(명사) → 그것을 그것으로 있게 하는 것 → 본질",
+      "essential": "essence(본질) + ial(~의) → 본질이라 빠질 수 없는 → 필수적인",
+      "essentially": "essential(본질적인) + ly → 본질적으로",
+      "future": "esse(있다)의 미래형 futurus(있게 될) → 앞으로 있을 때 → 미래",
+      "futurologist": "futurology(미래학) + ist(사람) → 미래를 연구하는 사람",
+      "interest": "inter(사이에) + est(있다) → 사이에 끼어 상관이 있음 → 관심",
+      "interestingly": "interesting(흥미로운) + ly → 흥미롭게도"
+    },
+    "far": ["interest", "interestingly"]
   },
   {
     "rank": 22,
-    "root": "estim",
-    "meaning": ["평가", "살피다", "value"],
-    "origin": ["aestimatus", "aestimare"],
+    "root": "estim(estim-, esteem, aim)",
+    "meaning": ["값을 매기다", "어림잡다"],
+    "origin": ["aestimare"],
     "from": "Latin",
     "ex": {
-      "aim": "목적",
-      "esteem": "존경[찬탄]하다",
-      "estimate": "추정",
-      "estimation": "판단[평가]",
+      "esteem": "존경하다, 존경",
+      "estimate": "추정하다, 추정치",
+      "estimation": "판단, 평가",
       "overestimate": "과대평가하다",
-      "overestimation": "과대평가",
-      "underestimate": "너무적게잡다[추산하다]"
-    }
+      "underestimate": "과소평가하다",
+      "aim": "목표, 겨냥하다",
+      "overestimation": "과대평가"
+    },
+    "why": {
+      "aim": "aestimare(어림잡다) → 겨눌 곳을 눈으로 어림하다 → 겨냥하다",
+      "esteem": "aestimare(값을 매기다) → 값을 높이 쳐 주다 → 존경하다",
+      "estimate": "estim(어림잡다) + ate(하다) → 값이나 수를 어림잡다",
+      "estimation": "estimate(어림잡다) + ion(명사) → 어림잡아 본 판단",
+      "overestimate": "over(넘치게) + estimate(값을 매기다) → 실제보다 높게 보다",
+      "underestimate": "under(모자라게) + estimate(값을 매기다) → 실제보다 낮게 보다"
+    },
+    "far": ["aim"]
   },
   {
     "rank": 23,
-    "root": "eth",
-    "meaning": ["윤리", "관습", "custom"],
-    "origin": ["ethein", "ethos", "ethikos"],
+    "root": "eth(eth-, ethos)",
+    "meaning": ["관습", "됨됨이"],
+    "origin": ["ethos", "ethikos"],
     "from": "Greek",
     "ex": {
-      "ethic": "윤리",
+      "ethic": "윤리, 도덕",
       "ethical": "윤리적인",
-      "ethically": "윤리",
-      "ethics": "윤리학",
-      "ethology": "인성학",
-      "ethos": "기풍[정신]"
+      "ethics": "윤리학, 윤리",
+      "ethos": "기풍, 정신",
+      "ethically": "윤리적으로",
+      "ethology": "동물 행동학"
+    },
+    "why": {
+      "ethic": "eth(관습) + ic(~의) → 사람들이 지켜 온 바른 관습 → 윤리",
+      "ethical": "ethic(윤리) + al(~의) → 윤리적인",
+      "ethics": "eth(관습) + ics(학문) → 무엇이 바른 관습인지 따지는 학문",
+      "ethos": "ethos(됨됨이) → 한 집단에 밴 됨됨이 → 기풍"
     }
   },
   {
     "rank": 24,
-    "root": "ethn",
-    "meaning": ["사람", "인종", "people"],
-    "origin": ["ethnos", "ethnikos"],
+    "root": "ethn(ethn-, ethno-)",
+    "meaning": ["민족"],
+    "origin": ["ethnos"],
     "from": "Greek",
-    "ex": { "ethnic": "민족[종족]의" }
+    "ex": {
+      "ethnic": "민족의, 인종의"
+    },
+    "why": {
+      "ethnic": "ethn(민족) + ic(~의) → 민족의"
+    }
   },
   {
     "rank": 25,
     "root": "etym(etym-)",
-    "meaning": ["진실", "true"],
-    "origin": ["etumos", "etymos", "etymon"],
+    "meaning": ["참된"],
+    "origin": ["etymos", "etymon"],
     "from": "Greek",
     "ex": {
+      "etymology": "어원학, 어원",
       "etymologic": "어원의",
       "etymologically": "어원적으로",
-      "etymologize": "…의어원을조사하다[나타내다]",
-      "etymology": "어원학",
-      "etymon": "원형"
+      "etymologize": "어원을 조사하다",
+      "etymon": "어원이 된 말"
+    },
+    "why": {
+      "etymology": "etymo(참된) + logy(학문) → 낱말의 참뜻을 밝히는 학문"
     }
-  },
-  {
-    "rank": 26,
-    "root": "eur",
-    "meaning": ["넓은", "wide"],
-    "origin": ["eurus"],
-    "from": "Greek",
-    "ex": { "Europe": "유럽", "European": "유럽인" }
   },
   {
     "rank": 27,
     "root": "ever",
-    "meaning": ["ever"],
+    "meaning": ["언제든"],
     "origin": ["æfre"],
     "from": "OldEnglish",
     "ex": {
-      "ever": "어느때고",
-      "never": "결코[절대/한번도]…않다",
-      "nevertheless": "그렇기는하지만",
-      "whatsoever": "…한어떤것"
-    }
+      "ever": "언제나, 한 번이라도",
+      "never": "결코 ~않다",
+      "nevertheless": "그렇기는 하지만",
+      "whatsoever": "무엇이든, 전혀"
+    },
+    "why": {
+      "ever": "æfre(언제든) → 어느 때든 → 한 번이라도",
+      "never": "ne(아닌) + ever(언제든) → 어느 때도 아닌 → 결코 ~않다",
+      "nevertheless": "never(결코) + the less(덜) → 그렇다고 덜하지는 않게 → 그렇지만"
+    },
+    "far": ["nevertheless"]
   },
   {
     "rank": 28,
-    "root": "evite",
-    "meaning": ["피하다", "evite"],
+    "root": "evit(evit-)",
+    "meaning": ["피하다"],
     "origin": ["evitare"],
     "from": "Latin",
-    "ex": { "evitable": "피할수있는", "inevitable": "불가피한" }
+    "ex": {
+      "evitable": "피할 수 있는",
+      "inevitable": "피할 수 없는, 필연적인"
+    },
+    "why": {
+      "evitable": "evit(피하다) + able(~할 수 있는) → 피할 수 있는",
+      "inevitable": "in(아닌) + evitable(피할 수 있는) → 피할 수 없는"
+    }
   },
   {
     "rank": 29,
     "root": "examin(examin-)",
-    "meaning": ["시험", "examine"],
-    "origin": ["examinare", "examen"],
+    "meaning": ["저울질하다"],
+    "origin": ["examen", "examinare"],
     "from": "Latin",
-    "ex": { "exam": "시험", "examination": "조사", "examine": "조사[검토]하다" }
+    "ex": {
+      "exam": "시험",
+      "examination": "시험, 조사",
+      "examine": "조사하다, 검토하다"
+    },
+    "why": {
+      "exam": "examination(시험)을 줄인 말",
+      "examination": "examine(조사하다) + ation(명사) → 시험, 조사",
+      "examine": "examen(저울 바늘) → 저울로 달듯 꼼꼼히 따지다 → 조사하다"
+    }
   },
   {
     "rank": 30,
-    "root": "exo",
-    "meaning": ["야외", "외국", "outside"],
+    "root": "exo(exo-)",
+    "meaning": ["바깥"],
     "origin": ["exo"],
     "from": "Greek",
-    "ex": { "exotic": "외국의" }
+    "ex": {
+      "exotic": "이국적인, 외국의"
+    },
+    "why": {
+      "exotic": "exo(바깥) + tic(~의) → 나라 바깥에서 온 → 이국적인"
+    }
   },
   {
     "rank": 31,
-    "root": "exter(exter, extrem)",
-    "meaning": ["밖의", "outward", "utmost"],
-    "origin": [
-      "exter",
-      "exterus",
-      "extremus",
-      "extera",
-      "exterum",
-      "exterior",
-      "extimus"
-    ],
+    "root": "exter(exter-, extrem-)",
+    "meaning": ["바깥의"],
+    "origin": ["exter", "exterus", "extremus"],
     "from": "Latin",
     "ex": {
-      "exterior": "외부[겉]의",
-      "extern": "밖의",
-      "external": "외부[겉/외면]의",
-      "extreme": "극도의",
-      "extremely": "극도로",
-      "extremity": "맨끝"
+      "exterior": "외부의, 겉면",
+      "external": "외부의",
+      "extreme": "극도의, 극단적인",
+      "extremely": "극도로, 몹시",
+      "extremity": "맨 끝, 극한",
+      "extern": "밖의"
+    },
+    "why": {
+      "exterior": "exter(바깥의) + ior(더 ~한) → 더 바깥쪽의 → 외부의",
+      "external": "extern(바깥의) + al(~의) → 바깥쪽의",
+      "extreme": "extrem(가장 바깥의) → 맨 끝까지 간 → 극도의",
+      "extremely": "extreme(극도의) + ly → 극도로",
+      "extremity": "extrem(가장 바깥의) + ity(명사) → 맨 끝"
     }
   },
   {
     "rank": 32,
-    "root": "extra",
-    "meaning": ["멀리", "밖", "outer"],
+    "root": "extra(extra-, extro-, strange)",
+    "meaning": ["바깥으로", "벗어난"],
     "origin": ["extra", "extraneus"],
     "from": "Latin",
     "ex": {
-      "estrange": "멀어지게하다",
-      "extra": "추가의",
-      "extraordinary": "기이한",
+      "extra": "추가의, 여분의",
+      "extraordinary": "비범한, 놀라운",
+      "extravagant": "낭비하는, 사치스러운",
+      "extrovert": "외향적인 사람",
+      "strange": "이상한, 낯선",
+      "stranger": "낯선 사람",
+      "estrange": "사이가 멀어지게 하다",
       "extravagance": "낭비",
-      "extravagant": "낭비하는",
-      "extrovert": "외향적인사람",
-      "strange": "이상한",
-      "strangely": "이상하게",
-      "stranger": "낯선[모르는]사람"
+      "strangely": "이상하게"
+    },
+    "why": {
+      "extra": "extra(바깥으로) → 정해진 것 바깥에 더 있는 → 추가의",
+      "extraordinary": "extra(벗어난) + ordinary(보통의) → 보통을 벗어난 → 비범한",
+      "extravagant": "extra(벗어난) + vag(떠돌다) → 한도를 벗어나 떠도는 → 낭비하는",
+      "extrovert": "extro(바깥으로) + vert(돌리다) → 마음이 바깥을 향한 사람",
+      "strange": "extraneus(바깥에서 온) → 어디서 왔는지 몰라 낯선 → 이상한",
+      "stranger": "strange(낯선) + er(사람) → 낯선 사람"
     }
   },
   {
     "rank": 33,
     "root": "eye",
-    "meaning": ["눈", "eye"],
+    "meaning": ["눈"],
     "origin": ["eage"],
     "from": "OldEnglish",
-    "ex": { "eyebrow": "눈썹" }
-  },
-  {
-    "like": 0,
-    "rank": 34,
-    "root": "e",
-    "meaning": ["밖으로 (outside)", "멀리(away)"],
-    "origin": [
-      "e",
-      "ec",
-      "ex",
-      "ef",
-      "extra",
-      "\"out or outside\" [refer to the other prefixes]"
-    ],
-    "ex": {},
-    "role": ["Prefix"],
-    "moreEx": ["emit (밖으로 보내다) 방출하다, 방사하다 /"]
-  },
-  {
-    "like": 0,
-    "rank": 35,
-    "root": "ec",
-    "meaning": ["밖으로 (outside)", "멀리(away)"],
-    "origin": [
-      "ec",
-      "ex",
-      "ef",
-      "e",
-      "ecto",
-      "\"out or outside\"  [refer to the other prefixes]"
-    ],
-    "ex": {},
-    "role": ["Prefix"],
-    "moreEx": ["ecstasy", "eccentric (중심에서 벗어나서) 이상한", "eclipse"]
-  },
-  {
-    "like": 0,
-    "rank": 36,
-    "root": "ecto",
-    "meaning": "밖으로 (outside)",
-    "origin": [
-      "ecto",
-      "ec",
-      "ex",
-      "\"outside\"   [Greek ektos \"outside; free from\"]"
-    ],
-    "ex": {},
-    "moreEx": [
-      "ecto(=ec=outside) + derm(=skin) -> 바깥에 있는 피부 -> 외피, 외배엽"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 37,
-    "root": "ee",
-    "meaning": "사람 (one who)",
-    "origin": ["ee", "person"],
-    "ex": { "divorcee": "이혼한", "employee": "종업원", "payee": "돈을" },
-    "role": ["Suffix"],
-    "moreEx": [
-      "사람을 나타내는 접미사 ee는 'er'과 달리 주로 수동/피동의 의미를 담고 있다.  예를 들어, payer 돈을 주는 지급인, payee 돈을 받는 수취인.",
-      "divorcee 이혼한 사람 / employee 종업원 / payee 돈을 받는 수취인"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 38,
-    "root": "eer",
-    "meaning": "~하는 사람(one who)",
-    "origin": [
-      "eer",
-      "er",
-      "ar",
-      "or",
-      "ard",
-      "person  [refer to the other suffixes in this dict.]"
-    ],
-    "ex": { "auctioneer": "경매인", "volunteer": "지원자" },
-    "role": ["Suffix"],
-    "moreEx": ["auctioneer 경매인 / volunteer 지원자"]
-  },
-  {
-    "like": 0,
-    "rank": 39,
-    "root": "en",
-    "meaning": ["(접두사) 만들다 (make)", "~하게 하다(make)"],
-    "origin": ["en", "em", "\"to make\""],
-    "ex": { "enable": "가능하게", "embody": "구체화하다", "embrace": "껴안다" },
-    "role": ["Prefix"],
-    "moreEx": [
-      "[주의!] en은 접두사와 접미사, 두 가지로 활용된다.",
-      "enable 가능하게 하다",
-      "embody 구체화하다 / embrace 껴안다"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 40,
-    "root": "ence",
-    "meaning": ["상태(state)", "행동(act)", "특성(quality)"],
-    "origin": [
-      "ance",
-      "ancy",
-      "ence",
-      "ency",
-      "state or act or quality   [refer to the other suffixes in this dict.]"
-    ],
-    "ex": { "competence": "자격", "dependence": "의존", "residence": "주거" },
-    "role": ["Suffix"],
-    "moreEx": ["competence 자격 / dependence 의존 / residence 주거"]
-  },
-  {
-    "like": 0,
-    "rank": 41,
-    "root": "ency",
-    "meaning": ["상태(state)", "행동(act)", "특성(quality)"],
-    "origin": [
-      "ance",
-      "ancy",
-      "ence",
-      "ency",
-      "state or act or quality [refer to the other suffixes in this dict.]"
-    ],
-    "ex": { "consistency": "일관성", "urgency": "긴급" },
-    "moreEx": ["consistency 일관성 / urgency 긴급"]
-  },
-  {
-    "like": 0,
-    "rank": 42,
-    "root": "enter",
-    "meaning": "사이에 (between)",
-    "origin": ["enter", "entre", "\"between\""],
-    "ex": {},
-    "role": ["Root"],
-    "moreEx": [
-      "enterprise 기업, 진취적인 정신 / entertain (서로의 사이에 놓고) 접대하다, 환대하다"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 43,
-    "root": "ep",
-    "meaning": ["~의 위로(upon/on)", "~으로(toward)"],
-    "origin": [
-      "ep",
-      "epi",
-      "epo",
-      "\"on or upon or toward\"  [from Latin, Greek, Sanscrit]"
-    ],
     "ex": {
-      "episode": "에피소드",
-      "epicure": "미식가",
-      "epigram": "경구",
-      "epidemic": "유행성의",
-      "epic": "서사시의",
-      "epizoon": "체외",
-      "eponym": "기원이"
+      "eyebrow": "눈썹"
     },
-    "role": ["Prefix"],
-    "moreEx": [
-      "episode 에피소드",
-      "epicenter (지진 등이 중심에 있는 곳)  진앙 / epicure 미식가 / epigram 경구 / epithet 별명, 형용사구 / epilogue 에필로그, 끝맺는 말",
-      "epistle 편지, 서한 / epidemic 유행성의 / epic 서사시의",
-      "epoch 시대, 신기원",
-      "epigraph 비영, 비문",
-      "epidermis 상피, 표피 / epizoon 체외 기생동물 / eponym 기원이 된 인물"
-    ]
+    "why": {
+      "eyebrow": "eye(눈) + brow(눈두덩) → 눈 위에 난 털 → 눈썹"
+    }
   },
   {
-    "like": 0,
+    "rank": 37,
+    "root": "-ee",
+    "meaning": ["~되는 사람", "~하는 사람"],
+    "origin": ["-é"],
+    "from": "French",
+    "ex": {
+      "employee": "직원, 종업원",
+      "divorcee": "이혼한 사람",
+      "payee": "수취인, 돈 받는 사람"
+    },
+    "why": {
+      "employee": "employ(고용하다) + ee(~되는 사람) → 고용된 사람"
+    }
+  },
+  {
+    "rank": 38,
+    "root": "-eer",
+    "meaning": ["~하는 사람"],
+    "origin": ["-ier"],
+    "from": "French",
+    "ex": {
+      "volunteer": "자원봉사자, 자원하다",
+      "auctioneer": "경매인"
+    },
+    "why": {
+      "volunteer": "volunt(스스로 바람) + eer(~하는 사람) → 스스로 바라서 나선 사람"
+    }
+  },
+  {
+    "rank": 39,
+    "root": "en(en-, em-)",
+    "meaning": ["~하게 하다", "안에"],
+    "origin": ["en", "in"],
+    "from": "French",
+    "ex": {
+      "enable": "할 수 있게 하다",
+      "embody": "구체화하다, 구현하다",
+      "embrace": "껴안다, 받아들이다"
+    },
+    "why": {
+      "embody": "em(안에) + body(몸) → 생각에 몸을 입히다 → 구체화하다",
+      "embrace": "em(안에) + brace(두 팔) → 두 팔 안에 넣다 → 껴안다",
+      "enable": "en(~하게 하다) + able(할 수 있는) → 할 수 있게 하다"
+    }
+  },
+  {
+    "rank": 40,
+    "root": "-ence(-ence, -ency)",
+    "meaning": ["상태", "성질"],
+    "origin": ["-entia"],
+    "from": "Latin",
+    "ex": {
+      "competence": "능력, 역량",
+      "dependence": "의존",
+      "residence": "주거, 거주지",
+      "consistency": "일관성",
+      "urgency": "긴급, 급박함"
+    },
+    "why": {
+      "competence": "compet(알맞다) + ence(상태) → 일을 맡기에 알맞음 → 능력",
+      "consistency": "consist(굳게 서다) + ency(성질) → 흔들림 없이 서 있음 → 일관성",
+      "dependence": "depend(의지하다) + ence(상태) → 남에게 의지함",
+      "residence": "reside(살다) + ence(상태) → 살고 있음 → 사는 곳",
+      "urgency": "urge(몰아대다) + ency(상태) → 몰아대듯 급함"
+    }
+  },
+  {
+    "rank": 42,
+    "root": "enter(enter-, entre-)",
+    "meaning": ["사이에"],
+    "origin": ["entre", "inter"],
+    "from": "French",
+    "ex": {
+      "enterprise": "기업, 진취적인 정신",
+      "entertain": "즐겁게 하다, 대접하다"
+    },
+    "why": {
+      "enterprise": "enter(사이에) + prise(잡다) → 두 손 사이에 쥐다 → 떠맡은 일 → 사업",
+      "entertain": "enter(사이에) + tain(붙들다) → 손님을 곁에 붙들어 두다 → 대접하다"
+    },
+    "far": ["enterprise", "entertain"]
+  },
+  {
+    "rank": 43,
+    "root": "epi(epi-, ep-)",
+    "meaning": ["위에", "덧붙여"],
+    "origin": ["epi"],
+    "from": "Greek",
+    "ex": {
+      "epigram": "경구, 짧은 풍자시",
+      "epidemic": "유행병, 유행성의",
+      "epicenter": "진앙, 중심지",
+      "epithet": "별칭, 욕설",
+      "epilogue": "맺음말, 에필로그",
+      "epistle": "편지, 서한",
+      "episode": "일화, 한 회",
+      "epoch": "시대, 신기원",
+      "epizoon": "체외 기생동물",
+      "eponym": "이름의 유래가 된 사람",
+      "epigraph": "비문, 책머리 인용구",
+      "epidermis": "상피, 표피"
+    },
+    "why": {
+      "epicenter": "epi(위에) + center(중심) → 지진이 난 곳 바로 위의 땅 → 진앙",
+      "epidemic": "epi(위에) + dem(사람들) + ic(~한) → 사람들 위로 퍼지는 → 유행성의",
+      "epigram": "epi(위에) + gram(쓴 것) → 돌 위에 새긴 짧은 글 → 경구",
+      "epilogue": "epi(덧붙여) + logue(말) → 끝에 덧붙이는 말 → 맺음말",
+      "episode": "epi(덧붙여) + sode(들어온 것) → 극 중간에 끼워 넣은 이야기 → 일화",
+      "epistle": "epi(~쪽으로) + stle(보내다) → 남에게 보내는 글 → 편지",
+      "epithet": "epi(덧붙여) + thet(놓은) → 이름에 덧붙인 말 → 별칭",
+      "epoch": "ep(위에) + och(멈추다) → 시간의 흐름을 딱 끊는 한 점 → 새 시대"
+    },
+    "far": ["episode", "epoch"]
+  },
+  {
     "rank": 44,
-    "root": "er",
-    "meaning": "사람 (the one who)",
-    "origin": ["er", "ar", "or", "person [refer to the suffix 'ar' and 'or']"],
-    "ex": { "teacher": "선생" },
-    "role": ["Suffix"],
-    "moreEx": ["teacher 선생"]
+    "root": "-er(-er, -or, -ar)",
+    "meaning": ["~하는 사람"],
+    "origin": ["-ere"],
+    "from": "OldEnglish",
+    "ex": {
+      "teacher": "선생님, 교사"
+    },
+    "why": {
+      "teacher": "teach(가르치다) + er(~하는 사람) → 가르치는 사람"
+    }
   },
   {
-    "like": 0,
     "rank": 45,
-    "root": "ern",
-    "meaning": ["관계된(related)", "관련이 있는"],
-    "origin": ["ern", "related"],
-    "ex": { "eastern": "동쪽의", "modern": "현대의", "western": "서쪽의" },
-    "role": ["Suffix"],
-    "moreEx": ["eastern 동쪽의 / modern 현대의 / western 서쪽의"]
+    "root": "-ern",
+    "meaning": ["~쪽의"],
+    "origin": ["-erne"],
+    "from": "OldEnglish",
+    "ex": {
+      "eastern": "동쪽의",
+      "western": "서쪽의, 서양의"
+    },
+    "why": {
+      "eastern": "east(동쪽) + ern(~쪽의) → 동쪽의",
+      "western": "west(서쪽) + ern(~쪽의) → 서쪽의"
+    }
   },
   {
-    "like": 0,
-    "rank": 46,
-    "root": "esque",
-    "meaning": [
-      "~과 같은 (esque = like = ish)",
-      "~의 형식이나 방법으로 (in the manner of)",
-      "유사",
-      "관계"
-    ],
-    "origin": ["esque", "like"],
-    "role": ["Suffix"],
-    "ex": {},
-    "moreEx": ["pictureesque; burlesque; grostesque", "picturesque"]
-  },
-  {
-    "like": 0,
     "rank": 47,
-    "root": "ex",
-    "meaning": ["밖으로 (outside)", "멀리(away)"],
-    "origin": [
-      "ex",
-      "ec",
-      "ef",
-      "e",
-      "extra",
-      "\"out or outside\" [refer to the other prefixes]"
-    ],
-    "ex": {},
-    "role": ["Prefix"],
-    "moreEx": [
-      "export (밖으로 날라서) 수출하다 / exceed (밖으로 더 지나가서) 초과하다"
-    ]
+    "root": "ex(ex-, e-, ec-, ef-)",
+    "meaning": ["밖으로"],
+    "origin": ["ex"],
+    "from": "Latin",
+    "ex": {
+      "export": "수출하다",
+      "exceed": "넘다, 초과하다",
+      "eccentric": "별난, 괴짜",
+      "emit": "내뿜다, 방출하다"
+    },
+    "why": {
+      "eccentric": "ec(밖으로) + centr(중심) + ic(~한) → 중심에서 벗어난 → 별난",
+      "emit": "e(밖으로) + mit(보내다) → 밖으로 내보내다",
+      "exceed": "ex(밖으로) + ceed(가다) → 정해진 선 밖으로 나가다 → 넘다",
+      "export": "ex(밖으로) + port(나르다) → 나라 밖으로 내보내다"
+    }
   }
 ]

@@ -1,490 +1,846 @@
 [
   {
     "rank": 1,
-    "root": "tact(tact-, tax)",
-    "meaning": ["접하다", "touch"],
-    "origin": ["tangere", "tactus", "taxare(Latin)"],
-    "from": "",
+    "root": "tact(tact-, tag-, tax-)",
+    "meaning": ["닿다", "만지다"],
+    "origin": ["tangere", "taxare"],
+    "from": "Latin",
     "ex": {
-      "attack": "폭행",
-      "contact": "연락[접촉]",
-      "contagious": "전염되는",
+      "contact": "접촉, 연락",
+      "contagious": "전염성의, 전염되는",
       "contaminate": "오염시키다",
-      "detach": "떼다[분리하다]",
-      "intact": "",
-      "task": "일",
+      "intact": "온전한, 손대지 않은",
+      "entire": "전체의",
+      "task": "일, 과제",
       "tax": "세금",
-      "taxation": "조세",
-      "taxi": "택시",
-      "touch": "촉각"
-    }
+      "taxation": "조세, 과세",
+      "taxi": "택시"
+    },
+    "why": {
+      "contact": "con(함께) + tact(닿다) → 서로 닿음 → 접촉",
+      "contagious": "con(함께) + tag(닿다) + ious(~하는) → 닿으면 옮는",
+      "contaminate": "con(함께) + tamin(닿다) + ate(하다) → 더러운 것에 닿게 하다",
+      "intact": "in(아닌) + tact(만지다) → 아무도 손대지 않은",
+      "task": "taxare(값을 매기다) → 하라고 매겨 준 몫 → 과제",
+      "tax": "taxare(만져 보고 값을 매기다) → 매겨서 걷는 돈 → 세금",
+      "taxation": "tax(세금) + ation(명사) → 세금을 매김",
+      "taxi": "taximeter(요금 재는 기계)를 줄인 말 → 요금을 재는 차",
+      "entire": "en(아닌) + tire(손대다) → 손대지 않은 → 온전한, 전체의"
+    },
+    "far": ["task", "tax", "taxation", "taxi"]
   },
   {
     "rank": 2,
-    "root": "techno",
-    "meaning": ["기술", "skill", "기교"],
-    "origin": [""],
-    "from": "",
+    "root": "techn(techn-, techno-)",
+    "meaning": ["기술"],
+    "origin": ["techne"],
+    "from": "Greek",
     "ex": {
-      "agro-tech": "농업기술",
-      "technic": "전문적인[학술적]방법[법칙]",
-      "technical": "과학기술의",
+      "technic": "기법, 전문 기술",
+      "technical": "기술적인, 전문의",
       "technician": "기술자",
-      "technique": "기법",
-      "technology": "기술",
-      "technophile": "신기술에열광하는사람"
+      "technique": "기법, 기술",
+      "technology": "과학 기술",
+      "agro-tech": "농업기술",
+      "technophile": "신기술 애호가"
+    },
+    "why": {
+      "technic": "techn(기술) + ic(~의) → 기술적인 방법 → 기법",
+      "technical": "techn(기술) + ical(~의) → 기술의",
+      "technician": "technic(기술) + ian(사람) → 기술을 쓰는 사람",
+      "technique": "techn(기술) + ique(~의 것) → 솜씨 있게 해내는 방법",
+      "technology": "techno(기술) + logy(학문) → 기술을 다루는 학문"
     }
   },
   {
     "rank": 3,
     "root": "tect(teg-, tect-)",
-    "meaning": ["덮힌"],
-    "origin": ["tegere", "tectus(Latin)"],
-    "from": "",
+    "meaning": ["덮다"],
+    "origin": ["tegere", "tectus"],
+    "from": "Latin",
     "ex": {
-      "architect": "건축가",
-      "architectural": "건축학[술]의",
-      "architecture": "건축학[술]",
-      "detect": "발견하다[알아내다/감지하다]",
-      "detection": "",
-      "detective": "탐정의",
-      "detector": "탐지기",
+      "detect": "발견하다, 감지하다",
+      "detection": "발견, 탐지",
       "protect": "보호하다",
       "protection": "보호",
-      "protective": "보호하는",
-      "protector": "보호자",
-      "tile": "타일"
+      "protective": "보호하는, 방어적인",
+      "tile": "타일, 기와",
+      "detective": "형사, 탐정",
+      "detector": "탐지기",
+      "protector": "보호자"
+    },
+    "why": {
+      "detect": "de(벗겨) + tect(덮다) → 덮인 것을 벗겨 찾아내다",
+      "detection": "detect(발견하다) + ion(명사) → 발견",
+      "protect": "pro(앞을) + tect(덮다) → 앞을 덮어 막아 주다",
+      "protection": "protect(보호하다) + ion(명사) → 보호",
+      "protective": "protect(보호하다) + ive(~하는) → 보호하는",
+      "tile": "tegula(지붕을 덮는 기와) → 덮어 붙이는 얇은 판 → 타일"
     }
   },
   {
     "rank": 4,
-    "root": "temp",
-    "meaning": ["시간"],
-    "origin": ["tempus", "temporis", "temperare(Latin)"],
-    "from": "",
+    "root": "tempor(temp-, tempor-)",
+    "meaning": ["시간", "때"],
+    "origin": ["tempus", "temporis"],
+    "from": "Latin",
     "ex": {
-      "contemporary": "동시대의",
-      "temper": "성질[성미]",
-      "temperature": "온도",
-      "temporary": ""
+      "contemporary": "동시대의, 현대의",
+      "temporary": "일시적인, 임시의"
+    },
+    "why": {
+      "contemporary": "con(함께) + tempor(시간) + ary(~의) → 같은 때를 사는",
+      "temporary": "tempor(때) + ary(~의) → 한때만의"
     }
   },
   {
     "rank": 5,
-    "root": "ten(tain-, -tin-, tent-)",
-    "meaning": ["잡다", "hold"],
+    "root": "ten(ten-, tain-, tin-)",
+    "meaning": ["잡다", "지니다"],
     "origin": ["tenere", "tentus"],
-    "from": "",
+    "from": "Latin",
     "ex": {
-      "abstain": "기권하다",
-      "contain": "…이들어[함유되어]있다",
-      "container": "그릇",
-      "content": "만족[자족]하는",
-      "continence": "억제[금욕]",
+      "abstain": "삼가다, 기권하다",
+      "contain": "담고 있다, 포함하다",
+      "container": "그릇, 용기",
+      "content": "만족하는, 내용물",
+      "continue": "계속되다, 계속하다",
+      "continuous": "계속되는, 끊임없는",
+      "continuously": "끊임없이, 연달아",
+      "detain": "구금하다, 붙잡아 두다",
+      "maintain": "유지하다, 주장하다",
+      "maintenance": "유지, 보수",
+      "obtain": "얻다, 구하다",
+      "retain": "유지하다, 보유하다",
+      "sustain": "지탱하다, 지속하다",
+      "sustainable": "지속 가능한",
+      "tenant": "세입자, 임차인",
+      "tenure": "재임 기간, 종신 재직권",
       "continent": "대륙",
-      "continual": "거듭[반복]되는",
-      "continue": "계속되다",
-      "continuous": "계속되는",
-      "continuously": "연달아",
-      "detain": "구금[억류]하다",
-      "detention": "구금[구류]",
-      "entertain": "접대하다",
-      "entertainment": "오락",
+      "entertain": "즐겁게 하다, 접대하다",
+      "entertainment": "오락, 연예",
+      "continence": "자제, 금욕",
+      "continual": "거듭되는",
+      "detention": "구금, 구류",
       "incontinence": "실금",
-      "maintain": "유지하다[지키다]",
-      "maintenance": "유지",
-      "obtain": "얻다[구하다/입수하다]",
-      "retain": "유지[보유]하다",
-      "sustain": "살아가게[존재하게/지탱하게]하다",
-      "sustainable": "지속가능한",
-      "tenant": "세입자",
-      "tenement": "공동[다세대]주택",
-      "tenure": "재임기간"
-    }
+      "tenement": "공동 주택"
+    },
+    "why": {
+      "abstain": "abs(떨어져) + tain(잡다) → 스스로를 붙잡아 멀리하다 → 삼가다",
+      "contain": "con(함께) + tain(지니다) → 안에 함께 지니다",
+      "container": "contain(담고 있다) + er(것) → 담는 것",
+      "content": "con(함께) + tent(지닌) → 속이 꽉 찬 → 만족하는, 담긴 것",
+      "continent": "con(함께) + tin(잡다) + ent(~한) → 죽 이어진 땅 → 대륙",
+      "continue": "con(함께) + tin(잡다) → 놓지 않고 이어 가다 → 계속하다",
+      "continuous": "continue(계속되다) + ous(~한) → 끊이지 않는",
+      "continuously": "continuous(끊임없는) + ly → 끊임없이",
+      "detain": "de(떼어) + tain(잡다) → 따로 떼어 붙잡아 두다",
+      "entertain": "enter(서로) + tain(잡다) → 서로 붙들고 어울리다 → 대접하다",
+      "entertainment": "entertain(즐겁게 하다) + ment(것) → 즐겁게 하는 것",
+      "maintain": "main(손) + tain(잡다) → 손에 꼭 쥐고 있다 → 유지하다",
+      "maintenance": "main(손) + ten(잡다) + ance(명사) → 놓치지 않고 지님 → 유지",
+      "obtain": "ob(앞에서) + tain(잡다) → 앞에 있는 것을 붙잡다 → 얻다",
+      "retain": "re(뒤로) + tain(잡다) → 놓지 않고 붙잡아 두다",
+      "sustain": "sus(아래에서) + tain(잡다) → 밑에서 떠받치다",
+      "sustainable": "sustain(지속하다) + able(할 수 있는) → 지속할 수 있는",
+      "tenant": "ten(지니다) + ant(사람) → 집이나 땅을 빌려 지닌 사람",
+      "tenure": "ten(지니다) + ure(상태) → 자리를 지니고 있는 동안"
+    },
+    "far": ["continent", "entertain", "entertainment"]
   },
   {
     "rank": 6,
-    "root": "tend(tend-, tempt-)",
-    "meaning": ["뻗치다", "잡아당기다", ""],
-    "origin": ["temptare", "tentare", "tendere", "tensus"],
-    "from": "",
+    "root": "tend(tend-, tens-, tent-)",
+    "meaning": ["뻗다", "당기다"],
+    "origin": ["tendere", "temptare"],
+    "from": "Latin",
     "ex": {
-      "attempt": "시도하다",
-      "attend": "참석하다",
-      "attention": "주의",
-      "contend": "주장하다",
-      "content": "만족[자족]하는",
-      "extend": "더길게[크게/넓게]만들다",
-      "extension": "확대",
-      "extensive": "아주넓은[많은]",
-      "intend": "의도[작정]하다",
-      "intense": "극심한",
+      "attend": "참석하다, 주의를 기울이다",
+      "attention": "주의, 관심",
+      "contend": "다투다, 주장하다",
+      "extend": "늘리다, 뻗다",
+      "extension": "확대, 연장",
+      "extensive": "아주 넓은, 광범위한",
+      "intend": "의도하다, 작정하다",
+      "intense": "극심한, 강렬한",
+      "intensity": "강렬함, 강도",
+      "intent": "의도, 열중하는",
+      "intention": "의도, 의사",
+      "intentional": "의도적인, 고의의",
+      "intently": "골똘하게, 열중하여",
+      "pretend": "~인 척하다",
+      "tend": "~하는 경향이 있다",
+      "tendency": "경향, 성향",
+      "tension": "긴장, 팽팽함",
+      "tent": "텐트, 천막",
+      "unintentionally": "고의가 아니게, 무심코",
+      "tense": "긴장한",
+      "extent": "정도",
+      "tender": "부드러운",
       "intensification": "강화",
-      "intension": "",
-      "intensity": "강렬함",
-      "intent": "강한관심[흥미]을보이는",
-      "intention": "의사",
-      "intentional": "의도적인",
+      "intension": "내포(논리학), 강도",
       "intentionally": "고의로",
-      "intently": "골똘하게",
-      "pretend": "…인척하다[것처럼굴다]",
-      "tempt": "유혹하다[부추기다]",
-      "temptation": "유혹",
-      "tend": "경향이있다",
-      "tendency": "",
-      "tension": "긴장상태",
-      "tent": "텐트",
-      "unintentional": "고의가아닌",
-      "unintentionally": "아무런생각도없이"
-    }
+      "unintentional": "고의가 아닌"
+    },
+    "why": {
+      "attend": "at(~쪽으로) + tend(뻗다) → 마음을 그쪽으로 뻗다 → 참석하다",
+      "attention": "at(~쪽으로) + tent(뻗다) + ion(명사) → 마음이 그쪽으로 뻗음",
+      "contend": "con(함께) + tend(당기다) → 서로 팽팽히 당기다 → 다투다",
+      "extend": "ex(밖으로) + tend(뻗다) → 밖으로 뻗어 늘리다",
+      "extension": "ex(밖으로) + tens(뻗다) + ion(명사) → 밖으로 뻗어 늘림",
+      "extensive": "ex(밖으로) + tens(뻗다) + ive(~한) → 널리 뻗은",
+      "intend": "in(~쪽으로) + tend(뻗다) → 마음을 그쪽으로 뻗다 → 의도하다",
+      "intense": "in(~쪽으로) + tens(당기다) → 팽팽히 당겨진 → 강렬한",
+      "intensity": "intense(강렬한) + ity(상태) → 강렬함",
+      "intent": "in(~쪽으로) + tent(뻗다) → 마음이 그쪽으로 뻗은",
+      "intention": "in(~쪽으로) + tent(뻗다) + ion(명사) → 마음이 향한 곳 → 의도",
+      "intentional": "intention(의도) + al(~의) → 의도적인",
+      "intently": "intent(열중하는) + ly → 골똘하게",
+      "pretend": "pre(앞에) + tend(뻗다) → 거짓 모습을 앞에 내밀다 → ~인 척하다",
+      "tend": "tend(뻗다) → 한쪽으로 뻗어 기울다 → 경향이 있다",
+      "tendency": "tend(경향이 있다) + ency(명사) → 경향",
+      "tension": "tens(당기다) + ion(명사) → 팽팽히 당겨진 상태",
+      "tent": "tent(뻗다) → 천을 팽팽히 펴서 친 것",
+      "unintentionally": "un(아닌) + intentionally(고의로) → 고의가 아니게",
+      "tense": "tens(팽팽히 당기다) → 팽팽한, 긴장한",
+      "extent": "ex(밖으로) + tend(뻗다) → 뻗어 나간 범위",
+      "tender": "tener(연한) ← tend(뻗다, 늘이다) → 늘어나는, 연한"
+    },
+    "far": ["tender"]
   },
   {
     "rank": 7,
-    "root": "tex",
-    "meaning": ["짜다"],
-    "origin": ["texere", "textus(Latin)"],
-    "from": "",
+    "root": "tex(tex-, text-)",
+    "meaning": ["엮다", "천을 짜다"],
+    "origin": ["texere", "textus"],
+    "from": "Latin",
     "ex": {
-      "context": "맥락",
-      "pretext": "구실",
-      "subtle": "미묘한",
+      "context": "맥락, 문맥",
+      "pretext": "구실, 핑계",
+      "text": "글, 본문",
+      "tissue": "조직, 화장지",
+      "subtle": "미묘한, 섬세한",
       "subtly": "미묘하게",
-      "text": "본문",
-      "texting": "휴대전화를이용한문자메시지주고받기",
-      "texture": "감촉[질감]",
-      "tissue": "조직"
-    }
+      "texting": "문자 메시지 보내기",
+      "texture": "질감, 감촉"
+    },
+    "why": {
+      "context": "con(함께) + text(엮다) → 앞뒤가 함께 엮인 것 → 문맥",
+      "pretext": "pre(앞에) + text(천을 짜다) → 앞에 쳐 둔 가림천 → 핑계",
+      "subtle": "sub(아래) + tle(짠 천) → 촘촘히 짠 결처럼 고운 → 미묘한",
+      "text": "text(엮다) → 말을 엮어 짠 것 → 글",
+      "tissue": "texere(천을 짜다) → 곱게 짠 얇은 천 → 조직, 화장지"
+    },
+    "far": ["subtle"]
   },
   {
     "rank": 8,
-    "root": "thea",
-    "meaning": ["이론", "view"],
-    "origin": ["theasthai", "theatron(Greek)"],
-    "from": "",
-    "ex": { "theater": "극장", "theatre": "공연장" }
-  },
-  {
-    "rank": 9,
-    "root": "theo",
-    "meaning": ["신"],
-    "origin": ["theos"],
-    "from": "",
-    "ex": { "enthusiasm": "열광", "theocracy": "신권정체", "theology": "신학" }
-  },
-  {
-    "rank": 10,
-    "root": "theori",
-    "meaning": ["추측"],
-    "origin": ["theoretikos", "theorema", "theoria(Greek)"],
-    "from": "",
+    "root": "thea(thea-, theor-)",
+    "meaning": ["보다"],
+    "origin": ["theasthai", "theoria"],
+    "from": "Greek",
     "ex": {
-      "theoretical": "이론의",
+      "theater": "극장, 연극",
+      "theatre": "극장, 연극",
+      "theoretical": "이론의, 이론상의",
       "theoretically": "이론상으로",
       "theorist": "이론가",
       "theory": "이론"
-    }
+    },
+    "why": {
+      "theater": "thea(보다) + ter(곳) → 구경하는 곳 → 극장",
+      "theatre": "thea(보다) + tre(곳) → 구경하는 곳 (영국식 철자)",
+      "theoretical": "theoret(이론) + ical(~의) → 이론의",
+      "theoretically": "theoretical(이론의) + ly → 이론상으로",
+      "theorist": "theory(이론) + ist(사람) → 이론을 세우는 사람",
+      "theory": "theor(살펴보다) + y(명사) → 깊이 살펴 얻은 생각 → 이론"
+    },
+    "far": ["theoretical", "theoretically", "theorist", "theory"]
+  },
+  {
+    "rank": 9,
+    "root": "theo(theo-, the-, thus-)",
+    "meaning": ["신"],
+    "origin": ["theos"],
+    "from": "Greek",
+    "ex": {
+      "theocracy": "신권 정치",
+      "theology": "신학",
+      "atheism": "무신론",
+      "apotheosis": "신격화, 절정",
+      "theurgy": "신의 힘을 빌리는 마술",
+      "pantheism": "범신론",
+      "theism": "유신론",
+      "theosophy": "신지학",
+      "monotheism": "일신교, 일신론",
+      "polytheism": "다신교, 다신론",
+      "enthusiastic": "열광적인",
+      "enthusiasm": "열정, 열광"
+    },
+    "why": {
+      "enthusiasm": "en(안에) + thus(신) + iasm(상태) → 신들린 상태 → 열광",
+      "theocracy": "theo(신) + cracy(다스림) → 신의 이름으로 다스림",
+      "theology": "theo(신) + logy(학문) → 신을 다루는 학문",
+      "atheism": "a(없는) + the(신) + ism(주의) → 신이 없다는 생각",
+      "apotheosis": "apo(바꾸어) + theo(신) + sis(행동) → 신으로 떠받듦",
+      "theurgy": "the(신) + urgy(일) → 신의 힘으로 하는 일",
+      "pantheism": "pan(모든) + the(신) + ism(주의) → 모든 것이 신이라는 생각",
+      "theism": "the(신) + ism(주의) → 신이 있다는 생각",
+      "theosophy": "theo(신) + soph(지혜) + y(명사) → 신의 지혜를 찾는 학문",
+      "monotheism": "mono(하나) + the(신) + ism(주의) → 신은 하나라는 믿음",
+      "polytheism": "poly(많은) + the(신) + ism(주의) → 신이 여럿이라는 믿음",
+      "enthusiastic": "en(안에) + thus(신) → 신이 안에 들어온 듯한 → 열광적인"
+    },
+    "far": ["enthusiasm"]
   },
   {
     "rank": 11,
-    "root": "therm",
-    "meaning": ["열", "heat"],
-    "origin": ["theresthai", "therme", "thermos"],
-    "from": "",
-    "ex": { "thermal": "열의" }
+    "root": "therm(therm-, thermo-)",
+    "meaning": ["열"],
+    "origin": ["therme", "thermos"],
+    "from": "Greek",
+    "ex": {
+      "thermal": "열의, 보온의"
+    },
+    "why": {
+      "thermal": "therm(열) + al(~의) → 열의"
+    }
   },
   {
     "rank": 12,
-    "root": "thes",
-    "meaning": ["놓음"],
-    "origin": [
-      "tithenai",
-      "thetos",
-      "thetikos",
-      "thesis",
-      "thema",
-      "theke(Latin)"
-    ],
-    "from": "",
+    "root": "thes(thes-, thet-, them-)",
+    "meaning": ["놓다"],
+    "origin": ["tithenai", "thesis"],
+    "from": "Greek",
     "ex": {
-      "deem": "여기다[생각하다]",
-      "doom": "죽음",
-      "epithet": "별칭[묘사]",
+      "epithet": "별칭, 별명",
       "hypothesis": "가설",
       "photosynthesis": "광합성",
-      "synthesis": "",
-      "synthetic": "합성한",
+      "synthesis": "합성, 종합",
+      "synthetic": "합성한, 인조의",
       "theme": "주제",
-      "thesis": "학위논문",
-      "treasure": ""
+      "thesis": "논문, 논지"
+    },
+    "why": {
+      "epithet": "epi(덧붙여) + thet(놓다) → 이름에 덧붙인 말 → 별칭",
+      "hypothesis": "hypo(아래에) + thes(놓다) + is(것) → 밑에 깔아 둔 생각",
+      "photosynthesis": "photo(빛) + syn(함께) + thes(놓다) → 빛으로 합쳐 양분을 만듦",
+      "synthesis": "syn(함께) + thes(놓다) + is(것) → 한데 놓아 합침",
+      "synthetic": "syn(함께) + thet(놓다) + ic(~의) → 한데 합쳐 만든",
+      "theme": "the(놓다) + me(것) → 앞에 내놓은 이야깃거리 → 주제",
+      "thesis": "thes(놓다) + is(것) → 내놓은 주장 → 논지, 논문"
     }
   },
   {
     "rank": 13,
     "root": "thrive",
-    "meaning": ["thrive"],
-    "origin": [""],
-    "from": "",
-    "ex": { "thrift": "절약", "thrifty": "절약[검약]하는" }
+    "meaning": ["번창하다"],
+    "origin": ["thrifask"],
+    "from": "OldNorse",
+    "ex": {
+      "thrift": "절약",
+      "thrifty": "절약하는, 검소한"
+    }
   },
   {
     "rank": 14,
-    "root": "tone",
-    "meaning": ["소리", "stretch"],
-    "origin": ["teinein", "tonos", "tonikos(Greek)"],
-    "from": "",
+    "root": "ton(ton-, tun-)",
+    "meaning": ["소리", "팽팽함"],
+    "origin": ["tonos", "teinein"],
+    "from": "Greek",
     "ex": {
-      "catatonia": "긴장증",
-      "tone": "어조",
-      "tonic": "토닉",
-      "tune": "곡"
-    }
+      "tone": "어조, 음색",
+      "tune": "곡, 선율",
+      "tonic": "강장제, 토닉",
+      "catatonia": "긴장증"
+    },
+    "why": {
+      "tone": "tonos(팽팽한 줄이 내는 소리) → 목소리의 가락 → 어조",
+      "tonic": "ton(팽팽함) + ic(~의) → 몸에 팽팽한 힘을 주는 약",
+      "tune": "tone(소리)이 변한 말 → 소리의 가락 → 곡"
+    },
+    "far": ["tonic"]
   },
   {
     "rank": 15,
-    "root": "tract",
-    "meaning": ["draw", "pull"],
-    "origin": ["tractare", "trahere", "tractus(Latin)"],
-    "from": "",
+    "root": "tract(tract-, trac-, trai-)",
+    "meaning": ["끌다", "당기다"],
+    "origin": ["trahere", "tractus"],
+    "from": "Latin",
     "ex": {
-      "abstract": "추상화",
-      "attract": "마음을끌다",
-      "attraction": "끌림",
+      "attract": "마음을 끌다, 끌어들이다",
+      "attraction": "매력, 끌림",
       "attractive": "매력적인",
-      "contract": "계약[약정]",
-      "distract": "집중이안되게[산만하게/산란하게]하다",
-      "distraught": "완전히제정신이아닌",
-      "extract": "발췌",
-      "portray": "그리다[묘사하다]",
-      "retrace": "되짚어가다",
-      "trace": "추적하다",
-      "track": "길",
-      "traction": "끌기",
-      "trail": "자국[흔적]",
-      "train": "기차",
-      "trait": "특성",
-      "treat": "대하다[다루다/취급하다/대우하다]"
-    }
+      "distract": "주의를 흩뜨리다",
+      "extract": "추출하다, 발췌",
+      "portray": "묘사하다, 그리다",
+      "trace": "추적하다, 자취",
+      "traction": "견인력, 끌기",
+      "trail": "자국, 오솔길",
+      "train": "기차, 훈련하다",
+      "portrait": "초상화",
+      "retreat": "후퇴하다",
+      "treaty": "조약",
+      "abstract": "추상적인, 요약",
+      "contract": "계약, 수축하다",
+      "trait": "특성, 특징",
+      "treat": "다루다, 대하다",
+      "distraught": "제정신이 아닌",
+      "retrace": "되짚어가다"
+    },
+    "why": {
+      "abstract": "abs(떼어) + tract(끌다) → 알맹이만 끌어낸 → 추상적인",
+      "attract": "at(~쪽으로) + tract(끌다) → 제 쪽으로 끌다",
+      "attraction": "attract(끌어들이다) + ion(명사) → 끌림",
+      "attractive": "attract(마음을 끌다) + ive(~하는) → 마음을 끄는",
+      "contract": "con(함께) + tract(당기다) → 서로 당겨 하나로 묶음 → 계약",
+      "distract": "dis(따로) + tract(끌다) → 마음을 딴 데로 끌다",
+      "extract": "ex(밖으로) + tract(끌다) → 밖으로 끌어내다",
+      "portray": "por(앞으로) + tray(끌다) → 선을 끌어내어 그리다",
+      "trace": "trac(끌다) → 끌고 간 자국을 따라가다 → 추적하다",
+      "traction": "tract(끌다) + ion(명사) → 끄는 힘",
+      "trail": "trail(끌다) → 끌고 지나간 자국 → 흔적, 오솔길",
+      "train": "train(끌다) → 줄줄이 끌고 가는 것 → 기차",
+      "trait": "trait(끌어서 그은 선) → 얼굴의 선 → 남다른 특징",
+      "treat": "tractare(끌고 다니다) → 손으로 다루다 → 대하다",
+      "portrait": "pro(앞으로) + trait(끌어내다) → 끌어내어 그린 모습",
+      "retreat": "re(뒤로) + treat(끌다) → 뒤로 물러서다",
+      "treaty": "treat(다루다) + y → 협상해 맺은 약속"
+    },
+    "far": ["abstract", "contract", "trait", "treat"]
   },
   {
     "rank": 16,
-    "root": "trans",
-    "meaning": ["건너가다", "across"],
-    "origin": ["trans(Latin)"],
-    "from": "",
+    "root": "trans(trans-, tra-)",
+    "meaning": ["건너서", "가로질러"],
+    "origin": ["trans"],
+    "from": "Latin",
     "ex": {
       "tradition": "전통",
       "traditionally": "전통적으로",
       "transcend": "초월하다",
-      "transcendent": "초월하는",
-      "transcript": "글로옮긴기록[인쇄/전사한것]",
-      "transfer": "옮기다",
-      "transform": "변형시키다",
-      "transfusion": "투입",
-      "transit": "",
-      "transition": "변천",
-      "translate": "번역[통역]하다",
+      "transfer": "옮기다, 이동",
+      "transform": "변형시키다, 바꾸다",
+      "transit": "통과, 수송",
+      "transition": "전환, 변천",
+      "translate": "번역하다",
       "translator": "번역가",
-      "transmission": "전염",
-      "transmit": "전송[송신/방송]하다",
-      "transparent": "",
-      "transplant": "이식하다",
-      "transport": "수송"
+      "transmission": "전송, 전염",
+      "transmit": "전송하다, 전염시키다",
+      "transparent": "투명한",
+      "transplant": "이식하다, 옮겨 심다",
+      "transport": "수송하다, 운송",
+      "transcendent": "초월하는",
+      "transcript": "글로 옮긴 기록, 성적 증명서",
+      "transfusion": "수혈"
+    },
+    "why": {
+      "tradition": "tra(건너) + dit(주다) + ion(것) → 대대로 건네준 것 → 전통",
+      "traditionally": "tradition(전통) + ally → 전통적으로",
+      "transcend": "trans(건너) + scend(오르다) → 넘어서 올라가다 → 초월하다",
+      "transfer": "trans(건너) + fer(나르다) → 다른 곳으로 나르다",
+      "transform": "trans(건너) + form(모양) → 다른 모양으로 넘어가게 하다",
+      "transit": "trans(건너) + it(가다) → 건너감 → 통과",
+      "transition": "trans(건너) + it(가다) + ion(명사) → 다른 상태로 건너감",
+      "translate": "trans(건너) + lat(나르다) → 다른 말로 옮기다 → 번역하다",
+      "translator": "translate(번역하다) + or(사람) → 번역하는 사람",
+      "transmission": "trans(건너) + miss(보내다) + ion(명사) → 건너보냄",
+      "transmit": "trans(건너) + mit(보내다) → 건너편으로 보내다",
+      "transparent": "trans(통과해) + par(보이다) + ent(~하는) → 꿰뚫어 보이는",
+      "transplant": "trans(건너) + plant(심다) → 다른 곳에 옮겨 심다",
+      "transport": "trans(건너) + port(나르다) → 다른 곳으로 실어 나르다"
     }
   },
   {
     "rank": 17,
-    "root": "tree",
-    "meaning": ["나무"],
-    "origin": [""],
-    "from": "",
+    "root": "true(true, trust, truth)",
+    "meaning": ["믿음직한", "참된"],
+    "origin": ["triewe", "traust"],
+    "from": "OldEnglish",
     "ex": {
-      "true": "사실인",
-      "truly": "정말로",
-      "trust": "신뢰",
+      "true": "사실인, 진짜의",
+      "truly": "정말로, 진심으로",
+      "trust": "신뢰, 믿다",
       "trustworthiness": "신뢰성",
-      "trustworthy": "신뢰할[믿을]수있는",
-      "truth": "사실",
-      "untrustworthy": "신뢰할[믿을]수없는"
+      "trustworthy": "신뢰할 수 있는",
+      "truth": "진실, 사실",
+      "untrustworthy": "신뢰할 수 없는"
+    },
+    "why": {
+      "true": "triewe(믿음직한) → 믿을 수 있는 → 참된",
+      "truly": "true(참된) + ly → 참으로",
+      "trust": "traust(믿음직함) → 믿고 기댐 → 신뢰",
+      "trustworthiness": "trustworthy(믿을 만한) + ness(성질) → 믿을 만함",
+      "trustworthy": "trust(믿음) + worthy(받을 만한) → 믿을 만한",
+      "truth": "true(참된) + th(명사) → 참된 것 → 진실"
     }
   },
   {
     "rank": 18,
-    "root": "trude",
-    "meaning": ["찌르다"],
-    "origin": ["trudere", "trusus(Latin)"],
-    "from": "",
-    "ex": { "extrude": "밀어내다", "extrusion": "밀어냄", "threat": "협박" }
+    "root": "trud(trud-, trus-)",
+    "meaning": ["밀다"],
+    "origin": ["trudere", "trusus"],
+    "from": "Latin",
+    "ex": {
+      "extrude": "밀어내다",
+      "extrusion": "밀어냄"
+    }
   },
   {
     "rank": 19,
     "root": "tuber",
-    "meaning": ["혹", "뾰루지"],
-    "origin": ["tuber", "tuberculum(Latin)"],
-    "from": "",
-    "ex": { "tuberculosis": "폐결핵", "tuberculous": "결핵" }
+    "meaning": ["혹", "덩이"],
+    "origin": ["tuber", "tuberculum"],
+    "from": "Latin",
+    "ex": {
+      "tuberculosis": "결핵",
+      "tuberculous": "결핵의"
+    },
+    "why": {
+      "tuberculosis": "tubercul(작은 혹) + osis(병) → 폐에 작은 혹이 생기는 병"
+    }
   },
   {
     "rank": 20,
     "root": "typ(typ-, type-)",
-    "meaning": ["소인", "모형", "stamp", "model"],
-    "origin": [
-      "tuptein",
-      "tupos",
-      "tupikos",
-      "tumpanon",
-      "typikos",
-      "typos(Greek)"
-    ],
-    "from": "",
+    "meaning": ["찍은 모양", "본보기"],
+    "origin": ["typos", "typtein"],
+    "from": "Greek",
     "ex": {
-      "prototype": "원형",
-      "stereotype": "고정관념",
-      "stereotypical": "연판법의[에의한]",
-      "type": "형",
-      "typical": "전형적인"
+      "prototype": "원형, 시제품",
+      "stereotype": "고정 관념",
+      "type": "유형, 종류",
+      "typical": "전형적인",
+      "stereotypical": "틀에 박힌, 진부한"
+    },
+    "why": {
+      "prototype": "proto(첫) + type(본보기) → 맨 처음 만든 본보기",
+      "stereotype": "stereo(굳은) + type(찍은 모양) → 판에 박힌 생각",
+      "type": "type(찍은 모양) → 같은 틀로 찍은 것끼리 묶음 → 유형",
+      "typical": "typ(본보기) + ical(~의) → 본보기가 되는 → 전형적인"
     }
   },
   {
-    "like": 0,
     "rank": 21,
-    "root": "tac",
-    "meaning": "말없는 (silent)",
-    "origin": ["tac", "tic", "\"silent\""],
-    "role": ["Root"],
-    "ex": { "taciturn": "말수가", "reticent": "말이" },
-    "moreEx": [
-      "tacit 무언의, 암묵의 / taciturn 말수가 적은 / reticent 말이 없는, 과묵한"
-    ]
+    "root": "tac(tac-, tic-)",
+    "meaning": ["말없는"],
+    "origin": ["tacere", "tacitus"],
+    "from": "Latin",
+    "ex": {
+      "taciturn": "말수가 적은, 과묵한",
+      "reticent": "말을 아끼는, 과묵한",
+      "tacit": "무언의, 암묵적인"
+    },
+    "why": {
+      "taciturn": "tacit(말없는) + urn(~한) → 늘 말이 없는",
+      "reticent": "re(강하게) + tic(말없는) + ent(~하는) → 좀처럼 말하지 않는",
+      "tacit": "tac(말없는) + it(~한) → 말하지 않아도 통하는"
+    }
   },
   {
-    "like": 0,
     "rank": 22,
     "root": "tachy",
-    "meaning": "빠른 (fast)",
-    "origin": ["tachi", "fast"],
-    "ex": { "tachygraphy": "속기술" },
-    "moreEx": ["tachi", "tachygraphy 속기술"]
+    "meaning": ["빠른"],
+    "origin": ["tachys"],
+    "from": "Greek",
+    "ex": {
+      "tachygraphy": "속기술"
+    }
   },
   {
-    "like": 0,
     "rank": 23,
     "root": "tail",
-    "meaning": ["모양을(shape) 내기 위해", "자르다 (cut)"],
-    "origin": ["tail", "\"cut or shape\""],
-    "ex": {},
-    "role": ["Root"],
-    "moreEx": [
-      "인간의 꼬리(tail)는 진화 되어 잘라졌다.",
-      "detail (따로 잘게 잘라 놓은) 세부 사항",
-      "tailer (옷감을 자르는) 재단사",
-      "entail 수반하다, 포함하다"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 24,
-    "root": "th",
-    "meaning": "(접미사) 서수를 만드는 단어 (word-forming element making ordinal numbers)",
-    "origin": ["th", "\"suffix making ordinal numbers\""],
-    "ex": {},
-    "role": ["Suffix"],
-    "moreEx": [
-      "숫자는 기수와 서수로 나뉜다. 기수(基數)는 cardinal number, 서수(序數)는 an ordinal number.",
-      "기수인 4 (four), 5 (five), 6 (six)에 'th\"를 붙이면 서수가 되는 것이다.  1, 2, 3 등은 예외다.",
-      "fourth, fifth, sixth, seventh, eighth, neneth, tenth, eleventh, twelvth"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 25,
-    "root": "the",
-    "meaning": "절대적인 신 (God)",
-    "origin": [
-      "the",
-      "theo",
-      "thos",
-      "God'      [from Greek theos \"god\"  thefrom Greek theos \"god\"]"
-    ],
+    "meaning": ["자르다"],
+    "origin": ["taillier"],
+    "from": "French",
     "ex": {
-      "theurgy": "신의",
-      "theology": "신학",
-      "theocracy": "신권",
-      "atheism": "무신론",
-      "pantheism": "범신론",
-      "theism": "유신론",
-      "theosophy": "신의"
+      "detail": "세부 사항",
+      "tailor": "재단사",
+      "retail": "소매",
+      "entail": "수반하다"
     },
-    "moreEx": [
-      "theurgy 신의 에너지를 빌려서 하는 마술",
-      "정관사(definite article) 'the'는 '바로 그것(the very thing)'이라는 의미를 내포한다.   직접적으로는 관련이 없지만 신은 '하나의 힘을 가진 절대적인 존재로 보는 것이 좋다.   (the 'the' form was used in all the masculine oblique cases old days)",
-      "theology 신학 / theocracy 신권 정치",
-      "apotheosis 신격화, 우상화 / atheism 무신론 / enthusiasm 열심, 열중 / monotheism 일신론, 일신교 / pantheism 범신론     theism 유신론",
-      "pantheism 범신론 / polytheism 다신론, 다신교 / theism 유신론",
-      "theosophy 신의 지혜를 공부하는 신지학"
-    ]
+    "why": {
+      "detail": "de(완전히) + tail(자르다) → 잘게 잘라 놓은 것 → 세부",
+      "entail": "en(하다) + tail(잘라 정함) → 상속에 조건을 달다 → 뒤따르게 하다",
+      "tailor": "tail(자르다) + or(사람) → 옷감을 자르는 사람",
+      "retail": "re(다시) + tail(자르다) → 잘게 잘라 파는 것, 소매"
+    },
+    "far": ["entail"]
   },
   {
-    "like": 0,
     "rank": 26,
     "root": "therap",
-    "meaning": "치료하다(cure/heat/treatment)",
-    "origin": ["therap", "\"cure or heal or treat\""],
-    "role": ["Root"],
-    "ex": {},
-    "moreEx": [
-      "hypno(=sleep) + therap(=cure) + y(=suffix) -> 잠을 자는 동안에 치료하는 것 -> 최면 치료술"
-    ]
+    "meaning": ["치료하다"],
+    "origin": ["therapeuein"],
+    "from": "Greek",
+    "ex": {
+      "therapy": "치료"
+    },
+    "why": {
+      "therapy": "therapeia(보살핌) → 돌보아 낫게 함, 치료"
+    }
   },
   {
-    "like": 0,
     "rank": 27,
-    "root": "tocia",
-    "meaning": "분만이나 출생",
-    "origin": [
-      "tocia",
-      "toc(",
-      "delivery or birth) + ia(",
-      "suffix) -> 분만, 출산"
-    ],
-    "ex": { "dystocia": "이상", "dystocial": "이상", "eutocia": "정상" },
-    "moreEx": [
-      "tocia는 몇개의 의학 단어만 연결되어 있다.",
-      "어근 par(분만이나 출생)이 같은 뜻이다.",
-      "dystocia 이상 분만 / dystocial 이상 분만의 / eutocia 정상 분만 / oxytocia (비정상적인 급속 분만)"
-    ]
+    "root": "toc(toc-, -tocia)",
+    "meaning": ["출산"],
+    "origin": ["tokos"],
+    "from": "Greek",
+    "ex": {
+      "dystocia": "이상 분만",
+      "dystocial": "이상 분만의",
+      "eutocia": "정상 분만",
+      "oxytocia": "급속 분만"
+    }
   },
   {
-    "like": 0,
     "rank": 28,
-    "root": "tri",
-    "meaning": ["셋 (three)", "세배의 (triple)"],
-    "origin": ["tri", "'three'"],
-    "ex": {},
-    "role": ["Root", "Prefix"],
-    "moreEx": ["travail (세 개의 기둥에 묶여 있는) 고통"]
+    "root": "tri(tri-, tra-)",
+    "meaning": ["셋"],
+    "origin": ["tres", "tria"],
+    "from": "Latin",
+    "ex": {
+      "triangle": "삼각형",
+      "travail": "고생, 진통",
+      "tribe": "부족"
+    },
+    "why": {
+      "travail": "tra(셋) + vail(말뚝) → 말뚝 셋으로 만든 고문 틀 → 극심한 고생",
+      "triangle": "tri(셋) + angle(각) → 세 각을 가진 도형",
+      "tribe": "tribus(세 부분) → 로마의 세 겨레 → 부족"
+    },
+    "far": ["travail", "tribe"]
   },
   {
-    "like": 0,
     "rank": 29,
     "root": "troph",
-    "meaning": ["영양을(nourish) 주어", "몸이 돌아가게 하다(turn)"],
-    "origin": ["troph", "\" turn or nourish\""],
-    "role": ["Root", ""],
-    "ex": {},
-    "moreEx": ["hypertrophy ( 과도한 영양으로 비대해지는) 비대증"]
+    "meaning": ["영양", "기르다"],
+    "origin": ["trophe", "trephein"],
+    "from": "Greek",
+    "ex": {
+      "hypertrophy": "비대, 비대증"
+    },
+    "why": {
+      "hypertrophy": "hyper(지나치게) + troph(영양) + y(명사) → 영양이 지나쳐 커짐"
+    }
   },
   {
-    "like": 0,
     "rank": 30,
-    "root": "tur",
-    "origin": ["tur(", "tor", "turn)", "﹥ 구부러져 돌다"],
-    "ex": { "turbulent": "휘몰아", "turn": "돌다", "turbulence": "굽어" },
-    "moreEx": [
-      "turbulent 휘몰아 치는, turbulence 굽어 흐르는 기류 ",
-      "turn 돌다",
-      "turbulent 휘몰아 치는, turmoil 마구 돌아가는 소동",
-      "turbulence 굽어 흐르는 기류 ",
-      "turbulent 휘몰아 치는, turmoil 마구 돌아가는 소동, turpitude 비트는 비열한, 천한 "
-    ]
+    "root": "turb(turb-)",
+    "meaning": ["휘젓다", "어지러운"],
+    "origin": ["turba", "turbare"],
+    "from": "Latin",
+    "ex": {
+      "turbulent": "사나운, 격동의",
+      "turbulence": "난기류, 격동",
+      "disturb": "방해하다",
+      "disturbance": "방해, 소란",
+      "perturb": "동요하게 하다"
+    },
+    "why": {
+      "turbulent": "turb(휘젓다) + ulent(가득한) → 마구 휘저어진 → 사나운",
+      "turbulence": "turb(휘젓다) + ulence(가득함) → 공기가 마구 휘저어짐",
+      "disturb": "dis(완전히) + turb(휘젓다) → 어지럽히다",
+      "disturbance": "disturb(방해하다) + ance",
+      "perturb": "per(완전히) + turb(휘젓다)"
+    }
+  },
+  {
+    "rank": 31,
+    "root": "terra(terr-)",
+    "meaning": ["땅"],
+    "origin": ["terra"],
+    "from": "Latin",
+    "ex": {
+      "terrain": "지형",
+      "Mediterranean": "지중해의",
+      "extraterrestrial": "외계의",
+      "subterranean": "지하의",
+      "terrace": "테라스",
+      "territory": "영토"
+    },
+    "why": {
+      "terrain": "terr(땅) → 땅의 생김새",
+      "mediterranean": "medi(가운데) + terr(땅) → 땅 한가운데 있는 바다",
+      "extraterrestrial": "extra(밖의) + terr(땅, 지구) → 지구 밖의",
+      "subterranean": "sub(아래) + terr(땅) → 땅 아래의",
+      "terrace": "terra(땅) + ace → 흙을 쌓아 평평하게 한 땅",
+      "territory": "terra(땅) + ory → 한 나라가 가진 땅"
+    }
+  },
+  {
+    "rank": 32,
+    "root": "terr(terr-, ter-)",
+    "meaning": ["겁주다"],
+    "origin": ["terrere"],
+    "from": "Latin",
+    "ex": {
+      "terrify": "겁나게 하다",
+      "terrorist": "테러리스트",
+      "deter": "단념시키다",
+      "terrible": "끔찍한",
+      "terror": "공포",
+      "terrific": "아주 좋은"
+    },
+    "why": {
+      "terrify": "terr(겁주다) + ify(하게 하다)",
+      "terrorist": "terror(공포) + ist(사람)",
+      "deter": "de(떼어) + ter(겁주다) → 겁을 주어 못 하게 하다",
+      "terrible": "terr(겁주다) + ible → 겁이 날 만한, 끔찍한",
+      "terrific": "terr(겁먹게 하다) + fic(만들다) → 놀랄 만한 → 엄청난",
+      "terror": "terrere(겁주다) → 극심한 두려움, 공포"
+    },
+    "far": ["terrific"]
+  },
+  {
+    "rank": 33,
+    "root": "tribut(tribut-)",
+    "meaning": ["나누어 주다"],
+    "origin": ["tribuere", "tributum"],
+    "from": "Latin",
+    "ex": {
+      "contribution": "기여, 기부",
+      "distribution": "분배, 유통",
+      "tribute": "공물, 찬사",
+      "contribute": "기여하다",
+      "attribute": "~의 덕분(탓)으로 여기다",
+      "distribute": "나누어 주다"
+    },
+    "why": {
+      "contribution": "contribute(기여하다) + ion",
+      "distribution": "distribute(나누어 주다) + ion",
+      "tribute": "tribut(나누어 주다) → 몫으로 바치는 것",
+      "contribute": "con(함께) + tribut(주다) → 함께 내놓다 → 기여하다",
+      "attribute": "at(~에) + tribut(나눠 주다) → 원인을 돌리다 → ~ 덕으로 여기다",
+      "distribute": "dis(따로따로) + tribut(나눠 주다) → 여럿에게 나눠 주다 → 분배하다"
+    }
+  },
+  {
+    "rank": 34,
+    "root": "term(term-, termin-)",
+    "meaning": ["끝", "경계"],
+    "origin": ["terminus"],
+    "from": "Latin",
+    "ex": {
+      "determination": "결심, 결단력",
+      "exterminate": "몰살하다",
+      "terminology": "전문 용어",
+      "determine": "결정하다",
+      "term": "용어",
+      "terminal": "종착역",
+      "terminate": "끝내다"
+    },
+    "why": {
+      "determination": "determine(결정하다) + ation",
+      "exterminate": "ex(밖으로) + termin(경계) → 경계 밖으로 몰아내다",
+      "terminology": "termin(경계, 뜻을 정한 말) + ology(체계) → 용어의 체계",
+      "determine": "de(완전히) + termin(끝, 경계) → 경계를 짓다 → 결정하다",
+      "term": "term(경계, 끝) → 한계를 정한 말·기간",
+      "terminal": "termin(끝, 경계) + al → 선이 끝나는 곳, 종점",
+      "terminate": "termin(끝, 경계) + ate → 끝나게 하다"
+    }
+  },
+  {
+    "rank": 35,
+    "root": "test(test-)",
+    "meaning": ["증언하다"],
+    "origin": ["testis", "testari"],
+    "from": "Latin",
+    "ex": {
+      "testify": "증언하다",
+      "testimony": "증언, 증거",
+      "attest": "증명하다",
+      "contest": "대회",
+      "protest": "항의하다",
+      "detest": "몹시 싫어하다"
+    },
+    "why": {
+      "testify": "test(증언) + ify(하다)",
+      "testimony": "test(증언하다) + mony(~한 것)",
+      "attest": "at(~에) + test(증언하다) → ~에 대해 증언하다",
+      "detest": "de(아래로) + test(증언하다) → 신을 증인 삼아 저주하다 → 혐오하다",
+      "contest": "con(함께) + test(증언하다) → 서로 증인을 세워 다투다 → 겨루다",
+      "protest": "pro(앞에서) + test(증언하다) → 공개적으로 반대를 밝히다"
+    },
+    "far": ["detest"]
+  },
+  {
+    "rank": 36,
+    "root": "tort(tort-, tor-)",
+    "meaning": ["비틀다"],
+    "origin": ["torquere", "tortus"],
+    "from": "Latin",
+    "ex": {
+      "torment": "고통; 괴롭히다",
+      "retort": "쏘아붙이다",
+      "extort": "갈취하다",
+      "distortion": "왜곡",
+      "distort": "왜곡하다",
+      "torture": "고문"
+    },
+    "why": {
+      "torment": "tor(비틀다) + ment → 몸을 비트는 듯한 괴로움",
+      "retort": "re(되) + tort(비틀다) → 말을 되받아 비틀다",
+      "extort": "ex(밖으로) + tort(비틀다) → 비틀어 짜내다",
+      "distortion": "distort(비틀다) + ion",
+      "distort": "dis(완전히) + tort(비틀다) → 심하게 비틀다 → 왜곡하다",
+      "torture": "tort(비틀다) + ure → 몸을 비틀어 괴롭힘"
+    }
+  },
+  {
+    "rank": 37,
+    "root": "trem(trem-)",
+    "meaning": ["떨다"],
+    "origin": ["tremere"],
+    "from": "Latin",
+    "ex": {
+      "tremble": "떨다",
+      "tremor": "떨림, 약한 지진",
+      "tremendous": "엄청난"
+    },
+    "why": {
+      "tremble": "trem(떨다) → 몸을 떨다",
+      "tremor": "trem(떨다) + or → 떨리는 현상",
+      "tremendous": "trem(떨다) + endous → 떨게 할 만큼 큰 → 엄청난"
+    },
+    "far": ["tremendous"]
+  },
+  {
+    "rank": 38,
+    "root": "temper(temper-)",
+    "meaning": ["알맞게 섞다"],
+    "origin": ["temperare"],
+    "from": "Latin",
+    "ex": {
+      "temperate": "온화한",
+      "temper": "성질, 기분",
+      "temperament": "기질",
+      "temperature": "온도"
+    },
+    "why": {
+      "temper": "temper(섞다) → 몸속 네 액체가 섞인 상태 → 성질",
+      "temperate": "temper(알맞게 섞다) + ate → 덥지도 춥지도 않게 섞인",
+      "temperament": "temper(섞다) + ament → 타고난 섞임새 → 기질",
+      "temperature": "temper(알맞게 섞다) → 알맞은 정도, 온도"
+    },
+    "far": ["temper", "temperament", "temperature"]
+  },
+  {
+    "rank": 39,
+    "root": "tempt(tempt-)",
+    "meaning": ["시험해 보다"],
+    "origin": ["temptare"],
+    "from": "Latin",
+    "ex": {
+      "temptation": "유혹",
+      "attempt": "시도(하다)",
+      "tempt": "유혹하다"
+    },
+    "why": {
+      "temptation": "tempt(마음을 떠보다) + ation → 마음을 시험하는 것",
+      "attempt": "at(~에) + tempt(시험하다) → 해 보려고 손대다 → 시도하다",
+      "tempt": "temptare(시험하다) → 마음을 떠보다 → 유혹하다"
+    },
+    "far": ["tempt"]
   }
 ]

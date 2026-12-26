@@ -2,872 +2,1176 @@
   {
     "rank": 1,
     "root": "dagger",
-    "meaning": ["단검", "dagger"],
+    "meaning": ["단검"],
     "origin": ["daga"],
     "from": "OldProvencal",
-    "ex": { "dagger": "단도" }
+    "ex": {
+      "dagger": "단도"
+    }
   },
   {
     "rank": 2,
-    "root": "damn(damn-)",
-    "meaning": ["비난", "inflict"],
+    "root": "damn(damn-, demn-)",
+    "meaning": ["손해", "벌하다"],
     "origin": ["damnum", "damnare"],
     "from": "Latin",
     "ex": {
-      "condemn": "규탄[비난]하다",
-      "damage": "손상",
-      "damaging": "손상[피해/훼손/악영향]을주는",
-      "damn": "손실"
+      "condemn": "비난하다, 규탄하다",
+      "damage": "손상, 피해",
+      "damn": "저주하다, 빌어먹을",
+      "damaging": "해로운, 피해를 주는"
+    },
+    "why": {
+      "condemn": "con(강하게) + demn(벌하다) → 벌받아 마땅하다고 말하다 → 비난하다",
+      "damage": "dam(손해) + age(명사) → 손해를 입음 → 피해",
+      "damn": "damnare(벌을 내리다) → 천벌을 받으라고 하다 → 저주하다"
     }
   },
   {
     "rank": 3,
     "root": "dance",
-    "meaning": ["춤", "dance"],
+    "meaning": ["춤"],
     "origin": ["dancier", "dancer", "dance", "danser"],
     "from": "French",
     "ex": {
-      "dance": "춤[무용/댄스]",
-      "dancer": "춤을추는사람",
+      "dance": "춤, 춤추다",
+      "dancer": "무용수, 춤추는 사람",
       "dancing": "무용"
+    },
+    "why": {
+      "dance": "옛 프랑스어 dancier(춤추다)에서 온 말",
+      "dancer": "dance(춤추다) + er(사람) → 춤추는 사람 → 무용수"
     }
   },
   {
     "rank": 4,
     "root": "dare",
-    "meaning": ["용기", "모험", "dare"],
+    "meaning": ["감히 하다"],
     "origin": ["durran"],
     "from": "OldEnglish",
-    "ex": { "dare": "…할용기가있다" }
+    "ex": {
+      "dare": "감히 ~하다, ~할 용기가 있다"
+    },
+    "why": {
+      "dare": "옛 영어 durran(겁내지 않고 하다)에서 온 말"
+    }
   },
   {
     "rank": 5,
     "root": "dash",
-    "meaning": ["서둘러가다", "dash"],
+    "meaning": ["세게 부딪다", "돌진하다"],
     "origin": ["daschen"],
     "from": "imitative/echoic",
-    "ex": { "dash": "서둘러가다" }
-  },
-  {
-    "rank": 6,
-    "root": "dat(dat-)",
-    "meaning": ["주다", "날짜", "give"],
-    "origin": ["datus", "dare", "dere"],
-    "from": "Latin",
     "ex": {
-      "anecdotal": "입증되지않은",
-      "anecdote": "일화",
-      "antidote": "해독제",
-      "data": "자료[정보/데이터]",
-      "date": "날짜",
-      "dating": "날짜기입",
-      "datum": "자료[정보/데이터]",
-      "outdate": "구식이되게하다",
-      "outdated": "구식인",
-      "traditionally": "전통적으로",
-      "update": "갱신하다",
-      "updated": "최신의"
+      "dash": "급히 가다, 돌진하다"
+    },
+    "why": {
+      "dash": "daschen(세게 부딪다) → 부딪칠 듯이 내닫다 → 돌진하다"
     }
   },
   {
-    "rank": 7,
-    "root": "dawn",
-    "meaning": ["새벽", "여명", "dawn"],
-    "origin": ["dagung", "dagian"],
-    "from": "OldEnglish",
-    "ex": { "dawn": "새벽" }
+    "rank": 6,
+    "root": "dat(dat-, dit-, -dote)",
+    "meaning": ["주다"],
+    "origin": ["dare", "datus"],
+    "from": "Latin",
+    "ex": {
+      "antidote": "해독제",
+      "traditionally": "전통적으로",
+      "edit": "편집하다",
+      "tradition": "전통",
+      "database": "데이터베이스",
+      "surrender": "항복하다",
+      "anecdote": "일화",
+      "data": "자료, 정보",
+      "date": "날짜",
+      "datum": "자료, 데이터 하나",
+      "outdated": "구식인, 시대에 뒤진",
+      "update": "갱신하다, 최신으로 바꾸다",
+      "anecdotal": "일화적인, 입증되지 않은",
+      "dating": "연대 측정, 데이트",
+      "outdate": "구식이 되게 하다",
+      "updated": "최신의"
+    },
+    "why": {
+      "anecdote": "an(아닌) + ec(밖으로) + dote(준) → 밖에 내놓지 않은 이야기",
+      "antidote": "anti(맞서) + dote(준 것) → 독에 맞서 먹이는 약 → 해독제",
+      "data": "data(주어진 것들) → 따져 볼 바탕으로 주어진 사실 → 자료",
+      "date": "data(주어진) → 편지에 '어느 날 주었음'이라 적던 말 → 날짜",
+      "datum": "dat(주어진) + um(것) → 주어진 사실 하나 → 자료",
+      "outdated": "out(벗어난) + date(날짜) + ed(~된) → 날짜가 지난 → 구식인",
+      "traditionally": "tra(넘겨) + dit(주다) → 대대로 넘겨준 방식대로 → 전통적으로",
+      "update": "up(~까지) + date(날짜) → 오늘 날짜까지 맞추다 → 갱신하다",
+      "edit": "e(밖으로) + dit(내놓다) → 책으로 내놓으려 다듬다 → 편집하다",
+      "tradition": "tra(넘겨) + dit(주다) → 대대로 넘겨준 것, 전통",
+      "database": "data(주어진 사실) + base(바탕) → 자료를 모아 둔 바탕",
+      "surrender": "sur(위에서) + render(되돌려 주다) → 내어 주다, 항복"
+    },
+    "far": ["anecdote", "data", "date", "datum", "outdated", "update"]
   },
   {
     "rank": 8,
-    "root": "day",
-    "meaning": ["하루", "day"],
+    "root": "day(day, dai-, dawn)",
+    "meaning": ["날", "낮"],
     "origin": ["dæg"],
     "from": "OldEnglish",
     "ex": {
       "birthday": "생일",
-      "daily": "매일일어나는[행해지는/만들어지는]",
-      "day": "하루",
-      "Friday": "금요일",
-      "holiday": "휴가",
-      "Monday": "월요일",
+      "daily": "매일의, 날마다",
+      "day": "하루, 낮",
+      "holiday": "휴일, 휴가",
       "nowadays": "요즘에는",
-      "schoolday": "수업일",
-      "today": "오늘"
+      "today": "오늘",
+      "dawn": "새벽, 여명",
+      "Friday": "금요일",
+      "Monday": "월요일",
+      "schoolday": "수업일"
+    },
+    "why": {
+      "birthday": "birth(태어남) + day(날) → 태어난 날 → 생일",
+      "daily": "dai(날) + ly(~마다의) → 날마다의 → 매일의",
+      "dawn": "dagian(낮이 되다) → 날이 밝아 오는 때 → 새벽",
+      "day": "옛 영어 dæg(해가 떠 있는 동안) → 낮 → 하루",
+      "holiday": "holi(거룩한) + day(날) → 거룩하게 지내며 쉬던 날 → 휴일",
+      "nowadays": "now(지금) + a(~에) + days(날들) → 지금 이런 날들에 → 요즘에는",
+      "today": "to(~에) + day(날) → 이날에 → 오늘"
     }
   },
   {
     "rank": 9,
     "root": "dead",
-    "meaning": ["죽음", "dead"],
-    "origin": ["dauthr", "deyja"],
-    "from": "OldNorse",
-    "ex": { "death": "죽는것" }
+    "meaning": ["죽은"],
+    "origin": ["dead", "deaþ"],
+    "from": "OldEnglish",
+    "ex": {
+      "death": "죽음"
+    },
+    "why": {
+      "death": "dea(죽다) + th(명사) → 죽는 일 → 죽음"
+    }
   },
   {
     "rank": 10,
     "root": "deal",
-    "meaning": ["deal"],
-    "origin": ["dælan", "dæl", "delen", "del"],
+    "meaning": ["나누다", "몫"],
+    "origin": ["dælan", "dæl"],
     "from": "OldEnglish",
-    "ex": { "dealer": "딜러[중개인]", "undealt": "처리되지않은" }
-  },
-  {
-    "rank": 11,
-    "root": "dear",
-    "meaning": ["소중한", "dear"],
-    "origin": ["deore"],
-    "from": "OldEnglish",
-    "ex": { "darling": "여보" }
-  },
-  {
-    "rank": 12,
-    "root": "deb(deb-)",
-    "meaning": ["빚지다", "owe"],
-    "origin": ["debere", "debitus", "debitum"],
-    "from": "Latin",
     "ex": {
-      "debenture": "차입증명서",
-      "debit": "차변",
-      "debt": "빚",
-      "debtor": "채무자[국]",
-      "due": "~로인한[~에의한]",
-      "duty": "의무",
-      "endeavor": "노력하다"
+      "dealer": "딜러, 중개인",
+      "undealt": "처리되지 않은"
+    },
+    "why": {
+      "dealer": "deal(나누다) + er(사람) → 물건을 나누어 파는 사람 → 중개인"
     }
   },
   {
-    "rank": 13,
-    "root": "deca(deca-, dec-)",
-    "meaning": ["열", "10", "ten"],
-    "origin": ["deka", "dekas", "dekados", "dekakis", "dekaplasios", "dekanos"],
-    "from": "Greek",
-    "ex": { "Dean": "대성당주임사제", "decade": "십년" }
+    "rank": 11,
+    "root": "dear(dear, dar-)",
+    "meaning": ["소중한"],
+    "origin": ["deore"],
+    "from": "OldEnglish",
+    "ex": {
+      "darling": "사랑하는 사람, 여보"
+    },
+    "why": {
+      "darling": "dar(소중한) + ling(작은 이) → 소중한 이 → 사랑하는 사람"
+    }
   },
   {
-    "rank": 14,
-    "root": "decim",
-    "meaning": ["열번째", "tenthpart"],
-    "origin": ["decimus", "decem"],
+    "rank": 12,
+    "root": "deb(deb-, debt, due)",
+    "meaning": ["빚지다", "마땅히 해야 하다"],
+    "origin": ["debere", "debitus", "debitum"],
     "from": "Latin",
-    "ex": { "December": "12월", "decim": "열" }
+    "ex": {
+      "debenture": "채권, 차입 증서",
+      "debit": "차변, 출금하다",
+      "debt": "빚",
+      "debtor": "채무자",
+      "due": "예정된, 지급해야 하는",
+      "duty": "의무",
+      "endeavor": "노력하다, 노력"
+    },
+    "why": {
+      "debenture": "debentur(빚진 돈이 있다) → 빚을 졌다고 적은 증서 → 채권",
+      "debit": "debitum(빚진 것) → 빚으로 적어 두는 칸 → 차변",
+      "debt": "debitum(빚진 것)에서 온 말 → 빚",
+      "debtor": "debt(빚) + or(사람) → 빚진 사람 → 채무자",
+      "due": "debere(빚지다) → 정해진 때에 갚아야 하는 → 예정된",
+      "duty": "du(빚지다) + ty(명사) → 갚아야 할 몫 → 의무",
+      "endeavor": "en(안에) + deavor(해야 할 일) → 할 일로 떠맡다 → 힘껏 노력하다"
+    },
+    "far": ["endeavor"]
   },
   {
     "rank": 15,
     "root": "decor(decor-)",
-    "meaning": ["장식", "ornament"],
-    "origin": ["decorus", "decorare", "decor", "decus"],
+    "meaning": ["꾸미다"],
+    "origin": ["decor", "decorare"],
     "from": "Latin",
     "ex": {
+      "decorate": "장식하다, 꾸미다",
+      "decoration": "장식, 장식품",
       "decor": "장식",
-      "decorate": "장식하다",
-      "decoration": "장식품",
-      "decorative": "장식이된"
+      "decorative": "장식용의, 장식적인"
+    },
+    "why": {
+      "decorate": "decor(꾸밈) + ate(하다) → 보기 좋게 꾸미다 → 장식하다",
+      "decoration": "decorate(꾸미다) + ion(명사) → 꾸민 것 → 장식"
     }
   },
   {
     "rank": 16,
     "root": "deem",
-    "meaning": ["여기다", "deem"],
+    "meaning": ["판단하다"],
     "origin": ["deman", "dom"],
     "from": "OldEnglish",
-    "ex": { "deem": "여기다[생각하다]" }
+    "ex": {
+      "deem": "여기다, 생각하다"
+    },
+    "why": {
+      "deem": "옛 영어 deman(판단하다) → 그렇다고 판단하다 → 여기다"
+    }
   },
   {
     "rank": 17,
-    "root": "deep",
-    "meaning": ["깊은", "deep"],
+    "root": "deep(deep, dep-)",
+    "meaning": ["깊은"],
     "origin": ["deop", "deope"],
     "from": "OldEnglish",
-    "ex": { "deeply": "깊이[크게]", "depth": "깊이" }
+    "ex": {
+      "deeply": "깊이, 몹시",
+      "depth": "깊이"
+    },
+    "why": {
+      "deeply": "deep(깊은) + ly(~하게) → 깊이",
+      "depth": "dep(깊은) + th(명사) → 깊은 정도 → 깊이"
+    }
   },
   {
     "rank": 18,
-    "root": "demo(demo-)",
-    "meaning": ["대중", "people"],
+    "root": "demo(demo-, dem-)",
+    "meaning": ["사람들", "민중"],
     "origin": ["demos"],
     "from": "Greek",
     "ex": {
-      "demagogue": "선동정치가",
-      "demagogy": "민중선동",
-      "deme": "시",
-      "demo": "데모",
-      "demo-": "앞의",
+      "demagogue": "선동 정치가",
       "democracy": "민주주의",
-      "democratic": "민주주의의",
-      "demographic": "인구",
-      "demographics": "인구통계",
-      "demotic": "일반보통사람들의",
-      "endemic": "고유의",
-      "epidemic": "유행병",
-      "pandemic": "전국[전세계]적인유행병",
-      "pandemonium": "대혼란"
+      "democratic": "민주주의의, 민주적인",
+      "demographic": "인구의, 인구 통계의",
+      "epidemic": "유행병, 유행하는",
+      "pandemic": "세계적인 유행병",
+      "democrat": "민주주의자",
+      "demagogy": "민중 선동",
+      "deme": "고대 그리스의 행정 구역",
+      "demographics": "인구 통계",
+      "demotic": "보통 사람들의, 서민의",
+      "endemic": "(지역) 고유의, 풍토병의"
+    },
+    "why": {
+      "demagogue": "dem(민중) + agogue(이끄는 사람) → 민중을 부추겨 끌고 가는 사람",
+      "democracy": "demo(민중) + cracy(다스리다) → 국민이 다스림 → 민주주의",
+      "democratic": "demo(민중) + crat(다스리다) + ic(~의) → 국민이 다스리는",
+      "demographic": "demo(사람들) + graph(적다) + ic(~의) → 사람 수를 적은",
+      "epidemic": "epi(~ 사이에) + dem(사람들) + ic(~한) → 사람들 사이에 퍼진 병",
+      "pandemic": "pan(모든) + dem(사람들) + ic(~한) → 온 세상 사람에게 퍼진 병",
+      "democrat": "demo(민중) + crat(다스림) → 민중의 다스림을 믿는 사람 → 민주주의자"
     }
   },
   {
     "rank": 19,
     "root": "dens(dens-)",
-    "meaning": ["두꺼운", "복잡한", "thick"],
+    "meaning": ["빽빽한"],
     "origin": ["densus"],
     "from": "Latin",
     "ex": {
-      "condense": "응결되다",
-      "condenser": "냉각기[응결장치]",
-      "dense": "빽빽한",
-      "density": "밀도"
+      "condense": "응결되다, 압축하다",
+      "dense": "빽빽한, 밀집한",
+      "density": "밀도",
+      "condenser": "응축기, 냉각기"
+    },
+    "why": {
+      "condense": "con(함께) + dense(빽빽한) → 빽빽하게 한데 뭉치다 → 응결되다",
+      "dense": "densus(빽빽한)에서 온 말 → 틈 없이 들어찬",
+      "density": "dens(빽빽한) + ity(상태) → 빽빽한 정도 → 밀도"
     }
   },
   {
     "rank": 20,
     "root": "dent(dent-)",
-    "meaning": ["치아", "tooth"],
+    "meaning": ["이", "치아"],
     "origin": ["dens", "dentis"],
     "from": "Latin",
     "ex": {
-      "dent": "이[치아]",
-      "dental": "이[치아/치과]의",
-      "dentist": "치과의사",
-      "dentistry": "치과의학",
+      "dental": "치아의, 치과의",
+      "dentist": "치과 의사",
+      "dentistry": "치과학",
       "indent": "들여쓰다"
+    },
+    "why": {
+      "dental": "dent(이) + al(~의) → 이의 → 치과의",
+      "dentist": "dent(이) + ist(사람) → 이를 고치는 사람 → 치과 의사"
     }
   },
   {
     "rank": 21,
-    "root": "der(der-, derm-, dermat-)",
-    "meaning": ["피부", "skin"],
-    "origin": ["derein", "derma", "dermatos"],
+    "root": "derm(derm-, dermat-)",
+    "meaning": ["피부"],
+    "origin": ["derma", "dermatos"],
     "from": "Greek",
-    "ex": { "dermatologist": "피부과전문의", "dermatology": "피부과학" }
+    "ex": {
+      "dermatologist": "피부과 의사",
+      "dermatology": "피부과학"
+    },
+    "why": {
+      "dermatologist": "dermat(피부) + olog(학문) + ist(사람) → 피부를 연구하는 의사"
+    }
   },
   {
     "rank": 22,
-    "root": "deterior(moan)",
-    "meaning": ["deterior"],
-    "origin": ["deterioratus", "deteriorare", "deterior", "deter"],
+    "root": "deterior(deterior-)",
+    "meaning": ["더 나쁜"],
+    "origin": ["deterior", "deteriorare"],
     "from": "Latin",
-    "ex": { "deteriorate": "악화되다" }
+    "ex": {
+      "deteriorate": "악화되다, 나빠지다"
+    },
+    "why": {
+      "deteriorate": "deterior(더 나쁜) + ate(되다) → 더 나빠지다 → 악화되다"
+    }
   },
   {
     "rank": 23,
-    "root": "di",
-    "meaning": ["하루", "day"],
+    "root": "dies(di-, dies)",
+    "meaning": ["날", "하루"],
     "origin": ["dies"],
     "from": "Latin",
     "ex": {
-      "dial": "문자반[눈금판]",
-      "diary": "수첩[메모장]",
+      "diary": "일기, 수첩",
+      "dial": "다이얼, 눈금판",
       "meridian": "자오선"
-    }
-  },
-  {
-    "rank": 24,
-    "root": "dia",
-    "meaning": ["날"],
-    "origin": ["-"],
-    "from": "Latin",
-    "ex": { "diabolo": "디아볼로" }
+    },
+    "why": {
+      "dial": "dialis(날의) → 하루의 시각을 재던 해시계 → 눈금판",
+      "diary": "di(날) + ary(~에 관한 것) → 날마다 적는 책 → 일기"
+    },
+    "far": ["dial"]
   },
   {
     "rank": 25,
-    "root": "dic(dic-, dict-)",
-    "meaning": ["말", "say"],
-    "origin": ["dicere", "dictare", "dictus"],
+    "root": "dict(dict-, dic-, dicat-)",
+    "meaning": ["말하다", "가리키다"],
+    "origin": ["dicere", "dicare"],
     "from": "Latin",
     "ex": {
-      "addict": "중독자",
-      "addiction": "중독",
-      "benedict": "신혼의남성",
-      "benediction": "축복",
-      "condition": "상태",
-      "contradict": "부정[부인]하다",
-      "contradiction": "모순",
+      "benediction": "축복, 축복의 기도",
+      "contradict": "반박하다, 모순되다",
+      "contradiction": "모순, 반박",
       "contradictory": "모순되는",
-      "dedicate": "바치다",
-      "dedicated": "전념하는",
-      "dedication": "전념",
-      "dict": "말하다",
-      "dictate": "받아쓰게하다",
-      "dictation": "받아쓰게하기",
+      "dictate": "받아쓰게 하다, 명령하다",
       "dictator": "독재자",
-      "diction": "발음[말씨]",
       "dictionary": "사전",
-      "dictum": "격언",
+      "dictum": "격언, 공식 견해",
       "indict": "기소하다",
-      "indictment": "폐단의흔적",
-      "juridical": "법률[사법/법관]의",
-      "jurisdiction": "관할권",
-      "predict": "예측[예견]하다",
-      "predictable": "예측[예견]할수있는",
-      "prediction": "예측",
-      "unpredictable": "예측할수없는",
-      "verdict": "평결"
-    }
-  },
-  {
-    "rank": 26,
-    "root": "dicat(dicat-)",
-    "meaning": ["선언", "proclaim"],
-    "origin": ["dicare"],
-    "from": "Latin",
-    "ex": {
-      "contraindicate": "사용을금하다",
-      "index": "색인",
-      "indicate": "나타내다[보여주다]",
-      "indicator": "지표",
-      "preach": "설교하다"
-    }
+      "jurisdiction": "관할권, 사법권",
+      "predict": "예측하다, 예견하다",
+      "predictable": "예측할 수 있는",
+      "prediction": "예측, 예견",
+      "unpredictable": "예측할 수 없는",
+      "verdict": "평결, 판결",
+      "contraindicate": "(약의) 사용을 금하다",
+      "index": "색인, 지표",
+      "indicate": "나타내다, 가리키다",
+      "indicator": "지표, 표시기",
+      "preach": "설교하다",
+      "addict": "중독자",
+      "condition": "상태, 조건",
+      "dedicate": "바치다, 헌신하다",
+      "dedication": "헌신, 전념",
+      "addiction": "중독",
+      "dedicated": "전념하는",
+      "dictation": "받아쓰기",
+      "diction": "말씨, 발음",
+      "indictment": "기소, 고발",
+      "juridical": "법률의, 사법의"
+    },
+    "why": {
+      "addict": "ad(~에게) + dict(선고하다) → 남에게 매이게 된 사람 → 중독자",
+      "benediction": "bene(좋게) + dict(말하다) + ion(명사) → 잘되라고 빌어 줌",
+      "condition": "con(함께) + dic(말하다) + tion(명사) → 함께 말해 정한 것",
+      "contradict": "contra(반대로) + dict(말하다) → 반대로 말하다 → 반박하다",
+      "contradiction": "contradict(반대로 말하다) + ion(명사) → 말이 서로 어긋남",
+      "contradictory": "contradict(반대로 말하다) + ory(~한) → 말이 서로 어긋나는",
+      "contraindicate": "contra(반대로) + indicate(알리다) → 쓰지 말라고 알리다",
+      "dedicate": "de(떼어) + dic(알리다) + ate(하다) → 신에게 바친다고 알리다",
+      "dedication": "dedicate(바치다) + ion(명사) → 온 마음을 바침 → 헌신",
+      "dictate": "dict(말하다) + ate(하다) → 받아 적도록 불러 주다 → 명령하다",
+      "dictator": "dictate(명령하다) + or(사람) → 제 말대로 명령하는 사람",
+      "dictionary": "diction(말) + ary(모아 둔 것) → 낱말을 모아 둔 책 → 사전",
+      "dictum": "dict(말하다) + um(것) → 권위 있게 한 말 → 격언",
+      "index": "in(~쪽으로) + dex(가리키다) → 찾는 곳을 가리키는 것 → 색인",
+      "indicate": "in(~쪽으로) + dic(가리키다) + ate(하다) → 가리켜 보이다",
+      "indicator": "indicate(나타내다) + or(것) → 상태를 알려 주는 것 → 지표",
+      "indict": "in(~에 대해) + dict(말하다) → 죄를 글로 밝혀 말하다 → 기소하다",
+      "jurisdiction": "juris(법의) + dict(말하다) + ion(명사) → 법을 말할 권한",
+      "preach": "prae(앞에서) + dicare(알리다) → 사람들 앞에서 알리다 → 설교하다",
+      "predict": "pre(미리) + dict(말하다) → 앞일을 미리 말하다 → 예측하다",
+      "predictable": "predict(예측하다) + able(할 수 있는) → 예측할 수 있는",
+      "prediction": "predict(예측하다) + ion(명사) → 예측",
+      "unpredictable": "un(아닌) + predictable(예측할 수 있는) → 예측할 수 없는",
+      "verdict": "ver(참된) + dict(말하다) → 참되게 말한 것 → 평결"
+    },
+    "far": ["addict", "condition", "dedicate", "dedication"]
   },
   {
     "rank": 27,
     "root": "diet",
-    "meaning": ["diet", "식습관"],
-    "origin": ["diaita", "diaita", "diaitasthai", "diaitan"],
+    "meaning": ["생활 방식"],
+    "origin": ["diaita"],
     "from": "Greek",
-    "ex": { "diet": "식사[음식]", "dietary": "음식물의" }
+    "ex": {
+      "diet": "식사, 식단",
+      "dietary": "음식의, 식이의"
+    },
+    "why": {
+      "diet": "diaita(생활 방식) → 정해 놓고 먹는 방식 → 식단",
+      "dietary": "diet(식단) + ary(~의) → 먹는 것과 관련된"
+    },
+    "far": ["diet", "dietary"]
   },
   {
     "rank": 28,
-    "root": "dieu",
-    "meaning": ["신", "god"],
-    "origin": ["deus", "deitas"],
+    "root": "dei(dei-, deus, div-)",
+    "meaning": ["신"],
+    "origin": ["deus", "divus"],
     "from": "Latin",
-    "ex": { "Deity": "신", "deus": "신", "divine": "신[하느님]의" }
+    "ex": {
+      "divine": "신의, 신성한",
+      "Deity": "신"
+    },
+    "why": {
+      "divine": "div(신) + ine(~의) → 신의 → 신성한"
+    }
   },
   {
     "rank": 29,
     "root": "digit",
-    "meaning": ["손가락", "finger"],
+    "meaning": ["손가락", "숫자"],
     "origin": ["digitus"],
     "from": "Latin",
     "ex": {
-      "digit": "아라비아숫자",
-      "digital": "디지털",
-      "digitally": "숫자로"
+      "digit": "숫자, 자릿수",
+      "digital": "디지털의, 숫자로 된",
+      "digitally": "디지털 방식으로"
+    },
+    "why": {
+      "digit": "digitus(손가락) → 손가락으로 꼽아 세는 수 → 숫자",
+      "digital": "digit(숫자) + al(~의) → 모든 것을 숫자로 나타내는"
     }
   },
   {
     "rank": 30,
-    "root": "dign",
-    "meaning": ["가치", "worth"],
+    "root": "dign(dign-, dain)",
+    "meaning": ["가치 있는"],
     "origin": ["dignari", "dignus"],
     "from": "Latin",
-    "ex": { "dignity": "위엄", "disdain": "업신여김", "indignation": "분개" }
+    "ex": {
+      "dignity": "위엄, 존엄성",
+      "disdain": "업신여기다, 경멸",
+      "indignation": "분개, 분노"
+    },
+    "why": {
+      "dignity": "dign(가치 있는) + ity(성질) → 존중받을 만함 → 위엄",
+      "disdain": "dis(아닌) + dain(가치 있게 여기다) → 하찮게 보다 → 업신여기다",
+      "indignation": "in(아닌) + dign(가치 있는) + ation(명사) → 부당한 일에 난 화"
+    }
   },
   {
     "rank": 31,
-    "root": "dine",
-    "meaning": ["식사", "dine"],
-    "origin": ["desjunare", "disjejunare"],
+    "root": "dine(dine, din-)",
+    "meaning": ["식사하다"],
+    "origin": ["disjejunare"],
     "from": "Latin",
-    "ex": { "dine": "식사를하다", "dining": "식사", "dinner": "식사[밥]" }
+    "ex": {
+      "dine": "식사하다",
+      "dinner": "저녁 식사, 정찬",
+      "dining": "식사"
+    },
+    "why": {
+      "dine": "disjejunare(굶기를 그치다) → 빈속을 채우다 → 식사하다",
+      "dinner": "dine(식사하다) + er(명사) → 하루의 가장 큰 끼니 → 정찬"
+    }
   },
   {
     "rank": 32,
     "root": "dint",
-    "meaning": ["힘", "폭력", "dint"],
+    "meaning": ["타격", "힘"],
     "origin": ["dynt"],
     "from": "OldEnglish",
-    "ex": { "dint": "힘" }
+    "ex": {
+      "dint": "힘"
+    }
   },
   {
     "rank": 33,
     "root": "dipl(dipl-, diplo-)",
-    "meaning": ["두겹", "twofold"],
-    "origin": ["diploos", "diplous", "diploun", "diplosis", "diploma"],
+    "meaning": ["두 겹", "접은 문서"],
+    "origin": ["diploos", "diploma"],
     "from": "Greek",
     "ex": {
-      "diplococcus": "쌍구균",
-      "diploma": "과정",
+      "diploma": "졸업장, 수료증",
       "diplomacy": "외교",
       "diplomat": "외교관",
-      "diplomate": "자격취득자",
-      "diplomatic": "외교의",
+      "diplomatic": "외교의, 외교적인",
+      "diplococcus": "쌍구균",
+      "diplomate": "자격 취득자",
       "diplomatics": "고문서학"
-    }
+    },
+    "why": {
+      "diploma": "dipl(두 겹) + oma(것) → 둘로 접은 공식 문서 → 졸업장",
+      "diplomacy": "diploma(접은 공식 문서) + cy(명사) → 나라끼리 문서로 교섭함",
+      "diplomat": "diploma(접은 공식 문서) → 나라의 문서를 들고 가는 사람 → 외교관",
+      "diplomatic": "diplomat(외교관) + ic(~의) → 외교관이 하는 일의 → 외교의"
+    },
+    "far": ["diplomacy", "diplomat", "diplomatic"]
   },
   {
     "rank": 34,
     "root": "dirt",
-    "meaning": ["더러운", "dirt"],
+    "meaning": ["오물", "흙"],
     "origin": ["drit", "drytt"],
     "from": "MiddleEnglish",
-    "ex": { "dirty": "더러운" }
+    "ex": {
+      "dirty": "더러운"
+    },
+    "why": {
+      "dirty": "dirt(오물, 흙) + y(~한) → 때가 묻은 → 더러운"
+    }
   },
   {
     "rank": 35,
-    "root": "disciple",
-    "meaning": ["배우는자", "disciple"],
-    "origin": ["discipul"],
-    "from": "OldEnglish",
+    "root": "discipl(discipl-, discipul-)",
+    "meaning": ["배우는 사람", "제자"],
+    "origin": ["discipulus"],
+    "from": "Latin",
     "ex": {
-      "disciple": "제자[신봉자]",
-      "disciplinarian": "규율을강조하는사람",
-      "disciplinary": "징계의",
-      "discipline": "규율"
+      "disciple": "제자, 신봉자",
+      "discipline": "규율, 훈련",
+      "disciplinarian": "규율에 엄격한 사람",
+      "disciplinary": "징계의"
+    },
+    "why": {
+      "disciple": "discipulus(배우는 사람) → 스승을 따라 배우는 사람 → 제자",
+      "discipline": "discipl(배우는 사람) + ine(명사) → 제자를 가르쳐 길들임 → 훈련"
     }
   },
   {
     "rank": 36,
-    "root": "disk",
-    "meaning": ["접시", "원반", "disk"],
+    "root": "disk(disk, disc-, desk, dish)",
+    "meaning": ["원반"],
     "origin": ["diskos", "dikein"],
     "from": "Greek",
     "ex": {
+      "disc": "둥글납작한 판, 음반",
+      "dish": "접시, 요리",
+      "disk": "디스크, 원반",
       "desk": "책상",
-      "disc": "동글납작한판",
-      "discus": "원반",
-      "dish": "접시",
-      "disk": "디스크"
-    }
+      "discus": "원반"
+    },
+    "why": {
+      "desk": "diskos(둥근 판) → 판을 얹은 탁자 → 책상",
+      "disc": "diskos(원반)에서 온 말 → 둥글납작한 판",
+      "dish": "diskos(원반) → 둥글납작한 그릇 → 접시",
+      "disk": "diskos(원반)에서 온 말 → 둥근 판 → 디스크"
+    },
+    "far": ["desk"]
   },
   {
     "rank": 37,
     "root": "dive",
-    "meaning": ["잠수하다", "dive"],
+    "meaning": ["잠수하다"],
     "origin": ["diven", "dufan", "dofen", "dyfan"],
     "from": "OldEnglish",
-    "ex": { "diver": "잠수부", "diving": "다이빙" }
+    "ex": {
+      "diver": "잠수부",
+      "diving": "다이빙"
+    }
   },
   {
     "rank": 38,
-    "root": "divid",
-    "meaning": ["분할", "나누다", "divide"],
-    "origin": ["dividuus", "dividere"],
+    "root": "divid(divid-, divis-)",
+    "meaning": ["나누다"],
+    "origin": ["dividere", "divisus"],
     "from": "Latin",
     "ex": {
       "dividend": "배당금",
-      "division": "분할",
-      "individual": "각각[개개]의",
-      "individuality": "개성",
-      "individually": "개별적으로"
+      "division": "분할, 부서",
+      "individual": "개인, 각각의",
+      "individually": "개별적으로",
+      "divide": "나누다",
+      "individuality": "개성"
+    },
+    "why": {
+      "dividend": "divid(나누다) + end(~될 것) → 나누어 줄 몫 → 배당금",
+      "division": "divis(나누다) + ion(명사) → 나눔, 나뉜 부분 → 분할, 부서",
+      "individual": "in(아닌) + divid(나누다) + ual(~한) → 더 나눌 수 없는 하나",
+      "individually": "individual(각각의) + ly(~하게) → 하나씩 따로 → 개별적으로",
+      "divide": "di(떨어져) + vid(가르다) → 갈라서 나누다"
     }
   },
   {
     "rank": 39,
     "root": "do",
-    "meaning": ["하다", "do"],
+    "meaning": ["하다"],
     "origin": ["don"],
     "from": "OldEnglish",
-    "ex": { "doing": "행위" }
+    "ex": {
+      "doing": "행위"
+    }
   },
   {
     "rank": 40,
-    "root": "doct(doct-)",
-    "meaning": ["가르킴", "teach"],
-    "origin": ["docere", "decere", "doctus"],
+    "root": "doc(doc-, doct-)",
+    "meaning": ["가르치다"],
+    "origin": ["docere", "doctus"],
     "from": "Latin",
     "ex": {
-      "docile": "유순한",
-      "doct": "보여주다",
-      "doctor": "의사",
-      "doctrinal": "교리[신조/정책/주의]의",
-      "doctrine": "교리",
-      "document": "서류",
-      "documentary": "다큐멘터리",
-      "documentation": "서류",
-      "indocile": "교육하기힘든"
-    }
+      "docile": "유순한, 고분고분한",
+      "doctrine": "교리, 신조",
+      "doctor": "의사, 박사",
+      "document": "서류, 문서",
+      "documentary": "다큐멘터리, 기록물",
+      "documentation": "서류, 문서화",
+      "doctrinal": "교리의, 신조의",
+      "indocile": "가르치기 힘든, 말을 안 듣는"
+    },
+    "why": {
+      "docile": "doc(가르치다) + ile(~하기 쉬운) → 가르치기 쉬운 → 유순한",
+      "doctor": "doct(가르치다) + or(사람) → 가르치는 학자 → 박사, 의사",
+      "doctrine": "doctr(가르치는 사람) + ine(명사) → 가르쳐 주는 내용 → 교리",
+      "document": "docu(가르치다) + ment(것) → 사실을 알려 주는 것 → 서류",
+      "documentary": "document(기록한 글) + ary(~의) → 사실을 기록한 것 → 다큐멘터리",
+      "documentation": "document(문서) + ation(명사) → 문서로 남김 → 문서화"
+    },
+    "far": ["doctor", "document", "documentary", "documentation"]
   },
   {
     "rank": 41,
     "root": "dog",
-    "meaning": ["개", "dog"],
+    "meaning": ["개"],
     "origin": ["docga"],
     "from": "OldEnglish",
-    "ex": { "dog": "개" }
+    "ex": {
+      "dog": "개"
+    },
+    "why": {
+      "dog": "옛 영어 docga(개)에서 온 말"
+    }
   },
   {
     "rank": 42,
-    "root": "dom",
-    "meaning": ["집", "house"],
+    "root": "dom(dom-, domest-)",
+    "meaning": ["집"],
     "origin": ["domus", "domesticus"],
     "from": "Latin",
     "ex": {
-      "dom": "집",
+      "domestic": "국내의, 가정의",
+      "domicile": "거주지, 주소",
       "dome": "돔",
-      "domestic": "국내의",
-      "domesticate": "길들이다[사육하다]",
-      "domicile": "거주지[주소]"
+      "domesticate": "길들이다, 사육하다"
+    },
+    "why": {
+      "domestic": "domest(집) + ic(~의) → 집안의 → 나라 안의",
+      "domicile": "dom(집) → 집으로 삼아 사는 곳 → 거주지"
     }
   },
   {
     "rank": 43,
-    "root": "domin(domin-)",
-    "meaning": ["가장(家長)", "master"],
-    "origin": ["dominus", "domina"],
+    "root": "domin(domin-, domain, danger)",
+    "meaning": ["주인", "다스리다"],
+    "origin": ["dominus", "dominium"],
     "from": "Latin",
     "ex": {
-      "beldam": "노파",
-      "belladonna": "벨라도나",
-      "condominium": "아파트",
+      "condominium": "아파트, 공동 주택",
+      "domain": "영역, 분야",
+      "dominance": "우월, 지배",
+      "dominant": "우세한, 지배적인",
+      "dominate": "지배하다",
+      "dominion": "지배권, 통치",
+      "predominant": "두드러진, 우세한",
+      "predominantly": "대개, 주로",
       "danger": "위험",
       "dangerous": "위험한",
+      "beldam": "노파",
+      "belladonna": "벨라도나",
       "dangerously": "위험하게",
-      "domain": "영역[분야]",
-      "dominance": "우월",
-      "dominant": "우세한",
-      "dominate": "지배[군림]하다",
       "dominated": "지배당하는",
-      "dominion": "지배[통치]",
       "dominium": "소유권",
       "donna": "숙녀",
-      "endanger": "위험에빠뜨리다",
-      "endangered": "멸종위기에처한",
-      "predominant": "두드러진",
-      "predominantly": "대개",
+      "endanger": "위험에 빠뜨리다",
+      "endangered": "멸종 위기에 처한",
       "primadonna": "프리마돈나"
-    }
+    },
+    "why": {
+      "condominium": "con(함께) + domin(주인) + ium(명사) → 여럿이 함께 주인인 건물",
+      "danger": "dominarium(주인의 힘) → 남을 해칠 수도 있는 힘 → 위험",
+      "dangerous": "danger(위험) + ous(~한) → 위험한",
+      "domain": "dominium(주인의 땅) → 주인이 다스리는 땅 → 영역",
+      "dominance": "domin(다스리다) + ance(명사) → 다스리는 자리에 있음 → 지배",
+      "dominant": "domin(다스리다) + ant(~하는) → 다스리는 → 지배적인",
+      "dominate": "domin(주인) + ate(하다) → 주인 노릇을 하다 → 지배하다",
+      "dominion": "domin(주인) + ion(명사) → 주인으로서의 권리 → 지배권",
+      "predominant": "pre(앞서) + dominant(지배적인) → 남보다 앞서 지배하는 → 두드러진",
+      "predominantly": "predominant(두드러진) + ly(~하게) → 두드러지게 → 주로"
+    },
+    "far": ["danger", "dangerous"]
   },
   {
     "rank": 44,
     "root": "don(don-)",
-    "meaning": ["주다", "give"],
-    "origin": ["donum", "donare"],
+    "meaning": ["주다"],
+    "origin": ["donare", "donum"],
     "from": "Latin",
     "ex": {
-      "condone": "용납하다",
-      "don": "선물",
-      "donate": "기부[기증]하다",
-      "donation": "기부",
+      "donate": "기부하다, 기증하다",
+      "donation": "기부, 기증",
+      "donor": "기부자, 기증자",
+      "condone": "용납하다, 눈감아 주다",
+      "pardon": "용서, 사면",
       "donative": "기증물",
-      "donator": "기부[기증]자",
-      "donor": "기부자",
-      "pardon": "사면"
-    }
+      "donator": "기부자, 기증자"
+    },
+    "why": {
+      "condone": "con(완전히) + done(주다) → 탓하지 않고 넘겨주다 → 용납하다",
+      "donate": "don(주다) + ate(하다) → 거저 주다 → 기부하다",
+      "donation": "donate(기부하다) + ion(명사) → 기부",
+      "donor": "don(주다) + or(사람) → 거저 주는 사람 → 기부자",
+      "pardon": "par(완전히) + don(주다) → 벌하지 않고 놓아줌 → 용서"
+    },
+    "far": ["condone", "pardon"]
   },
   {
     "rank": 45,
-    "root": "dors",
-    "meaning": ["뒤", "back"],
+    "root": "dors(dors-, -dorse)",
+    "meaning": ["등"],
     "origin": ["dorsum", "dorsalis"],
     "from": "Latin",
     "ex": {
-      "dorsal": "등에있는[등의]",
-      "dorsum": "등",
-      "endorse": "지지하다",
-      "endorsement": "지지"
-    }
+      "dorsal": "등의, 등에 있는",
+      "endorse": "지지하다, 보증하다",
+      "endorsement": "지지, 보증",
+      "dorsum": "등"
+    },
+    "why": {
+      "dorsal": "dors(등) + al(~의) → 등에 있는",
+      "endorse": "en(~에) + dorse(등) → 서류 등(뒷면)에 이름을 쓰다 → 보증하다",
+      "endorsement": "endorse(지지하다) + ment(명사) → 지지"
+    },
+    "far": ["endorse", "endorsement"]
   },
   {
     "rank": 46,
     "root": "dot",
-    "meaning": ["점", "dot"],
+    "meaning": ["점"],
     "origin": ["dott"],
     "from": "OldEnglish",
-    "ex": { "dot": "점", "dotted": "점으로뒤덮인" }
+    "ex": {
+      "dot": "점",
+      "dotted": "점으로 뒤덮인, 점선의"
+    },
+    "why": {
+      "dot": "옛 영어 dott(작은 덩이) → 작고 둥근 자국 → 점"
+    }
   },
   {
     "rank": 47,
     "root": "down",
-    "meaning": ["아래로", "down"],
+    "meaning": ["아래로"],
     "origin": ["ofdune", "dune", "dun"],
     "from": "OldEnglish",
     "ex": {
       "down": "아래로",
+      "downstairs": "아래층으로, 아래층에서",
+      "downtown": "시내에, 도심지로",
       "downer": "진정제",
-      "downstairs": "아래층으로[에서]",
-      "downtown": "시내에[로]",
-      "lockdown": "제재"
+      "lockdown": "봉쇄, 이동 제한"
+    },
+    "why": {
+      "down": "ofdune(언덕에서 내려와) → 아래로",
+      "downstairs": "down(아래로) + stairs(계단) → 계단 아래로 → 아래층으로",
+      "downtown": "down(아래쪽) + town(도시) → 뉴욕 아래쪽의 상업 지구 → 도심"
     }
   },
   {
     "rank": 48,
     "root": "dox(dox-, dog-)",
-    "meaning": ["의견", "opinion"],
-    "origin": ["dokein", "doxa", "dogma"],
+    "meaning": ["의견", "믿음"],
+    "origin": ["doxa", "dogma"],
     "from": "Greek",
     "ex": {
-      "dogma": "신조",
       "dogmatic": "독단적인",
-      "orthodox": "정통의",
-      "paradox": "역설적인사람[것/상황]"
+      "orthodox": "정통의, 전통적인",
+      "paradox": "역설, 모순",
+      "dogma": "신조"
+    },
+    "why": {
+      "dogmatic": "dogmat(굳은 믿음) + ic(~한) → 제 믿음만 내세우는 → 독단적인",
+      "orthodox": "ortho(올바른) + dox(의견) → 옳다고 인정받은 믿음의 → 정통의",
+      "paradox": "para(어긋난) + dox(의견) → 상식과 어긋나 보이는 말 → 역설"
     }
   },
   {
     "rank": 49,
     "root": "dra(dra-, drama-, drast-)",
-    "meaning": ["행동하다", "do", "act"],
-    "origin": [
-      "dran",
-      "drastikos",
-      "drasis",
-      "drama",
-      "dramatos",
-      "dramatikos"
-    ],
+    "meaning": ["행동하다"],
+    "origin": ["dran", "drama"],
     "from": "Greek",
     "ex": {
-      "drama": "드라마[극]",
+      "drama": "연극, 드라마",
       "dramatic": "극적인",
-      "dramatically": "희곡[연극]적으로",
-      "drastic": "과감한",
+      "dramatically": "극적으로",
+      "drastic": "과감한, 급격한",
       "monodrama": "모노드라마"
+    },
+    "why": {
+      "drama": "dran(행동하다) → 무대에서 행동으로 보여 주는 것 → 연극",
+      "dramatic": "dramat(연극) + ic(~한) → 연극처럼 감동을 주는 → 극적인",
+      "dramatically": "dramatic(극적인) + ally(~하게) → 극적으로",
+      "drastic": "drast(행동하다) + ic(~한) → 곧바로 세게 행동하는 → 과감한"
     }
   },
   {
     "rank": 50,
     "root": "drab",
-    "meaning": ["칙칙한", "drab"],
+    "meaning": ["천"],
     "origin": ["drap"],
     "from": "French",
-    "ex": { "drab": "생기없는" }
-  },
-  {
-    "rank": 51,
-    "root": "drag",
-    "meaning": ["drag"],
-    "origin": ["dragan", "dræge"],
-    "from": "OldEnglish",
-    "ex": { "drag": "여장[남장]의" }
+    "ex": {
+      "drab": "칙칙한, 생기 없는"
+    },
+    "why": {
+      "drab": "drap(물들이지 않은 천) → 누르스름한 천 색깔 → 칙칙한"
+    },
+    "far": ["drab"]
   },
   {
     "rank": 52,
-    "root": "draw",
-    "meaning": ["끌다", "draw"],
+    "root": "draw(draw, drag)",
+    "meaning": ["끌다"],
     "origin": ["dragan"],
     "from": "OldEnglish",
-    "ex": { "draw": "그리다", "drawer": "서랍", "drawing": "그림" }
+    "ex": {
+      "drawer": "서랍",
+      "drag": "끌다",
+      "draw": "그리다, 끌다",
+      "drawing": "그림"
+    },
+    "why": {
+      "drag": "dragan(끌다)에서 온 말 → 질질 끌다",
+      "draw": "dragan(끌다) → 펜을 끌어 선을 긋다 → 그리다",
+      "drawer": "draw(끌다) + er(것) → 끌어당겨 여는 것 → 서랍"
+    },
+    "far": ["draw"]
   },
   {
     "rank": 53,
     "root": "drink",
-    "meaning": ["마릿다", "drink"],
+    "meaning": ["마시다"],
     "origin": ["drincan", "drinc"],
     "from": "OldEnglish",
-    "ex": { "drink": "마시다", "drinker": "술을마시는사람" }
+    "ex": {
+      "drink": "마시다",
+      "drinker": "술을 마시는 사람"
+    },
+    "why": {
+      "drink": "옛 영어 drincan(마시다)에서 온 말"
+    }
   },
   {
     "rank": 54,
-    "root": "drome(drome-, dram-)",
+    "root": "drom(drom-, -drome, dram-)",
     "meaning": ["달리다"],
-    "origin": ["dramein", "dromos", "dromas"],
+    "origin": ["dromos", "dramein"],
     "from": "Greek",
-    "ex": { "syndrome": "증후군" }
+    "ex": {
+      "syndrome": "증후군"
+    },
+    "why": {
+      "syndrome": "syn(함께) + drome(달리다) → 여러 증상이 함께 옴 → 증후군"
+    }
   },
   {
     "rank": 55,
-    "root": "drop(pel)",
-    "meaning": ["떨어지다", "물방물", "drop"],
+    "root": "drop",
+    "meaning": ["방울", "떨어지다"],
     "origin": ["dropa", "dropian", "droppian"],
     "from": "OldEnglish",
-    "ex": { "droplet": "작은" }
+    "ex": {
+      "droplet": "작은 방울"
+    },
+    "why": {
+      "droplet": "drop(방울) + let(작은 것) → 작은 방울"
+    }
   },
   {
     "rank": 56,
     "root": "drum",
-    "meaning": ["드럼", "drum"],
-    "origin": ["drom"],
-    "from": "OldEnglish",
-    "ex": { "drummer": "고수" }
+    "meaning": ["북"],
+    "origin": ["tromme"],
+    "from": "MiddleDutch",
+    "ex": {
+      "drummer": "드럼 연주자, 북 치는 사람"
+    }
   },
   {
     "rank": 57,
     "root": "dry",
-    "meaning": ["메마른", "dry"],
+    "meaning": ["마른"],
     "origin": ["dryge", "drygan"],
     "from": "OldEnglish",
-    "ex": { "dry": "마른" }
+    "ex": {
+      "dry": "마른, 건조한"
+    },
+    "why": {
+      "dry": "옛 영어 dryge(물기 없는)에서 온 말"
+    }
   },
   {
     "rank": 58,
-    "root": "du",
-    "meaning": ["둘", "two"],
-    "origin": ["duplus", "duo", "duplare"],
+    "root": "duo(duo, du-, dou-, dupl-)",
+    "meaning": ["둘"],
+    "origin": ["duo", "duplus"],
     "from": "Latin",
     "ex": {
-      "double": "두배의",
-      "dual": "두부분으로된",
-      "duel": "결투",
-      "duo": "2인조",
-      "duplicate": "복사[복제]하다"
+      "double": "두 배의, 이중의",
+      "dual": "이중의, 둘로 된",
+      "duplicate": "복사하다, 복제하다",
+      "duo": "2인조"
+    },
+    "why": {
+      "double": "dou(둘) + ble(겹) → 두 겹의 → 두 배의",
+      "dual": "du(둘) + al(~의) → 둘로 된 → 이중의",
+      "duplicate": "du(둘) + plic(겹) + ate(하다) → 똑같은 것을 둘로 만들다"
     }
   },
   {
     "rank": 59,
-    "root": "dub",
-    "meaning": ["의심", "doubtful"],
-    "origin": ["dubius"],
+    "root": "dub(dub-, doubt)",
+    "meaning": ["망설이다", "의심하다"],
+    "origin": ["dubius", "dubitare"],
     "from": "Latin",
-    "ex": { "doubt": "의심", "doubtful": "확신이없는", "dubious": "의심하는" }
+    "ex": {
+      "doubt": "의심, 의심하다",
+      "doubtful": "의심스러운, 확신이 없는",
+      "dubious": "의심스러운, 미심쩍은"
+    },
+    "why": {
+      "doubt": "dubitare(둘 사이에서 망설이다) → 확신하지 못하다 → 의심하다",
+      "doubtful": "doubt(의심) + ful(가득한) → 의심이 가득한",
+      "dubious": "dubi(망설이다) + ous(~한) → 믿기가 망설여지는 → 의심스러운"
+    }
   },
   {
     "rank": 60,
-    "root": "duc(duc-, duct-)",
-    "meaning": ["인도하다", "lead"],
-    "origin": ["ducere", "ductus", "dux", "ducis"],
+    "root": "duc(duc-, duct-, duce)",
+    "meaning": ["이끌다"],
+    "origin": ["ducere", "ductus"],
     "from": "Latin",
     "ex": {
-      "conduce": "이끌다",
-      "conduct": "",
-      "conductor": "지휘자",
-      "deduction": "추론",
-      "dock": "부두",
-      "duce": "수령",
-      "duct": "관",
-      "duke": "공작",
+      "conduct": "지휘하다, 수행하다",
+      "conductor": "지휘자, 안내원",
+      "deduction": "추론, 공제",
       "educate": "교육하다",
-      "educated": "…한[…에서]교육을받은",
       "education": "교육",
-      "educational": "교육의",
+      "educational": "교육의, 교육적인",
+      "induce": "유도하다, 설득하다",
+      "introduce": "소개하다, 도입하다",
+      "introduction": "소개, 도입",
+      "produce": "생산하다, 만들어 내다",
+      "producer": "생산자, 제작자",
+      "product": "제품, 산물",
+      "productive": "생산적인",
+      "productivity": "생산성",
+      "reduce": "줄이다, 축소하다",
+      "reduction": "감소, 축소",
+      "reproduce": "번식하다, 복제하다",
+      "reproduction": "번식, 복제",
+      "reproductive": "번식의, 생식의",
+      "conduce": "도움이 되다, 이바지하다",
+      "duct": "도관, 배관",
+      "duke": "공작",
+      "educated": "교육을 받은, 학식 있는",
       "educator": "교육자",
       "educe": "끌어내다",
-      "induce": "설득하다",
-      "introduce": "소개하다",
-      "introduction": "도입",
-      "produce": "생산하다",
-      "producer": "생산자",
-      "product": "산출물",
-      "productive": "생산[산출]하는",
-      "productivity": "생산성",
-      "reduce": "줄이다[축소하다]",
-      "reduction": "축소",
-      "reproduce": "복사[복제]하다",
-      "reproduction": "생식",
-      "reproductive": "생식[번식]의",
       "seduce": "유혹하다",
-      "seductive": "유혹[매혹/고혹]적인",
-      "seductiveness": "유혹하는힘"
+      "seductive": "유혹적인, 매혹적인",
+      "seductiveness": "유혹하는 힘, 매력"
+    },
+    "why": {
+      "conduct": "con(함께) + duct(이끌다) → 함께 이끌어 가다 → 지휘하다",
+      "conductor": "conduct(지휘하다) + or(사람) → 이끄는 사람 → 지휘자",
+      "deduction": "de(~에서) + duct(이끌다) + ion(명사) → 사실에서 이끌어 냄",
+      "educate": "e(밖으로) + duc(이끌다) + ate(하다) → 숨은 능력을 끌어내다",
+      "education": "educate(교육하다) + ion(명사) → 교육",
+      "educational": "education(교육) + al(~의) → 교육의",
+      "induce": "in(안으로) + duce(이끌다) → 그렇게 하도록 이끌다 → 유도하다",
+      "introduce": "intro(안으로) + duce(이끌다) → 안으로 데려와 알리다 → 소개하다",
+      "introduction": "intro(안으로) + duct(이끌다) + ion(명사) → 안으로 들여옴",
+      "produce": "pro(앞으로) + duce(이끌다) → 앞으로 끌어내 놓다 → 만들어 내다",
+      "producer": "produce(만들어 내다) + er(사람) → 만드는 사람 → 생산자",
+      "product": "pro(앞으로) + duct(이끌어 낸) → 만들어 내놓은 것 → 제품",
+      "productive": "product(만들어 낸 것) + ive(~하는) → 많이 만들어 내는",
+      "productivity": "productive(생산적인) + ity(성질) → 생산성",
+      "reduce": "re(뒤로) + duce(이끌다) → 뒤로 물러나게 하다 → 줄이다",
+      "reduction": "re(뒤로) + duct(이끌다) + ion(명사) → 뒤로 물림 → 감소",
+      "reproduce": "re(다시) + produce(만들어 내다) → 똑같은 것을 다시 만들다",
+      "reproduction": "re(다시) + production(만들어 냄) → 똑같은 것을 또 만들어 냄",
+      "reproductive": "re(다시) + productive(만들어 내는) → 새끼를 만들어 내는"
     }
   },
   {
     "rank": 61,
     "root": "dull",
-    "meaning": ["따분한", "어리석은", "dull"],
+    "meaning": ["어리석은", "둔한"],
     "origin": ["dol"],
     "from": "OldEnglish",
-    "ex": { "dull": "따분한" }
+    "ex": {
+      "dull": "따분한, 둔한"
+    },
+    "why": {
+      "dull": "dol(어리석은) → 머리가 둔한 → 재미없고 지루한 → 따분한"
+    }
   },
   {
     "rank": 62,
     "root": "dump",
-    "meaning": ["dump"],
+    "meaning": ["떨어뜨리다", "버리다"],
     "origin": ["dumpa"],
     "from": "OldNorse",
-    "ex": { "dumping": "투기[폐기]" }
+    "ex": {
+      "dumping": "(쓰레기) 투기, 폐기"
+    }
   },
   {
     "rank": 63,
-    "root": "dure(dure-)",
-    "meaning": ["계속", "힘든", "hard"],
+    "root": "dur(dur-, dure)",
+    "meaning": ["단단한", "오래가다"],
     "origin": ["durus", "durare"],
     "from": "Latin",
     "ex": {
-      "durability": "내구성",
-      "durable": "내구성이있는",
-      "durance": "감금",
-      "duration": "지속",
-      "dure": "냉혹한",
-      "during": "…동안[내내]",
-      "endurance": "인내",
-      "endure": "견디다"
-    }
+      "durable": "튼튼한, 오래가는",
+      "duration": "지속, 지속 기간",
+      "during": "~ 동안, ~ 내내",
+      "endurance": "인내, 지구력",
+      "endure": "견디다, 참다",
+      "durance": "감금, 투옥",
+      "durability": "내구성"
+    },
+    "why": {
+      "durable": "dur(오래가다) + able(할 수 있는) → 오래 버틸 수 있는",
+      "durance": "dur(오래가다) + ance(명사) → 오래 갇혀 견딤 → 감금",
+      "duration": "dur(오래가다) + ation(명사) → 이어지는 시간의 길이",
+      "during": "dur(이어지다) + ing(~하는) → 그 일이 이어지는 동안",
+      "endurance": "endure(견디다) + ance(명사) → 견디는 힘 → 인내",
+      "endure": "en(안에) + dure(단단한) → 마음을 단단히 하다 → 견디다"
+    },
+    "far": ["durance"]
   },
   {
     "rank": 64,
     "root": "dust",
-    "meaning": ["dust"],
+    "meaning": ["먼지"],
     "origin": ["dust"],
     "from": "OldEnglish",
-    "ex": { "dust": "먼지" }
+    "ex": {
+      "dust": "먼지"
+    },
+    "why": {
+      "dust": "옛 영어 dust(먼지)에서 온 말"
+    }
   },
   {
     "rank": 65,
     "root": "dwarf",
-    "meaning": ["난쟁이", "dwarf"],
+    "meaning": ["난쟁이"],
     "origin": ["dweorh", "dweorg", "duerg"],
     "from": "OldEnglish",
-    "ex": { "dwarf": "난쟁이[소인]" }
-  },
-  {
-    "rank": 66,
-    "root": "dyna(dyna-)",
-    "meaning": ["힘"],
-    "origin": ["dunasthai", "dunamis", "dunastes", "dynamis", "dynasthai"],
-    "from": "Greek",
     "ex": {
-      "aerodynamic": "공기역학의",
-      "aerodynamics": "공력특성",
-      "autodyne": "오토다인수신방식",
-      "dynamic": "역학",
-      "dynamics": "역학",
-      "dynamite": "다이너마이트",
-      "dynamo": "다이너모",
-      "dynast": "군주",
-      "dynastic": "왕조의",
-      "dynasty": "역대통치자",
-      "dyne": "다인"
+      "dwarf": "난쟁이"
     }
   },
   {
-    "like": 0,
-    "rank": 67,
-    "root": "de",
-    "meaning": "강조 (intensive)",
-    "origin": ["de", "\"intensive\""],
-    "ex": {},
-    "moreEx": [
-      "[중요] 어근 de는 세가지 의미로 해석된다. 숙지를 해야 한다. 1. 강조(intensive) 2, 부정(not/opposite) 3. 멀리(away/off/apart)",
-      "declare (소리를 내어) 선언하다"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 68,
-    "root": "dec",
-    "meaning": "열 (ten)",
-    "origin": [
-      "dec",
-      "deca",
-      "deci",
-      "decem  \"ten\"    [from Latin deca/decem]"
-    ],
-    "ex": { "decimal": "십진법의" },
-    "role": ["Root"],
-    "moreEx": ["decade 십, 십년 / decimal 십진법의"]
-  },
-  {
-    "like": 0,
-    "rank": 69,
-    "root": "dem",
-    "meaning": "사람들(people)",
-    "origin": ["dem", "demo", "\"people\""],
-    "ex": { "epidemic": "유행성의" },
-    "role": ["Root"],
-    "moreEx": [
-      "democracy (사람들이 모여서 하는) 민주주의",
-      "epidemic 유행성의 / pandemic (널리 사람들에게 퍼지는) 유행병"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 70,
-    "root": "dis",
-    "meaning": ["부정 (not)", "반대의(=opposite/against)"],
-    "origin": [
-      "dis",
-      "de",
-      "\" not or opposite'               [refer to the other prefixes  'de']"
-    ],
-    "ex": {},
-    "role": ["Prefix"],
-    "moreEx": [
-      "disarm (무장을 풀어) 무장을 해제하다 / disadvantage (이점이 없어서) 불리"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 71,
-    "root": "dyn",
-    "meaning": "힘 (power)",
-    "origin": ["dyn", "dynam", "dynas", "dynos", "'power'"],
+    "rank": 66,
+    "root": "dyna(dyna-, dynam-, dyn-)",
+    "meaning": ["힘"],
+    "origin": ["dynamis", "dynasthai"],
+    "from": "Greek",
     "ex": {
-      "dynamic": "동력의",
+      "dynamic": "역동적인, 힘찬",
+      "dynamics": "역학, 움직이는 힘",
       "dynamite": "다이너마이트",
       "dynasty": "왕조",
-      "dynosaur": "공룡"
+      "aerodynamic": "공기 역학의",
+      "aerodynamics": "공기 역학",
+      "autodyne": "오토다인 수신 방식",
+      "dynamo": "발전기",
+      "dynast": "군주",
+      "dynastic": "왕조의",
+      "dyne": "다인"
     },
-    "role": ["Root"],
-    "moreEx": [
-      "dynamic 동력의 / dynamite 다이너마이트 / dynasty 왕조 / dynosaur 공룡"
-    ]
+    "why": {
+      "dynamic": "dynam(힘) + ic(~한) → 힘이 넘치는 → 역동적인",
+      "dynamics": "dynam(힘) + ics(학문) → 힘과 움직임을 다루는 학문 → 역학",
+      "dynamite": "dynam(힘) + ite(물질) → 엄청난 힘을 내는 폭약",
+      "dynasty": "dynast(힘을 쥔 통치자) + y(명사) → 한 집안이 이어 다스림 → 왕조"
+    }
+  },
+  {
+    "rank": 67,
+    "root": "de",
+    "meaning": ["완전히", "아래로"],
+    "origin": ["de"],
+    "from": "Latin",
+    "ex": {
+      "declare": "선언하다, 공표하다"
+    },
+    "why": {
+      "declare": "de(완전히) + clare(분명한) → 분명히 밝혀 말하다 → 선언하다"
+    }
+  },
+  {
+    "rank": 68,
+    "root": "dec(dec-, deca-, decim-)",
+    "meaning": ["열(10)"],
+    "origin": ["decem", "deka"],
+    "from": "Latin",
+    "ex": {
+      "decimal": "십진법의, 소수의",
+      "decade": "10년",
+      "December": "12월",
+      "Dean": "학장, 주임 사제"
+    },
+    "why": {
+      "dean": "decanus(열 사람의 우두머리) → 무리를 이끄는 사람 → 학장",
+      "decade": "dec(열) + ade(묶음) → 열 해 묶음 → 10년",
+      "december": "decem(열) → 옛 로마 달력의 열째 달 → 지금의 12월",
+      "decimal": "decim(열째) + al(~의) → 열을 단위로 하는 → 십진법의"
+    },
+    "far": ["dean"]
+  },
+  {
+    "rank": 70,
+    "root": "dis",
+    "meaning": ["반대로", "떼어"],
+    "origin": ["dis"],
+    "from": "Latin",
+    "ex": {
+      "disarm": "무장을 해제하다",
+      "disadvantage": "불리한 점, 약점"
+    },
+    "why": {
+      "disadvantage": "dis(반대) + advantage(유리한 점) → 불리한 점",
+      "disarm": "dis(떼어) + arm(무기) → 무기를 내려놓게 하다"
+    }
   }
 ]

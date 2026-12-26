@@ -136,7 +136,13 @@ export async function buildQuestion(
   const wrong: string[] = [];
   for (const other of await distractorPool(db, card)) {
     const value = pick(other);
-    if (value !== answer && !wrong.includes(value)) wrong.push(value);
+    // 뜻이 같은 단어(refuse·reject)는 영어를 고르는 문제에서 정답이 둘이 되므로 뺍니다
+    if (
+      value !== answer &&
+      other.meaning !== card.meaning &&
+      !wrong.includes(value)
+    )
+      wrong.push(value);
     if (wrong.length === OPTION_COUNT - 1) break;
   }
 

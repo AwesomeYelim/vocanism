@@ -1,25 +1,43 @@
 [
   {
     "rank": 1,
-    "root": "radi",
-    "meaning": ["빛나다"],
-    "origin": ["radius", "radiare(Latin)"],
-    "from": "",
+    "root": "radi(radi-, radio-, ray)",
+    "meaning": ["빛살", "빛을 내다"],
+    "origin": ["radius", "radiare"],
+    "from": "Latin",
     "ex": {
       "radar": "레이더",
-      "radiation": "",
-      "radio": "라디오",
-      "radiocarbon": "방사성탄소",
-      "ray": ""
+      "radiation": "방사선, 방사",
+      "radio": "라디오, 무선 통신",
+      "ray": "광선",
+      "radioactivity": "방사능",
+      "radium": "라듐",
+      "eradiate": "방사하다",
+      "radiocarbon": "방사성 탄소"
+    },
+    "why": {
+      "radar": "radio(전파) + detection(탐지)의 앞 글자를 딴 말 → 전파 탐지기",
+      "radiation": "radi(빛살) + ation(명사) → 빛살처럼 퍼져 나감",
+      "radio": "radio(빛살) → 빛살처럼 퍼지는 전파 → 라디오",
+      "ray": "radius(빛살) → 한 줄기 빛",
+      "radioactivity": "radio(빛살) + activity(활동) → 방사선을 내뿜는 성질",
+      "radium": "radi(빛살) + um(원소 이름) → 빛살을 내는 원소",
+      "eradiate": "e(밖으로) + radi(빛살) + ate(하다) → 빛살을 밖으로 내뿜다"
     }
   },
   {
     "rank": 2,
-    "root": "roma",
+    "root": "roman(roman-)",
     "meaning": ["로마", "이야기"],
-    "origin": [""],
-    "from": "",
-    "ex": { "romantic": "로맨틱한" }
+    "origin": ["Romanus", "Romanicus"],
+    "from": "Latin",
+    "ex": {
+      "romantic": "낭만적인"
+    },
+    "why": {
+      "romantic": "romance(로마 말로 쓴 사랑 이야기) + ic(~의) → 낭만적인"
+    },
+    "far": ["romantic"]
   },
   {
     "rank": 3,
@@ -27,107 +45,176 @@
     "meaning": ["방"],
     "origin": [""],
     "from": "",
-    "ex": { "anteroom": "대기실" }
-  },
-  {
-    "rank": 4,
-    "root": "rupt(rump-, rupt-)",
-    "meaning": ["깨지다"],
-    "origin": ["rumpere", "ruptus(Latin)"],
-    "from": "",
     "ex": {
-      "abrupt": "돌연한",
-      "corrupt": "부패한",
-      "corruption": "",
-      "disrupt": "방해하다",
-      "disruption": "",
-      "erupt": "",
-      "eruption": "폭발",
-      "interrupt": "방해하다[중단시키다/가로막다]",
-      "interruption": "중단",
-      "route": "길[경로/루트]",
-      "routine": "틀"
+      "anteroom": "대기실"
     }
   },
   {
-    "like": 0,
-    "rank": 5,
-    "root": "rad",
-    "meaning": "퍼져 나가는 빛(light)이나 광선(ray)",
-    "origin": ["rad", "ray or light"],
+    "rank": 4,
+    "root": "rupt(rupt-, rout-)",
+    "meaning": ["깨다", "터지다"],
+    "origin": ["rumpere", "ruptus"],
+    "from": "Latin",
     "ex": {
-      "radiation": "방사",
-      "radioactivity": "방사능",
-      "radium": "라듐",
-      "eradiate": "방사하다"
+      "abrupt": "갑작스러운, 돌연한",
+      "corrupt": "부패한, 타락시키다",
+      "corruption": "부패, 타락",
+      "disrupt": "방해하다, 지장을 주다",
+      "disruption": "중단, 혼란",
+      "eruption": "폭발, 분출",
+      "interrupt": "방해하다, 중단시키다",
+      "interruption": "중단, 방해",
+      "bankrupt": "파산한",
+      "route": "길, 경로",
+      "routine": "일상, 틀에 박힌 일",
+      "erupt": "분출하다, 폭발하다"
     },
-    "moreEx": [
-      "radiation 방사 / radioactivity 방사능 / radium 라듐",
-      "eradiate 방사하다"
-    ]
+    "why": {
+      "abrupt": "ab(떨어져) + rupt(깨다) → 뚝 끊어진 → 갑작스러운",
+      "corrupt": "cor(완전히) + rupt(깨다) → 속까지 망가진 → 부패한",
+      "corruption": "corrupt(부패한) + ion(명사) → 부패",
+      "disrupt": "dis(산산이) + rupt(깨다) → 흐름을 깨뜨리다",
+      "disruption": "disrupt(지장을 주다) + ion(명사) → 흐름이 깨짐",
+      "eruption": "e(밖으로) + rupt(터지다) + ion(명사) → 밖으로 터져 나옴",
+      "interrupt": "inter(사이에) + rupt(깨다) → 사이에 끼어들어 끊다",
+      "interruption": "interrupt(중단시키다) + ion(명사) → 중간에 끊음",
+      "route": "rupta(깨뜨려 낸 길) → 숲이나 바위를 뚫어 낸 길 → 경로",
+      "routine": "route(길) + ine(작은 것) → 늘 다니는 길 → 늘 하는 일",
+      "bankrupt": "bank(환전상의 탁자) + rupt(깨다) → 장사하던 탁자가 깨진 → 파산한"
+    },
+    "far": ["route", "routine"]
   },
   {
-    "like": 0,
     "rank": 6,
     "root": "rap",
-    "meaning": "잡아(take) 채다(snatch)",
-    "origin": ["rap", "to take or snatch"],
-    "ex": { "rapid": "확", "rape": "상대를", "rapacity": "잡아" },
-    "role": ["Root"],
-    "moreEx": [
-      "rapid 확 잡아채듯이 빠른",
-      "rape 상대를 잡아 추행하는 성폭행 / rapacity 잡아 채서 강탈"
-    ]
+    "meaning": ["잡아채다"],
+    "origin": ["rapere"],
+    "from": "Latin",
+    "ex": {
+      "rapid": "빠른",
+      "rape": "성폭행, 강간",
+      "rapacity": "탐욕"
+    },
+    "why": {
+      "rapid": "rap(잡아채다) + id(~한) → 잡아채듯 빠른",
+      "rape": "rap(잡아채다) → 힘으로 빼앗다 → 성폭행"
+    }
   },
   {
-    "like": 0,
     "rank": 7,
-    "root": "rid",
-    "meaning": "웃다 (laugh)",
-    "origin": ["rid", "ris", "to laugh"],
-    "ex": { "ridiculous": "웃음을" },
-    "role": ["Root"],
-    "moreEx": [
-      "ridicule 비웃음, 조롱",
-      "ridiculous 웃음을 살 수 있는, 웃기는",
-      "derision 비웃음, 조롱 / risible 우스꽝스러운, 잘 웃는"
-    ]
+    "root": "rid(rid-, ris-)",
+    "meaning": ["웃다", "비웃다"],
+    "origin": ["ridere", "risus"],
+    "from": "Latin",
+    "ex": {
+      "ridiculous": "웃기는, 터무니없는",
+      "ridicule": "비웃음, 조롱하다",
+      "derision": "비웃음, 조롱",
+      "risible": "우스꽝스러운, 잘 웃는"
+    },
+    "why": {
+      "ridiculous": "ridicul(웃음거리) + ous(~한) → 웃음거리가 될 만한",
+      "ridicule": "rid(비웃다) + icule(것) → 웃음거리로 삼음",
+      "derision": "de(아래로) + ris(웃다) + ion(명사) → 깔보며 웃음"
+    }
   },
   {
-    "like": 0,
     "rank": 8,
     "root": "rog",
-    "meaning": "묻고 (ask) 요구하다",
-    "origin": ["rog", "rogat", "to ask"],
+    "meaning": ["묻다", "요구하다"],
+    "origin": ["rogare"],
+    "from": "Latin",
     "ex": {
+      "arrogant": "거만한, 오만한",
+      "prerogative": "특권, 특전",
+      "abrogate": "폐지하다",
+      "derogatory": "경멸하는, 깎아내리는",
       "interrogate": "심문하다",
-      "prerogative": "특권",
-      "rogue": "악당",
-      "abrogate": "페지하다"
+      "derogate": "깎아내리다, 폄하하다",
+      "surrogate": "대리의, 대용의"
     },
-    "moreEx": [
-      "arrogant (누구에게 이것 저것 묻고 요구하는) 거만한, 오만한 / interrogate 심문하다 / prerogative 특권",
-      "rogue 악당",
-      "abrogate 페지하다 / derogate 비방하다, 규탄하다 / derogatory 헐뜯는, 비판적인 /",
-      "interrogate 심문하다, 질문하다 / perogative 특권, 특전 / surrogate 대리의, 대용의",
-      "rogue, abrogate, derogatory, subrogate,                              //     ???reckless, realm, right, surge, royal, rule, reign, resurgent"
-    ]
+    "why": {
+      "prerogative": "pre(먼저) + rog(묻다) → 먼저 뜻을 묻는 대우 → 특권",
+      "abrogate": "ab(떼어) + rog(법을 요구하다) → 법을 거두다 → 폐지하다",
+      "arrogant": "ar(~에게) + rog(요구하다) → 제 것이라 우기는 → 거만한",
+      "derogatory": "de(떼어) + rog(법을 요구하다) → 일부를 떼어 없애는 → 깎아내리는"
+    },
+    "far": ["prerogative", "abrogate", "derogatory"]
   },
   {
-    "like": 0,
-    "rank": 9,
-    "root": "rup",
-    "meaning": ["깨지다(break)", "터지다"],
-    "origin": ["rup", "rupt", "break"],
+    "rank": 10,
+    "root": "reg(reg-, rect-, rul-)",
+    "meaning": ["곧게 하다", "다스리다"],
+    "origin": ["regere", "rectus"],
+    "from": "Latin",
     "ex": {
-      "abrupt": "돌연한",
-      "bankrupt": "파산한",
-      "eruption": "폭발",
-      "interrupt": "가로막다"
+      "regulation": "규제, 규정",
+      "direction": "방향, 지시",
+      "rectangle": "직사각형",
+      "regime": "정권, 체제",
+      "correct": "올바른",
+      "direct": "직접적인",
+      "region": "지역",
+      "regular": "규칙적인",
+      "royal": "왕의",
+      "rule": "규칙",
+      "erect": "세우다",
+      "regulate": "규제하다"
     },
-    "role": ["Root"],
-    "moreEx": [
-      "abrupt 돌연한 / bankrupt 파산한 / eruption 폭발 / interrupt 가로막다"
-    ]
+    "why": {
+      "regulation": "regulate(규제하다) + ion → 다스리는 규칙",
+      "direction": "di(떨어져) + rect(곧게 하다) → 곧게 향한 쪽",
+      "rectangle": "rect(곧은) + angle(각) → 각이 모두 곧은 도형",
+      "regime": "reg(다스리다) → 다스리는 체제",
+      "correct": "cor(강조) + rect(곧은) → 곧게 하다 → 바로잡다",
+      "direct": "di(따로) + rect(곧게 펴다) → 곧게 이끌다 → 지휘하다, 직접의",
+      "region": "reg(다스리다) + ion → 다스려지는 땅, 지역",
+      "regular": "reg(곧게, 규칙) + ular → 규칙에 맞는",
+      "royal": "roy(= reg, 왕) + al → 왕의, 왕실의",
+      "rule": "rule(= reg, 곧게 바로잡다) → 바로잡는 기준, 규칙",
+      "erect": "e(위로) + rect(곧게) → 곧게 위로 세우다",
+      "regulate": "reg(바로잡다, 다스리다) + ate → 규칙으로 다스리다"
+    }
+  },
+  {
+    "rank": 11,
+    "root": "riv(riv-)",
+    "meaning": ["물줄기"],
+    "origin": ["rivus"],
+    "from": "Latin",
+    "ex": {
+      "rivalry": "경쟁",
+      "derivative": "파생물; 파생된",
+      "derive": "유래하다",
+      "rival": "경쟁자"
+    },
+    "why": {
+      "rivalry": "rival(경쟁자) + ry → 경쟁하는 관계",
+      "derivative": "de(~에서) + riv(물줄기) + ative → 물줄기처럼 갈라져 나온",
+      "derive": "de(~에서) + riv(물줄기) → 물줄기에서 끌어오다 → 얻다, 유래하다",
+      "rival": "rivus(시내) → 같은 강을 쓰는 이웃끼리 다툼 → 경쟁자"
+    },
+    "far": ["rival"]
+  },
+  {
+    "rank": 12,
+    "root": "rat(rat-, ratio-)",
+    "meaning": ["셈하다", "이성"],
+    "origin": ["ratio", "reri"],
+    "from": "Latin",
+    "ex": {
+      "ratio": "비율",
+      "rate": "비율; 속도; 요금",
+      "irrational": "비이성적인",
+      "rationale": "근거, 이유",
+      "rational": "이성적인"
+    },
+    "why": {
+      "ratio": "rat(셈하다) → 셈하여 견준 값",
+      "rate": "rat(셈하다) → 정해진 셈의 몫",
+      "irrational": "ir(아닌) + rational(이성적인)",
+      "rationale": "ratio(이성) → 이치에 맞는 까닭",
+      "rational": "ratio(계산, 이성) → 따져 헤아리는, 이성적인"
+    }
   }
 ]

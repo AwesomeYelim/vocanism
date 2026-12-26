@@ -39,12 +39,14 @@ export const loadRootIndex = () =>
     .then((letters) => {
       const map = new Map<string, RootWord[]>();
       for (const root of letters.flat()) {
-        // 예시가 적거나 이름이 너무 짧은 어근(be, ac 등)은 거의 모든 단어에 걸려서 뺍니다
-        if (Object.keys(root.ex).length < 3 || rootName(root).length < 3)
-          continue;
+        // 이름이 너무 짧은 어근(be, ac 등)은 거의 모든 단어에 걸려서 뺍니다.
+        // 예시가 적은 어근은 까닭(why)이 적힌 단어만 잇습니다
+        if (rootName(root).length < 3) continue;
+        const many = Object.keys(root.ex).length >= 3;
         for (const word of Object.keys(root.ex)) {
           const key = word.toLowerCase();
-          map.set(key, [...(map.get(key) ?? []), root]);
+          if (many || root.why?.[key])
+            map.set(key, [...(map.get(key) ?? []), root]);
         }
       }
       return map;
@@ -54,18 +56,31 @@ export const loadRootIndex = () =>
       throw e;
     }));
 
-// 단어(여러 낱말이면 5글자 이상 낱말마다)의 어근. 어근 이름과 단어가 같으면(hand → hand) 뺍니다
+// 이 단어가 왜 이 어근인지(사전에 풀이가 있을 때만). far 는 어원은 맞지만 지금 뜻이 멀어진 단어
+export const whyOf = (root: RootWord, term: string) => {
+  const words = term.toLowerCase().match(/[a-z]+/g) ?? [];
+  for (const word of words.flatMap(lemmas)) {
+    const why = root.why?.[word];
+    if (why) return { why, far: !!root.far?.includes(word) };
+  }
+  return null;
+};
+
+// 단어(여러 낱말이면 낱말마다)의 어근. 어근 이름과 단어가 같으면(hand → hand) 뺍니다.
+// 5글자보다 짧은 낱말은 사전에 까닭(why)이 적힌 것만 잇습니다
 export const rootsOf = (index: Map<string, RootWord[]>, term: string) => {
   const found = new Map<string, RootWord>();
   const words = term
     .replace(/\(.*?\)/g, "")
     .toLowerCase()
     .match(/[a-z]+/g);
-  for (const word of words ?? []) {
-    if (word.length < 5) continue;
+  for (const word of words ?? [])
     for (const lemma of lemmas(word))
       for (const root of index.get(lemma) ?? [])
-        if (rootName(root) !== lemma) found.set(root.root, root);
-  }
-  return [...found.values()];
+        if (rootName(root) !== lemma && (word.length >= 5 || root.why?.[lemma]))
+          found.set(root.root, root);
+  // 뜻이 바로 이어지는 어근을 앞에, 뜻이 멀어진 어근을 뒤에
+  return [...found.values()].sort(
+    (a, b) => Number(!!whyOf(a, term)?.far) - Number(!!whyOf(b, term)?.far),
+  );
 };

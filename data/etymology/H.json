@@ -1,697 +1,981 @@
 [
   {
     "rank": 1,
-    "root": "hab(hab-, -hib-, habit-, -hibit-)",
-    "meaning": ["갖다", "할수있는", "hold"],
-    "origin": ["habere", "habitus", "habitare"],
+    "root": "hab(hab-, hib-, habit-, hibit-)",
+    "meaning": ["지니다", "붙들다"],
+    "origin": ["habere", "habitare", "habilis"],
     "from": "Latin",
     "ex": {
-      "ability": "할수있음",
-      "able": "…할수있는",
       "exhibit": "전시하다",
       "exhibition": "전시회",
-      "forgivable": "용서할수있는",
-      "habit": "버릇",
-      "habitable": "주거할수있는",
-      "habitat": "서식지",
-      "inhabit": "살다[거주/서식하다]",
-      "inhabitant": "주민[서식동물]",
-      "inhibit": "억제[저해]하다",
-      "inhibition": "억제",
-      "prohibit": "금하다[금지하다]",
+      "habit": "습관, 버릇",
+      "inhibit": "억제하다, 막다",
+      "inhibition": "억제, 거리낌",
+      "prohibit": "금지하다",
       "prohibition": "금지",
-      "rehabilitation": "사회복귀"
-    }
+      "rehabilitation": "재활, 사회 복귀",
+      "debt": "빚",
+      "ability": "능력",
+      "able": "~할 수 있는",
+      "habitat": "서식지",
+      "inhabit": "~에 살다, 서식하다",
+      "inhabitant": "주민, 서식 동물",
+      "habitable": "살기에 적합한"
+    },
+    "why": {
+      "ability": "able(할 수 있는) + ity(명사) → 할 수 있는 힘 → 능력",
+      "able": "habilis(손에 쥐고 다루기 좋은) → 잘 다루는 → 할 수 있는",
+      "exhibit": "ex(밖으로) + hibit(붙들다) → 밖으로 들어 보이다 → 전시하다",
+      "exhibition": "exhibit(전시하다) + ion(명사) → 전시회",
+      "habit": "habit(몸에 지닌 것) → 늘 몸에 배어 있는 것 → 습관",
+      "habitat": "habitat(라틴어로 '산다') → 동식물이 사는 곳 → 서식지",
+      "inhabit": "in(안에) + habit(늘 머물다) → 그 안에 머물러 살다",
+      "inhabitant": "inhabit(~에 살다) + ant(~하는 사람) → 그곳에 사는 사람 → 주민",
+      "inhibit": "in(안에) + hibit(붙들다) → 못 나오게 붙들어 두다 → 억제하다",
+      "inhibition": "inhibit(억제하다) + ion(명사) → 억제",
+      "prohibit": "pro(앞에서) + hibit(붙들다) → 앞을 막고 붙들다 → 금지하다",
+      "prohibition": "prohibit(금지하다) + ion(명사) → 금지",
+      "rehabilitation": "re(다시) + habilit(할 수 있는) + ation(명사) → 다시 할 수 있게 함",
+      "debt": "de(~에게서) + hab(가지다) → 빌려 가진 것 → 빚"
+    },
+    "far": ["ability", "able", "habitat", "inhabit", "inhabitant"]
   },
   {
     "rank": 2,
     "root": "hack",
-    "meaning": ["hack"],
-    "origin": ["-"],
-    "from": "Latin",
-    "ex": { "hacker": "해커" }
+    "meaning": ["마구 자르다"],
+    "origin": ["haccian"],
+    "from": "OldEnglish",
+    "ex": {
+      "hacker": "해커"
+    },
+    "why": {
+      "hacker": "hack(마구 자르다) + er(사람) → 남의 컴퓨터를 뚫고 들어가는 사람"
+    },
+    "far": ["hacker"]
   },
   {
     "rank": 3,
     "root": "hair",
-    "meaning": ["머리털", "hair"],
+    "meaning": ["털"],
     "origin": ["hær"],
     "from": "OldEnglish",
-    "ex": { "hair": "머리", "hairy": "털이많은" }
+    "ex": {
+      "hair": "머리카락, 털",
+      "hairy": "털이 많은"
+    },
+    "why": {
+      "hair": "hær(털) → 머리에 난 털 → 머리카락"
+    }
   },
   {
     "rank": 4,
     "root": "half",
-    "meaning": ["절반", "half"],
+    "meaning": ["절반", "한쪽"],
     "origin": ["half", "halb", "healf"],
     "from": "OldEnglish",
-    "ex": { "behalf": "이익", "halve": "반으로줄다[줄이다]" }
+    "ex": {
+      "behalf": "이익, ~을 대신함",
+      "halve": "반으로 줄이다"
+    },
+    "why": {
+      "behalf": "be(~의 곁에) + half(한쪽) → 그 사람 쪽에 섬 → 그를 대신함"
+    },
+    "far": ["behalf"]
   },
   {
     "rank": 5,
     "root": "halt",
-    "meaning": ["멈추다", "halt"],
-    "origin": ["lemphalt", "haltian"],
-    "from": "OldEnglish",
-    "ex": { "halt": "멈춤" }
+    "meaning": ["붙들다", "멈추다"],
+    "origin": ["halten"],
+    "from": "German",
+    "ex": {
+      "halt": "멈추다, 멈춤"
+    },
+    "why": {
+      "halt": "halten(붙들다) → 발걸음을 붙들어 세우다 → 멈추다"
+    }
   },
   {
     "rank": 6,
     "root": "hand",
-    "meaning": ["손", "hand"],
-    "origin": ["hond"],
+    "meaning": ["손"],
+    "origin": ["hand", "hond"],
     "from": "OldEnglish",
     "ex": {
-      "hand": "손",
-      "handful": "줌",
-      "handle": "다루다[다스리다/처리하다]",
-      "handsome": "멋진",
-      "handy": "유용한"
-    }
+      "hand": "손, 건네주다",
+      "handful": "한 움큼, 소수",
+      "handle": "다루다, 손잡이",
+      "handy": "유용한, 편리한",
+      "handsome": "잘생긴, 멋진"
+    },
+    "why": {
+      "hand": "hand(손) → 손 → 손으로 건네다",
+      "handful": "hand(손) + ful(가득) → 손에 가득 찬 만큼 → 한 움큼",
+      "handle": "hand(손) + le(되풀이) → 손으로 자꾸 만지다 → 다루다",
+      "handsome": "hand(손) + some(~하기 좋은) → 다루기 좋은 → 보기 좋은 → 잘생긴",
+      "handy": "hand(손) + y(~한) → 손 닿는 데 있는 → 쓰기 편한"
+    },
+    "far": ["handsome"]
   },
   {
     "rank": 7,
     "root": "hap",
-    "meaning": ["우연한", "chance"],
+    "meaning": ["운", "우연"],
     "origin": ["happ"],
     "from": "OldNorse",
     "ex": {
-      "hap": "우연",
-      "haphazard": "무계획적인",
-      "happen": "있다[발생하다/벌어지다]",
-      "happily": "행복하게",
+      "haphazard": "무계획적인, 되는대로의",
+      "happen": "일어나다, 발생하다",
       "happiness": "행복",
-      "happy": "행복한[기쁜]",
-      "mishap": "작은사고[불행]",
-      "perhaps": "아마",
-      "unhappiness": "불행",
-      "unhappy": "불행한"
+      "happy": "행복한, 기쁜",
+      "mishap": "작은 사고, 불행",
+      "perhaps": "아마, 어쩌면",
+      "unhappy": "불행한, 슬픈",
+      "hap": "우연",
+      "happily": "행복하게",
+      "unhappiness": "불행"
+    },
+    "why": {
+      "haphazard": "hap(우연) + hazard(운에 맡긴 일) → 우연에 내맡긴 → 되는대로의",
+      "happen": "hap(우연) + en(하게 되다) → 우연히 닥치다 → 일어나다",
+      "happiness": "happy(행복한) + ness(상태) → 행복한 상태",
+      "happy": "hap(운) + y(~한) → 운이 좋은 → 행복한",
+      "mishap": "mis(나쁜) + hap(운) → 나쁜 운 → 뜻밖의 사고",
+      "perhaps": "per(~에 따라) + hap(우연) + s → 우연에 달려 있어 → 어쩌면",
+      "unhappy": "un(아닌) + happy(행복한) → 행복하지 않은"
     }
   },
   {
     "rank": 8,
     "root": "harass",
-    "meaning": ["harass"],
+    "meaning": ["괴롭히다"],
     "origin": ["harasser"],
     "from": "French",
-    "ex": { "harassment": "괴롭힘" }
+    "ex": {
+      "harassment": "괴롭힘"
+    }
   },
   {
     "rank": 9,
     "root": "hard",
-    "meaning": ["단단한", "hard"],
-    "origin": ["heard", "hearde"],
+    "meaning": ["단단한", "힘든"],
+    "origin": ["heard"],
     "from": "OldEnglish",
-    "ex": { "hardly": "거의...아니다[없다]" }
+    "ex": {
+      "hardly": "거의 ~ 않다"
+    },
+    "why": {
+      "hardly": "hard(힘들게) + ly → 힘들게 겨우 → 거의 ~ 않다"
+    },
+    "far": ["hardly"]
   },
   {
     "rank": 10,
     "root": "harm",
-    "meaning": ["해로운", "고통", "harm"],
-    "origin": ["hearm", "hearmian"],
+    "meaning": ["해", "고통"],
+    "origin": ["hearm"],
     "from": "OldEnglish",
-    "ex": { "harm": "해", "harmful": "해로운[유해한]", "harmless": "해가없는" }
+    "ex": {
+      "harm": "해, 피해",
+      "harmful": "해로운",
+      "harmless": "해가 없는"
+    },
+    "why": {
+      "harm": "hearm(아픔) → 다치거나 잃게 하는 것 → 해",
+      "harmful": "harm(해) + ful(가득한) → 해가 많은 → 해로운"
+    }
   },
   {
     "rank": 11,
-    "root": "haur(haur-, haust-)",
-    "meaning": ["당기다", "draw"],
+    "root": "haust(haust-, haur-)",
+    "meaning": ["퍼내다"],
     "origin": ["haurire", "haustus"],
     "from": "Latin",
     "ex": {
-      "exhaust": "기진맥진하게만들다",
-      "exhaustion": "탈진",
-      "exhaustive": "철저한[완전한]"
+      "exhaust": "지치게 하다, 다 써 버리다",
+      "exhaustive": "철저한, 빠짐없는",
+      "exhaustion": "탈진"
+    },
+    "why": {
+      "exhaust": "ex(밖으로) + haust(퍼내다) → 남김없이 퍼내다 → 다 써 버리다",
+      "exhaustive": "exhaust(남김없이 퍼내다) + ive(~하는) → 빠짐없이 다룬 → 철저한"
     }
   },
   {
     "rank": 12,
-    "root": "have",
-    "meaning": ["소유", "own", "possess"],
+    "root": "have(have, hav-)",
+    "meaning": ["가지다"],
     "origin": ["habban"],
     "from": "OldEnglish",
     "ex": {
-      "behave": "처신[행동]하다",
-      "behaviour": "처신",
-      "behavioural": "행동하는",
+      "behave": "행동하다, 처신하다",
+      "behaviour": "행동, 처신",
       "have": "가지다",
-      "misbehave": "못된짓을하다"
+      "behavioural": "행동의, 행동에 관한",
+      "misbehave": "못된 짓을 하다"
+    },
+    "why": {
+      "behave": "be(완전히) + have(지니다) → 몸가짐을 지니다 → 처신하다",
+      "behaviour": "behave(행동하다) + iour(명사) → 행동",
+      "have": "habban(쥐고 있다) → 제 것으로 가지다"
     }
   },
   {
     "rank": 13,
     "root": "hay",
-    "meaning": ["건초", "hay"],
-    "origin": ["heg", "hieg", "hig"],
+    "meaning": ["건초"],
+    "origin": ["hieg"],
     "from": "OldEnglish",
-    "ex": { "haystack": "건초더미" }
+    "ex": {
+      "haystack": "건초 더미"
+    }
   },
   {
     "rank": 14,
     "root": "head",
-    "meaning": ["머리", "head"],
+    "meaning": ["머리"],
     "origin": ["heafod"],
     "from": "OldEnglish",
-    "ex": { "ahead": "앞으로", "forehead": "이마", "head": "머리" }
+    "ex": {
+      "ahead": "앞으로, 앞에",
+      "forehead": "이마",
+      "head": "머리, 우두머리"
+    },
+    "why": {
+      "ahead": "a(~쪽에) + head(머리) → 머리가 향한 쪽에 → 앞에",
+      "forehead": "fore(앞) + head(머리) → 머리의 앞쪽 → 이마",
+      "head": "heafod(머리) → 몸의 맨 위 → 무리의 맨 위 사람"
+    }
   },
   {
     "rank": 15,
     "root": "heal",
-    "meaning": ["heal", "치료"],
+    "meaning": ["낫게 하다", "온전한"],
     "origin": ["hælan"],
     "from": "OldEnglish",
     "ex": {
-      "healing": "치유[치료]",
       "health": "건강",
+      "healing": "치유",
       "healthily": "건강하게",
       "healthiness": "건강함",
-      "unhealthy": "건강하지못한"
+      "unhealthy": "건강하지 못한, 건강에 해로운"
+    },
+    "why": {
+      "health": "heal(온전한) + th(상태) → 몸이 온전한 상태 → 건강"
     }
   },
   {
     "rank": 16,
     "root": "hear",
-    "meaning": ["듣다", "hear"],
+    "meaning": ["듣다"],
     "origin": ["heran"],
     "from": "OldEnglish",
-    "ex": { "hearing": "청력" }
+    "ex": {
+      "hearing": "청력, 듣기"
+    },
+    "why": {
+      "hearing": "hear(듣다) + ing(명사) → 듣는 힘 → 청력"
+    }
   },
   {
     "rank": 17,
-    "root": "heat",
-    "meaning": ["뜨겁다", "heat"],
-    "origin": ["hætu", "hæto", "hætan", "hat"],
+    "root": "heat(heat, hot)",
+    "meaning": ["뜨거운", "열"],
+    "origin": ["hætu", "hat"],
     "from": "OldEnglish",
     "ex": {
-      "heat": "열기",
-      "heated": "열을올리는",
-      "heater": "난방기",
-      "hot": "더운[뜨거운]"
+      "heat": "열, 열기",
+      "heater": "난방기, 히터",
+      "hot": "뜨거운, 더운",
+      "heated": "열띤, 뜨거워진"
+    },
+    "why": {
+      "heat": "hætu(뜨거움) → 뜨거운 기운 → 열",
+      "heater": "heat(데우다) + er(것) → 데우는 기구",
+      "hot": "hat(뜨거운) → 열이 많은 → 뜨거운"
     }
   },
   {
     "rank": 18,
-    "root": "heavy",
-    "meaning": ["무거운", "heavy"],
+    "root": "heavy(heavy, heav-)",
+    "meaning": ["무거운"],
     "origin": ["hefig"],
     "from": "OldEnglish",
-    "ex": { "heavily": "심하게[아주많이]", "heavy": "어깨[건달]" }
+    "ex": {
+      "heavily": "심하게, 아주 많이",
+      "heavy": "무거운, 심한"
+    },
+    "why": {
+      "heavily": "heavy(무거운) + ly → 무겁게 → 심하게",
+      "heavy": "hefig(무게가 나가는) → 들기 힘든 → 무거운"
+    }
   },
   {
     "rank": 19,
-    "root": "hed",
-    "meaning": ["기쁜", "달콤한", "pleasant", "sweet"],
-    "origin": ["hedomenon", "hedus", "hedone"],
+    "root": "hed(hed-, hedon-)",
+    "meaning": ["쾌락", "즐거운"],
+    "origin": ["hedone"],
     "from": "Greek",
-    "ex": { "hedonic": "쾌락의" }
+    "ex": {
+      "hedonic": "쾌락의"
+    }
   },
   {
     "rank": 20,
     "root": "helm",
-    "meaning": ["투구헬멧", "helmet"],
-    "origin": ["helmet", "heaumet", "helme"],
+    "meaning": ["투구"],
+    "origin": ["helme"],
     "from": "French",
-    "ex": { "helm": "투구", "helmet": "투구" }
+    "ex": {
+      "helm": "투구(옛말)",
+      "helmet": "헬멧, 투구"
+    },
+    "why": {
+      "helm": "helme(머리를 가려 지키는 것) → 투구",
+      "helmet": "helm(투구) + et(작은 것) → 머리에 쓰는 작은 투구 → 헬멧"
+    }
   },
   {
     "rank": 21,
     "root": "help",
-    "meaning": ["도움", "help"],
-    "origin": ["helpan", "help", "helpe", "healp", "holpen"],
+    "meaning": ["돕다"],
+    "origin": ["helpan"],
     "from": "OldEnglish",
     "ex": {
-      "helpful": "도움이되는",
-      "helpfully": "도움이되도록[쓸모가있도록]",
+      "helpful": "도움이 되는",
+      "helpfully": "도움이 되게",
       "helping": "거드는",
-      "helplessness": "난감함"
+      "helplessness": "무력함, 속수무책"
+    },
+    "why": {
+      "helpful": "help(도움) + ful(가득한) → 도움이 많이 되는"
     }
   },
   {
     "rank": 22,
-    "root": "hent",
-    "meaning": ["행위", "doer", "being"],
+    "root": "hent(-hent-, -ent-)",
+    "meaning": ["행하는 사람"],
     "origin": ["hentes"],
     "from": "Greek",
-    "ex": { "authentic": "진본[진품]인", "authenticate": "확실하게하다" }
+    "ex": {
+      "authentic": "진짜의, 진품인",
+      "authenticate": "진짜임을 증명하다"
+    },
+    "why": {
+      "authentic": "aut(스스로) + hent(행하는 사람) + ic(~한) → 직접 한 → 진짜의",
+      "authenticate": "authentic(진짜의) + ate(하다) → 진짜라고 밝히다"
+    },
+    "far": ["authentic", "authenticate"]
   },
   {
     "rank": 23,
     "root": "herb",
-    "meaning": ["플", "grass"],
+    "meaning": ["풀"],
     "origin": ["herba"],
     "from": "Latin",
-    "ex": { "herbivore": "초식동물" }
+    "ex": {
+      "herbivore": "초식동물"
+    }
   },
   {
     "rank": 24,
-    "root": "here",
-    "meaning": ["부착하다", "stick"],
-    "origin": ["haerere", "haesitare", "haesitatus"],
+    "root": "here(her-, hes-)",
+    "meaning": ["달라붙다"],
+    "origin": ["haerere", "haesitare"],
     "from": "Latin",
     "ex": {
-      "adhere": "들러붙다",
+      "adhere": "들러붙다, 고수하다",
+      "cohere": "일관성이 있다, 결합하다",
+      "inherent": "내재하는, 타고난",
+      "hesitate": "망설이다, 주저하다",
       "adhesive": "접착제",
-      "cohere": "",
-      "here-": "부착하다",
-      "hesitate": "망설이다[주저하다]",
-      "inhere": "",
-      "inherent": "내재하는"
-    }
+      "inhere": "본래부터 있다, 내재하다"
+    },
+    "why": {
+      "adhere": "ad(~에) + here(달라붙다) → 딱 달라붙다 → 끝까지 지키다",
+      "cohere": "co(함께) + here(달라붙다) → 서로 착 달라붙다 → 앞뒤가 맞다",
+      "hesitate": "hes(달라붙다) + itate(자꾸 하다) → 발이 자꾸 달라붙다 → 망설이다",
+      "inherent": "in(안에) + her(달라붙다) + ent(~하는) → 본래 안에 붙어 있는"
+    },
+    "far": ["hesitate"]
   },
   {
     "rank": 25,
     "root": "hero",
-    "meaning": ["영웅", "hero"],
-    "origin": ["heros", "heroine", "heroikos"],
+    "meaning": ["영웅"],
+    "origin": ["heros"],
     "from": "Greek",
-    "ex": { "hero": "영웅", "heroic": "영웅적인", "heroine": "영웅적인여자" }
+    "ex": {
+      "hero": "영웅, 주인공",
+      "heroic": "영웅적인",
+      "heroine": "여주인공, 여자 영웅"
+    },
+    "why": {
+      "hero": "heros(반은 신인 용사) → 영웅 → 이야기의 주인공"
+    }
   },
   {
     "rank": 26,
     "root": "hide",
-    "meaning": ["감추다", "hide"],
-    "origin": ["hydan", "hyd", "hid", "higid", "hiw-", "hiwan", "hiwo"],
+    "meaning": ["숨기다"],
+    "origin": ["hydan"],
     "from": "OldEnglish",
-    "ex": { "hidden": "숨겨진", "hide": "감추다[숨기다]" }
-  },
-  {
-    "rank": 27,
-    "root": "hiero(hier-, hiero-)",
-    "meaning": ["신성한", "성직의"],
-    "origin": ["hieros"],
-    "from": "Greek",
     "ex": {
-      "hier": "신성한",
-      "hierarchical": "계급[계층]에따른",
-      "hierarchy": "계급[계층]",
-      "hieroglyph": "상형문자",
-      "hieroglyphic": "상형문자의[같은]"
+      "hide": "숨기다, 감추다",
+      "hidden": "숨겨진"
+    },
+    "why": {
+      "hide": "hydan(덮어 가리다) → 보이지 않게 하다 → 숨기다"
     }
   },
   {
+    "rank": 27,
+    "root": "hier(hier-, hiero-)",
+    "meaning": ["신성한"],
+    "origin": ["hieros"],
+    "from": "Greek",
+    "ex": {
+      "hierarchy": "계급 체계, 서열",
+      "hierarchical": "계층에 따른, 위계적인",
+      "hieroglyph": "상형문자",
+      "hieroglyphic": "상형 문자의"
+    },
+    "why": {
+      "hierarchy": "hier(신성한) + arch(다스리다) + y → 성직자의 위아래 차례 → 서열"
+    },
+    "far": ["hierarchy"]
+  },
+  {
     "rank": 28,
-    "root": "high",
-    "meaning": ["높은", "high"],
-    "origin": ["heah", "heh"],
+    "root": "high(high, heigh-)",
+    "meaning": ["높은"],
+    "origin": ["heah"],
     "from": "OldEnglish",
     "ex": {
-      "height": "높이",
-      "heighten": "고조되다[고조시키다]",
+      "height": "높이, 키",
+      "heighten": "고조시키다, 높이다",
       "high": "높은",
-      "highly": "크게"
+      "highly": "매우, 크게"
+    },
+    "why": {
+      "height": "heigh(높은) + t(상태) → 높은 정도 → 높이",
+      "heighten": "height(높이) + en(하게 하다) → 높이를 더하다 → 고조시키다",
+      "high": "heah(위로 솟은) → 높은",
+      "highly": "high(높은) + ly → 높은 정도로 → 매우"
     }
   },
   {
     "rank": 29,
     "root": "hind",
-    "meaning": ["hind"],
-    "origin": ["behindan", "hindan"],
+    "meaning": ["뒤"],
+    "origin": ["hindan"],
     "from": "OldEnglish",
-    "ex": { "behind": "뒤에" }
+    "ex": {
+      "behind": "~ 뒤에"
+    },
+    "why": {
+      "behind": "be(~에) + hind(뒤) → 뒤쪽에"
+    }
   },
   {
     "rank": 30,
     "root": "hire",
-    "meaning": ["hire"],
-    "origin": ["hyrian", "hyr"],
+    "meaning": ["품삯"],
+    "origin": ["hyr", "hyrian"],
     "from": "OldEnglish",
-    "ex": { "hire": "빌리다[세내다]" }
+    "ex": {
+      "hire": "고용하다, 빌리다"
+    },
+    "why": {
+      "hire": "hyr(품삯) → 품삯을 주고 사람을 쓰다 → 고용하다"
+    }
   },
   {
     "rank": 31,
-    "root": "histo(jist-, histo-)",
-    "meaning": ["조직(tissue)"],
-    "origin": ["histos", "histasthai"],
+    "root": "hist(hist-, histo-)",
+    "meaning": ["(생물의) 조직"],
+    "origin": ["histos"],
     "from": "Greek",
     "ex": {
-      "histamine": "",
-      "histology": "",
-      "immunohistochemical": "면역조직화학"
+      "histamine": "히스타민",
+      "histology": "조직학",
+      "immunohistochemical": "면역 조직 화학의"
+    },
+    "why": {
+      "histamine": "hist(조직) + amine(아민) → 몸 조직에서 나오는 물질 → 히스타민"
     }
   },
   {
     "rank": 32,
-    "root": "histor",
-    "meaning": ["역사", "histrory"],
-    "origin": ["historia", "histor", "historein"],
+    "root": "histor(histor-, history)",
+    "meaning": ["역사", "이야기"],
+    "origin": ["historia"],
     "from": "Greek",
     "ex": {
-      "historian": "사학자",
-      "historic": "역사적으로중요한",
-      "historical": "역사적",
-      "historically": "역사상",
+      "historian": "역사가, 사학자",
+      "historic": "역사적으로 중요한",
+      "historical": "역사의, 역사상의",
+      "historically": "역사적으로",
       "history": "역사"
+    },
+    "why": {
+      "historian": "history(역사) + an(사람) → 역사를 연구하는 사람",
+      "historic": "histor(역사) + ic(~한) → 역사에 남을 만한",
+      "historical": "histor(역사) + ical(~의) → 지난 역사에 관한",
+      "historically": "historical(역사의) + ly → 역사적으로",
+      "history": "historia(캐물어 알아낸 이야기) → 지난 일의 기록 → 역사"
     }
   },
   {
     "rank": 33,
     "root": "hold",
-    "meaning": ["잡다", "hold"],
-    "origin": ["haldan", "geheald", "healdan"],
+    "meaning": ["쥐다", "붙들다"],
+    "origin": ["healdan"],
     "from": "OldEnglish",
     "ex": {
+      "hold": "잡고 있다, 개최하다",
+      "holder": "소유자, 받침대",
+      "uphold": "유지하다, 옹호하다",
       "behold": "보다",
-      "hold": "잡고[쥐고/들고/안고/받치고]있다[가다/다니다]",
-      "holder": "…소유자[소지자/보유자]",
-      "holding": "보유주식수",
-      "uphold": "유지시키다[옹호하다]"
+      "holding": "보유 주식, 소유 재산"
+    },
+    "why": {
+      "hold": "healdan(지키다, 쥐다) → 놓지 않고 쥐고 있다",
+      "holder": "hold(쥐다) + er(사람, 것) → 쥐고 있는 사람 → 소유자",
+      "uphold": "up(위로) + hold(붙들다) → 쓰러지지 않게 떠받치다 → 지키다"
     }
   },
   {
     "rank": 34,
     "root": "home",
-    "meaning": ["집", "home"],
+    "meaning": ["집"],
     "origin": ["ham"],
     "from": "OldEnglish",
     "ex": {
-      "home": "집[가정]",
-      "homeland": "고국",
-      "homeless": "노숙자의",
-      "homemade": "집에서만든"
+      "home": "집, 가정",
+      "homeless": "집 없는, 노숙자의",
+      "homemade": "집에서 만든, 손수 만든",
+      "homeland": "고국"
+    },
+    "why": {
+      "home": "ham(사는 곳) → 가족과 함께 사는 집",
+      "homeless": "home(집) + less(없는) → 집이 없는",
+      "homemade": "home(집) + made(만든) → 집에서 만든"
     }
   },
   {
     "rank": 35,
-    "root": "homin",
-    "meaning": ["인간", "human"],
-    "origin": ["homo", "hominis", "humanus"],
+    "root": "hom(hom-, homin-, hum-)",
+    "meaning": ["사람"],
+    "origin": ["homo", "humanus"],
     "from": "Latin",
     "ex": {
-      "dehumanise": "인간성을말살시키다",
       "homicide": "살인",
-      "homin": "사람",
-      "hominid": "인류",
-      "homuncular": "난쟁이같은",
-      "homunculus": "난쟁이",
-      "human": "인간[사람]의",
+      "human": "인간의, 인간",
       "humanitarian": "인도주의적인",
-      "humanity": "인류",
-      "humanize": "인간답게만들다",
-      "humanoid": "인간과비슷한기계[존재]"
+      "humanity": "인류, 인간성",
+      "homosapiens": "호모 사피엔스, 현생 인류",
+      "dehumanise": "인간성을 말살하다",
+      "hominid": "인류의 조상, 원시 인류",
+      "homuncular": "난쟁이 같은",
+      "homunculus": "난쟁이",
+      "humanize": "인간답게 만들다",
+      "humanoid": "인간을 닮은 로봇"
+    },
+    "why": {
+      "homicide": "homi(사람) + cide(죽이다) → 사람을 죽이는 일 → 살인",
+      "human": "hum(사람) + an(~의) → 사람의 → 인간",
+      "humanitarian": "humanity(인류) + arian(~을 위하는) → 인류를 위하는",
+      "humanity": "human(인간) + ity(상태) → 인간다움 → 인간 전체",
+      "homosapiens": "homo(사람) + sapiens(슬기로운) → 슬기로운 사람 → 현생 인류"
     }
   },
   {
     "rank": 36,
-    "root": "honor",
-    "meaning": ["존경"],
-    "origin": ["honos", "honoris"],
+    "root": "honor(honor-, honest-)",
+    "meaning": ["명예"],
+    "origin": ["honos", "honestus"],
     "from": "Latin",
     "ex": {
-      "dishonest": "정직하지못한",
-      "dishonestly": "부정직하게",
-      "dishonor": "…의명예를손상시키다[더럽히다]",
-      "dishonorable": "불명예스러운",
+      "dishonest": "정직하지 못한",
+      "dishonor": "불명예, 명예를 더럽히다",
       "honest": "정직한",
-      "honestly": "솔직히",
-      "honesty": "정직",
-      "honor": "존경"
+      "honestly": "솔직히, 정직하게",
+      "honor": "명예, 존경하다",
+      "dishonestly": "부정직하게",
+      "dishonorable": "불명예스러운",
+      "honesty": "정직"
+    },
+    "why": {
+      "dishonest": "dis(아닌) + honest(정직한) → 정직하지 못한",
+      "dishonor": "dis(반대) + honor(명예) → 명예를 잃음 → 불명예",
+      "honest": "honestus(명예로운) → 떳떳한 → 정직한",
+      "honestly": "honest(정직한) + ly → 정직하게",
+      "honor": "honos(명예) → 우러러보며 높여 주는 것"
     }
   },
   {
     "rank": 37,
     "root": "hope",
-    "meaning": ["희망", "hope"],
-    "origin": ["hopian", "hopa"],
+    "meaning": ["희망", "바라다"],
+    "origin": ["hopian"],
     "from": "OldEnglish",
     "ex": {
-      "hopeful": "희망에찬",
-      "hopefully": "바라건대",
-      "hopeless": "가망없는"
+      "hopeful": "희망에 찬",
+      "hopefully": "바라건대, 희망을 품고",
+      "hopeless": "가망 없는, 절망적인"
+    },
+    "why": {
+      "hopeful": "hope(희망) + ful(가득한) → 희망이 가득한",
+      "hopefully": "hopeful(희망에 찬) + ly → 바라는 마음으로 → 바라건대"
     }
   },
   {
     "rank": 38,
-    "root": "hor(hor-)",
-    "meaning": ["경계", "boundary"],
-    "origin": ["horos", "horizein", "horizon"],
+    "root": "hor(hor-, horiz-)",
+    "meaning": ["경계"],
+    "origin": ["horos", "horizein"],
     "from": "Greek",
     "ex": {
-      "horizon": "수평선",
-      "horizontal": "수평",
+      "horizon": "지평선, 수평선",
+      "horizontal": "수평의, 가로의",
       "horizontally": "수평으로"
+    },
+    "why": {
+      "horizon": "horizein(경계를 짓다) → 하늘과 땅을 가르는 선 → 지평선",
+      "horizontal": "horizont(수평선) + al(~의) → 수평선처럼 가로로 누운"
     }
   },
   {
     "rank": 39,
     "root": "horn",
-    "meaning": ["뿔", "horn"],
+    "meaning": ["뿔"],
     "origin": ["horn"],
     "from": "OldEnglish",
-    "ex": { "horn": "뿔", "horned": "뿔이있는" }
+    "ex": {
+      "horn": "뿔, 경적",
+      "horned": "뿔이 있는"
+    },
+    "why": {
+      "horn": "horn(뿔) → 뿔로 만들어 불던 나팔 → 경적"
+    }
   },
   {
     "rank": 40,
-    "root": "horo(horo-, hour-)",
-    "meaning": ["시간", "hour"],
+    "root": "horo(horo-, hour)",
+    "meaning": ["시간"],
     "origin": ["hora"],
     "from": "Greek",
-    "ex": { "horoscope": "점성술", "hour": "1시간", "hourly": "1시간마다의" }
+    "ex": {
+      "hour": "1시간, 시각",
+      "hourly": "1시간마다의, 시간당",
+      "horoscope": "별점, 점성술"
+    },
+    "why": {
+      "hour": "hora(하루를 나눈 때) → 한 시간",
+      "hourly": "hour(1시간) + ly(~마다) → 1시간마다"
+    }
   },
   {
     "rank": 41,
     "root": "horr(horr-)",
-    "meaning": ["떨림", "떨다", "shudder"],
-    "origin": ["horror", "horrere"],
+    "meaning": ["떨다"],
+    "origin": ["horrere"],
     "from": "Latin",
     "ex": {
       "abhor": "혐오하다",
-      "horr": "떨다",
-      "horrible": "지긋지긋한",
-      "horribly": "무시무시하게",
-      "horror": "공포"
+      "horrible": "끔찍한, 지독한",
+      "horror": "공포",
+      "horribly": "무시무시하게"
+    },
+    "why": {
+      "abhor": "ab(떨어져) + hor(떨다) → 몸서리치며 물러나다 → 혐오하다",
+      "horrible": "horr(떨다) + ible(~할 만한) → 몸이 떨릴 만한 → 끔찍한",
+      "horror": "horr(떨다) + or(상태) → 몸이 떨리는 상태 → 공포"
     }
   },
   {
     "rank": 42,
     "root": "hort",
-    "meaning": ["정원", "garden"],
-    "origin": ["hortus", "horti"],
-    "from": "Latin",
-    "ex": { "hort": "정원", "horticulture": "원예학" }
-  },
-  {
-    "rank": 43,
-    "root": "host(host-, hospit)",
-    "meaning": ["손님", "주인", "host"],
-    "origin": ["hostis", "hospes", "hospitis"],
+    "meaning": ["정원"],
+    "origin": ["hortus"],
     "from": "Latin",
     "ex": {
-      "hospital": "병원",
-      "hospitality": "환대",
-      "host": "주인",
-      "hostile": "적대적인",
-      "hostility": "적의",
-      "hotel": "호텔"
+      "horticulture": "원예학"
     }
   },
   {
-    "rank": 44,
-    "root": "house",
-    "meaning": ["집", "거주하다"],
-    "origin": ["-"],
+    "rank": 43,
+    "root": "host(host-, hospit-, hot-)",
+    "meaning": ["손님", "낯선 사람"],
+    "origin": ["hospes", "hostis"],
     "from": "Latin",
-    "ex": { "housing": "주택", "penthouse": "펜트하우스" }
+    "ex": {
+      "hospitality": "환대, 접대",
+      "host": "주인, 주최자",
+      "hotel": "호텔",
+      "hospital": "병원",
+      "hostile": "적대적인",
+      "hostility": "적의, 적대감"
+    },
+    "why": {
+      "hospital": "hospit(손님) + al(곳) → 나그네를 재우고 돌보던 집 → 병원",
+      "hospitality": "hospit(손님) + ality(명사) → 손님을 따뜻이 맞음 → 환대",
+      "host": "hospes(손님을 맞는 사람) → 손님을 청한 주인",
+      "hostile": "host(낯선 사람, 적) + ile(~한) → 적으로 대하는",
+      "hostility": "hostile(적대적인) + ity(상태) → 적으로 대하는 마음",
+      "hotel": "hostel(손님이 묵는 집)이 프랑스어에서 변한 말 → 호텔"
+    },
+    "far": ["hospital", "hostile", "hostility"]
+  },
+  {
+    "rank": 44,
+    "root": "house(house, hus-)",
+    "meaning": ["집"],
+    "origin": ["hus"],
+    "from": "OldEnglish",
+    "ex": {
+      "house": "집, 주택",
+      "housewife": "가정주부",
+      "husband": "남편",
+      "housing": "주택"
+    },
+    "why": {
+      "house": "hus(집) → 사람이 사는 집",
+      "husband": "hus(집) + band(사는 사람) → 집의 주인 → 남편",
+      "housewife": "house(집) + wife(여자) → 집안 살림을 맡은 여자 → 주부"
+    },
+    "far": ["husband"]
   },
   {
     "rank": 45,
     "root": "how",
-    "meaning": ["how"],
-    "origin": ["hu", "hwu"],
+    "meaning": ["어떻게"],
+    "origin": ["hu"],
     "from": "OldEnglish",
-    "ex": { "how": "어떻게", "however": "아무리…해도" }
+    "ex": {
+      "how": "어떻게, 얼마나",
+      "however": "그러나, 아무리 ~해도"
+    },
+    "why": {
+      "how": "hu(어떤 방법으로) → 어떻게",
+      "however": "how(어떻게) + ever(~하든) → 어떻게 하든 → 그래도 → 그러나"
+    }
   },
   {
     "rank": 46,
-    "root": "hum",
-    "meaning": ["땅", "ground", "earth"],
-    "origin": ["humus", "humi", "humare", "humilis", "humiliare", "humilitas"],
+    "root": "hum(hum-, humil-)",
+    "meaning": ["땅", "흙"],
+    "origin": ["humus", "humilis"],
     "from": "Latin",
     "ex": {
-      "hum-": "지구",
-      "humble": "겸손한",
-      "humic": "유기물",
-      "humiliate": "굴욕감을주다",
-      "humiliation": "창피줌[당함]",
+      "humble": "겸손한, 초라한",
+      "humiliate": "굴욕감을 주다",
+      "humiliation": "굴욕, 창피",
       "humility": "겸손",
+      "humic": "부식토의",
       "humus": "부엽토"
+    },
+    "why": {
+      "humble": "humilis(땅에 가까운, 낮은) → 자신을 낮추는 → 겸손한",
+      "humiliate": "humili(땅처럼 낮은) + ate(하다) → 땅바닥까지 끌어내리다",
+      "humiliation": "humiliate(굴욕감을 주다) + ion(명사) → 굴욕",
+      "humility": "humil(땅처럼 낮은) + ity(상태) → 자신을 낮추는 마음 → 겸손"
     }
   },
   {
     "rank": 47,
     "root": "humor(humor, humid)",
-    "meaning": ["습기", "체액"],
-    "origin": ["humere", "umere", "humor", "umor", "humidus", "umidus"],
+    "meaning": ["물기", "체액"],
+    "origin": ["humere", "humor"],
     "from": "Latin",
     "ex": {
-      "humid": "습한",
-      "humidity": "습도",
-      "humor": "유머",
+      "humid": "습한, 눅눅한",
+      "humidity": "습도, 습기",
+      "humor": "유머, 기분",
       "humorous": "재미있는"
-    }
+    },
+    "why": {
+      "humid": "hum(축축하다) + id(~한) → 물기가 많은 → 습한",
+      "humidity": "humid(습한) + ity(상태) → 습한 정도 → 습도",
+      "humor": "humor(체액) → 체액이 기분을 정한다고 믿음 → 기분 → 유머"
+    },
+    "far": ["humor"]
   },
   {
     "rank": 48,
     "root": "hund",
-    "meaning": ["백", "100", "hundred"],
+    "meaning": ["백(100)"],
     "origin": ["hund"],
     "from": "OldEnglish",
-    "ex": { "hundred": "백", "hundredth": "백[100]번째" }
+    "ex": {
+      "hundred": "백, 100",
+      "hundredth": "백 번째의"
+    },
+    "why": {
+      "hundred": "hund(백) + red(셈) → 백까지 센 수 → 100"
+    }
   },
   {
     "rank": 49,
     "root": "hunger",
-    "meaning": ["배고픔", "hunger"],
-    "origin": ["hunger", "hungor", "hyngran"],
+    "meaning": ["배고픔"],
+    "origin": ["hungor"],
     "from": "OldEnglish",
-    "ex": { "hunger": "굶주림", "hungry": "배고픈" }
+    "ex": {
+      "hunger": "굶주림, 배고픔",
+      "hungry": "배고픈"
+    },
+    "why": {
+      "hunger": "hungor(먹지 못한 괴로움) → 굶주림",
+      "hungry": "hunger(배고픔) + y(~한) → 배고픈"
+    }
   },
   {
     "rank": 50,
     "root": "hurt",
-    "meaning": ["hurt"],
-    "origin": ["hurter", "heurter"],
+    "meaning": ["부딪치다"],
+    "origin": ["hurter"],
     "from": "French",
     "ex": {
-      "hurt": "다치게[아프게]하다",
-      "hurtful": "마음을상하게[아프게]하는",
+      "hurt": "다치게 하다, 아프다",
+      "hurtful": "마음을 아프게 하는",
       "hurtle": "돌진하다"
+    },
+    "why": {
+      "hurt": "hurter(들이받다) → 부딪쳐 다치게 하다"
     }
   },
   {
     "rank": 51,
-    "root": "hydro",
-    "meaning": ["물", "water"],
-    "origin": ["hudor", "hudatos", "hydor"],
+    "root": "hydr(hydr-, hydro-)",
+    "meaning": ["물"],
+    "origin": ["hydor"],
     "from": "Greek",
     "ex": {
       "carbohydrate": "탄수화물",
-      "hydrate": "수화",
-      "hydro": "물의",
+      "hydrate": "수분을 공급하다, 수화물",
       "hydrogen": "수소",
-      "hydrothermal": "열수"
+      "dehydrate": "탈수하다, 건조시키다",
+      "hydraulic": "수력의, 유압의",
+      "hydrant": "소화전",
+      "hydrothermal": "열수의"
+    },
+    "why": {
+      "carbohydrate": "carbo(탄소) + hydrate(물과 합친 것) → 탄소와 물로 된 영양소",
+      "hydrate": "hydr(물) + ate(하다) → 물을 주다",
+      "hydrogen": "hydro(물) + gen(낳다) → 물을 만드는 원소 → 수소",
+      "dehydrate": "de(떼어) + hydr(물) + ate(하다) → 물기를 빼내다",
+      "hydraulic": "hydr(물) + aul(관) + ic(~의) → 관 속 물의 힘으로 움직이는",
+      "hydrant": "hydr(물) + ant(~하는 것) → 물을 대 주는 장치 → 소화전"
     }
   },
   {
     "rank": 52,
-    "root": "hygie(hygie-)",
-    "meaning": ["건강한", "healthy"],
-    "origin": ["hugies", "hugieia", "hugieinos", "hygieine", "hugieine"],
+    "root": "hygi(hygi-, hygie-)",
+    "meaning": ["건강한"],
+    "origin": ["hygies", "hygieine"],
     "from": "Greek",
     "ex": {
       "hygiene": "위생",
       "hygienic": "위생적인",
       "unhygienic": "비위생적인"
+    },
+    "why": {
+      "hygiene": "hygieine(건강을 지키는 기술) → 병을 막으려 깨끗이 함 → 위생"
     }
   },
   {
     "rank": 53,
     "root": "hyper",
-    "meaning": ["위", "beyond"],
+    "meaning": ["지나치게", "넘어"],
     "origin": ["hyper"],
     "from": "Greek",
     "ex": {
-      "hyper": "과도하거나지나침",
+      "hyperbole": "과장, 과장법",
+      "hypercritical": "혹평하는, 지나치게 비판적인",
+      "hypertension": "고혈압",
+      "hyper": "들뜬, 지나치게 흥분한",
       "hyperbola": "쌍곡선",
-      "hyperbole": "과장",
-      "hypercritical": "혹평하는",
-      "hyperopia": "",
-      "hypersensitive": "",
-      "hypertension": ""
+      "hyperopia": "원시(가까이가 흐리게 보임)",
+      "hypersensitive": "과민한"
+    },
+    "why": {
+      "hyperbole": "hyper(넘어) + bole(던지다) → 도를 넘게 던진 말 → 과장",
+      "hypercritical": "hyper(지나치게) + critical(비판적인) → 지나치게 따지는",
+      "hypertension": "hyper(지나치게) + tension(압력) → 피의 압력이 지나침 → 고혈압"
     }
   },
   {
     "rank": 54,
-    "root": "hypno(hypno-)",
-    "meaning": ["수면", "잠", "sleep"],
+    "root": "hypn(hypn-, hypno-)",
+    "meaning": ["잠"],
     "origin": ["hypnos"],
     "from": "Greek",
     "ex": {
-      "hypno": "수면",
-      "hypnotic": "최면을거는듯한[일으키는]",
-      "hypnotisable": "잠재울수있는",
-      "hypnotise": "최면을걸다",
+      "hypnotic": "최면의, 최면을 거는 듯한",
+      "hypnotisable": "최면에 걸릴 수 있는",
+      "hypnotise": "최면을 걸다",
       "hypnotism": "최면술",
       "hypnotist": "최면술사",
-      "hypnotizable": "잠재울수있는"
+      "hypnotizable": "최면에 걸릴 수 있는"
     }
   },
   {
     "rank": 55,
     "root": "hypo",
-    "meaning": ["아래", "under"],
-    "origin": ["hupo"],
+    "meaning": ["아래"],
+    "origin": ["hypo"],
     "from": "Greek",
     "ex": {
-      "hypo": "…보다아래의",
+      "hypothesis": "가설",
       "hypocrisy": "위선",
       "hypocrite": "위선자",
       "hypotenuse": "빗변",
-      "hypothalamus": "시상하부",
-      "hypothesis": "가설"
+      "hypothalamus": "시상하부"
+    },
+    "why": {
+      "hypocrisy": "hypokrisis(무대에서 하는 연기) → 착한 척 꾸밈 → 위선",
+      "hypocrite": "hypokrites(무대 배우) → 착한 척 연기하는 사람 → 위선자",
+      "hypothesis": "hypo(아래) + thesis(놓은 것) → 논의 밑에 깔아 둔 생각 → 가설"
+    },
+    "far": ["hypocrisy", "hypocrite"]
+  },
+  {
+    "rank": 56,
+    "root": "hole(hole, hollow)",
+    "meaning": ["구멍"],
+    "origin": ["hol"],
+    "from": "OldEnglish",
+    "ex": {
+      "hole": "구멍",
+      "hollow": "속이 빈, 움푹 꺼진"
+    },
+    "why": {
+      "hole": "hol(움푹 파인 곳) → 구멍",
+      "hollow": "holh(파인 곳) → 안이 파여 비어 있는"
     }
   },
   {
-    "like": 0,
-    "rank": 56,
-    "root": "hol",
-    "meaning": "동그란 구멍 (hole)",
-    "origin": ["hol", "\"hole\""],
-    "ex": { "hole": "구멍" },
-    "role": ["Root"],
-    "moreEx": ["hole 구멍 / hollow (구멍이 나서) 속이 빈"]
-  },
-  {
-    "like": 0,
-    "rank": 57,
-    "root": "hom",
-    "meaning": ["사람(man)", "인간(human)"],
-    "origin": [
-      "hom",
-      "hum",
-      "'man or juman'    [refer to the root 'hum in this dict.)"
-    ],
-    "ex": { "homosapiens": "호모사피엔스", "homicide": "살인" },
-    "role": ["Root"],
-    "moreEx": [
-      "hom과 hum은 같은 의미의 어근이다.  인간은 흙(soil/ground/earth)에서 나왔고, 흙으로 돌아간다는 의미를 담고 있다.",
-      "homosapiens 호모사피엔스 / homicide 살인"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 58,
-    "root": "hus",
-    "meaning": "집 (house)",
-    "origin": ["hus", "hous", "'house'"],
-    "ex": { "house": "집", "housewife": "가정주부" },
-    "role": ["Root"],
-    "moreEx": [
-      "house 집 / husband (집에 관한 것을 묶어서 처리하는 사람인) 남편 / housewife 가정주부"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 59,
-    "root": "hydr",
-    "meaning": ["젖은(wet)", "물(water)"],
-    "origin": ["hydr", "\"wet or water\" [from Greek hydr]"],
-    "ex": { "dehydrate": "탈수하다", "hydraulic": "수력학의" },
-    "role": ["Root"],
-    "moreEx": [
-      "hydrant (물을 대는) 소화전",
-      "dehydrate 탈수하다",
-      "hydra(히드라)는 그리스신화에 나오는 머리가 아홉 개가 달린 큰 재앙을 상징하는 바다뱀이다. 결국 물(바다)과 관련되어 있다. 영어 발음은 '하이드라'",
-      "hydraulic 수력학의"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 60,
-    "root": "hyg",
-    "meaning": "건강 (health)",
-    "origin": ["hyg", "hygi", "'heath'"],
-    "ex": { "hygiene": "위생", "hygienic": "위생상의" },
-    "role": ["Root"],
-    "moreEx": ["hygiene 위생 / hygienic 위생상의"]
+    "rank": 61,
+    "root": "herit(herit-, hered-, heir)",
+    "meaning": ["물려받다"],
+    "origin": ["heres", "hereditas"],
+    "from": "Latin",
+    "ex": {
+      "inherit": "물려받다",
+      "heir": "상속인",
+      "heredity": "유전",
+      "inheritance": "상속, 유산",
+      "heritage": "유산"
+    },
+    "why": {
+      "inherit": "in(~로) + herit(물려받다)",
+      "heir": "heir(물려받다) → 물려받는 사람",
+      "heredity": "hered(물려받다) + ity → 부모에게서 물려받음",
+      "inheritance": "inherit(물려받다) + ance",
+      "heritage": "herit(상속인) + age → 물려받은 것, 유산"
+    }
   }
 ]

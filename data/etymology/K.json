@@ -2,69 +2,85 @@
   {
     "rank": 1,
     "root": "kill",
-    "meaning": ["죽이다", "kill"],
-    "origin": ["cwellan", "cwelan", "quellian", "quell", "cyllan"],
-    "from": "OldEnglish",
-    "ex": { "killer": "…을죽이는[없애는]사람[동물/것]" }
-  },
-  {
-    "rank": 2,
-    "root": "kin",
-    "meaning": ["혈연", "family"],
-    "origin": ["cynn", "gecynd"],
+    "meaning": ["죽이다"],
+    "origin": ["cwellan"],
     "from": "OldEnglish",
     "ex": {
-      "": "친족",
-      "kin": "친절한",
-      "kind": "친절",
-      "kindness": "일가친척",
-      "kindred": "왕",
-      "king": "왕국",
-      "kingdom": "친족",
-      "kinship": "친척",
-      "kinsman": "일가[친척]의여자",
-      "kinswoman": "불쾌한",
-      "unkind": ""
+      "killer": "살인자, 죽이는 것"
+    },
+    "why": {
+      "killer": "kill(죽이다) + er(사람, 것) → 죽이는 사람"
     }
   },
   {
+    "rank": 2,
+    "root": "kin(kin, kind)",
+    "meaning": ["친족", "핏줄"],
+    "origin": ["cynn", "gecynd"],
+    "from": "OldEnglish",
+    "ex": {
+      "kinship": "친족 관계, 친밀감",
+      "kind": "친절한, 종류",
+      "kindness": "친절",
+      "king": "왕",
+      "kingdom": "왕국",
+      "kin": "친족, 친척",
+      "kindred": "일가친척",
+      "kinsman": "친척(남자)",
+      "kinswoman": "친척(여자)",
+      "unkind": "불친절한, 매정한"
+    },
+    "why": {
+      "kind": "gecynd(타고난 핏줄) → 한 핏줄처럼 대하는 → 친절한",
+      "kindness": "kind(친절한) + ness(성질) → 친절함",
+      "king": "kin(겨레) + ing(~에 속한 사람) → 겨레를 대표하는 사람 → 왕",
+      "kingdom": "king(왕) + dom(다스리는 곳) → 왕이 다스리는 나라",
+      "kinship": "kin(친족) + ship(관계) → 친족 사이"
+    },
+    "far": ["kind", "kindness", "king", "kingdom"]
+  },
+  {
     "rank": 3,
-    "root": "klepto(klepto-, klept)",
-    "meaning": ["훔치다", "steal"],
+    "root": "klept(klept-, klepto-)",
+    "meaning": ["훔치다"],
     "origin": ["kleptein", "kleptes"],
     "from": "Greek",
     "ex": {
-      "": "책도둑",
-      "biblioklept": "도둑",
-      "klepto": "병적도벽",
-      "kleptomania": ""
+      "biblioklept": "책 도둑",
+      "kleptomania": "병적 도벽"
     }
   },
   {
     "rank": 4,
-    "root": "knot(knot-, knit-)",
-    "meaning": ["매듭", "knot"],
+    "root": "knot(knot, knit)",
+    "meaning": ["매듭", "얽어 매다"],
     "origin": ["cnotta", "cnyttan"],
     "from": "OldEnglish",
     "ex": {
-      "": "뜨다[짜다]",
-      "knit": "뜨개질감",
-      "knitting": "매듭",
-      "knot": ""
+      "knit": "뜨개질하다, 뜨다",
+      "knot": "매듭, 묶다",
+      "knitting": "뜨개질, 뜨개질감"
+    },
+    "why": {
+      "knit": "cnyttan(매듭을 짓다) → 실을 얽어 매다 → 뜨개질하다",
+      "knot": "cnotta(끈을 얽어 맨 마디) → 매듭"
     }
   },
   {
     "rank": 5,
     "root": "know",
-    "meaning": ["알다", "know"],
-    "origin": ["cnawan", "gecnowan"],
+    "meaning": ["알다"],
+    "origin": ["cnawan"],
     "from": "OldEnglish",
     "ex": {
-      "": "알다",
-      "know": "다안다는듯한",
-      "knowing": "지식",
-      "knowledge": "자신도모르는[알아채지못하는]",
-      "unknowing": ""
+      "know": "알다",
+      "knowledge": "지식",
+      "knowing": "다 안다는 듯한",
+      "unknowing": "자신도 모르는"
+    },
+    "why": {
+      "know": "cnawan(보고 알아차리다) → 알다",
+      "knowledge": "know(알다) + ledge(명사) → 아는 것 → 지식"
     }
   }
 ]

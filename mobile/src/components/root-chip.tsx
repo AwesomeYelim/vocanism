@@ -12,7 +12,7 @@ import {
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { type CardRow, masteryOf } from "@/db/repo";
-import { rootName, rootsOf } from "@/review/roots";
+import { rootName, rootsOf, whyOf } from "@/review/roots";
 import { type RootWord } from "@/web-api";
 
 const MAX_ROOTS = 2;
@@ -23,7 +23,7 @@ const MASTERY_COLORS: Record<ReturnType<typeof masteryOf>, string> = {
   익힘: "#f59e0b",
 };
 
-// 답을 낸 뒤 단어 아래에 어근 칩이 튀어나옵니다. 누르면 어근 뜻·유래와
+// 답을 낸 뒤 단어 아래에 어근 칩이 튀어나옵니다. 누르면 이 단어가 왜 이 어근인지, 어근 뜻·유래,
 // 내 단어장에서 같은 어근인 단어들(상태와 함께), 사전의 다른 단어(+ 담기)를 펼칩니다
 export function RootChips({
   card,
@@ -107,6 +107,7 @@ function RootPanel({
   onSave: (term: string, meaning: string) => Promise<void>;
 }) {
   const [saved, setSaved] = useState<Set<string>>(new Set());
+  const link = whyOf(root, card.term);
   const siblings = myCards.filter(
     (c) =>
       c.id !== card.id &&
@@ -126,6 +127,17 @@ function RootPanel({
         <Text style={styles.muted}>
           {root.from} {root.origin.join(", ")} 에서
         </Text>
+      )}
+      {link && (
+        <View style={styles.why}>
+          <Text style={styles.whyTerm}>{card.term}</Text>
+          <Text style={styles.whyText}>{link.why}</Text>
+          {link.far && (
+            <Text style={styles.muted}>
+              어원은 같지만 지금은 뜻이 멀어진 단어예요
+            </Text>
+          )}
+        </View>
       )}
 
       <Text style={styles.section}>
@@ -206,6 +218,16 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   title: { fontSize: 17, fontWeight: "800", color: colors.text },
+  // 이 단어가 왜 이 어근인지
+  why: {
+    backgroundColor: colors.primarySoft,
+    borderRadius: 12,
+    padding: 12,
+    gap: 2,
+    marginTop: 4,
+  },
+  whyTerm: { fontSize: 14, fontWeight: "800", color: colors.primary },
+  whyText: { fontSize: 15, lineHeight: 22, color: colors.text },
   section: {
     fontSize: 14,
     fontWeight: "700",

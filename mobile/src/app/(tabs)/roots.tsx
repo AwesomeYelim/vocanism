@@ -131,6 +131,12 @@ function RootRow({
           {Object.entries(word.ex).map(([term, mean]) => (
             <Text key={term} style={styles.example}>
               <Text style={styles.exampleTerm}>{term}</Text> {mean}
+              {word.why?.[term.toLowerCase()] && (
+                <Text style={styles.why}>
+                  {"\n"}
+                  {word.why[term.toLowerCase()]}
+                </Text>
+              )}
             </Text>
           ))}
         </View>
@@ -187,4 +193,5 @@ const styles = StyleSheet.create({
   detailLine: { fontSize: 14, color: colors.muted },
   example: { fontSize: 15, color: colors.text, lineHeight: 22 },
   exampleTerm: { fontWeight: "600" },
+  why: { fontSize: 13, color: colors.muted },
 });

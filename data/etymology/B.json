@@ -1,530 +1,694 @@
 [
   {
     "rank": 1,
-    "root": "ba(ba, bo)",
-    "meaning": ["both"],
-    "origin": ["begen", "ba"],
+    "root": "both(ba, bo)",
+    "meaning": ["둘 다"],
+    "origin": ["ba", "begen"],
     "from": "OldEnglish",
-    "ex": { "both": "둘다" }
+    "ex": {
+      "both": "둘 다"
+    },
+    "why": {
+      "both": "ba(둘 다) + tha(그것들) → 그 둘 모두"
+    }
   },
   {
     "rank": 2,
     "root": "babe",
-    "meaning": ["아기", "babe"],
+    "meaning": ["아기"],
     "origin": ["babe", "baban"],
     "from": "MiddleEnglish",
-    "ex": { "baby": "아기" }
+    "ex": {
+      "baby": "아기"
+    },
+    "why": {
+      "baby": "babe(아기) + y(작고 귀여운 것) → 작은 아기"
+    }
   },
   {
     "rank": 3,
     "root": "back",
-    "meaning": ["뒤", "back"],
+    "meaning": ["등", "뒤"],
     "origin": ["bæc"],
     "from": "OldEnglish",
     "ex": {
-      "back": "등",
+      "back": "등, 뒤쪽",
+      "backward": "뒤의, 뒤쪽으로",
       "backing": "지원",
-      "backward": "뒤의",
       "backwards": "뒤로"
+    },
+    "why": {
+      "back": "bæc(등) → 몸의 뒤쪽 → 뒤",
+      "backward": "back(뒤) + ward(~쪽으로) → 뒤쪽으로"
     }
   },
   {
     "rank": 4,
     "root": "bad",
-    "meaning": ["나쁜", "bad"],
+    "meaning": ["나쁜"],
     "origin": ["bæddel", "bædling", "bædan"],
     "from": "OldEnglish",
-    "ex": { "badly": "몸이아픈" }
+    "ex": {
+      "badly": "나쁘게, 심하게"
+    },
+    "why": {
+      "badly": "bad(나쁜) + ly → 나쁘게"
+    }
   },
   {
     "rank": 5,
     "root": "bag",
-    "meaning": ["bag"],
+    "meaning": ["꾸러미", "가방"],
     "origin": ["baggi"],
     "from": "OldNorse",
-    "ex": { "baggage": "앙금[응어리]" }
+    "ex": {
+      "baggage": "짐, 수하물"
+    },
+    "why": {
+      "baggage": "bag(꾸러미) + age(모음) → 들고 다니는 꾸러미들"
+    }
   },
   {
     "rank": 6,
     "root": "ball",
-    "meaning": ["춤", "dance"],
+    "meaning": ["춤추다"],
     "origin": ["ballizein"],
     "from": "Greek",
-    "ex": { "ballet": "발레" }
+    "ex": {
+      "ballet": "발레"
+    },
+    "why": {
+      "ballet": "ball(춤) + et(작은 것) → 무대에서 추는 춤극"
+    }
   },
   {
     "rank": 7,
     "root": "ball",
-    "meaning": ["공", "ball"],
+    "meaning": ["공"],
     "origin": ["ballo", "bal", "balla"],
     "from": "OldHighGerman",
     "ex": {
       "ball": "공",
-      "balloon": "풍선",
-      "ballot": "무기명[비밀]투표",
+      "balloon": "풍선, 기구",
       "baseball": "야구",
-      "football": "축구",
-      "footballer": "축구선수"
-    }
+      "football": "축구, 미식축구",
+      "ballot": "투표, 투표용지",
+      "footballer": "축구 선수"
+    },
+    "why": {
+      "ball": "ballo(둥근 것) → 공",
+      "balloon": "ball(공) + oon(큰 것) → 큰 공처럼 부푼 주머니",
+      "ballot": "ball(공) + ot(작은 것) → 작은 공을 넣어서 하던 투표",
+      "baseball": "base(베이스) + ball(공) → 베이스를 도는 공놀이",
+      "football": "foot(발) + ball(공) → 발로 차는 공놀이"
+    },
+    "far": ["ballot"]
   },
   {
     "rank": 8,
-    "root": "ban",
-    "meaning": ["summon", "command", "proclaim"],
-    "origin": ["bannan", "gebann", "bann"],
+    "root": "ban(ban-, bandon)",
+    "meaning": ["선포하다", "명령"],
+    "origin": ["bannan", "bannum"],
     "from": "OldEnglish",
-    "ex": { "ban": "금" }
-  },
-  {
-    "rank": 9,
-    "root": "band",
-    "meaning": ["띠", "묶다", "strip"],
-    "origin": ["bend"],
-    "from": "OldEnglish",
-    "ex": { "band": "밴드", "bandage": "붕대", "bond": "유대" }
-  },
-  {
-    "rank": 10,
-    "root": "bandon",
-    "meaning": ["power", "jurisdiction"],
-    "origin": ["bannum"],
-    "from": "Latin",
-    "ex": { "abandon": "버리다[떠나다/유기하다]" }
+    "ex": {
+      "ban": "금지하다, 금지",
+      "abandon": "버리다, 포기하다"
+    },
+    "why": {
+      "ban": "bannan(명령을 선포하다) → 하지 말라고 선포하다",
+      "abandon": "a(~에) + bandon(남의 지배) → 남의 손에 넘기고 떠나다"
+    },
+    "far": ["abandon"]
   },
   {
     "rank": 11,
-    "root": "bank(bank-, bench)",
-    "meaning": ["은행", "table", "bench"],
-    "origin": ["banc"],
+    "root": "bank(bank-, banqu-, bench)",
+    "meaning": ["긴 의자", "탁자"],
+    "origin": ["banc", "banca"],
     "from": "French",
     "ex": {
+      "bench": "긴 의자, 벤치",
       "bank": "은행",
       "banker": "은행가",
-      "banking": "은행업무",
       "bankrupt": "파산한",
       "bankruptcy": "파산",
-      "banquet": "연회[만찬]"
-    }
+      "banquet": "연회, 만찬",
+      "banking": "은행 업무"
+    },
+    "why": {
+      "bank": "banca(긴 탁자) → 환전상이 돈을 바꿔 주던 탁자 → 은행",
+      "banker": "bank(은행) + er(사람) → 은행 일을 하는 사람",
+      "bankrupt": "bank(환전상의 탁자) + rupt(깨진) → 장사하던 탁자가 깨진",
+      "bankruptcy": "bankrupt(파산한) + cy(상태) → 파산한 상태",
+      "banquet": "banqu(긴 의자) + et(작은 것) → 의자에 앉아 먹던 간식 → 연회",
+      "bench": "benc(긴 의자) → 여럿이 앉는 긴 의자"
+    },
+    "far": ["bank", "banker", "bankrupt", "bankruptcy", "banquet"]
   },
   {
     "rank": 12,
     "root": "bar",
-    "meaning": ["막대기", "장벽", "bar"],
+    "meaning": ["막대", "가로막다"],
     "origin": ["barra"],
     "from": "Latin",
     "ex": {
-      "bar": "술집",
-      "barrel": "통",
-      "barrier": "장벽",
-      "embarrass": "당황스럽게[어색하게/쑥스럽게]만들다",
-      "embarrassed": "쑥스러운",
-      "embarrassing": "난처한",
-      "embarrassment": "어색함"
-    }
+      "bar": "막대, 술집",
+      "barrier": "장벽, 장애물",
+      "embarrass": "당황하게 하다",
+      "embarrassed": "당황한, 쑥스러운",
+      "embarrassing": "난처한, 당황스러운",
+      "embarrassment": "당황, 어색함"
+    },
+    "why": {
+      "bar": "barra(막대) → 막대로 가로막은 판매대 → 술집",
+      "barrier": "bar(막대) + ier(것) → 막대로 가로막은 것",
+      "embarrass": "em(안에) + bar(막대) → 길을 막아 쩔쩔매게 하다",
+      "embarrassed": "embarrass(당황하게 하다) + ed(~된) → 당황한"
+    },
+    "far": ["embarrass", "embarrassed"]
   },
   {
     "rank": 13,
-    "root": "barbar(barbar-, brav-)",
-    "meaning": ["외국인", "용감한", "foreign"],
+    "root": "barbar(barbar-)",
+    "meaning": ["외국인"],
     "origin": ["barbaros", "barbaroi"],
     "from": "Greek",
-    "ex": { "barbarian": "이방인[미개인]", "brave": "용감한" }
+    "ex": {
+      "barbarian": "야만인, 미개인"
+    },
+    "why": {
+      "barbarian": "barbar(말이 안 통하는 외국인) + ian(사람) → 야만인"
+    }
   },
   {
     "rank": 14,
     "root": "bare",
-    "meaning": ["벌거벗은", "bare", "naked"],
+    "meaning": ["벌거벗은"],
     "origin": ["barian", "bær"],
     "from": "OldEnglish",
-    "ex": { "barely": "간신히" }
+    "ex": {
+      "barely": "간신히, 거의 ~ 않다"
+    },
+    "why": {
+      "barely": "bare(벌거벗은) + ly → 덧붙은 것 없이 딱 그만큼만"
+    },
+    "far": ["barely"]
   },
   {
     "rank": 15,
-    "root": "bas(bas- bat-, ba-)",
-    "meaning": ["걸음", "기초", "step"],
-    "origin": ["basis", "bema", "bematos", "bates", "bathron", "bainein"],
+    "root": "bas(bas-, bat-, bet-)",
+    "meaning": ["딛다", "걷다"],
+    "origin": ["bainein", "basis"],
     "from": "Greek",
     "ex": {
-      "acrobat": "곡예사",
       "acrobatic": "곡예의",
-      "aerobatic": "고등[곡예]비행의",
-      "anabasis": "진군",
-      "anabatic": "상승기류의[로생기는]",
-      "base": "맨아래부분",
+      "base": "맨 아래, 기초",
       "baseball": "야구",
-      "based": "근거지[본사]를둔",
-      "baseless": "근거없는",
+      "based": "~에 근거를 둔, 본사를 둔",
       "basement": "지하층",
-      "basic": "기본[근본]적인",
-      "basically": "근본적으로",
-      "basis": "근거",
-      "bass": "베이스",
+      "basic": "기본적인, 기초적인",
+      "basically": "기본적으로, 근본적으로",
+      "basis": "근거, 기초",
       "diabetes": "당뇨병",
-      "diabetic": "당뇨병환자"
-    }
-  },
-  {
-    "rank": 16,
-    "root": "bat",
-    "meaning": ["박쥐", "bat"],
-    "origin": ["-"],
-    "from": "Greek",
-    "ex": { "bat": "방망이" }
+      "diabetic": "당뇨병의, 당뇨병 환자",
+      "acrobat": "곡예사",
+      "aerobatic": "곡예비행의",
+      "anabasis": "진군",
+      "anabatic": "상승 기류의",
+      "baseless": "근거 없는"
+    },
+    "why": {
+      "acrobatic": "acro(높은 곳) + bat(걷다) + ic(~의) → 높은 줄 위를 걷는",
+      "base": "basis(딛는 곳) → 발로 딛고 서는 바닥",
+      "baseball": "base(딛는 곳, 베이스) + ball(공) → 베이스를 도는 공놀이",
+      "based": "base(기초) + ed(~된) → 기초를 둔",
+      "basement": "base(맨 아래) + ment(것) → 건물의 맨 아래층",
+      "basic": "base(기초) + ic(~한) → 기초가 되는",
+      "basically": "basic(기본적인) + ally → 기본적으로",
+      "basis": "basis(딛는 곳) → 딛고 서는 바탕",
+      "diabetes": "dia(통과하여) + bet(가다) → 마신 물이 그대로 빠져나가는 병",
+      "diabetic": "diabetes(당뇨병) + ic(~의) → 당뇨병의"
+    },
+    "far": ["diabetes", "diabetic"]
   },
   {
     "rank": 17,
     "root": "batt(batt-, bat-)",
-    "meaning": ["타도", "beat"],
-    "origin": ["battalia", "batuere", "battuere", "batre"],
+    "meaning": ["치다", "때리다"],
+    "origin": ["battuere"],
     "from": "Latin",
     "ex": {
-      "abate": "약해지다;약화시키다",
-      "batt": "이기다",
-      "battalion": "부대",
-      "batter": "두드리다[때리다/구타하다]",
-      "battery": "건전지",
-      "battle": "전투",
-      "combat": "전투",
-      "debate": "토론[토의/논의]",
-      "rebate": "환불"
-    }
+      "abate": "약해지다, 줄이다",
+      "battalion": "대대, 부대",
+      "battle": "전투, 싸움",
+      "combat": "전투, 싸우다",
+      "debate": "토론, 논쟁하다",
+      "battery": "건전지, 포대",
+      "rebate": "환불, 할인",
+      "batter": "세게 두드리다"
+    },
+    "why": {
+      "abate": "a(~쪽으로) + bat(치다) → 쳐서 낮추다 → 약해지다",
+      "battalion": "battle(전투)과 한 뿌리 → 전투하러 나서는 큰 부대",
+      "battery": "batt(치다) + ery(모음) → 늘어놓은 대포 → 이어 놓은 전지",
+      "battle": "batt(치다) + le → 서로 치고받는 싸움",
+      "combat": "com(함께) + bat(치다) → 서로 맞붙어 치다",
+      "debate": "de(완전히) + bat(치다) → 말로 치고받다",
+      "rebate": "re(되돌려) + bat(치다) → 값을 쳐서 깎아 돌려줌"
+    },
+    "far": ["battery", "rebate"]
   },
   {
     "rank": 18,
-    "root": "be",
-    "meaning": ["by", "about"],
-    "origin": ["be-", "be", "bi", "bi-"],
+    "root": "be(be-, by)",
+    "meaning": ["곁에", "완전히"],
+    "origin": ["be-", "bi"],
     "from": "OldEnglish",
     "ex": {
-      "about": "약",
-      "above": "…보다위에[위로]",
-      "become": "…",
-      "becoming": "어울리는",
-      "before": "전[앞]에",
-      "beforehand": "사전에",
-      "begin": "시작하다",
-      "begrudge": "시기하다",
-      "behalf": "이익",
-      "behave": "처신[행동]하다",
-      "behaviour": "처신",
-      "behavioural": "행동하는",
-      "behind": "뒤에",
-      "behold": "보다",
-      "belie": "착각하게만들다",
-      "belief": "신념",
-      "believable": "그럴듯한",
+      "about": "~에 관하여, 대략",
+      "above": "~보다 위에",
+      "become": "~이 되다",
+      "before": "~ 전에, ~ 앞에",
+      "beforehand": "미리, 사전에",
+      "begrudge": "시기하다, 아까워하다",
+      "behalf": "~을 위함, 이익",
+      "behave": "행동하다, 처신하다",
+      "behaviour": "행동, 처신",
+      "behind": "~ 뒤에",
+      "belie": "착각하게 만들다",
+      "belief": "믿음, 신념",
       "believe": "믿다",
-      "belong": "제자리[알맞은위치]에있다",
-      "belonging": "소유물",
-      "beloved": "~총애받는",
+      "belong": "~에 속하다, 제자리에 있다",
+      "beloved": "사랑받는, 소중한",
       "bemoan": "한탄하다",
-      "beneath": "아래[밑]에",
-      "berate": "질책하다",
-      "bereave": "사별하다[여의다]",
-      "bereft": "~이전무한",
-      "beside": "옆에",
-      "besides": "외에",
-      "betoken": "징조[전조]이다",
-      "betray": "넘겨주다[팔아먹다]",
-      "between": "사이[중간]에",
-      "beyond": "…저편에[너머]",
-      "by": "옆[가]에",
-      "disbelief": "믿기지않음",
-      "misbehave": "못된짓을하다",
-      "unbelievable": "믿기어려울정도인[정도로좋은/나쁜/극단적인]"
+      "beneath": "~ 아래에",
+      "berate": "호되게 꾸짖다",
+      "bereave": "사별하게 하다, 앗아 가다",
+      "beside": "~ 옆에",
+      "besides": "게다가, ~ 외에도",
+      "betray": "배신하다",
+      "between": "~ 사이에",
+      "beyond": "~ 저편에, ~을 넘어",
+      "by": "~ 옆에, ~에 의해",
+      "disbelief": "믿기지 않음, 불신",
+      "because": "~ 때문에",
+      "becoming": "어울리는",
+      "behavioural": "행동의",
+      "behold": "보다, 바라보다",
+      "believable": "믿을 만한",
+      "belonging": "소속감, 소유물",
+      "bereft": "~을 잃은, 빼앗긴",
+      "betoken": "~의 징조이다",
+      "misbehave": "못된 짓을 하다",
+      "unbelievable": "믿기 어려운"
+    },
+    "why": {
+      "about": "a(~에) + b(곁) + out(바깥) → 그 둘레에 → 대략, ~에 관하여",
+      "above": "a(~에) + b(곁) + ove(위) → 위쪽에",
+      "because": "be(~에 의해) + cause(까닭) → 그런 까닭으로",
+      "become": "be(완전히) + come(오다) → 어떤 상태에 다다르다",
+      "before": "be(곁에) + fore(앞) → 앞쪽에",
+      "beforehand": "before(앞서) + hand(손) → 손대기에 앞서 → 미리",
+      "begrudge": "be(완전히) + grudge(못마땅해하다) → 몹시 못마땅해하다",
+      "behalf": "be(곁에) + half(편, 쪽) → 누군가의 편에 섬",
+      "behave": "be(완전히) + have(지니다) → 몸가짐을 지니다",
+      "behaviour": "behave(처신하다) + iour(명사) → 처신",
+      "behind": "be(곁에) + hind(뒤) → 뒤쪽에",
+      "belie": "be(~에 대해) + lie(거짓말하다) → 사실과 다르게 보여 주다",
+      "belief": "be(완전히) + lief(소중히 여김) → 소중히 여겨 믿음",
+      "believe": "be(완전히) + lieve(소중히 여기다) → 소중히 여겨 믿다",
+      "belong": "be(완전히) + long(딸리다) → 누구에게 온전히 딸려 있다",
+      "beloved": "be(완전히) + loved(사랑받는) → 듬뿍 사랑받는",
+      "bemoan": "be(~에 대해) + moan(신음하다) → 어떤 일을 두고 신음하다",
+      "beneath": "be(곁에) + neath(아래) → 아래쪽에",
+      "berate": "be(완전히) + rate(꾸짖다) → 호되게 꾸짖다",
+      "bereave": "be(완전히) + reave(빼앗다) → 소중한 사람을 빼앗다",
+      "beside": "be(곁에) + side(옆) → 바로 옆에",
+      "besides": "beside(옆에) + s → 그 옆에 또 → 게다가",
+      "betray": "be(완전히) + tray(넘겨주다) → 적에게 넘겨주다 → 배신하다",
+      "between": "be(곁에) + tween(둘) → 둘 곁에 → 둘 사이에",
+      "beyond": "be(곁에) + yond(저쪽) → 저쪽에",
+      "by": "bi(곁에) → ~ 옆에",
+      "disbelief": "dis(반대) + belief(믿음) → 믿지 못함"
     }
   },
   {
     "rank": 19,
     "root": "bean",
-    "meaning": ["콩", "bean"],
+    "meaning": ["콩"],
     "origin": ["bean"],
     "from": "OldEnglish",
-    "ex": { "bean": "콩" }
+    "ex": {
+      "bean": "콩"
+    },
+    "why": {
+      "bean": "bean(콩) → 지금도 그대로 콩"
+    }
   },
   {
     "rank": 20,
-    "root": "bear",
-    "meaning": ["참다", "bear"],
-    "origin": ["beran", "bær", "boren", "byrde", "gebyrde"],
+    "root": "bear(bear, birth)",
+    "meaning": ["나르다", "낳다"],
+    "origin": ["beran"],
     "from": "OldEnglish",
     "ex": {
-      "bear": "참다",
-      "berth": "침상",
-      "birth": "낳다",
+      "bear": "참다, 낳다",
+      "birth": "출생, 탄생",
       "birthday": "생일"
+    },
+    "why": {
+      "bear": "beran(나르다) → 짐을 지고 버티다 → 참다",
+      "birth": "bear(낳다) + th(명사) → 낳음 → 태어남",
+      "birthday": "birth(출생) + day(날) → 태어난 날"
     }
   },
   {
     "rank": 21,
     "root": "beat",
-    "meaning": ["beat"],
+    "meaning": ["때리다"],
     "origin": ["beatan"],
     "from": "OldEnglish",
     "ex": {
-      "beat": "이기다",
-      "beating": "때림",
-      "unbeatable": "패배시킬수없는"
+      "beat": "때리다, 이기다",
+      "beating": "때리기, 구타",
+      "unbeatable": "이길 수 없는"
+    },
+    "why": {
+      "beat": "beatan(때리다) → 때려눕히다 → 이기다",
+      "beating": "beat(때리다) + ing(명사) → 때리기"
     }
   },
   {
     "rank": 22,
     "root": "bel(bel-, belli-)",
-    "meaning": ["싸움", "전쟁", "war"],
-    "origin": ["bellona", "bellare", "bellum", "belli", "bellicus"],
+    "meaning": ["전쟁", "싸우다"],
+    "origin": ["bellum", "bellare"],
     "from": "Latin",
     "ex": {
-      "antebellum": "전쟁전의",
-      "bell-": "전쟁",
       "bellicose": "호전적인",
-      "belligerent": "적대적인",
-      "Bellona": "전쟁의여신",
-      "bellum": "전쟁",
-      "postbellum": "전후",
-      "rebel": "반란[모반]을일으키다",
+      "belligerent": "적대적인, 교전 중인",
+      "rebel": "반란을 일으키다, 반역자",
       "rebellion": "반란",
-      "rebellious": "반항적인"
+      "rebellious": "반항적인",
+      "antebellum": "전쟁 전의",
+      "Bellona": "벨로나(로마의 전쟁 여신)",
+      "postbellum": "전쟁 후의"
+    },
+    "why": {
+      "bellicose": "bellic(전쟁의) + ose(~이 많은) → 싸우기 좋아하는",
+      "belligerent": "belli(전쟁) + ger(벌이다) + ent(~하는) → 싸움을 벌이는",
+      "rebel": "re(다시) + bel(싸우다) → 다시 맞서 싸우다",
+      "rebellion": "rebel(반란을 일으키다) + ion(명사) → 반란",
+      "rebellious": "rebel(반란을 일으키다) + ious(~한) → 반항하는"
     }
   },
   {
     "rank": 23,
-    "root": "bell(bell-)",
-    "meaning": ["아름다운", "미(美)"],
-    "origin": ["bella", "bellus"],
+    "root": "bell(bell-, beau-)",
+    "meaning": ["아름다운"],
+    "origin": ["bellus"],
     "from": "Latin",
     "ex": {
+      "beautiful": "아름다운",
+      "beauty": "아름다움, 미인",
+      "embellish": "장식하다, 꾸미다",
       "beauteous": "어여쁜",
       "beautician": "미용사",
-      "beautiful": "아름다운",
       "beautifully": "아름답게",
-      "beauty": "아름다움",
       "beldam": "노파",
-      "belladonna": "벨라도나",
-      "Bellar": "여자이름",
+      "belladonna": "벨라도나(독풀 이름)",
       "belle": "미인",
-      "belvedere": "전망대",
-      "embellish": "장식하다"
+      "belvedere": "전망대"
+    },
+    "why": {
+      "beautiful": "beauty(아름다움) + ful(가득한) → 아름다움이 가득한",
+      "beauty": "beau(아름다운) + ty(상태) → 아름다움",
+      "embellish": "em(~하게 하다) + bell(아름다운) + ish(하다) → 아름답게 하다"
     }
   },
   {
-    "rank": 24,
-    "root": "bench",
-    "meaning": ["bench"],
-    "origin": ["benc"],
-    "from": "OldEnglish",
-    "ex": { "bench": "벤치" }
-  },
-  {
     "rank": 25,
-    "root": "bene(bene-, ben-)",
-    "meaning": ["좋은"],
-    "origin": ["bene"],
+    "root": "bene(bene-, ben-, bon-)",
+    "meaning": ["좋은", "잘"],
+    "origin": ["bene", "bonus"],
     "from": "Latin",
     "ex": {
-      "benedict": "신혼의남성",
-      "benediction": "축복",
-      "benefaction": "기부금",
-      "benefactor": "후원자",
-      "benefic": "은혜를베푸는",
-      "benefice": "유급성직자의직책",
-      "beneficial": "유익한",
-      "beneficiary": "수혜자",
-      "benefit": "혜택",
-      "benevolence": "자비심",
-      "benevolent": "자애로운",
-      "benign": "상냥한"
+      "benediction": "축복, 축복 기도",
+      "benefaction": "기부, 자선",
+      "benefactor": "후원자, 은인",
+      "benefice": "성직록(성직자의 수입)",
+      "beneficial": "유익한, 이로운",
+      "beneficiary": "수혜자, 수익자",
+      "benefit": "혜택, 이득",
+      "benevolent": "자애로운, 인정 많은",
+      "benign": "온화한, 상냥한, 양성의",
+      "beneficent": "선을 베푸는",
+      "bonus": "보너스, 상여금",
+      "benedict": "(오래 독신이던) 새신랑",
+      "benefic": "은혜를 베푸는",
+      "benevolence": "자비심"
+    },
+    "why": {
+      "benediction": "bene(잘) + dict(말하다) + ion(명사) → 잘되라고 빌어 주는 말",
+      "benefaction": "bene(좋은) + fact(하다) + ion(명사) → 좋은 일을 베풂",
+      "benefactor": "bene(좋은) + fact(하다) + or(사람) → 좋은 일을 해 주는 사람",
+      "benefice": "bene(좋은) + fice(하다) → 베풀어 준 것 → 성직자가 받는 수입",
+      "beneficent": "bene(좋은) + fic(하다) + ent(~하는) → 좋은 일을 하는",
+      "beneficial": "bene(좋은) + fic(하다) + ial(~한) → 좋게 해 주는",
+      "beneficiary": "benefici(베푼 은혜) + ary(사람) → 은혜를 받는 사람",
+      "benefit": "bene(좋은) + fit(하다) → 좋게 해 주는 것",
+      "benevolent": "bene(좋은) + vol(바라다) + ent(~하는) → 남이 잘되길 바라는",
+      "benign": "ben(좋은) + ign(타고난) → 성품을 좋게 타고난",
+      "bonus": "bonus(좋은) → 덤으로 받는 좋은 것"
     }
   },
   {
     "rank": 26,
     "root": "berry",
-    "meaning": ["berry"],
+    "meaning": ["작은 열매"],
     "origin": ["berie"],
     "from": "OldEnglish",
-    "ex": { "berry": "베리" }
+    "ex": {
+      "berry": "산딸기류 열매"
+    }
   },
   {
     "rank": 27,
-    "root": "best(scan)",
-    "meaning": ["best"],
-    "origin": ["-"],
+    "root": "best",
+    "meaning": ["가장 좋은"],
+    "origin": ["betst"],
     "from": "OldEnglish",
-    "ex": { "bestselling": "베스트셀러의" }
+    "ex": {
+      "bestselling": "가장 많이 팔리는"
+    }
   },
   {
     "rank": 28,
-    "root": "bet",
-    "meaning": ["bet"],
+    "root": "bet(bet-)",
+    "meaning": ["물도록 부추기다"],
     "origin": ["beter"],
     "from": "French",
-    "ex": { "abet": "사주하다[교사하다]", "bet": "돈을걸다", "betting": "내기" }
-  },
-  {
-    "rank": 29,
-    "root": "bi",
-    "meaning": ["around"],
-    "origin": ["by", "BE-"],
-    "from": "MiddleEnglish",
-    "ex": { "because": "…때문에", "beware": "조심[주의]하다" }
+    "ex": {
+      "abet": "부추기다, 사주하다"
+    },
+    "why": {
+      "abet": "a(~쪽으로) + bet(개를 부추기다) → 나쁜 짓을 하게 부추기다"
+    }
   },
   {
     "rank": 30,
-    "root": "bi",
-    "meaning": ["둘(2)", "two"],
-    "origin": ["bi", "bis", "bini", "bi-"],
+    "root": "bi(bi-, bin-, bis-)",
+    "meaning": ["둘"],
+    "origin": ["bi-", "bis", "bini"],
     "from": "Latin",
     "ex": {
-      "balance": "균형[평형]",
-      "balanced": "균형잡힌",
-      "bi": "두번[두배]",
-      "biathlon": "바이애슬론",
-      "bicentenary": "200주년기념해[일]의",
+      "balance": "균형, 잔액",
       "bicycle": "자전거",
-      "biennial": "년에한번씩의",
-      "bilateral": "쌍방의",
-      "bilingual": "두개언어를할줄아는",
+      "biennial": "2년마다의",
+      "bilateral": "쌍방의, 양측의",
+      "bilingual": "두 언어를 쓰는",
       "billion": "10억",
       "billionaire": "억만장자",
-      "binary": "2진법의",
-      "bine": "둘의제곱",
+      "binary": "2진법의, 둘로 된",
       "biscuit": "비스킷",
-      "combination": "조합[결합]",
-      "combine": "결합하다[되다]",
-      "imbalance": "불균형"
+      "combination": "조합, 결합",
+      "combine": "결합하다",
+      "imbalance": "불균형",
+      "balanced": "균형 잡힌",
+      "biathlon": "바이애슬론",
+      "bicentenary": "200주년"
+    },
+    "why": {
+      "balance": "ba(둘) + lance(접시) → 저울의 두 접시가 맞음 → 균형",
+      "bicycle": "bi(둘) + cycle(바퀴) → 바퀴가 둘인 탈것",
+      "biennial": "bi(둘) + enn(해) + ial(~의) → 두 해마다 한 번인",
+      "bilateral": "bi(둘) + later(옆, 쪽) + al(~의) → 양쪽 모두의",
+      "bilingual": "bi(둘) + lingu(말) + al(~의) → 두 가지 말을 하는",
+      "billion": "bi(둘) + (m)illion(백만) → 백만의 제곱 → 지금은 10억",
+      "billionaire": "billion(10억) + aire(사람) → 재산이 10억을 넘는 사람",
+      "binary": "bin(둘씩) + ary(~의) → 둘로 이루어진",
+      "biscuit": "bis(두 번) + cuit(구운) → 두 번 구운 과자",
+      "combination": "combine(결합하다) + ation(명사) → 결합",
+      "combine": "com(함께) + bin(둘씩) → 둘을 하나로 합치다",
+      "imbalance": "im(아닌) + balance(균형) → 균형이 깨짐"
     }
   },
   {
     "rank": 31,
-    "root": "bib(bib-)",
-    "meaning": ["마시다", "음료", "drink"],
-    "origin": ["bibere", "bibulus"],
+    "root": "bib(bib-, bever-)",
+    "meaning": ["마시다"],
+    "origin": ["bibere"],
     "from": "Latin",
     "ex": {
-      "beer": "맥주",
-      "bever": "가벼운식사",
       "beverage": "음료",
-      "bib": "잘마시다",
       "bibber": "술꾼",
-      "bibulous": "술고래인",
-      "imbibe": "마시다",
+      "bibulous": "술을 좋아하는",
+      "imbibe": "마시다, 흡수하다",
       "winebibber": "술고래"
+    },
+    "why": {
+      "beverage": "bever(마시다) + age(것) → 마시는 것"
     }
   },
   {
     "rank": 32,
-    "root": "biblio(bibli-, bibl-)",
-    "meaning": ["책", "종이", "book"],
+    "root": "biblio(biblio-, bibl-)",
+    "meaning": ["책"],
     "origin": ["biblion"],
     "from": "Greek",
     "ex": {
       "Bible": "성경",
-      "biblio": "책",
-      "biblioclast": "서적파괴[주의]자",
-      "bibliographic": "서지",
-      "bibliography": "서지학",
-      "biblioklept": "책도둑",
-      "bibliolatry": "서적숭배",
+      "biblioclast": "책을 없애는 사람",
+      "bibliographic": "서지의, 도서 목록의",
+      "bibliography": "참고 문헌 목록, 서지학",
+      "biblioklept": "책 도둑",
+      "bibliolatry": "서적 숭배",
       "bibliology": "서적학",
-      "bibliomancy": "서적점",
+      "bibliomancy": "책을 펴서 치는 점",
       "bibliomania": "장서벽",
       "bibliophile": "애서가",
-      "bibliophilia": "책좋아하는사람",
-      "bibliophobe": "서적혐오자[기피자]",
-      "bibliophobia": "서적혐오자[기피자]",
-      "bibliotaph": "책을묻어서숨기는사람",
-      "Bibliotherapy": "독서요법"
+      "bibliophilia": "책을 아끼고 좋아함",
+      "bibliophobe": "책을 싫어하는 사람",
+      "bibliophobia": "책 공포증",
+      "bibliotaph": "책을 숨겨 두는 사람",
+      "Bibliotherapy": "독서 치료"
     }
   },
   {
     "rank": 33,
     "root": "bid",
-    "meaning": ["명령", "bid", "command"],
+    "meaning": ["명령하다", "내놓다"],
     "origin": ["beodan", "biddan"],
     "from": "OldEnglish",
-    "ex": { "bid": "가격제시", "forbid": "금" }
-  },
-  {
-    "rank": 34,
-    "root": "big",
-    "meaning": ["큰", "big"],
-    "origin": ["bugge"],
-    "from": "Norwegian",
-    "ex": { "big": "큰" }
-  },
-  {
-    "rank": 35,
-    "root": "bill",
-    "meaning": ["bill"],
-    "origin": ["billa", "bulla"],
-    "from": "Latin",
-    "ex": { "bill": "고지서" }
+    "ex": {
+      "bid": "입찰하다, 값을 부르다",
+      "forbid": "금지하다"
+    },
+    "why": {
+      "bid": "beodan(내놓다, 알리다) → 살 값을 내놓다",
+      "forbid": "for(막아서) + bid(명령하다) → 하지 말라고 명령하다"
+    }
   },
   {
     "rank": 36,
     "root": "bin",
-    "meaning": ["bin"],
+    "meaning": ["바구니", "통"],
     "origin": ["binne"],
     "from": "OldEnglish",
-    "ex": { "bin": "쓰레기통" }
+    "ex": {
+      "bin": "쓰레기통, 저장통"
+    },
+    "why": {
+      "bin": "binne(바구니, 여물통) → 담아 두는 통"
+    }
   },
   {
     "rank": 37,
-    "root": "bind",
-    "meaning": ["묶다", "감다", "bind"],
-    "origin": ["bindan", "bunden"],
+    "root": "bind(bind, band, bond, bound)",
+    "meaning": ["묶다"],
+    "origin": ["bindan"],
     "from": "OldEnglish",
-    "ex": { "bind": "묶다", "bound": "꼭…할것같은", "bundle": "꾸러미" }
+    "ex": {
+      "bind": "묶다",
+      "bound": "꼭 ~할 것 같은, 묶인",
+      "bundle": "꾸러미, 묶음",
+      "band": "끈, 악단, 무리",
+      "bond": "유대, 결속, 채권",
+      "bandage": "붕대"
+    },
+    "why": {
+      "bind": "bindan(묶다) → 끈으로 묶다",
+      "bound": "bind(묶다)의 과거분사 → 묶여서 피할 수 없는",
+      "bundle": "bund(묶다) + le(작은 것) → 묶어 놓은 것",
+      "band": "bind(묶다)와 한 뿌리 → 묶는 끈, 한데 묶인 무리",
+      "bond": "band(묶는 끈)에서 갈라진 말 → 서로를 묶는 것"
+    }
   },
   {
     "rank": 38,
-    "root": "bio",
-    "meaning": ["생명", "life"],
-    "origin": ["bioun", "bios", "biotos", "biotikos", "biosis"],
+    "root": "bio(bio-)",
+    "meaning": ["생명", "삶"],
+    "origin": ["bios"],
     "from": "Greek",
     "ex": {
-      "abio": "생",
-      "abiogenesis": "자연발생",
-      "abiotic": "생명과관련없는",
-      "aerobic": "호기성의",
-      "aerobiology": "공중생물학",
-      "amphibious": "양서류인",
-      "antibiosis": "항생",
+      "aerobic": "유산소의, 에어로빅의",
       "antibiotic": "항생제",
-      "antibiotics": "항생물질",
-      "astrobiology": "우주생물학",
       "autobiography": "자서전",
-      "bio": "생물학",
-      "biocentric": "생명을중심으로하는",
-      "biochemical": "생화학의",
-      "biochronology": "생물연대학",
-      "biogenesis": "생물발생",
-      "biograph": "…의전기",
-      "biography": "전기",
-      "biological": "생물학의",
-      "biologically": "생물학적으로",
+      "biography": "전기, 일대기",
+      "biological": "생물학의, 생물의",
       "biologist": "생물학자",
       "biology": "생물학",
-      "biome": "생물군계",
-      "bionics": "생체[생물]공학",
+      "bionics": "생체 공학",
+      "biopsy": "조직 검사, 생체 검사",
+      "microbiology": "미생물학",
+      "abiogenesis": "자연 발생",
+      "abiotic": "생물과 관계없는, 무생물의",
+      "aerobiology": "공중 생물학",
+      "amphibious": "수륙 양용의, 양서류의",
+      "antibiosis": "항생 작용",
+      "antibiotics": "항생제",
+      "astrobiology": "우주 생물학",
+      "biocentric": "생명 중심의",
+      "biochemical": "생화학의",
+      "biochronology": "생물 연대학",
+      "biogenesis": "생물 발생",
+      "biograph": "~의 전기를 쓰다",
+      "biologically": "생물학적으로",
+      "biome": "생물 군계",
       "biophilia": "생명애",
-      "biopsy": "생체[조직]검사",
-      "bioscientist": "생명[생물]과학자",
+      "bioscientist": "생명 과학자",
       "biotic": "생물의",
-      "biotin": "비오틴",
+      "biotin": "비오틴(비타민의 하나)",
       "microbe": "미생물",
       "microbial": "미생물의",
       "microbiologist": "미생물학자",
-      "microbiology": "미생물학",
-      "microbiome": "마이크로바이옴"
+      "microbiome": "미생물 군집"
+    },
+    "why": {
+      "aerobic": "aero(공기) + b(생명) + ic(~의) → 산소를 쓰며 사는",
+      "antibiotic": "anti(맞서) + bio(생명) + tic(~의) → 세균이 사는 것을 막는 약",
+      "autobiography": "auto(스스로) + bio(삶) + graphy(쓰기) → 제 삶을 직접 쓴 글",
+      "biography": "bio(삶) + graphy(쓰기) → 한 사람의 삶을 쓴 글",
+      "biological": "biology(생물학) + ical(~의) → 생물학의",
+      "biologist": "biology(생물학) + ist(사람) → 생물학을 하는 사람",
+      "biology": "bio(생명) + logy(학문) → 생명을 연구하는 학문",
+      "bionics": "bi(생명) + onics(전자 공학) → 생물의 기능을 본뜬 공학",
+      "biopsy": "bi(살아 있는 것) + ops(보다) + y(명사) → 산 조직을 떼어 봄",
+      "microbiology": "micro(아주 작은) + biology(생물학) → 작은 생물을 연구함"
     }
   },
   {
     "rank": 39,
     "root": "bird",
-    "meaning": ["bird"],
+    "meaning": ["새"],
     "origin": ["bird", "bridd"],
     "from": "OldEnglish",
-    "ex": { "bird": "새를잡다[쏘다]" }
+    "ex": {
+      "bird": "새"
+    },
+    "why": {
+      "bird": "bridd(새끼 새) → 나중에 모든 새를 이르는 말"
+    }
   },
   {
     "rank": 40,
@@ -532,652 +696,910 @@
     "meaning": ["주교", "관찰자"],
     "origin": ["bisceop"],
     "from": "OldEnglish",
-    "ex": { "archbishop": "대주교", "bishop": "주교" }
+    "ex": {
+      "archbishop": "대주교",
+      "bishop": "주교"
+    }
   },
   {
     "rank": 41,
-    "root": "bite(bite, bitter)",
-    "meaning": ["물다", "쓰라린", "bite"],
-    "origin": ["bitan", "biterian", "bitere", "biter"],
+    "root": "bite(bite, bit-)",
+    "meaning": ["물다"],
+    "origin": ["bitan"],
     "from": "OldEnglish",
-    "ex": { "bitter": "격렬한", "bitterness": "씀" }
+    "ex": {
+      "bitter": "쓴, 쓰라린",
+      "bitterness": "쓴맛, 쓰라림",
+      "bitterly": "몹시, 쓰라리게",
+      "backbite": "뒤에서 험담하다"
+    },
+    "why": {
+      "bitter": "bit(물다) + er → 혀를 깨무는 듯한 맛의",
+      "bitterness": "bitter(쓴) + ness(성질) → 쓴맛",
+      "bitterly": "bitter(쓰라린) + ly → 쓰라리게"
+    }
   },
   {
     "rank": 42,
     "root": "black",
-    "meaning": ["black"],
+    "meaning": ["검은"],
     "origin": ["blæc"],
     "from": "OldEnglish",
-    "ex": { "black": "검은" }
+    "ex": {
+      "black": "검은, 검은색"
+    },
+    "why": {
+      "black": "게르만어 blak(불에 탄) → 탄 것처럼 까만"
+    }
   },
   {
     "rank": 43,
     "root": "blade",
-    "meaning": ["blade"],
+    "meaning": ["잎", "날"],
     "origin": ["blæd"],
     "from": "OldEnglish",
-    "ex": { "blade": "날" }
+    "ex": {
+      "blade": "칼날, 날"
+    },
+    "why": {
+      "blade": "blæd(잎) → 잎처럼 납작한 부분 → 칼날"
+    }
   },
   {
     "rank": 44,
     "root": "blank",
-    "meaning": ["흰색의", "blank"],
+    "meaning": ["흰"],
     "origin": ["blanc", "blanche"],
     "from": "French",
-    "ex": { "blank": "빈", "blanket": "담요" }
+    "ex": {
+      "blank": "빈, 공백의",
+      "blanket": "담요"
+    },
+    "why": {
+      "blank": "blanc(흰) → 아무것도 안 쓰여 하얀 → 빈",
+      "blanket": "blank(흰) + et(작은 것) → 흰 양털 천 → 담요"
+    },
+    "far": ["blanket"]
   },
   {
     "rank": 45,
     "root": "blast",
-    "meaning": ["blast"],
+    "meaning": ["세찬 바람"],
     "origin": ["blæst", "blæstan"],
     "from": "OldEnglish",
-    "ex": { "blast": "폭발시키다" }
-  },
-  {
-    "rank": 46,
-    "root": "bless",
-    "meaning": ["bless"],
-    "origin": ["bletsian", "bledsian", "bibles", "blod"],
-    "from": "OldEnglish",
-    "ex": { "blessing": "축복" }
+    "ex": {
+      "blast": "폭발, 폭파하다"
+    },
+    "why": {
+      "blast": "blæst(세찬 바람) → 세차게 터져 나오는 바람 → 폭발"
+    }
   },
   {
     "rank": 47,
     "root": "blind",
-    "meaning": ["눈이멀다", "blind"],
+    "meaning": ["눈먼"],
     "origin": ["blind", "blendan"],
     "from": "OldEnglish",
-    "ex": { "blindness": "맹목" }
+    "ex": {
+      "blindness": "실명, 맹목"
+    },
+    "why": {
+      "blindness": "blind(눈먼) + ness(상태) → 앞을 보지 못하는 상태"
+    }
   },
   {
     "rank": 48,
     "root": "blog",
-    "meaning": ["블로그"],
+    "meaning": ["웹에 쓰는 일지"],
     "origin": ["weblog"],
     "from": "English",
-    "ex": { "blog": "블로그" }
+    "ex": {
+      "blog": "블로그"
+    },
+    "why": {
+      "blog": "web(웹) + log(일지)에서 we 가 떨어진 말 → 웹에 쓰는 일지"
+    }
   },
   {
     "rank": 49,
     "root": "blond",
-    "meaning": ["blond"],
+    "meaning": ["노란"],
     "origin": ["blundus"],
     "from": "Latin",
-    "ex": { "blonde": "금발인" }
-  },
-  {
-    "rank": 50,
-    "root": "blood",
-    "meaning": ["피", "출생", "blood"],
-    "origin": ["blod", "bredan"],
-    "from": "OldEnglish",
     "ex": {
-      "bleed": "피를흘리다",
-      "blood": "피",
-      "bloody": "피비린내나는",
-      "breed": "새끼를낳다",
-      "breeding": "사육",
-      "inbreed": "동종번식[교배]시키다",
-      "inbreeding": "근친[동계]교배"
+      "blonde": "금발의, 금발인 사람"
+    },
+    "why": {
+      "blonde": "blundus(노란) → 머리카락이 노란"
     }
   },
   {
-    "rank": 51,
-    "root": "bloom",
-    "meaning": ["bloom"],
-    "origin": ["blomi"],
-    "from": "OldNorse",
-    "ex": { "bloom": "꽃" }
+    "rank": 50,
+    "root": "blood(blood, bleed, bless)",
+    "meaning": ["피"],
+    "origin": ["blod"],
+    "from": "OldEnglish",
+    "ex": {
+      "bleed": "피를 흘리다",
+      "blood": "피",
+      "bloody": "피투성이의, 피비린내 나는",
+      "blessing": "축복"
+    },
+    "why": {
+      "bleed": "blood(피)에서 갈라진 말 → 피가 나다",
+      "blood": "blod(피) → 몸속을 도는 피",
+      "bloody": "blood(피) + y(~한) → 피가 묻은",
+      "blessing": "bless(제물의 피로 거룩하게 하다) + ing → 복을 빌어 줌"
+    },
+    "far": ["blessing"]
   },
   {
-    "rank": 52,
-    "root": "blossom",
-    "meaning": ["blossom"],
-    "origin": ["blostma", "blosma", "blostm", "blostmian"],
-    "from": "OldEnglish",
-    "ex": { "blossom": "꽃" }
+    "rank": 51,
+    "root": "bloom(bloom, blossom)",
+    "meaning": ["꽃", "피다"],
+    "origin": ["blomi", "blostma"],
+    "from": "OldNorse, OldEnglish",
+    "ex": {
+      "bloom": "꽃, 꽃이 피다",
+      "blossom": "꽃, 꽃이 피다"
+    },
+    "why": {
+      "bloom": "blomi(꽃) → 꽃이 활짝 피다",
+      "blossom": "bloom 과 한 뿌리(blo: 피다) → 나무에 핀 꽃"
+    }
   },
   {
     "rank": 53,
     "root": "blue",
-    "meaning": ["blue"],
+    "meaning": ["푸른"],
     "origin": ["bleu"],
     "from": "French",
-    "ex": { "blue": "파란" }
+    "ex": {
+      "blue": "파란, 파란색"
+    },
+    "why": {
+      "blue": "프랑스어 bleu(푸른) → 지금도 그대로 파란"
+    }
   },
   {
     "rank": 54,
-    "root": "board(board, border)",
-    "meaning": ["판자", "경계"],
+    "root": "board(board, bord-)",
+    "meaning": ["판자", "가장자리"],
     "origin": ["bord"],
     "from": "OldEnglish",
-    "ex": { "board": "판자", "boardlike": "판자 같은", "border": "국경[경계]" }
-  },
-  {
-    "rank": 55,
-    "root": "boast",
-    "meaning": ["boast"],
-    "origin": ["bost"],
-    "from": "French",
-    "ex": { "boast": "뽐내다", "boasting": "" }
+    "ex": {
+      "board": "판자, 이사회",
+      "border": "국경, 가장자리",
+      "boardlike": "판자 같은"
+    },
+    "why": {
+      "board": "bord(판자) → 판자로 만든 탁자 → 둘러앉은 이사회",
+      "border": "bord(가장자리) + er → 땅의 가장자리 → 국경"
+    }
   },
   {
     "rank": 56,
-    "root": "body",
-    "meaning": ["body"],
+    "root": "body(body, bodi-)",
+    "meaning": ["몸"],
     "origin": ["bodig"],
     "from": "OldEnglish",
-    "ex": { "bodily": "신체의", "body": "몸", "embody": "상징[구현]하다" }
+    "ex": {
+      "bodily": "신체의, 몸의",
+      "body": "몸, 신체",
+      "embody": "구현하다, 상징하다"
+    },
+    "why": {
+      "bodily": "body(몸) + ly(~의) → 몸의",
+      "body": "bodig(몸통) → 몸 전체",
+      "embody": "em(안에) + body(몸) → 생각을 몸에 담아 보여 주다"
+    }
   },
   {
     "rank": 57,
-    "root": "bol(bal-, bel-, bol-)",
-    "meaning": ["던지다", "throw"],
-    "origin": ["bole", "blema", "ballein"],
+    "root": "bol(bol-, bal-, blem-)",
+    "meaning": ["던지다"],
+    "origin": ["ballein"],
     "from": "Greek",
     "ex": {
-      "ametabolic": "불변태",
-      "amphibole": "각섬석",
-      "anabolic": "동화",
-      "anabolism": "동화작용",
-      "astrobleme": "운석공",
-      "ballista": "노포",
-      "ballistic": "탄도학의",
-      "bole": "던지다",
-      "bolide": "불덩이[폭발]유성",
-      "bolometer": "볼로미터",
-      "catabolic": "이화",
-      "catabolism": "이화작용",
-      "devil": "악마",
-      "diabolic": "악마의[같은]",
-      "diabolo": "디아볼로",
-      "emblem": "상징",
-      "embolic": "색전",
-      "embolus": "색전",
-      "hyperbola": "쌍곡선",
-      "hyperbole": "과장",
-      "metabolic": "물질[신진]대사의",
-      "metabolism": "신진[물질]대사",
-      "palaver": "쓸데없는짓",
-      "parabola": "포물선",
-      "parle": "대화",
-      "parley": "교섭",
-      "parol": "진술",
-      "parole": "가석방",
+      "hyperbole": "과장, 과장법",
       "problem": "문제",
-      "problematic": "문제가있는[많은]",
+      "problematic": "문제가 있는, 문제가 많은",
+      "anabolic": "동화 작용의, 근육을 키우는",
+      "devil": "악마",
+      "emblem": "상징, 표상",
+      "metabolic": "신진대사의",
+      "metabolism": "신진대사",
+      "parole": "가석방",
       "symbol": "상징",
       "symbolic": "상징적인",
+      "ametabolic": "변태하지 않는",
+      "amphibole": "각섬석",
+      "anabolism": "동화 작용",
+      "astrobleme": "운석이 떨어진 자국",
+      "ballista": "돌을 쏘던 고대 무기",
+      "ballistic": "탄도의, 탄도학의",
+      "bolide": "불덩이 유성",
+      "bolometer": "복사열 측정기",
+      "catabolic": "이화 작용의",
+      "catabolism": "이화 작용",
+      "diabolic": "악마 같은",
+      "diabolo": "공중 팽이 놀이",
+      "embolic": "색전의",
+      "embolus": "색전(혈관을 막는 덩어리)",
+      "hyperbola": "쌍곡선",
+      "palaver": "수다, 장황한 이야기",
+      "parabola": "포물선",
+      "parle": "대화",
+      "parley": "(적과의) 협상",
+      "parol": "구두의, 구두 진술",
       "symbolize": "상징하다"
-    }
+    },
+    "why": {
+      "anabolic": "ana(위로) + bol(던지다) + ic(~의) → 위로 쌓아 올리는",
+      "devil": "dia(가로질러) + bol(던지다) → 헐뜯는 말을 던지는 자 → 악마",
+      "emblem": "em(안에) + blem(던지다) → 안에 박아 넣은 무늬 → 상징",
+      "hyperbole": "hyper(너머로) + bole(던지다) → 정도를 넘겨 던진 말",
+      "metabolic": "meta(바꾸어) + bol(던지다) + ic(~의) → 몸속 물질을 바꾸는",
+      "metabolism": "meta(바꾸어) + bol(던지다) + ism(명사) → 먹은 것을 바꾸어 씀",
+      "parole": "para(곁에) + bol(던지다) → 빗댄 말 → 맹세의 말로 풀려남",
+      "problem": "pro(앞에) + blem(던지다) → 앞에 던져진 과제",
+      "problematic": "problem(문제) + atic(~한) → 문제가 있는",
+      "symbol": "sym(함께) + bol(던지다) → 서로 맞춰 보는 증표 → 상징",
+      "symbolic": "symbol(상징) + ic(~의) → 상징적인"
+    },
+    "far": [
+      "anabolic",
+      "devil",
+      "emblem",
+      "metabolic",
+      "metabolism",
+      "parole",
+      "symbol",
+      "symbolic"
+    ]
   },
   {
     "rank": 58,
     "root": "bold",
-    "meaning": ["bold"],
+    "meaning": ["대담한"],
     "origin": ["beald", "bald"],
     "from": "OldEnglish",
-    "ex": { "bold": "용감한", "boldness": "" }
+    "ex": {
+      "bold": "대담한, 용감한",
+      "boldness": "대담함"
+    },
+    "why": {
+      "bold": "beald(겁 없는) → 대담한"
+    }
   },
   {
     "rank": 59,
     "root": "bolt",
-    "meaning": ["bolt"],
+    "meaning": ["짧고 굵은 화살"],
     "origin": ["bolt"],
     "from": "OldEnglish",
-    "ex": { "bolt": "빗장" }
+    "ex": {
+      "bolt": "빗장, 볼트"
+    },
+    "why": {
+      "bolt": "bolt(짧고 굵은 화살) → 화살처럼 생긴 쇠막대 → 빗장"
+    },
+    "far": ["bolt"]
   },
   {
     "rank": 60,
     "root": "bomb",
-    "meaning": ["bomb"],
-    "origin": ["bombus"],
-    "from": "Latin",
-    "ex": { "bomb": "폭탄", "bombing": "폭격" }
+    "meaning": ["쿵 울리는 소리"],
+    "origin": ["bombos", "bombus"],
+    "from": "Greek",
+    "ex": {
+      "bomb": "폭탄",
+      "bombing": "폭격"
+    },
+    "why": {
+      "bomb": "bombos(쿵 울리는 소리) → 큰 소리를 내며 터지는 것"
+    }
   },
   {
     "rank": 61,
     "root": "bone",
-    "meaning": ["뼈", "bone"],
+    "meaning": ["뼈"],
     "origin": ["ban", "bone"],
     "from": "OldEnglish",
-    "ex": { "bone": "뼈" }
-  },
-  {
-    "rank": 62,
-    "root": "bonk",
-    "meaning": ["bonk"],
-    "origin": ["-"],
-    "from": "OldEnglish",
-    "ex": { "bonkers": "완전히제정신이아닌" }
-  },
-  {
-    "rank": 63,
-    "root": "boom",
-    "meaning": ["막대기", "빛줄기", "boom"],
-    "origin": ["boun"],
-    "from": "Scottish",
-    "ex": { "boom": "팔" }
+    "ex": {
+      "bone": "뼈"
+    },
+    "why": {
+      "bone": "ban(뼈) → 지금도 그대로 뼈"
+    }
   },
   {
     "rank": 64,
-    "root": "bore",
-    "meaning": ["bore"],
-    "origin": ["borian", "bor"],
-    "from": "OldEnglish",
+    "root": "bore(bore-)",
+    "meaning": ["지루하게 하다"],
+    "origin": ["bore"],
+    "from": "English",
     "ex": {
-      "bore": "지루하게[따분하게]만들다",
-      "bored": "지루해[따분해]하는",
-      "boredom": "지루함",
-      "boring": "재미없는"
+      "boredom": "지루함, 따분함",
+      "bored": "지루해하는",
+      "boring": "재미없는, 지루한"
+    },
+    "why": {
+      "boredom": "bore(지루하게 하다) + dom(상태) → 지루한 상태"
     }
   },
   {
     "rank": 65,
     "root": "borrow",
-    "meaning": ["borrow"],
-    "origin": ["borgian", "borh", "borg"],
+    "meaning": ["담보"],
+    "origin": ["borg", "borgian"],
     "from": "OldEnglish",
-    "ex": { "borrow": "빌리다" }
+    "ex": {
+      "borrow": "빌리다"
+    },
+    "why": {
+      "borrow": "borg(담보) → 담보를 맡기고 얻어 오다 → 빌리다"
+    }
   },
   {
     "rank": 66,
     "root": "boss",
-    "meaning": ["보스", "boss"],
-    "origin": ["baas", "baes"],
+    "meaning": ["주인"],
+    "origin": ["baas"],
     "from": "Dutch",
     "ex": {
-      "beef": "소[쇠]고기",
-      "boss": "상관",
-      "bossy": "우두머리행세를하는"
+      "boss": "상사, 우두머리",
+      "bossy": "이래라저래라하는"
+    },
+    "why": {
+      "boss": "baas(주인) → 일을 시키는 사람 → 상사"
     }
   },
   {
     "rank": 67,
     "root": "bottom",
-    "meaning": ["bottom"],
+    "meaning": ["바닥"],
     "origin": ["botm", "bodan"],
     "from": "OldEnglish",
-    "ex": { "bottom": "맨아래" }
+    "ex": {
+      "bottom": "맨 아래, 바닥"
+    },
+    "why": {
+      "bottom": "botm(땅바닥) → 맨 아래"
+    }
   },
   {
     "rank": 68,
     "root": "bound",
-    "meaning": ["경계", "한계;bound"],
+    "meaning": ["경계"],
     "origin": ["bunda", "bodina"],
     "from": "Latin",
-    "ex": { "boundary": "경계[한계]" }
+    "ex": {
+      "boundary": "경계, 한계"
+    },
+    "why": {
+      "boundary": "bound(경계) + ary(~에 관한 것) → 경계선"
+    }
   },
   {
     "rank": 69,
     "root": "bow",
-    "meaning": ["절하다", "bow"],
+    "meaning": ["구부리다"],
     "origin": ["bugan", "beag", "bogen"],
     "from": "OldEnglish",
-    "ex": { "bowed": "굽은" }
+    "ex": {
+      "bowed": "굽은, 고개를 숙인"
+    }
   },
   {
     "rank": 70,
     "root": "box",
-    "meaning": ["box"],
-    "origin": ["-"],
-    "from": "OldEnglish",
-    "ex": { "box": "권투를하다", "boxer": "권투선수" }
+    "meaning": ["주먹으로 치다"],
+    "origin": ["box"],
+    "from": "MiddleEnglish",
+    "ex": {
+      "box": "권투하다",
+      "boxer": "권투 선수"
+    },
+    "why": {
+      "box": "box(주먹질) → 주먹으로 겨루다",
+      "boxer": "box(권투하다) + er(사람) → 권투하는 사람"
+    }
   },
   {
     "rank": 71,
     "root": "brace",
     "meaning": ["팔"],
-    "origin": ["-"],
-    "from": "OldEnglish",
-    "ex": { "brace": "버팀대", "embrace": "포옹" }
+    "origin": ["bracchium"],
+    "from": "Latin",
+    "ex": {
+      "brace": "버팀대, 대비하다",
+      "embrace": "껴안다, 포옹"
+    },
+    "why": {
+      "brace": "brac(팔) → 두 팔로 붙들 듯 받쳐 주는 것",
+      "embrace": "em(안에) + brace(두 팔) → 두 팔 안에 넣다"
+    }
   },
   {
     "rank": 72,
     "root": "brain",
-    "meaning": ["뇌", "brain"],
+    "meaning": ["뇌"],
     "origin": ["brægen"],
     "from": "OldEnglish",
     "ex": {
-      "brain": "뇌",
-      "brainstorming": "창조적집단사고",
-      "brainy": "아주똑똑한"
+      "brain": "뇌, 두뇌",
+      "brainy": "아주 똑똑한",
+      "brainstorming": "브레인스토밍, 자유 토론"
+    },
+    "why": {
+      "brain": "brægen(뇌) → 생각을 맡은 뇌",
+      "brainy": "brain(두뇌) + y(~한) → 머리가 좋은"
     }
   },
   {
     "rank": 73,
     "root": "branch",
-    "meaning": ["branch"],
+    "meaning": ["짐승의 앞발"],
     "origin": ["branca"],
     "from": "Latin",
-    "ex": { "branch": "나뭇가지" }
-  },
-  {
-    "rank": 74,
-    "root": "brand",
-    "meaning": ["상표", "brand"],
-    "origin": ["brand", "brond"],
-    "from": "OldEnglish",
-    "ex": { "brand": "상표" }
+    "ex": {
+      "branch": "나뭇가지, 지점"
+    },
+    "why": {
+      "branch": "branca(짐승의 앞발) → 발가락처럼 갈라져 뻗은 가지"
+    },
+    "far": ["branch"]
   },
   {
     "rank": 75,
     "root": "break",
-    "meaning": ["break"],
+    "meaning": ["깨다"],
     "origin": ["brecan"],
     "from": "OldEnglish",
     "ex": {
-      "breach": "위반",
-      "break": "깨어지다",
-      "breakfast": "아침",
+      "breach": "위반, 틈",
+      "break": "깨다, 부서지다",
+      "breakfast": "아침 식사",
       "breaking": "파괴"
+    },
+    "why": {
+      "breach": "brecan(깨다)에서 갈라진 말 → 약속이나 벽을 깨뜨림",
+      "break": "brecan(깨다) → 조각나게 깨다, 부서지다",
+      "breakfast": "break(깨다) + fast(굶기) → 밤새 굶은 것을 깨는 식사"
     }
   },
   {
     "rank": 76,
     "root": "breast",
-    "meaning": ["가슴", "breast"],
+    "meaning": ["가슴"],
     "origin": ["breost"],
     "from": "OldEnglish",
-    "ex": { "breast": "유방" }
+    "ex": {
+      "breast": "가슴, 유방"
+    },
+    "why": {
+      "breast": "breost(가슴) → 지금도 그대로 가슴"
+    }
   },
   {
     "rank": 77,
     "root": "breath",
-    "meaning": ["호흡", "breath"],
+    "meaning": ["숨"],
     "origin": ["bræð", "bræth"],
     "from": "OldEnglish",
-    "ex": { "breath": "입김[숨]", "breathe": "호흡하다" }
+    "ex": {
+      "breath": "숨, 입김",
+      "breathe": "숨 쉬다"
+    },
+    "why": {
+      "breath": "bræth(김, 냄새) → 입에서 나오는 김 → 숨",
+      "breathe": "breath(숨) + e → 숨을 들이쉬고 내쉬다"
+    }
   },
   {
     "rank": 78,
     "root": "breeze",
-    "meaning": ["산들바람", "breeze"],
+    "meaning": ["찬 바람"],
     "origin": ["briza"],
     "from": "OldSpanish",
-    "ex": { "breeze": "산들바람" }
+    "ex": {
+      "breeze": "산들바람"
+    },
+    "why": {
+      "breeze": "briza(찬 북동풍) → 바다에서 솔솔 부는 바람 → 산들바람"
+    }
   },
   {
     "rank": 79,
-    "root": "brev(brev-)",
-    "meaning": ["작은", "short"],
-    "origin": ["brevis", "breve", "breviare"],
+    "root": "brev(brev-, brief)",
+    "meaning": ["짧은"],
+    "origin": ["brevis", "breviare"],
     "from": "Latin",
     "ex": {
-      "abbreviate": "줄여쓰다[축약하다]",
-      "abbreviated": "단축[생략]된",
-      "abbreviation": "축약형",
-      "abridge": "요약[축약]하다",
-      "brief": "짧은",
-      "briefly": "잠시"
+      "abbreviation": "약어, 축약형",
+      "abridge": "요약하다, 축약하다",
+      "brief": "짧은, 간단한",
+      "briefly": "잠시, 간단히",
+      "abbreviate": "줄여 쓰다, 축약하다",
+      "abbreviated": "줄여 쓴"
+    },
+    "why": {
+      "abbreviation": "ab(~쪽으로) + brevi(짧은) + ation(명사) → 짧게 줄인 말",
+      "abridge": "abbreviare(짧게 하다)가 프랑스어를 거친 꼴 → 짧게 줄이다",
+      "brief": "brevis(짧은)가 프랑스어를 거친 꼴 → 짧은",
+      "briefly": "brief(짧은) + ly → 짧게"
     }
   },
   {
     "rank": 80,
     "root": "bridge",
-    "meaning": ["다리", "bridge"],
+    "meaning": ["다리"],
     "origin": ["brycge", "brycgian", "brycg"],
     "from": "OldEnglish",
-    "ex": { "bridge": "다리" }
+    "ex": {
+      "bridge": "다리"
+    },
+    "why": {
+      "bridge": "brycg(다리) → 지금도 그대로 다리"
+    }
   },
   {
     "rank": 81,
     "root": "bright",
-    "meaning": ["밝은", "bright"],
+    "meaning": ["밝은"],
     "origin": ["beorht", "bryht"],
     "from": "OldEnglish",
-    "ex": { "bright": "밝은", "brighten": "밝아지다", "brightly": "밝게" }
+    "ex": {
+      "bright": "밝은, 똑똑한",
+      "brighten": "밝아지다",
+      "brightly": "밝게"
+    },
+    "why": {
+      "bright": "beorht(빛나는) → 밝은"
+    }
   },
   {
     "rank": 82,
     "root": "bring",
-    "meaning": ["bring"],
+    "meaning": ["가져오다"],
     "origin": ["bringan"],
     "from": "OldEnglish",
-    "ex": { "upbringing": "양육" }
+    "ex": {
+      "upbringing": "양육, 가정 교육"
+    }
   },
   {
     "rank": 83,
     "root": "broad",
-    "meaning": ["넓다", "wide"],
+    "meaning": ["넓은"],
     "origin": ["brad"],
     "from": "OldEnglish",
     "ex": {
-      "abroad": "해외에",
       "broad": "넓은",
       "broadcast": "방송하다",
-      "broadcaster": "방송인",
-      "broadcasting": "방송업[계]",
-      "broadly": "대략"
-    }
+      "broadly": "대략, 폭넓게",
+      "abroad": "해외에, 외국으로",
+      "broadcaster": "방송인, 방송사",
+      "broadcasting": "방송, 방송업"
+    },
+    "why": {
+      "abroad": "a(~에) + broad(넓은 곳) → 넓은 바깥세상에",
+      "broad": "brad(넓은) → 폭이 넓은",
+      "broadcast": "broad(널리) + cast(던지다) → 씨 뿌리듯 소식을 널리 퍼뜨리다",
+      "broadly": "broad(넓은) + ly → 넓게 보아"
+    },
+    "far": ["abroad"]
   },
   {
     "rank": 84,
     "root": "brood",
-    "meaning": ["새끼", "태아", "brood"],
+    "meaning": ["알을 품다", "새끼"],
     "origin": ["brod", "bred"],
     "from": "OldEnglish",
-    "ex": { "brood": "새끼들" }
+    "ex": {
+      "breed": "새끼를 낳다; 품종",
+      "breeding": "번식, 사육",
+      "brood": "한배에서 난 새끼들"
+    },
+    "why": {
+      "breed": "brood(알을 품다)와 한 뿌리 → 새끼를 품어 기르다",
+      "breeding": "breed(새끼를 낳아 기르다) + ing"
+    }
   },
   {
     "rank": 85,
     "root": "brother",
-    "meaning": ["brother"],
+    "meaning": ["형제"],
     "origin": ["broþor", "brothor"],
     "from": "OldEnglish",
-    "ex": { "brother": "형" }
+    "ex": {
+      "brother": "형제, 형, 남동생"
+    },
+    "why": {
+      "brother": "brothor(형제) → 라틴어 frater(형제)와 한 뿌리에서 나온 말"
+    }
   },
   {
     "rank": 86,
     "root": "brow",
-    "meaning": ["이마", "눈썹", "eyebrow"],
+    "meaning": ["눈썹", "이마"],
     "origin": ["bru", "brua"],
     "from": "OldEnglish",
-    "ex": { "brow": "이마", "eyebrow": "눈썹" }
+    "ex": {
+      "eyebrow": "눈썹",
+      "brow": "이마"
+    },
+    "why": {
+      "eyebrow": "eye(눈) + brow(눈썹) → 눈 위의 눈썹"
+    }
   },
   {
     "rank": 87,
     "root": "brown",
-    "meaning": ["갈색", "brown"],
+    "meaning": ["어두운 빛의"],
     "origin": ["brun"],
     "from": "OldEnglish",
-    "ex": { "brown": "갈색[밤색/고동색]의" }
+    "ex": {
+      "brown": "갈색의, 갈색"
+    },
+    "why": {
+      "brown": "brun(어두운 빛의) → 어두운 흙빛의"
+    }
   },
   {
     "rank": 88,
     "root": "brusque",
-    "meaning": ["brusque"],
-    "origin": ["bruko-"],
-    "from": "Gaulish",
-    "ex": { "brusque": "무뚝뚝한" }
+    "meaning": ["거친"],
+    "origin": ["brusco"],
+    "from": "Italian",
+    "ex": {
+      "brusque": "무뚝뚝한, 퉁명스러운"
+    },
+    "why": {
+      "brusque": "brusco(맛이 떫고 거친) → 말투가 거친"
+    }
   },
   {
     "rank": 89,
     "root": "buck",
-    "meaning": ["사슴", "buck"],
+    "meaning": ["수사슴"],
     "origin": ["bucca", "buck", "buc"],
     "from": "OldEnglish",
-    "ex": { "buck": "달러" }
+    "ex": {
+      "buck": "수사슴, (구어) 달러"
+    }
   },
   {
     "rank": 90,
     "root": "bucket",
-    "meaning": ["양동이", "bucket"],
+    "meaning": ["불룩한 그릇"],
     "origin": ["buquet"],
     "from": "French",
-    "ex": { "bucket": "양동이" }
+    "ex": {
+      "bucket": "양동이"
+    },
+    "why": {
+      "bucket": "buc(배가 불룩한 그릇) + et(작은 것) → 양동이"
+    }
   },
   {
     "rank": 91,
     "root": "budget",
-    "meaning": ["예산", "budget"],
+    "meaning": ["가죽 주머니"],
     "origin": ["bulga"],
     "from": "Latin",
-    "ex": { "budget": "예산" }
+    "ex": {
+      "budget": "예산"
+    },
+    "why": {
+      "budget": "bulga(가죽 주머니) → 돈을 넣어 두는 주머니 → 쓸 돈, 예산"
+    },
+    "far": ["budget"]
   },
   {
     "rank": 92,
-    "root": "buffer",
-    "meaning": ["완충", "buffer"],
+    "root": "buff(buff-)",
+    "meaning": ["치기"],
     "origin": ["bufe"],
     "from": "French",
-    "ex": { "buffer": "완충제" }
+    "ex": {
+      "buffer": "완충 장치, 완충제"
+    },
+    "why": {
+      "buffer": "buff(치기) + er(것) → 부딪치는 힘을 받아 주는 것"
+    }
   },
   {
     "rank": 93,
     "root": "build",
-    "meaning": ["건설", "거주", "build"],
+    "meaning": ["짓다"],
     "origin": ["byldan", "bold", "botl"],
     "from": "OldEnglish",
     "ex": {
-      "build": "",
-      "buildable": "세울수있는",
+      "build": "짓다, 건설하다",
       "builder": "건축업자",
-      "building": "건물",
-      "rebuild": "다시세우다[재건하다]"
+      "rebuild": "다시 세우다, 재건하다",
+      "buildable": "지을 수 있는",
+      "building": "건물"
+    },
+    "why": {
+      "build": "byldan(집을 짓다) → 짓다, 세우다",
+      "builder": "build(짓다) + er(사람) → 집 짓는 사람",
+      "rebuild": "re(다시) + build(짓다) → 다시 짓다"
     }
   },
   {
     "rank": 94,
     "root": "bulk",
-    "meaning": ["덩어리", "bulk"],
+    "meaning": ["짐 더미"],
     "origin": ["bulki"],
     "from": "OldNorse",
-    "ex": { "bulk": "대부분" }
+    "ex": {
+      "bulk": "큰 부피, 대부분"
+    },
+    "why": {
+      "bulk": "bulki(배에 실은 짐 더미) → 큰 덩어리 → 대부분"
+    }
   },
   {
     "rank": 95,
-    "root": "bull",
-    "meaning": ["거품", "bubble", "flask"],
-    "origin": ["bullire", "bulla"],
+    "root": "bull(bull-, boil, bill)",
+    "meaning": ["거품", "둥근 것"],
+    "origin": ["bulla", "bullire"],
     "from": "Latin",
-    "ex": { "boil": "끓다[끓이다]", "bullet": "총알" }
-  },
-  {
-    "rank": 96,
-    "root": "bunch",
-    "meaning": ["묶음", "bunch"],
-    "origin": ["bondje", "boud"],
-    "from": "Flemish",
-    "ex": { "bunch": "다발" }
+    "ex": {
+      "boil": "끓다, 끓이다",
+      "bullet": "총알",
+      "bulletin": "게시, 공지",
+      "bill": "계산서, 법안, 지폐"
+    },
+    "why": {
+      "boil": "bullire(거품이 일다) → 보글보글 끓다",
+      "bullet": "bull(둥근 것) + et(작은 것) → 작고 둥근 쇠알",
+      "bulletin": "bulla(둥근 도장) → 도장 찍은 공문 → 널리 알리는 글",
+      "bill": "bulla(둥근 도장) → 도장 찍은 문서 → 계산서, 법안"
+    },
+    "far": ["bulletin", "bill"]
   },
   {
     "rank": 97,
     "root": "bunk",
-    "meaning": ["bunk", "헛소리"],
-    "origin": ["bunker", "Bunkum"],
+    "meaning": ["헛소리"],
+    "origin": ["bunkum"],
     "from": "English",
-    "ex": { "aneurysm": "침상", "debunk": "틀렸음을드러내다[밝히다]" }
+    "ex": {
+      "debunk": "틀렸음을 밝히다"
+    },
+    "why": {
+      "debunk": "de(벗기다) + bunk(헛소리) → 헛소리의 껍질을 벗기다"
+    }
   },
   {
     "rank": 98,
     "root": "bureau",
-    "meaning": ["사무실", "office"],
-    "origin": ["bure", "burrus", "burra", "bura"],
-    "from": "Latin",
-    "ex": { "bureaucracy": "요식체계" }
+    "meaning": ["책상", "사무실"],
+    "origin": ["bureau", "burra"],
+    "from": "French",
+    "ex": {
+      "bureaucracy": "관료제, 관료주의"
+    },
+    "why": {
+      "bureaucracy": "bureau(사무실) + cracy(다스림) → 사무실의 관리들이 다스림"
+    }
   },
   {
     "rank": 99,
-    "root": "burn",
-    "meaning": ["타오르다", "burn"],
-    "origin": ["brenna"],
+    "root": "burn(burn, brand)",
+    "meaning": ["불타다"],
+    "origin": ["brenna", "brand"],
     "from": "OldNorse",
-    "ex": { "burn": "타오르다", "burning": "불타는", "burnt": "덴[탄]" }
+    "ex": {
+      "burn": "타다, 태우다",
+      "brand": "상표, 낙인",
+      "burning": "불타는",
+      "burnt": "불에 탄, 덴"
+    },
+    "why": {
+      "burn": "brenna(불타다) → 타다, 태우다",
+      "brand": "brand(불붙은 나무) → 달군 쇠로 찍은 표시 → 상표"
+    },
+    "far": ["brand"]
   },
   {
     "rank": 100,
     "root": "burst",
-    "meaning": ["터지다", "burst"],
+    "meaning": ["갑자기 깨지다"],
     "origin": ["berstan", "bærst", "borsten", "byrst"],
     "from": "OldEnglish",
-    "ex": { "burst": "터지다" }
+    "ex": {
+      "burst": "터지다, 터뜨리다"
+    },
+    "why": {
+      "burst": "berstan(갑자기 깨지다) → 안에서 밖으로 터지다"
+    }
   },
   {
     "rank": 101,
-    "root": "bury",
-    "meaning": ["묻다", "bury"],
+    "root": "bury(bury, buri-)",
+    "meaning": ["묻다"],
     "origin": ["byrgan", "beorgan"],
     "from": "OldEnglish",
-    "ex": { "burial": "매장", "bury": "묻다[매장하다]" }
+    "ex": {
+      "burial": "매장, 장례",
+      "bury": "묻다, 매장하다"
+    },
+    "why": {
+      "burial": "buri(묻다) + al(명사) → 땅에 묻음",
+      "bury": "byrgan(흙을 덮다) → 땅에 묻다"
+    }
   },
   {
     "rank": 102,
-    "root": "busy",
-    "meaning": ["바쁜", "busy"],
+    "root": "busy(busy, busi-)",
+    "meaning": ["바쁜"],
     "origin": ["bisig", "bisgian"],
     "from": "OldEnglish",
-    "ex": { "business": "사업", "businessman": "회사원" }
+    "ex": {
+      "business": "사업, 일",
+      "businessman": "사업가, 회사원"
+    },
+    "why": {
+      "business": "busi(바쁜) + ness(상태) → 바쁘게 매달리는 일",
+      "businessman": "business(사업) + man(사람) → 사업하는 사람"
+    }
   },
   {
     "rank": 103,
     "root": "button",
-    "meaning": ["버튼", "button"],
+    "meaning": ["단추"],
     "origin": ["boton", "bouton", "bouter", "boter", "butt"],
     "from": "French",
-    "ex": { "buttonophobia": "단추공포증", "buttons": "보이" }
+    "ex": {
+      "buttonophobia": "단추 공포증",
+      "buttons": "단추, 버튼"
+    }
   },
   {
     "rank": 104,
     "root": "buy",
-    "meaning": ["사다", "buy"],
+    "meaning": ["사다"],
     "origin": ["bycgan", "bicgan"],
     "from": "OldEnglish",
-    "ex": { "buy": "사다[사주다]", "buyer": "구매자" }
+    "ex": {
+      "buy": "사다, 사 주다",
+      "buyer": "구매자, 사는 사람"
+    },
+    "why": {
+      "buy": "bycgan(값을 치르고 얻다) → 사다",
+      "buyer": "buy(사다) + er(사람) → 사는 사람"
+    }
   },
   {
     "rank": 105,
     "root": "buzz",
-    "meaning": ["윙윙소리", "buzz"],
+    "meaning": ["윙윙 소리"],
     "origin": ["buzz"],
     "from": "imitative/echoic",
-    "ex": { "buzz": "윙윙거리다" }
+    "ex": {
+      "buzz": "윙윙거리다"
+    },
+    "why": {
+      "buzz": "벌이 윙윙대는 소리를 흉내 낸 말 → 윙윙거리다"
+    }
   },
   {
     "rank": 106,
-    "root": "byss",
-    "meaning": ["바닥", "bottom"],
+    "root": "byss(-byss, -bysm)",
+    "meaning": ["바닥"],
     "origin": ["byssos"],
     "from": "Greek",
-    "ex": { "abysmal": "", "abyss": "심연" }
-  },
-  {
-    "like": 0,
-    "rank": 107,
-    "root": "bal",
-    "meaning": ["부풀어(swollen)", "매우 큰(bulky)", "공(ball)"],
-    "origin": ["bal", "bul", "bulky ball"],
-    "ex": { "balloon": "풍선", "bullet": "탄알" },
-    "role": ["Root"],
-    "moreEx": [
-      "balloon 풍선",
-      "bullet 탄알 / bulletin 게시, 공시 / bulk 크기, 부피"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 108,
-    "root": "ben",
-    "meaning": "좋은 (good)",
-    "origin": ["ben", "bon", "good or well"],
-    "ex": { "benediction": "축복", "bonus": "보너스", "benign": "친절한" },
-    "role": ["Root"],
-    "moreEx": [
-      "benefit (좋게 만들어진) 이익, 혜택 / benediction 축복",
-      "bon vivant 미식가 / bona fide 선의로 / bonus 보너스",
-      "benign (좋은 태생이라서) 친절한",
-      "benign 친절한 / benefactor 후원자, 은인 / beneficent  선을 행하는, 친절한 / benevolent 자선의, 자비로운"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 109,
-    "root": "bit",
-    "meaning": "물다 (bite)",
-    "origin": ["bit", "bite"],
-    "ex": { "backbite": "험담하다", "bitterly": "몹시" },
-    "role": ["Root"],
-    "moreEx": ["backbite 험담하다 / bitterly 몹시"]
+    "ex": {
+      "abysmal": "지독하게 나쁜, 최악의",
+      "abyss": "심연, 깊은 구렁"
+    },
+    "why": {
+      "abysmal": "a(없는) + bysm(바닥) + al(~한) → 바닥을 모를 만큼 나쁜"
+    }
   }
 ]

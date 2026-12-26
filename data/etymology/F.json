@@ -2,1339 +2,1899 @@
   {
     "rank": 1,
     "root": "fabr(fabr-)",
-    "meaning": ["천(직물)", "fabric"],
-    "origin": ["fabrica", "faber", "fabri", "forge"],
+    "meaning": ["만들다"],
+    "origin": ["faber", "fabrica"],
     "from": "Latin",
-    "ex": { "fabric": "직물" }
+    "ex": {
+      "fabric": "직물, 천"
+    },
+    "why": {
+      "fabric": "fabrica(공들여 만든 것) → 실로 짜서 만든 것 → 직물"
+    }
   },
   {
     "rank": 2,
-    "root": "fac(fac, fact, -fect, fic)",
-    "meaning": ["만들다", "하다", "make"],
-    "origin": ["facere", "factus", "ficus", "facilis"],
+    "root": "fac(fac-, fact-, fect-, fic-, facil-, feit)",
+    "meaning": ["만들다", "하다"],
+    "origin": ["facere", "factus"],
     "from": "Latin",
     "ex": {
-      "affair": "일[문제]",
-      "affect": "영향을미치다",
-      "affecting": "충격적인",
-      "affection": "애착",
-      "affectionate": "다정한",
-      "affectionately": "다정하게",
-      "artefact": "인공물[가공품]",
-      "artficial": "제작",
-      "artifact": "인공물",
-      "artifice": "책략",
-      "artificial": "인공[인조]의",
+      "affair": "일, 사건",
+      "affect": "영향을 미치다",
+      "artefact": "인공물, 유물",
+      "artifact": "인공물, 유물",
+      "artifice": "책략, 속임수",
+      "artificial": "인공의, 인조의",
       "artificially": "인위적으로",
-      "benefaction": "기부금",
-      "benefactor": "후원자",
-      "benefice": "유급성직자의직책",
+      "benefaction": "기부, 선행",
+      "benefactor": "후원자, 은인",
       "beneficiary": "수혜자",
-      "benefit": "혜택",
-      "calefaction": "가열",
-      "calefactory": "난방[가열]용의",
-      "chafe": "쓸리다[까이다]",
-      "defeat": "패배시키다[물리치다/이기다]",
-      "defect": "결함",
-      "deficiency": "결핍[부족]",
-      "deficient": "부족한[결핍된]",
-      "deficit": "적자",
+      "benefit": "혜택, 이익",
+      "defeat": "물리치다, 패배",
+      "defect": "결함, 결점",
+      "deficiency": "결핍, 부족",
+      "deficient": "부족한, 결핍된",
+      "deficit": "적자, 부족액",
       "difficult": "어려운",
-      "difficulty": "어려움",
-      "edifice": "건물;조직",
-      "effect": "영향",
+      "difficulty": "어려움, 곤란",
+      "edifice": "큰 건물",
+      "effect": "영향, 효과",
       "effective": "효과적인",
       "effectively": "효과적으로",
-      "effectiveness": "유효",
-      "effects": "물품",
-      "efficiency": "효율",
-      "efficient": "능률적인",
-      "efficiently": "능률적으로",
-      "face": "얼굴",
-      "facial": "얼굴의",
-      "facile": "술술하는",
-      "facilitate": "가능하게[용이하게]하다",
-      "facility": "시설[기관]",
-      "fact": "점[실상/실제]",
-      "faction": "파벌",
-      "factor": "요인",
+      "effectiveness": "효과, 유효성",
+      "efficiency": "효율, 능률",
+      "efficient": "효율적인, 능률적인",
+      "efficiently": "효율적으로",
+      "facile": "손쉬운, 안이한",
+      "facilitate": "용이하게 하다, 돕다",
+      "facility": "시설, 재능",
+      "fact": "사실",
+      "factor": "요인, 요소",
       "factory": "공장",
-      "faculty": "능력[기능]",
-      "fashion": "유행",
-      "fashionable": "유행하는",
-      "fashioned": "…식[류",
-      "feat": "위업",
-      "feature": "특색",
-      "fiat": "명령",
-      "ineffective": "효과[효력]없는",
-      "inefficient": "비효율[비능률]적인",
-      "infect": "감염시키다",
-      "infection": "감염",
-      "infectious": "전염되는[전염성의]",
+      "faculty": "능력, 교수진",
+      "ineffective": "효과 없는",
+      "inefficient": "비효율적인",
       "insufficient": "불충분한",
-      "laissez-faire": "자유방임주의",
-      "manufacture": "제조[생산]하다",
-      "non-profit": "비영리적인",
-      "perfect": "완벽한[완전한/온전한]",
-      "perfection": "완벽",
-      "perfectionist": "완벽주의자",
-      "perfectly": "완전히",
-      "proficiency": "숙달",
+      "manufacture": "제조하다, 제조",
+      "perfect": "완벽한",
+      "perfectly": "완벽하게, 완전히",
+      "proficiency": "숙달, 능숙함",
       "proficient": "능숙한",
-      "profit": "이익",
-      "profitable": "수익성이있는[있을것같은]",
-      "sacrifice": "희생",
+      "sacrifice": "희생, 제물",
       "satisfaction": "만족",
       "suffice": "충분하다",
       "sufficient": "충분한",
       "sufficiently": "충분히",
-      "surface": "표면[표층]",
+      "surface": "표면, 수면",
+      "counterfeit": "위조의, 가짜의",
+      "munificent": "후한, 아낌없이 주는",
+      "prolific": "다작의, 다산의",
+      "superficial": "피상적인, 표면의",
+      "surfeit": "과다, 과잉",
+      "satisfy": "만족시키다",
+      "affection": "애정, 애착",
+      "affectionate": "다정한",
+      "benefice": "유급 성직",
+      "chafe": "쓸려서 벗겨지다",
+      "face": "얼굴, 직면하다",
+      "faction": "파벌",
+      "fashion": "유행, 방식",
+      "feature": "특징, 이목구비",
+      "fiat": "명령, 인가",
+      "infect": "감염시키다",
+      "infection": "감염, 전염병",
+      "infectious": "전염되는",
+      "profit": "이익, 수익",
+      "profitable": "이익이 되는, 유익한",
+      "forfeit": "몰수당하다, 박탈당하다",
+      "officious": "참견하는",
+      "affecting": "감동적인, 애처로운",
+      "affectionately": "다정하게",
+      "calefaction": "가열",
+      "calefactory": "난방용의, 데우는",
+      "effects": "소지품, 물품",
+      "facial": "얼굴의",
+      "fashionable": "유행하는",
+      "fashioned": "~식의, ~풍의",
+      "feat": "위업",
+      "laissez-faire": "자유방임주의",
+      "non-profit": "비영리적인",
+      "perfection": "완벽",
+      "perfectionist": "완벽주의자",
       "surficial": "표면의"
-    }
+    },
+    "why": {
+      "affair": "af(~에) + fair(하다) → 해야 할 일 → 일, 사건",
+      "affect": "af(~에) + fect(하다) → 무엇에 작용하다 → 영향을 미치다",
+      "affection": "affect(마음을 움직이다) + ion(명사) → 마음이 움직임 → 애정",
+      "affectionate": "affection(애정) + ate(~한) → 애정이 넘치는 → 다정한",
+      "artefact": "arte(기술로) + fact(만든) → 사람 손으로 만든 것 → 인공물",
+      "artifact": "arti(기술로) + fact(만든) → 사람 손으로 만든 것 → 인공물",
+      "artifice": "arti(기술) + fice(만들다) → 솜씨를 부려 꾸며 냄 → 책략",
+      "artificial": "arti(기술) + fic(만들다) + ial(~의) → 사람의 기술로 만든 → 인공의",
+      "artificially": "artificial(인공의) + ly → 인위적으로",
+      "benefaction": "bene(좋게) + fact(하다) + ion(명사) → 좋은 일을 함 → 기부",
+      "benefactor": "bene(좋게) + fact(하다) + or(사람) → 좋은 일을 해 주는 사람",
+      "benefice": "bene(좋게) + fice(하다) → 베푼 은혜 → 봉급이 딸린 성직",
+      "beneficiary": "benefice(베푼 은혜) + ary(사람) → 은혜를 받는 사람",
+      "benefit": "bene(좋게) + fit(하다) → 좋게 해 주는 것 → 혜택",
+      "chafe": "cha(따뜻한) + fe(만들다) → 따뜻해지게 비비다 → 쓸려서 벗겨지다",
+      "counterfeit": "counter(맞대어) + feit(만들다) → 진짜에 대고 똑같이 만든 → 위조의",
+      "defeat": "de(반대로) + feat(하다) → 이룬 것을 무너뜨리다 → 물리치다",
+      "defect": "de(모자라게) + fect(만들다) → 모자라게 만들어진 데 → 결함",
+      "deficiency": "deficient(부족한) + cy(상태) → 부족함 → 결핍",
+      "deficient": "de(모자라게) + fici(하다) → 다 해내지 못한 → 부족한",
+      "deficit": "de(모자라게) + fic(하다) → 채우지 못한 돈 → 적자",
+      "difficult": "dif(아닌) + fic(하다) → 하기 쉽지 않은 → 어려운",
+      "difficulty": "difficult(어려운) + y(명사) → 어려움",
+      "edifice": "edi(집) + fice(만들다) → 크게 지은 집 → 큰 건물",
+      "effect": "ef(밖으로) + fect(하다) → 한 일이 밖으로 드러난 것 → 효과",
+      "effective": "effect(효과) + ive(~한) → 효과가 있는",
+      "effectively": "effective(효과적인) + ly → 효과적으로",
+      "effectiveness": "effective(효과적인) + ness(상태) → 효과가 있음",
+      "efficiency": "efficient(효율적인) + cy(상태) → 효율",
+      "efficient": "ef(밖으로) + fici(하다) → 하는 만큼 결과를 내는 → 효율적인",
+      "efficiently": "efficient(효율적인) + ly → 효율적으로",
+      "face": "facies(만들어진 생김새) → 사람의 생김새 → 얼굴",
+      "facile": "fac(하다) + ile(~하기 쉬운) → 힘들이지 않고 하는 → 손쉬운",
+      "facilitate": "facil(하기 쉬운) + itate(하다) → 하기 쉽게 만들다",
+      "facility": "facil(하기 쉬운) + ity(명사) → 일을 쉽게 해 주는 것 → 시설",
+      "fact": "fact(한 일) → 실제로 일어난 일 → 사실",
+      "faction": "fact(하다) + ion(명사) → 함께 일을 꾸미는 무리 → 파벌",
+      "factor": "fact(만들다) + or(~하는 것) → 결과를 만드는 것 → 요인",
+      "factory": "fact(만들다) + ory(곳) → 물건을 만드는 곳 → 공장",
+      "faculty": "facul(하기 쉬운) + ty(명사) → 쉽게 해내는 힘 → 능력",
+      "fashion": "fash(만들다) + ion(명사) → 만드는 방식 → 옷 입는 방식 → 유행",
+      "feature": "feat(만들다) + ure(것) → 만들어진 생김새 → 눈에 띄는 특징",
+      "fiat": "fiat(라틴어로 '그렇게 되어라') → 그대로 따라야 하는 말 → 명령",
+      "forfeit": "for(벗어나) + feit(하다) → 법을 벗어난 짓을 하다 → 벌로 빼앗기다",
+      "ineffective": "in(아닌) + effective(효과적인) → 효과 없는",
+      "inefficient": "in(아닌) + efficient(효율적인) → 비효율적인",
+      "infect": "in(안에) + fect(하다) → 담가서 물들이다 → 병을 옮기다 → 감염시키다",
+      "infection": "infect(감염시키다) + ion(명사) → 감염",
+      "infectious": "infect(감염시키다) + ious(~하는) → 전염되는",
+      "insufficient": "in(아닌) + sufficient(충분한) → 불충분한",
+      "manufacture": "manu(손) + fact(만들다) + ure(명사) → 손으로 만듦 → 제조",
+      "munificent": "muni(선물) + fic(하다) → 선물을 아끼지 않는 → 후한",
+      "officious": "of(일) + fic(하다) → 남의 일까지 하려 드는 → 참견하는",
+      "perfect": "per(끝까지) + fect(만들다) → 끝까지 다 만든 → 완벽한",
+      "perfectly": "perfect(완벽한) + ly → 완벽하게",
+      "proficiency": "proficient(능숙한) + cy(상태) → 능숙함",
+      "proficient": "pro(앞으로) + fici(하다) → 실력이 앞서 나아간 → 능숙한",
+      "profit": "pro(앞으로) + fit(하다) → 앞으로 나아가 얻은 것 → 이익",
+      "profitable": "profit(이익) + able(~할 만한) → 이익이 될 만한",
+      "prolific": "proli(자손) + fic(만들다) → 자손을 많이 낳는 → 다작의",
+      "sacrifice": "sacri(신성한) + fice(만들다) → 신에게 바치는 것 → 희생",
+      "satisfaction": "satis(충분한) + fact(하다) + ion(명사) → 충분히 해 줌 → 만족",
+      "suffice": "suf(밑에서) + fice(하다) → 밑을 받쳐 채우다 → 충분하다",
+      "sufficient": "suffice(충분하다) + ent(~한) → 충분한",
+      "sufficiently": "sufficient(충분한) + ly → 충분히",
+      "superficial": "super(위에) + fic(겉모습) + ial(~의) → 겉만 보는 → 피상적인",
+      "surface": "sur(위에) + face(겉모습) → 맨 위의 겉 → 표면",
+      "surfeit": "sur(넘게) + feit(하다) → 지나치게 함 → 과다",
+      "satisfy": "satis(충분한) + fy(= fac, 만들다) → 충분하게 하다"
+    },
+    "far": [
+      "affection",
+      "affectionate",
+      "benefice",
+      "chafe",
+      "face",
+      "faction",
+      "fashion",
+      "feature",
+      "fiat",
+      "forfeit",
+      "infect",
+      "infection",
+      "infectious",
+      "officious",
+      "profit",
+      "profitable"
+    ]
   },
   {
     "rank": 3,
     "root": "fair",
-    "meaning": ["공정한", "fair"],
+    "meaning": ["공정한"],
     "origin": ["fæger"],
     "from": "OldEnglish",
     "ex": {
-      "fair": "타당한",
-      "fairly": "상당히",
+      "fair": "공정한, 타당한",
       "fairness": "공정성",
+      "unfair": "불공평한, 부당한",
+      "fairly": "꽤, 공정하게",
       "fairway": "페어웨이",
-      "unfair": "부당한",
       "unfairly": "불공평하게",
       "unfairness": "불공평"
-    }
+    },
+    "why": {
+      "fair": "fæger(아름다운) → 흠 없이 깨끗한 → 한쪽에 치우치지 않은 → 공정한",
+      "fairly": "fair(알맞은) + ly → 알맞은 만큼 → 꽤",
+      "fairness": "fair(공정한) + ness(상태) → 공정함",
+      "unfair": "un(아닌) + fair(공정한) → 공정하지 않은"
+    },
+    "far": ["fairly"]
   },
   {
     "rank": 4,
-    "root": "fall",
-    "meaning": ["거짓", "속이다", "false"],
-    "origin": ["fallere", "falsus", "fallax", "fallacis"],
+    "root": "fall(fall-, fals-, fail, fault)",
+    "meaning": ["속이다", "어긋나다"],
+    "origin": ["fallere", "falsus"],
     "from": "Latin",
     "ex": {
-      "default": "채무불이행",
-      "fail": "~실패하다",
+      "default": "채무 불이행, 기본값",
+      "fail": "실패하다",
       "failure": "실패",
-      "fallible": "실수를할[틀릴]수있는",
-      "false": "틀린",
-      "fault": "잘못"
+      "fallible": "틀릴 수 있는",
+      "false": "틀린, 거짓의",
+      "fault": "잘못, 결점"
+    },
+    "why": {
+      "default": "de(떨어져) + fault(어긋나다) → 해야 할 일을 하지 않음 → 채무 불이행",
+      "fail": "fallere(어긋나다) → 기대에 어긋나다 → 실패하다",
+      "failure": "fail(실패하다) + ure(명사) → 실패",
+      "fallible": "fall(속다) + ible(~할 수 있는) → 속아서 틀릴 수 있는",
+      "false": "fals(속인) → 속여서 참이 아닌 → 거짓의",
+      "fault": "fallere(어긋나다) → 제대로 되지 못한 것 → 잘못"
     }
   },
   {
     "rank": 5,
-    "root": "famili",
-    "meaning": ["시중드는사람"],
-    "origin": [
-      "familia",
-      "famulus",
-      "famula",
-      "famulanter",
-      "famulitas",
-      "familiaricus",
-      "familiaritas"
-    ],
+    "root": "famili(famili-)",
+    "meaning": ["집안 사람"],
+    "origin": ["familia"],
     "from": "Latin",
     "ex": {
-      "familial": "가족의",
-      "familiar": "익숙한",
+      "familiar": "익숙한, 친숙한",
       "family": "가족",
-      "materfamilias": "모친",
-      "paterfamilias": "가장",
-      "unfamiliar": "익숙지않은"
+      "unfamiliar": "익숙하지 않은, 낯선",
+      "familial": "가족의",
+      "materfamilias": "집안의 안주인",
+      "paterfamilias": "가장"
+    },
+    "why": {
+      "familiar": "famili(집안 사람) + ar(~의) → 한집안 사람처럼 잘 아는 → 친숙한",
+      "family": "familia(한집에 딸린 사람들) → 가족",
+      "unfamiliar": "un(아닌) + familiar(익숙한) → 익숙하지 않은"
     }
   },
   {
     "rank": 6,
     "root": "far",
-    "meaning": ["멀리", "먼", "far"],
+    "meaning": ["먼"],
     "origin": ["feorr", "feor"],
     "from": "OldEnglish",
-    "ex": { "far": "멀리", "faraway": "멀리떨어진", "further": "더멀리에[로]" }
+    "ex": {
+      "far": "멀리, 먼",
+      "further": "더 멀리, 더 나아가",
+      "faraway": "멀리 떨어진"
+    },
+    "why": {
+      "far": "feorr(먼) → 거리가 많이 떨어진",
+      "further": "forth(앞으로)의 비교급 → 지금은 far(멀리)의 비교급으로 쓰는 말"
+    }
   },
   {
     "rank": 7,
-    "root": "far(far-, fat-, fam-)",
-    "meaning": ["이야기", "speak"],
-    "origin": ["fari", "fateri", "fatus", "fama", "fabula", "fantis", "fans"],
+    "root": "fam(fa-, fam-, fan-, fat-, fess-)",
+    "meaning": ["말하다"],
+    "origin": ["fari", "fama", "fateri"],
     "from": "Latin",
     "ex": {
-      "confess": "자백하다",
-      "confession": "자백",
+      "confess": "고백하다, 자백하다",
       "fable": "우화",
-      "fabulous": "기막히게좋은[멋진]",
-      "fairy": "요정",
       "fame": "명성",
       "famous": "유명한",
-      "famously": "유명하게",
-      "fatal": "죽음을초래하는",
+      "infamous": "악명 높은",
+      "infant": "유아, 갓난아기",
+      "profess": "공언하다, 주장하다",
+      "professor": "교수",
+      "fabulous": "기막히게 좋은, 엄청난",
+      "fatal": "치명적인, 죽음을 부르는",
       "fate": "운명",
-      "fess": "고백하다",
-      "infamous": "악명높은",
+      "profession": "직업, 전문직",
+      "professional": "직업의, 전문적인",
+      "professionally": "직업적으로, 전문적으로",
+      "confession": "자백",
+      "fairy": "요정",
+      "famously": "유명하게",
       "infancy": "유아기",
-      "infant": "유아",
-      "preface": "서문",
-      "profess": "주장하다",
-      "profession": "직업[직종]",
-      "professional": "직업[직종]의",
-      "professionally": "직업적으로",
-      "professor": "정교수[교수]"
-    }
+      "preface": "서문"
+    },
+    "why": {
+      "confess": "con(모두) + fess(말하다) → 숨김없이 다 말하다 → 고백하다",
+      "fable": "fabula(말로 전해 온 이야기) → 교훈을 담은 이야기 → 우화",
+      "fabulous": "fabul(이야기) + ous(~한) → 옛이야기에나 나올 법한 → 기막히게 좋은",
+      "fame": "fama(사람들이 하는 말) → 널리 입에 오르내림 → 명성",
+      "famous": "fame(명성) + ous(~이 있는) → 명성이 있는 → 유명한",
+      "fatal": "fate(운명) + al(~의) → 죽을 운명의 → 치명적인",
+      "fate": "fat(말한) → 신이 이미 말해 둔 앞날 → 운명",
+      "infamous": "in(반대) + famous(이름난) → 나쁜 쪽으로 이름난 → 악명 높은",
+      "infant": "in(아닌) + fant(말하는) → 아직 말을 못 하는 아이 → 유아",
+      "profess": "pro(앞에서) + fess(말하다) → 사람들 앞에서 말하다 → 공언하다",
+      "profession": "profess(공언하다) + ion(명사) → 내 일이라고 밝힌 것 → 직업",
+      "professional": "profession(전문직) + al(~의) → 전문적인",
+      "professionally": "professional(전문적인) + ly → 전문적으로",
+      "professor": "profess(공언하다) + or(사람) → 사람들 앞에서 제 학문을 말하는 사람"
+    },
+    "far": [
+      "fabulous",
+      "fatal",
+      "fate",
+      "profession",
+      "professional",
+      "professionally"
+    ]
   },
   {
     "rank": 8,
     "root": "fare",
-    "meaning": ["가다[여행]", "요금", "fare"],
-    "origin": ["fær", "faru", "faran"],
+    "meaning": ["가다"],
+    "origin": ["faran", "faru"],
     "from": "OldEnglish",
     "ex": {
-      "fare": "요금",
-      "farewell": "작별",
-      "ferry": "연락선[",
-      "warfare": "전투[-전]",
-      "welfare": "안녕[행복]"
+      "fare": "요금, 운임",
+      "farewell": "작별, 작별 인사",
+      "ferry": "연락선, 나룻배",
+      "welfare": "복지, 안녕",
+      "warfare": "전쟁, 전투"
+    },
+    "why": {
+      "fare": "faran(가다) → 가는 데 드는 돈 → 운임",
+      "farewell": "fare(가다) + well(잘) → 잘 가라는 말 → 작별 인사",
+      "ferry": "faran(가다) → 가게 하다, 실어 나르다 → 물을 건네주는 배",
+      "welfare": "wel(잘) + fare(지내다) → 잘 지냄 → 안녕, 복지"
     }
   },
   {
     "rank": 9,
-    "root": "fascin",
-    "meaning": ["매력", "charm"],
-    "origin": ["fascinatus", "fascinare", "fascinus", "fascinum"],
+    "root": "fascin(fascin-)",
+    "meaning": ["마법", "홀리다"],
+    "origin": ["fascinus", "fascinare"],
     "from": "Latin",
     "ex": {
-      "fascinate": "마음을사로잡다",
-      "fascinated": "마음을다빼앗긴",
-      "fascinating": "대단히흥미로운",
+      "fascinate": "마음을 사로잡다",
+      "fascinated": "마음을 빼앗긴",
+      "fascinating": "대단히 흥미로운",
       "fascination": "매력"
+    },
+    "why": {
+      "fascinate": "fascin(마법) + ate(하다) → 마법을 걸듯 홀리다 → 마음을 사로잡다"
     }
   },
   {
     "rank": 10,
     "root": "fast",
-    "meaning": ["빠른", "fast"],
-    "origin": ["fæst", "fæstan"],
+    "meaning": ["단단한"],
+    "origin": ["fæst"],
     "from": "OldEnglish",
-    "ex": { "fast": "빠른" }
+    "ex": {
+      "fast": "빠른, 빨리"
+    },
+    "why": {
+      "fast": "fæst(단단히) → 힘껏 세차게 → 빠르게"
+    },
+    "far": ["fast"]
   },
   {
     "rank": 11,
     "root": "fat",
-    "meaning": ["살찐", "지방", "fat"],
-    "origin": ["fætt", "fættian"],
+    "meaning": ["살찐"],
+    "origin": ["fætt"],
     "from": "OldEnglish",
-    "ex": { "fat": "뚱뚱한", "fatness": "뚱뚱함" }
+    "ex": {
+      "fat": "뚱뚱한, 지방",
+      "fatness": "뚱뚱함"
+    },
+    "why": {
+      "fat": "fætt(살찌운) → 살이 많이 오른 → 뚱뚱한"
+    }
   },
   {
     "rank": 12,
     "root": "father",
-    "meaning": ["아버지", "father"],
+    "meaning": ["아버지"],
     "origin": ["fæder"],
     "from": "OldEnglish",
-    "ex": { "father": "아버지[아비]가되다" }
+    "ex": {
+      "father": "아버지"
+    },
+    "why": {
+      "father": "fæder(아버지) → 지금도 그대로 아버지"
+    }
   },
   {
     "rank": 13,
-    "root": "favor",
-    "meaning": ["호의", "favor"],
-    "origin": ["favorem", "favor", "favere"],
+    "root": "favor(favor-, favour-)",
+    "meaning": ["호의"],
+    "origin": ["favor", "favere"],
     "from": "Latin",
-    "ex": { "favorable": "호의적인", "favourite": "좋아하는" }
+    "ex": {
+      "favorable": "호의적인, 유리한",
+      "favourite": "가장 좋아하는"
+    },
+    "why": {
+      "favorable": "favor(호의) + able(~할 만한) → 호의적인",
+      "favourite": "favour(호의) + ite(받은) → 특별히 호의를 받는 → 가장 좋아하는"
+    }
   },
   {
     "rank": 14,
     "root": "fear",
-    "meaning": ["두려움", "fear"],
+    "meaning": ["두려움"],
     "origin": ["fær", "færan"],
     "from": "OldEnglish",
-    "ex": { "fear": "공포", "fearful": "걱정[우려/염려]하는" }
+    "ex": {
+      "fear": "두려움, 무서워하다",
+      "fearful": "두려워하는, 무서운"
+    },
+    "why": {
+      "fear": "fær(갑작스러운 위험) → 위험 앞에서 드는 마음 → 두려움",
+      "fearful": "fear(두려움) + ful(가득한) → 두려움이 가득한"
+    }
   },
   {
     "rank": 15,
     "root": "feder(feder-)",
-    "meaning": ["조약", "협정"],
-    "origin": ["foederare", "foedus", "foederis", "fides"],
+    "meaning": ["동맹", "조약"],
+    "origin": ["foedus", "foederis"],
     "from": "Latin",
-    "ex": { "federal": "연방제의" }
+    "ex": {
+      "federal": "연방의"
+    },
+    "why": {
+      "federal": "feder(동맹) + al(~의) → 여러 주가 동맹을 맺은 → 연방의"
+    }
   },
   {
     "rank": 16,
     "root": "feeble",
-    "meaning": ["허약", "feeble"],
+    "meaning": ["힘없는"],
     "origin": ["flebilis", "flere"],
     "from": "Latin",
-    "ex": { "feeble": "아주약한" }
+    "ex": {
+      "feeble": "아주 약한, 힘없는"
+    },
+    "why": {
+      "feeble": "flebilis(눈물 날 만큼 딱한) → 딱하게 힘없는 → 아주 약한"
+    }
   },
   {
     "rank": 17,
-    "root": "femin",
-    "meaning": ["여성", "women"],
+    "root": "femin(femin-, femell-)",
+    "meaning": ["여자"],
     "origin": ["femina", "femella"],
     "from": "Latin",
     "ex": {
-      "female": "여성[여자]인",
+      "female": "여성의, 암컷의",
       "feminine": "여성스러운",
-      "feminist": "페미니스트"
+      "feminist": "페미니스트, 여성주의자"
+    },
+    "why": {
+      "female": "femella(여자) → male(남성)과 모양을 맞추어 female → 여성의",
+      "feminine": "femin(여자) + ine(~의) → 여자다운 → 여성스러운",
+      "feminist": "femin(여자) + ist(사람) → 여성의 권리를 내세우는 사람"
     }
   },
   {
     "rank": 18,
-    "root": "fend",
-    "meaning": ["치다", "때리다", "strike"],
+    "root": "fend(fend-, fens-, fenc-)",
+    "meaning": ["치다"],
     "origin": ["fendere", "fensus"],
     "from": "Latin",
     "ex": {
-      "defence": "방어",
-      "defenceless": "무방비의",
-      "defend": "방어[수비]하다",
-      "defender": "수비선수",
-      "defense": "막기",
-      "defensive": "방어[수비]의",
+      "defence": "방어, 수비",
+      "defend": "방어하다, 지키다",
+      "defense": "방어, 수비",
+      "defensive": "방어적인, 수비의",
       "fence": "울타리",
-      "fend": "치다",
-      "inoffensive": "남의마음을상하게하지않을",
-      "offence": "위법[범법]행위",
-      "offend": "기분상하게[불쾌하게]하다",
-      "offender": "범죄자",
-      "offense": "위법[범법]행위",
-      "offensive": "모욕적인"
+      "offend": "기분을 상하게 하다",
+      "offender": "범죄자, 위반자",
+      "offense": "위법 행위, 모욕",
+      "offensive": "모욕적인, 공격적인",
+      "defenceless": "무방비의",
+      "defender": "수비수, 옹호자",
+      "fend": "막아 내다, 물리치다",
+      "inoffensive": "거슬리지 않는, 해롭지 않은",
+      "offence": "위법 행위, 모욕"
+    },
+    "why": {
+      "defence": "de(떨어져) + fence(치다) → 적을 쳐서 떼어 냄 → 방어",
+      "defend": "de(떨어져) + fend(치다) → 적을 쳐서 떼어 내다 → 방어하다",
+      "defense": "de(떨어져) + fense(치다) → 적을 쳐서 떼어 냄 → 방어",
+      "defensive": "defense(방어) + ive(~한) → 방어적인",
+      "fence": "defence(방어)의 앞이 떨어진 말 → 막아 주는 것 → 울타리",
+      "offend": "of(맞서) + fend(치다) → 남의 마음을 치다 → 기분을 상하게 하다",
+      "offender": "offend(법을 어기다) + er(사람) → 법을 어긴 사람",
+      "offense": "of(맞서) + fense(치다) → 법이나 남의 마음을 침 → 위법 행위",
+      "offensive": "offense(모욕) + ive(~한) → 모욕적인"
     }
   },
   {
     "rank": 19,
-    "root": "fer",
-    "meaning": ["운반", "견디다", "carry"],
+    "root": "fer(fer-)",
+    "meaning": ["나르다", "낳다"],
     "origin": ["ferre"],
     "from": "Latin",
     "ex": {
-      "circumference": "원주",
-      "confer": "상의하다",
-      "conference": "회의[학회]",
+      "circumference": "원주, 둘레",
+      "confer": "상의하다, 수여하다",
+      "conference": "회의, 학회",
       "differ": "다르다",
       "difference": "차이",
       "different": "다른",
       "differently": "다르게",
-      "fertile": "비옥한",
-      "fertilise": "수정시키다",
-      "fertility": "비옥함",
-      "fertilization": "기름지게함[하는법]",
-      "fertilize": "수정시키다",
+      "fertile": "비옥한, 다산의",
+      "fertility": "비옥함, 생식력",
+      "fertilization": "수정, 비료 주기",
       "infer": "추론하다",
-      "lucifer": "악마",
-      "offer": "제의[제안]하다",
-      "prefer": "…을좋아하다[원하다/택하다]",
-      "refer": "…의탓[덕]으로여기다",
+      "offer": "제공하다, 제안하다",
+      "prefer": "더 좋아하다, 선호하다",
+      "refer": "언급하다, 참조하다",
       "referee": "심판",
-      "reference": "말하기",
-      "suffer": "시달리다",
-      "suffering": "고통",
-      "transfer": "옮기다"
+      "reference": "언급, 참조",
+      "suffer": "시달리다, 겪다",
+      "suffering": "고통, 괴로움",
+      "transfer": "옮기다, 이동하다",
+      "fertilise": "수정시키다",
+      "fertilize": "수정시키다",
+      "lucifer": "악마"
+    },
+    "why": {
+      "circumference": "circum(빙 둘러) + fer(나르다) + ence(명사) → 빙 돌아온 선 → 둘레",
+      "confer": "con(함께) + fer(나르다) → 의견을 한데 가져오다 → 상의하다",
+      "conference": "confer(상의하다) + ence(명사) → 모여서 상의함 → 회의",
+      "differ": "dif(따로) + fer(나르다) → 서로 딴 쪽으로 나르다 → 다르다",
+      "difference": "differ(다르다) + ence(명사) → 다름 → 차이",
+      "different": "differ(다르다) + ent(~한) → 다른",
+      "differently": "different(다른) + ly → 다르게",
+      "fertile": "fer(낳다) + tile(~할 수 있는) → 많이 낳을 수 있는 → 비옥한",
+      "fertility": "fertile(비옥한) + ity(상태) → 비옥함",
+      "fertilization": "fertilize(비옥하게 하다) + ation(명사) → 비옥하게 함",
+      "infer": "in(안으로) + fer(나르다) → 단서를 모아들여 답을 내다 → 추론하다",
+      "offer": "of(~쪽으로) + fer(나르다) → 상대 앞에 가져다 놓다 → 제공하다",
+      "prefer": "pre(앞에) + fer(나르다) → 다른 것보다 앞에 두다 → 더 좋아하다",
+      "refer": "re(도로) + fer(나르다) → 이야기를 그쪽으로 가져가다 → 언급하다",
+      "referee": "refer(맡기다) + ee(~되는 사람) → 판정을 맡게 된 사람 → 심판",
+      "reference": "refer(언급하다) + ence(명사) → 언급, 참조",
+      "suffer": "suf(밑에서) + fer(나르다) → 짐을 밑에서 떠받치다 → 견디다, 시달리다",
+      "suffering": "suffer(시달리다) + ing(명사) → 시달림 → 고통",
+      "transfer": "trans(건너) + fer(나르다) → 건너편으로 나르다 → 옮기다"
     }
   },
   {
     "rank": 20,
-    "root": "fest",
-    "meaning": ["우글거리다", "infest"],
-    "origin": ["infest", "-festtus"],
+    "root": "fest(-fest-)",
+    "meaning": ["붙잡다"],
+    "origin": ["-festus"],
     "from": "Latin",
     "ex": {
-      "flea-infested": "벼룩이우굴거리는",
-      "infest": "들끓다",
-      "infested": "창궐하는",
-      "manifest": "나타내다[드러내보이다]"
-    }
+      "manifest": "분명한, 드러내다",
+      "flea-infested": "벼룩이 들끓는",
+      "infest": "들끓다, 우글거리다",
+      "infested": "들끓는"
+    },
+    "why": {
+      "manifest": "mani(손) + fest(붙잡은) → 손에 잡힐 듯 뚜렷한 → 분명한"
+    },
+    "far": ["manifest"]
   },
   {
     "rank": 21,
-    "root": "fest(-fest-)",
-    "meaning": ["기쁘다", "joyful", "merry"],
-    "origin": ["festum", "festa", "festus", "festivus"],
+    "root": "fest(fest-, feast)",
+    "meaning": ["축제", "즐거운"],
+    "origin": ["festus", "festum"],
     "from": "Latin",
-    "ex": { "feast": "연회", "festival": "축제[기념제]", "festive": "축제의" }
+    "ex": {
+      "feast": "잔치, 연회",
+      "festival": "축제",
+      "festive": "축제의"
+    },
+    "why": {
+      "feast": "festa(축제) → 축제 날 차린 큰 상 → 잔치",
+      "festival": "festiv(즐거운) + al(~의) → 다 함께 즐기는 날 → 축제"
+    }
   },
   {
     "rank": 22,
     "root": "few",
-    "meaning": ["few", "소수의"],
+    "meaning": ["적은"],
     "origin": ["feawe", "feawa"],
     "from": "OldEnglish",
-    "ex": { "few": "많지않은[적은]" }
+    "ex": {
+      "few": "거의 없는, 소수의"
+    },
+    "why": {
+      "few": "feawe(적은) → 수가 적은 → 거의 없는"
+    }
   },
   {
     "rank": 23,
-    "root": "fid(fid-, find-, fiss-)",
-    "meaning": ["나누다", "분할"],
-    "origin": ["-fidus", "findere"],
+    "root": "fiss(fiss-, fid-)",
+    "meaning": ["쪼개다"],
+    "origin": ["findere", "fissus"],
     "from": "Latin",
-    "ex": { "fission": "핵분열" }
+    "ex": {
+      "fission": "분열, 핵분열"
+    }
   },
   {
     "rank": 24,
-    "root": "fid(fid-, fis-)",
-    "meaning": ["믿음", "trust"],
-    "origin": ["fidere", "fides", "fidelis"],
+    "root": "fid(fid-, fi-, faith)",
+    "meaning": ["믿다"],
+    "origin": ["fidere", "fides"],
     "from": "Latin",
     "ex": {
-      "confide": "털어놓다",
-      "confidence": "신뢰",
-      "confident": "자신감있는",
-      "confidential": "비밀[기밀]의",
-      "confidently": "확신을갖고",
-      "defy": "반항[저항/거역]하다",
-      "faith": "믿음[신뢰]",
+      "confide": "털어놓다, 신뢰하다",
+      "confidence": "신뢰, 자신감",
+      "confident": "자신감 있는, 확신하는",
+      "confidential": "비밀의, 기밀의",
+      "defy": "거역하다, 반항하다",
+      "faith": "믿음, 신뢰",
       "faithful": "충실한",
       "faithfully": "충실히",
       "fiance": "약혼자",
-      "fiancee": "약혼녀",
-      "fid": "믿다[신뢰하다]",
-      "fidelity": "충실함"
+      "fidelity": "충실함, 신의",
+      "confidently": "자신 있게",
+      "fiancee": "약혼녀"
+    },
+    "why": {
+      "confide": "con(온전히) + fid(믿다) → 믿고 속을 다 말하다 → 털어놓다",
+      "confidence": "con(온전히) + fid(믿다) + ence(명사) → 굳게 믿음 → 신뢰",
+      "confident": "con(온전히) + fid(믿다) + ent(~하는) → 굳게 믿는 → 확신하는",
+      "confidential": "confidence(신뢰) + ial(~의) → 믿는 사람끼리만 아는 → 비밀의",
+      "defy": "de(떨어져) + fy(믿다) → 믿고 따르던 마음을 버리다 → 거역하다",
+      "faith": "fides(믿음) → 굳게 믿는 마음",
+      "faithful": "faith(믿음) + ful(가득한) → 믿음을 저버리지 않는 → 충실한",
+      "faithfully": "faithful(충실한) + ly → 충실히",
+      "fiance": "fi(믿다) + ance(명사) → 믿음을 걸고 결혼을 약속한 사람 → 약혼자",
+      "fidelity": "fidel(믿을 만한) + ity(성질) → 믿음을 지킴 → 충실함"
     }
   },
   {
     "rank": 25,
     "root": "fierce",
-    "meaning": ["거친", "fierce"],
+    "meaning": ["길들지 않은"],
     "origin": ["ferus"],
     "from": "Latin",
-    "ex": { "fierce": "사나운" }
+    "ex": {
+      "fierce": "사나운, 맹렬한"
+    },
+    "why": {
+      "fierce": "ferus(길들지 않은) → 야생 짐승 같은 → 사나운"
+    }
   },
   {
     "rank": 26,
-    "root": "fig(fig-)",
-    "meaning": ["모양", "form", "shape"],
-    "origin": ["fingere", "fictio", "figurare", "figura"],
+    "root": "fig(fig-, fict-, feig-)",
+    "meaning": ["모양을 빚다", "꾸며 내다"],
+    "origin": ["fingere", "figura", "fictio"],
     "from": "Latin",
     "ex": {
-      "configuration": "배열",
-      "configure": "환경을설정하다",
-      "faint": "희미한[약한]",
+      "configuration": "배열, 구성",
+      "fiction": "소설, 허구",
+      "figure": "수치, 인물, 모습",
+      "faint": "희미한, 기절하다",
+      "configure": "설정하다, 구성하다",
       "faintly": "희미하게",
-      "feign": "가장하다[…인척하다]",
+      "feign": "~인 척하다, 꾸며 내다",
       "feigned": "거짓의",
-      "fiction": "소설",
-      "fictional": "허구적인",
-      "figure": "수치"
-    }
+      "fictional": "허구적인"
+    },
+    "why": {
+      "configuration": "con(함께) + figur(모양) + ation(명사) → 여러 부분이 모여 이룬 모양",
+      "faint": "feindre(꾸미다) → 힘든 척하다 → 힘없는 → 희미한",
+      "fiction": "fict(꾸며 내다) + ion(명사) → 꾸며 낸 이야기 → 소설",
+      "figure": "figura(빚은 모양) → 사람의 모양, 숫자의 모양 → 인물, 수치"
+    },
+    "far": ["faint"]
   },
   {
     "rank": 27,
     "root": "fight",
-    "meaning": ["fight"],
+    "meaning": ["싸우다"],
     "origin": ["feohtan", "feoht", "feohte", "gefeoht"],
     "from": "OldEnglish",
     "ex": {
-      "fight": "싸우다[전투하다]",
-      "fighter": "전투기",
+      "fight": "싸우다, 싸움",
+      "fighter": "전투기, 전사",
       "fighting": "싸움"
+    },
+    "why": {
+      "fight": "feohtan(싸우다) → 맞붙어 싸우다",
+      "fighter": "fight(싸우다) + er(~하는 것) → 싸우는 비행기, 싸우는 사람"
     }
   },
   {
     "rank": 28,
     "root": "fil(fil-)",
-    "meaning": ["실", "가닥", "thread"],
-    "origin": ["filum", "filare"],
+    "meaning": ["실"],
+    "origin": ["filum"],
     "from": "Latin",
     "ex": {
-      "defile": "",
-      "filament": "필라멘트",
-      "file": "파일",
-      "profile": "옆얼굴"
-    }
+      "file": "파일, 서류철",
+      "profile": "옆얼굴, 인물 소개",
+      "filament": "필라멘트"
+    },
+    "why": {
+      "file": "filum(실) → 서류를 실에 꿰어 묶어 둔 것 → 서류철",
+      "profile": "pro(앞으로) + fil(실) → 실처럼 가는 선으로 그린 윤곽 → 옆얼굴"
+    },
+    "far": ["file", "profile"]
   },
   {
     "rank": 29,
     "root": "film",
-    "meaning": ["영화", "얇은막", "film", "membrane"],
+    "meaning": ["얇은 막"],
     "origin": ["filmen", "fel"],
     "from": "OldEnglish",
-    "ex": { "film": "영화" }
+    "ex": {
+      "film": "영화, 필름, 얇은 막"
+    },
+    "why": {
+      "film": "filmen(얇은 막) → 얇은 필름 → 필름으로 찍은 영화"
+    },
+    "far": ["film"]
   },
   {
     "rank": 30,
-    "root": "filter",
-    "meaning": ["여과하다", "filter"],
-    "origin": ["filtrare", "filtrum"],
+    "root": "filter(filter-, filtr-)",
+    "meaning": ["거르다"],
+    "origin": ["filtrum"],
     "from": "Latin",
-    "ex": { "infiltrate": "잠입[침투]하다[시키다]" }
+    "ex": {
+      "infiltrate": "침투하다, 잠입하다"
+    }
   },
   {
     "rank": 31,
-    "root": "fin",
-    "meaning": ["끝내다", "경계", "end"],
+    "root": "fin(fin-)",
+    "meaning": ["끝", "경계"],
     "origin": ["finis", "finire"],
     "from": "Latin",
     "ex": {
+      "confine": "가두다, 국한하다",
+      "define": "정의하다, 규정하다",
+      "definite": "확실한, 분명한",
+      "definitely": "분명히, 틀림없이",
+      "definition": "정의",
+      "final": "마지막의, 최종의",
+      "finally": "마침내, 마지막으로",
+      "finish": "끝내다, 마치다",
+      "finite": "한정된, 유한한",
+      "infinite": "무한한",
+      "refine": "정제하다, 다듬다",
+      "finance": "재정, 금융",
+      "financial": "재정의, 금융의",
+      "financially": "재정적으로",
+      "fine": "좋은, 벌금",
+      "finely": "잘게, 곱게",
       "affine": "인척",
       "affinity": "친밀감",
-      "confine": "국한시키다",
-      "define": "정의하다",
-      "definite": "확실한",
-      "definitely": "분명히[틀림없이]",
-      "definition": "정의",
-      "final": "마지막의",
-      "finale": "마지막부분",
-      "finally": "마침내",
-      "finance": "재원[자금]",
-      "financial": "금융[재정]의",
-      "financially": "재정적으로",
+      "finale": "마지막 부분, 피날레",
       "financier": "자본가",
-      "fine": "벌금",
-      "finely": "잘게[곱게]",
-      "finish": "끝내다[마치다/마무리짓다]",
       "finished": "끝난",
-      "finite": "한정된",
-      "infinite": "무한한[무한정의]",
-      "refine": "정제[제련]하다",
-      "unfinished": "완료되지[끝나지]않은"
-    }
+      "unfinished": "끝나지 않은, 미완성의"
+    },
+    "why": {
+      "confine": "con(함께) + fin(경계) → 경계 안에 몰아넣다 → 가두다",
+      "define": "de(완전히) + fin(경계) → 뜻의 경계를 딱 긋다 → 정의하다",
+      "definite": "de(완전히) + fin(경계) + ite(~한) → 경계가 딱 그어진 → 분명한",
+      "definitely": "definite(분명한) + ly → 분명히",
+      "definition": "define(정의하다) + ition(명사) → 뜻의 경계를 정함 → 정의",
+      "final": "fin(끝) + al(~의) → 끝의 → 마지막의",
+      "finally": "final(마지막의) + ly → 마침내",
+      "finance": "fin(끝) + ance(명사) → 빚을 갚아 끝냄 → 돈을 다루는 일 → 재정",
+      "financial": "finance(재정) + ial(~의) → 재정의",
+      "financially": "financial(재정의) + ly → 재정적으로",
+      "fine": "fin(끝) → 끝까지 다듬은 → 좋은 / 다툼을 끝내는 돈 → 벌금",
+      "finely": "fine(고운) + ly → 끝까지 다듬어 곱게",
+      "finish": "fin(끝) + ish(~하다) → 끝내다",
+      "finite": "fin(끝) + ite(~한) → 끝이 있는 → 한정된",
+      "infinite": "in(아닌) + finite(끝이 있는) → 끝이 없는 → 무한한",
+      "refine": "re(거듭) + fine(고운) → 거듭 다듬어 곱게 하다 → 정제하다"
+    },
+    "far": ["finance", "financial", "financially", "fine", "finely"]
   },
   {
     "rank": 32,
     "root": "find",
-    "meaning": ["찾다", "find"],
+    "meaning": ["찾다"],
     "origin": ["findan"],
     "from": "OldEnglish",
-    "ex": { "finding": "결과[결론]" }
+    "ex": {
+      "finding": "조사 결과"
+    }
   },
   {
     "rank": 33,
-    "root": "firm(firm-)",
-    "meaning": ["견고함", "firm"],
+    "root": "firm(firm-, farm)",
+    "meaning": ["단단한"],
     "origin": ["firmus", "firmare"],
     "from": "Latin",
     "ex": {
-      "affirm": "단언하다",
-      "confirm": "사실임을보여주다[확인해주다]",
+      "affirm": "단언하다, 확언하다",
+      "confirm": "확인하다, 확정하다",
       "confirmation": "확인",
-      "farm": "농사를짓다[경작하다]",
+      "infirm": "병약한, 노쇠한",
+      "farm": "농장, 농사를 짓다",
       "farmer": "농부",
-      "firm": "회사",
-      "firmament": "창공",
-      "infirm": "병약한"
-    }
+      "firm": "회사, 단단한",
+      "firmament": "창공"
+    },
+    "why": {
+      "affirm": "af(~에) + firm(단단한) → 말을 단단히 굳히다 → 단언하다",
+      "confirm": "con(완전히) + firm(단단한) → 틀림없게 굳히다 → 확인하다",
+      "confirmation": "confirm(확인하다) + ation(명사) → 확인",
+      "farm": "firma(굳게 정해 둔 땅세) → 세를 내고 부치는 땅 → 농장",
+      "farmer": "farm(농사를 짓다) + er(사람) → 농사짓는 사람",
+      "firm": "firmare(굳히다) → 서명으로 굳힌 상호 → 회사",
+      "infirm": "in(아닌) + firm(단단한) → 몸이 단단하지 못한 → 병약한"
+    },
+    "far": ["farm", "farmer", "firm"]
   },
   {
     "rank": 34,
     "root": "fish",
     "meaning": ["물고기"],
-    "origin": ["-"],
-    "from": "Latin",
-    "ex": { "archerfish": "사수어", "fishing": "낚시" }
+    "origin": ["fisc"],
+    "from": "OldEnglish",
+    "ex": {
+      "archerfish": "물총고기",
+      "fishing": "낚시"
+    }
   },
   {
     "rank": 35,
     "root": "fit",
-    "meaning": ["fit"],
+    "meaning": ["발작"],
     "origin": ["fitt"],
     "from": "OldEnglish",
-    "ex": { "fitful": "잠깐씩하다가마는" }
+    "ex": {
+      "fitful": "자꾸 끊기는, 단속적인"
+    },
+    "why": {
+      "fitful": "fit(발작) + ful(~이 많은) → 발작처럼 일었다 멎었다 하는"
+    }
   },
   {
     "rank": 36,
-    "root": "fix",
-    "meaning": ["부착", "attach"],
-    "origin": ["fixare", "figere", "fixus"],
+    "root": "fix(fix-, -fix)",
+    "meaning": ["붙이다", "박다"],
+    "origin": ["figere", "fixus"],
     "from": "Latin",
     "ex": {
+      "fix": "고정하다, 고치다",
+      "fixture": "고정 설비, 정해진 경기",
       "crucifix": "십자가상",
-      "fix": "고정시키다[박다]",
       "fixed": "고정된",
-      "fixture": "경기",
       "prefix": "접두사",
-      "suffix": "접미사",
-      "terrific": "아주좋은",
-      "traffic": "차량들"
+      "suffix": "접미사"
+    },
+    "why": {
+      "fix": "fixus(박아 붙인) → 움직이지 않게 박다 → 고정하다",
+      "fixture": "fix(고정하다) + ure(것) → 붙박아 둔 것 → 고정 설비"
     }
   },
   {
     "rank": 37,
-    "root": "fla",
-    "meaning": ["불꽃", "바람이불다", "blow"],
+    "root": "fla(fla-, flat-)",
+    "meaning": ["바람을 불다"],
     "origin": ["flare", "flatus"],
     "from": "Latin",
     "ex": {
-      "deflate": "공기를빼다",
-      "deflation": "디플레이션",
-      "flatus": "가스",
-      "flavor": "풍미",
-      "flavour": "풍미[맛]",
-      "inflate": "부풀리다[부풀다]",
-      "inflation": "인플레이션"
-    }
+      "deflation": "디플레이션, 물가 하락",
+      "inflate": "부풀리다",
+      "inflation": "인플레이션, 물가 상승",
+      "flavor": "맛, 풍미",
+      "flavour": "맛, 풍미",
+      "deflate": "공기를 빼다",
+      "flatus": "배 속의 가스"
+    },
+    "why": {
+      "deflation": "de(빼다) + flat(불다) + ion(명사) → 부푼 데서 바람을 뺌 → 물가 하락",
+      "flavor": "fla(불다) + or(명사) → 바람결에 풍겨 오는 냄새 → 맛",
+      "flavour": "fla(불다) + our(명사) → 바람결에 풍겨 오는 냄새 → 맛",
+      "inflate": "in(안에) + flat(불다) → 안에 바람을 불어 넣다 → 부풀리다",
+      "inflation": "inflate(부풀리다) + ion(명사) → 물가가 부풀어 오름"
+    },
+    "far": ["flavor", "flavour"]
   },
   {
     "rank": 38,
-    "root": "flame",
-    "meaning": ["불꽃", "flame"],
-    "origin": ["flammula", "flamma", "flagrare", "flagrans"],
+    "root": "flam(flam-, flagr-)",
+    "meaning": ["불타다", "불꽃"],
+    "origin": ["flamma", "flagrare"],
     "from": "Latin",
     "ex": {
+      "flame": "불꽃, 불길",
+      "flagrant": "노골적인, 명백한",
       "aflame": "불타는",
-      "flagrant": "노골적인",
-      "flame": "불길",
-      "inflame": "흥분[격앙/격분]시키다"
-    }
+      "inflame": "격분시키다, 불붙이다"
+    },
+    "why": {
+      "flagrant": "flagr(불타다) + ant(~하는) → 활활 타듯 눈에 띄는 → 노골적인",
+      "flame": "flamma(불꽃) → 타오르는 불꽃"
+    },
+    "far": ["flagrant"]
   },
   {
     "rank": 39,
-    "root": "flect(flect-, flex)",
-    "meaning": ["구부러짐", "bend"],
+    "root": "flect(flect-, flex-)",
+    "meaning": ["구부리다"],
     "origin": ["flectere", "flexus"],
     "from": "Latin",
     "ex": {
-      "deflect": "방향을바꾸다[바꾸게하다]",
-      "flect": "굽히다[굽혀지다]",
-      "flex": "몸을풀다",
-      "flexibility": "구부리기[휘기]쉬움",
-      "flexible": "신축성[융통성]있는",
+      "deflect": "빗나가게 하다, 방향을 바꾸다",
+      "flex": "몸을 풀다, 구부리다",
+      "flexibility": "유연성, 융통성",
+      "flexible": "유연한, 융통성 있는",
+      "reflect": "비추다, 깊이 생각하다",
+      "reflection": "비친 모습, 깊은 생각",
+      "reflex": "반사 작용",
       "flexibly": "유연하게",
-      "inflect": "굴절하다[어미/어형변화를하다]",
-      "inflection": "굴절[어미/어형변화]",
-      "inflexible": "융통성[신축성]없는",
-      "reflect": "비추다",
-      "reflection": "상[모습]",
-      "reflex": "반사작용[운동]"
+      "inflect": "어형을 바꾸다, 굴절시키다",
+      "inflection": "어형 변화, 억양",
+      "inflexible": "융통성 없는, 휘지 않는"
+    },
+    "why": {
+      "deflect": "de(벗어나) + flect(구부리다) → 옆으로 꺾이게 하다 → 빗나가게 하다",
+      "flex": "flex(구부리다) → 팔다리를 구부렸다 펴다 → 몸을 풀다",
+      "flexibility": "flexible(유연한) + ity(성질) → 유연함",
+      "flexible": "flex(구부리다) + ible(~할 수 있는) → 잘 구부러지는 → 유연한",
+      "reflect": "re(도로) + flect(구부리다) → 빛을 꺾어 돌려보내다 → 비추다",
+      "reflection": "reflect(비추다) + ion(명사) → 거울에 되비친 모습",
+      "reflex": "re(도로) + flex(구부리다) → 건드리면 저절로 움츠림 → 반사 작용"
     }
   },
   {
     "rank": 40,
-    "root": "flict",
-    "meaning": ["때리다", "strike", "hit"],
-    "origin": ["fligere", "flIctus"],
+    "root": "flict(flict-, flig-)",
+    "meaning": ["치다"],
+    "origin": ["fligere", "flictus"],
     "from": "Latin",
     "ex": {
       "afflict": "괴롭히다",
-      "conflict": "갈등[충돌]",
-      "flict": "내동댕이치다",
-      "inflict": "가하다[안기다]",
+      "conflict": "갈등, 충돌",
+      "inflict": "가하다, 입히다",
       "profligacy": "방탕"
+    },
+    "why": {
+      "afflict": "af(~에) + flict(치다) → 몸과 마음을 내리치다 → 괴롭히다",
+      "conflict": "con(함께) + flict(치다) → 서로 맞부딪침 → 충돌, 갈등",
+      "inflict": "in(안으로) + flict(치다) → 상대를 쳐서 아픔을 주다 → 가하다"
     }
   },
   {
     "rank": 41,
     "root": "floor",
-    "meaning": ["바닥", "floor"],
+    "meaning": ["바닥"],
     "origin": ["flor"],
     "from": "OldEnglish",
-    "ex": { "floor": "바닥" }
+    "ex": {
+      "floor": "바닥, 층"
+    },
+    "why": {
+      "floor": "flor(바닥) → 딛고 서는 바닥 → 건물의 층"
+    }
   },
   {
     "rank": 42,
-    "root": "flora(flora-, flos-, flor)",
-    "meaning": ["꽃", "flower"],
+    "root": "flor(flor-, flour-)",
+    "meaning": ["꽃"],
     "origin": ["flos", "floris"],
     "from": "Latin",
     "ex": {
-      "flora": "식물군[상]",
-      "floral": "꽃그림의",
-      "flour": "가루",
-      "flourish": "번창하다",
-      "flower": "꽃"
-    }
+      "flora": "식물군, 식물상",
+      "flourish": "번창하다, 잘 자라다",
+      "flower": "꽃",
+      "flour": "밀가루",
+      "floral": "꽃의, 꽃무늬의"
+    },
+    "why": {
+      "flora": "Flora(꽃의 여신) → 한 지역에 피고 자라는 것들 → 식물군",
+      "flour": "flower(꽃) → 빻은 밀의 꽃, 곧 가장 고운 부분 → 밀가루",
+      "flourish": "flour(꽃) + ish(~하다) → 꽃이 활짝 피다 → 번창하다",
+      "flower": "floris(꽃) → 풀과 나무에 피는 꽃"
+    },
+    "far": ["flour"]
   },
   {
     "rank": 43,
-    "root": "flue(flue-)",
-    "meaning": ["흐르다", "flow"],
-    "origin": ["fluens", "fluentis", "fluere", "fluxus"],
+    "root": "flu(flu-, flux-)",
+    "meaning": ["흐르다"],
+    "origin": ["fluere", "fluxus"],
     "from": "Latin",
     "ex": {
+      "fluctuate": "변동하다, 오르내리다",
+      "fluent": "유창한",
+      "fluid": "액체, 유동적인",
+      "flux": "끊임없는 변화, 흐름",
+      "influence": "영향, 영향을 주다",
       "flu": "독감",
-      "fluctuate": "변동[등락]을거듭하다",
-      "fluent": "유창한[능숙한]",
-      "fluid": "유체",
-      "fluidity": "부드러움",
-      "flush": "홍조",
-      "flux": "끊임없는변화[유동]",
-      "influence": "영향을주다[미치다]",
+      "fluidity": "유동성, 부드러움",
       "influent": "유입하는",
       "influenza": "인플루엔자"
-    }
+    },
+    "why": {
+      "flu": "influenza(별의 기운이 흘러들어 걸린다던 병)를 줄인 말 → 독감",
+      "fluctuate": "fluctu(물결) + ate(하다) → 물결처럼 오르내리다",
+      "fluent": "flu(흐르다) + ent(~하는) → 말이 물 흐르듯 나오는 → 유창한",
+      "fluid": "flu(흐르다) + id(~한) → 흐르는 것 → 액체",
+      "flux": "flux(흐름) → 멈추지 않고 흘러감 → 끊임없는 변화",
+      "influence": "in(안으로) + flu(흐르다) + ence(명사) → 남에게 흘러드는 힘 → 영향"
+    },
+    "far": ["flu"]
   },
   {
     "rank": 44,
-    "root": "fluor",
-    "meaning": ["플루오르성(性)의"],
-    "origin": ["-"],
+    "root": "fluor(fluor-)",
+    "meaning": ["형석(빛을 내는 돌)"],
+    "origin": ["fluor"],
     "from": "Latin",
-    "ex": { "fluorescent": "형광성의" }
+    "ex": {
+      "fluorescent": "형광성의"
+    },
+    "why": {
+      "fluorescent": "fluor(형석) + escent(~해지는) → 형석처럼 빛을 내는 → 형광성의"
+    }
   },
   {
     "rank": 45,
     "root": "flush",
-    "meaning": ["빨리움직이다"],
+    "meaning": ["확 솟구치다"],
     "origin": ["flusshen"],
     "from": "MiddleEnglish",
-    "ex": { "flush": "붉어지다" }
+    "ex": {
+      "flush": "얼굴을 붉히다, 물을 내리다"
+    },
+    "why": {
+      "flush": "flusshen(확 솟구치다) → 피가 얼굴로 확 몰리다 → 얼굴을 붉히다"
+    }
   },
   {
     "rank": 46,
     "root": "fly",
-    "meaning": ["날다", "파리", "fly"],
-    "origin": ["fleoge", "fleogende", "fleogan", "fleon", "flion"],
+    "meaning": ["날다"],
+    "origin": ["fleogan"],
     "from": "OldEnglish",
     "ex": {
-      "flea": "벼룩",
-      "flea-infested": "벼룩이우굴거리는",
-      "flight": "여행",
-      "fly": "날다"
+      "flight": "비행, 항공편",
+      "fly": "날다, 파리"
+    },
+    "why": {
+      "flight": "fly(날다) + t(명사) → 하늘을 나는 일 → 비행",
+      "fly": "fleogan(날다) → 날다, 날아다니는 벌레 → 파리"
     }
   },
   {
     "rank": 47,
-    "root": "foc",
-    "meaning": ["목", "식도", "throat"],
+    "root": "fauc(fauc-, -foc-)",
+    "meaning": ["목구멍"],
     "origin": ["fauces"],
     "from": "Latin",
-    "ex": { "suffocation": "질식" }
+    "ex": {
+      "suffocation": "질식"
+    }
   },
   {
     "rank": 48,
     "root": "foc(foc-, focus-)",
-    "meaning": ["난로", "hearth"],
-    "origin": ["focus", "focalia", "focalis"],
+    "meaning": ["난로"],
+    "origin": ["focus"],
     "from": "Latin",
-    "ex": { "focal": "중심의", "focus": "집중하다[시키다]", "fuel": "연료" }
+    "ex": {
+      "fuel": "연료",
+      "focus": "초점, 집중하다",
+      "focal": "초점의, 중심의"
+    },
+    "why": {
+      "focus": "focus(난로) → 렌즈로 빛을 모아 불붙이는 점 → 초점 → 집중하다",
+      "fuel": "focalia(난로에 넣는 것) → 불을 때는 재료 → 연료"
+    },
+    "far": ["focus"]
   },
   {
     "rank": 49,
     "root": "fog",
-    "meaning": ["안개", "fog"],
+    "meaning": ["안개"],
     "origin": ["fjuk"],
     "from": "OldNorse",
-    "ex": { "fog": "안개", "foggy": "안개가낀" }
+    "ex": {
+      "fog": "안개",
+      "foggy": "안개가 낀"
+    },
+    "why": {
+      "fog": "fjuk(흩날리는 눈)와 이어지는 말로 봄 → 앞을 뿌옇게 가리는 것 → 안개"
+    }
   },
   {
     "rank": 50,
     "root": "fold",
-    "meaning": ["접다", "fold"],
+    "meaning": ["접다"],
     "origin": ["faldan", "fealdan", "falæd", "falud", "fald"],
     "from": "OldEnglish",
-    "ex": { "unfold": "펴다[펼치다]" }
+    "ex": {
+      "unfold": "펴다, 펼치다"
+    }
   },
   {
     "rank": 51,
-    "root": "foli(foli-, folio-)",
-    "meaning": ["잎", "leaf", "sheet"],
-    "origin": ["folium", "foglio"],
+    "root": "foli(foli-, folio)",
+    "meaning": ["잎", "종이 한 장"],
+    "origin": ["folium"],
     "from": "Latin",
-    "ex": { "defoliant": "고엽제", "portfolio": "서류가방" }
+    "ex": {
+      "portfolio": "작품집, 서류 가방",
+      "defoliant": "고엽제"
+    },
+    "why": {
+      "portfolio": "port(나르다) + folio(종이) → 종이를 넣어 들고 다니는 것 → 서류 가방"
+    }
   },
   {
     "rank": 52,
     "root": "follow",
-    "meaning": ["따르다", "follow"],
+    "meaning": ["따르다"],
     "origin": ["folgian", "fylgian", "fylgan"],
     "from": "OldEnglish",
-    "ex": { "follow": "따라가다[오다]", "following": "그다음의" }
+    "ex": {
+      "follow": "따라가다, 따르다",
+      "following": "그다음의"
+    },
+    "why": {
+      "follow": "folgian(뒤따르다) → 뒤를 따라가다"
+    }
   },
   {
     "rank": 53,
-    "root": "font",
-    "meaning": ["분수", "spring"],
+    "root": "font(font-, fount-)",
+    "meaning": ["샘"],
     "origin": ["fons", "fontis"],
     "from": "Latin",
-    "ex": { "font": "세례반", "fountain": "분수" }
+    "ex": {
+      "fountain": "분수, 샘",
+      "font": "세례반(세례용 물그릇)"
+    },
+    "why": {
+      "fountain": "fontana(샘물) → 솟아오르는 물 → 분수"
+    }
   },
   {
     "rank": 54,
-    "root": "food",
-    "meaning": ["음식", "먹이다", "food"],
+    "root": "food(food, feed, fost-)",
+    "meaning": ["먹을 것", "먹이다"],
     "origin": ["foda", "fedan", "fostor"],
     "from": "OldEnglish",
-    "ex": { "feed": "밥[우유]을먹이다", "food": "식량", "foster": "조성하다" }
+    "ex": {
+      "feed": "먹이다, 먹이를 주다",
+      "food": "음식, 식량",
+      "foster": "기르다, 조성하다"
+    },
+    "why": {
+      "feed": "fedan(먹을 것을 주다) → 먹이다",
+      "food": "foda(먹을 것) → 음식",
+      "foster": "fostor(먹여 기름) → 잘 자라게 돕다 → 기르다, 조성하다"
+    }
   },
   {
     "rank": 55,
     "root": "fool",
-    "meaning": ["바보", "fool"],
-    "origin": ["follus", "follis"],
+    "meaning": ["바보"],
+    "origin": ["follis"],
     "from": "Latin",
-    "ex": { "fool": "바보", "foolish": "어리석은" }
+    "ex": {
+      "fool": "바보, 속이다",
+      "foolish": "어리석은"
+    },
+    "why": {
+      "fool": "follis(바람 든 자루) → 머리가 텅 빈 사람 → 바보",
+      "foolish": "fool(바보) + ish(~같은) → 바보 같은 → 어리석은"
+    }
   },
   {
     "rank": 56,
-    "root": "fora",
-    "meaning": ["파다", "뚫다", "bore", "drill"],
-    "origin": ["forare", "foratus", "ferire"],
+    "root": "fere(-fere)",
+    "meaning": ["치다"],
+    "origin": ["ferire"],
     "from": "Latin",
-    "ex": { "interfere": "간섭[개입/참견]하다", "interference": "간섭" }
+    "ex": {
+      "interfere": "간섭하다, 방해하다",
+      "interference": "간섭, 방해"
+    },
+    "why": {
+      "interfere": "inter(사이에) + fere(치다) → 사이에 끼어들어 부딪치다 → 간섭하다",
+      "interference": "interfere(간섭하다) + ence(명사) → 간섭"
+    }
   },
   {
     "rank": 57,
     "root": "ford",
-    "meaning": ["얕은여울"],
-    "origin": ["-"],
-    "from": "Latin",
-    "ex": { "ford": "" }
-  },
-  {
-    "rank": 58,
-    "root": "fore",
-    "meaning": ["앞", "선(先)", "fore"],
-    "origin": ["fore", "forð", "forþ", "for"],
+    "meaning": ["얕은 여울"],
+    "origin": ["ford"],
     "from": "OldEnglish",
     "ex": {
-      "afford": "여유[형편]가되다",
-      "before": "전[앞]에",
-      "beforehand": "사전에",
-      "first": "첫",
-      "fore": "사전에",
-      "forecast": "예측",
-      "forefront": "맨끝",
-      "forehead": "이마",
-      "foresee": "…일것이라고생각하다",
-      "foreseeable": "예측[예견]할수있는",
-      "forethought": "사전숙고",
-      "forth": "…에서멀리",
-      "forward": "앞으로",
-      "forwards": "앞으로"
+      "ford": "여울, 걸어서 건너다"
     }
   },
   {
+    "rank": 58,
+    "root": "fore(fore-, for-)",
+    "meaning": ["앞", "먼저"],
+    "origin": ["fore", "forð"],
+    "from": "OldEnglish",
+    "ex": {
+      "before": "~전에, ~앞에",
+      "beforehand": "미리, 사전에",
+      "first": "첫 번째의, 처음의",
+      "fore": "앞쪽의, 앞부분",
+      "forecast": "예측, 예보하다",
+      "forehead": "이마",
+      "foresee": "예견하다",
+      "foreseeable": "예측할 수 있는",
+      "forth": "앞으로, 밖으로",
+      "forward": "앞으로",
+      "afford": "~할 여유가 있다",
+      "forefront": "맨 앞, 선두",
+      "forethought": "사전 숙고",
+      "forwards": "앞으로"
+    },
+    "why": {
+      "afford": "forð(앞으로) → 일을 앞으로 밀고 나갈 수 있다 → 감당할 여유가 있다",
+      "before": "be(~에) + fore(앞) → 앞쪽에 → ~전에",
+      "beforehand": "before(앞서) + hand(손) → 손대기 전에 → 미리",
+      "first": "fore(앞)의 최상급 → 맨 앞에 있는 → 첫 번째의",
+      "fore": "fore(앞) → 배나 몸의 앞쪽",
+      "forecast": "fore(먼저) + cast(헤아리다) → 앞일을 미리 헤아리다 → 예측하다",
+      "forehead": "fore(앞) + head(머리) → 머리의 앞쪽 → 이마",
+      "foresee": "fore(먼저) + see(보다) → 앞일을 미리 보다 → 예견하다",
+      "foreseeable": "foresee(예견하다) + able(~할 수 있는) → 예측할 수 있는",
+      "forth": "forð(앞으로) → 앞쪽을 향해 나아가",
+      "forward": "for(앞) + ward(~쪽으로) → 앞쪽으로"
+    },
+    "far": ["afford"]
+  },
+  {
     "rank": 59,
-    "root": "fores(fores-, forest-)",
-    "meaning": ["문밖", "outside"],
-    "origin": ["fores", "foris", "forestis", "forum", "foraneus", "foras"],
+    "root": "fores(for-, fores-)",
+    "meaning": ["문밖", "바깥"],
+    "origin": ["foris", "foras"],
     "from": "Latin",
     "ex": {
       "foreign": "외국의",
       "foreigner": "외국인",
       "forest": "숲",
-      "forum": "포럼"
+      "forum": "토론회, 포럼"
+    },
+    "why": {
+      "foreign": "foranus(문밖의) → 우리 땅 바깥의 → 외국의",
+      "foreigner": "foreign(외국의) + er(사람) → 외국 사람",
+      "forest": "forestis(바깥의) → 마을 울타리 밖에 있는 숲",
+      "forum": "forum(집 밖 광장) → 사람들이 모여 이야기하던 곳 → 토론회"
     }
   },
   {
     "rank": 60,
-    "root": "form",
-    "meaning": ["형태", "shape"],
-    "origin": ["forma", "formare", "formatus"],
+    "root": "form(form-)",
+    "meaning": ["모양"],
+    "origin": ["forma"],
     "from": "Latin",
     "ex": {
-      "conform": "집단의다른구성원들과행동[생각]을같이하다",
+      "conform": "따르다, 순응하다",
+      "form": "형태, 종류, 서식",
+      "formal": "격식을 차린, 공식적인",
+      "formally": "정식으로, 공식적으로",
+      "format": "형식, 구성 방식",
+      "formation": "형성, 대형",
+      "formula": "공식, 방식",
+      "formulate": "만들어 내다, 표현하다",
+      "informal": "격식 없는, 비공식의",
+      "platform": "승강장, 플랫폼",
+      "reform": "개혁하다, 개선하다",
+      "transform": "변형시키다, 완전히 바꾸다",
+      "transformation": "변화, 탈바꿈",
+      "uniform": "제복, 균일한",
+      "inform": "알리다",
+      "information": "정보",
       "deform": "변형시키다",
       "deformed": "기형의",
       "deformity": "기형",
-      "form": "종류",
-      "formal": "격식을차린",
-      "formally": "정식으로",
-      "format": "구성방식",
-      "formation": "형성",
-      "formula": "공식",
-      "formulate": "만들어내다",
-      "inform": "알리다[통지하다]",
-      "informal": "격식에얽매이지않는",
       "informally": "비공식으로",
-      "information": "정보",
-      "misinformation": "오보",
-      "platform": "플랫폼",
-      "reform": "개혁[개선]하다",
-      "transform": "변형시키다",
-      "transformation": "변화[탈바꿈]",
-      "uniform": "제복"
-    }
+      "misinformation": "오보"
+    },
+    "why": {
+      "conform": "con(함께) + form(모양) → 남과 같은 모양을 갖추다 → 따르다",
+      "form": "forma(모양) → 생긴 모양 → 형태",
+      "formal": "form(틀) + al(~의) → 정해진 틀을 지키는 → 격식을 차린",
+      "formally": "formal(공식적인) + ly → 정식으로",
+      "format": "form(모양) + at(~된) → 모양을 짜 놓은 틀 → 형식",
+      "formation": "form(모양) + ation(명사) → 모양을 이룸 → 형성",
+      "formula": "form(틀) + ula(작은 것) → 그대로 따르면 되는 작은 틀 → 공식",
+      "formulate": "formula(작은 틀) + ate(하다) → 틀에 맞게 짜다 → 만들어 내다",
+      "inform": "in(안에) + form(모양) → 머릿속에 또렷한 모양을 그려 주다 → 알리다",
+      "informal": "in(아닌) + formal(격식을 차린) → 격식 없는",
+      "information": "inform(알리다) + ation(명사) → 알려 주는 내용 → 정보",
+      "platform": "plat(평평한) + form(모양) → 평평하게 만든 곳 → 승강장",
+      "reform": "re(다시) + form(모양) → 모양을 새로 잡다 → 개혁하다",
+      "transform": "trans(바꾸어) + form(모양) → 다른 모양으로 바꾸다 → 변형시키다",
+      "transformation": "transform(변형시키다) + ation(명사) → 모양이 바뀜 → 탈바꿈",
+      "uniform": "uni(하나) + form(모양) → 모두 같은 모양 → 제복"
+    },
+    "far": ["inform", "information"]
   },
   {
     "rank": 61,
-    "root": "fort",
-    "meaning": ["강함", "기회", "chance"],
-    "origin": ["fors", "fortis", "fortare", "fortuna"],
+    "root": "fort(fort-, forc-)",
+    "meaning": ["강한", "힘"],
+    "origin": ["fortis"],
     "from": "Latin",
     "ex": {
-      "comfort": "안락",
-      "comfortable": "편",
-      "comfortably": "편안[편리]하게",
-      "comforter": "위안을주는[위로가되는]사람[것]",
-      "comforting": "위로가되는",
-      "effort": "수고",
-      "enforce": "집행[시행/실시]하다",
-      "enforcement": "시행",
-      "force": "물리력",
-      "forceful": "단호한",
-      "forcible": "물리력[힘]에의한",
-      "fort": "보루",
+      "effort": "노력, 수고",
+      "enforce": "시행하다, 강요하다",
+      "enforcement": "시행, 집행",
+      "force": "힘, 강요하다",
       "fortress": "요새",
-      "fortunate": "운좋은",
-      "fortune": "운[행운]",
+      "reinforce": "강화하다",
+      "comfort": "위로, 편안함",
+      "comfortable": "편안한",
+      "comfortably": "편안하게",
       "uncomfortable": "불편한",
-      "unfortunate": "운이없는[나쁜]",
-      "unfortunately": "불행하게도"
-    }
+      "comforter": "위로해 주는 사람",
+      "comforting": "위로가 되는",
+      "forceful": "강력한, 단호한",
+      "forcible": "강제적인",
+      "fort": "요새, 보루"
+    },
+    "why": {
+      "comfort": "com(함께) + fort(강한) → 곁에서 기운을 북돋움 → 위로, 편안함",
+      "comfortable": "comfort(편안함) + able(~할 만한) → 편안한",
+      "comfortably": "comfortable(편안한) + ly → 편안하게",
+      "effort": "ef(밖으로) + fort(힘) → 힘을 밖으로 냄 → 노력",
+      "enforce": "en(~하게 하다) + force(힘) → 힘을 써서 지키게 하다 → 시행하다",
+      "enforcement": "enforce(시행하다) + ment(명사) → 시행",
+      "force": "fortis(강한) → 강한 힘 → 힘으로 시키다 → 강요하다",
+      "fortress": "fort(강한) + ress(명사) → 튼튼하게 지은 곳 → 요새",
+      "uncomfortable": "un(아닌) + comfortable(편안한) → 편안하지 않은",
+      "reinforce": "re(다시) + in(안에) + force(힘) → 힘을 더 불어넣다"
+    },
+    "far": ["comfort", "comfortable", "comfortably", "uncomfortable"]
   },
   {
     "rank": 62,
-    "root": "frag(frag-, frang-, -fring-, fract-)",
-    "meaning": ["깨뜨리다", "break"],
+    "root": "frag(frag-, fract-, fring-)",
+    "meaning": ["깨다"],
     "origin": ["frangere", "fractus"],
     "from": "Latin",
     "ex": {
-      "defray": "돌려주다[갚아주다]",
-      "fraction": "부분",
-      "fragile": "부서지기[손상되기]쉬운",
-      "fragment": "조각",
-      "infringe": "위반하다",
+      "fraction": "일부, 분수",
+      "fragile": "부서지기 쉬운, 연약한",
+      "fragment": "조각, 파편",
+      "infringe": "위반하다, 침해하다",
       "refract": "굴절시키다",
-      "refraction": "굴절",
-      "refrain": "삼가다"
+      "refraction": "굴절"
+    },
+    "why": {
+      "fraction": "fract(깨다) + ion(명사) → 깨진 조각 → 일부, 분수",
+      "fragile": "frag(깨다) + ile(~하기 쉬운) → 깨지기 쉬운",
+      "fragment": "frag(깨다) + ment(것) → 깨져 나온 것 → 조각",
+      "infringe": "in(안으로) + fring(깨다) → 남의 권리를 깨고 들어가다 → 침해하다"
     }
   },
   {
     "rank": 63,
-    "root": "frai(fric-, frict-, frai)",
-    "meaning": ["⑴문지르다(rub)", "⑵)평화"],
-    "origin": ["frithu"],
-    "from": "OldEnglish",
+    "root": "fric(fric-, frict-, fray)",
+    "meaning": ["문지르다"],
+    "origin": ["fricare"],
+    "from": "Latin",
     "ex": {
-      "affray": "소란[폭력]행위",
-      "afraid": "두려워[무서워]하는",
-      "fray": "해어지다[해어지게하다]",
-      "friction": "마찰"
+      "friction": "마찰, 갈등",
+      "fray": "해지다, 닳다"
+    },
+    "why": {
+      "friction": "frict(문지르다) + ion(명사) → 서로 맞대고 문지름 → 마찰"
     }
   },
   {
     "rank": 64,
-    "root": "frank",
-    "meaning": ["솔직한", "frank"],
+    "root": "frank(frank, franch-)",
+    "meaning": ["자유로운", "거리낌 없는"],
     "origin": ["franc"],
     "from": "French",
     "ex": {
-      "franchise": "가맹점영업권[독점판매권]",
-      "frank": "솔직한[노골적인]",
-      "frankly": "솔직히[노골적으로]"
-    }
+      "frankly": "솔직히",
+      "franchise": "가맹점 영업권, 선거권",
+      "frank": "솔직한"
+    },
+    "why": {
+      "franchise": "franch(자유로운) + ise(명사) → 자유롭게 할 권리 → 영업권",
+      "frankly": "frank(거리낌 없는) + ly → 거리낌 없이 → 솔직히"
+    },
+    "far": ["franchise"]
   },
   {
     "rank": 65,
-    "root": "frater",
+    "root": "frater(frater-, friar)",
     "meaning": ["형제"],
-    "origin": ["-"],
-    "from": "French",
+    "origin": ["frater"],
+    "from": "Latin",
     "ex": {
-      "brethren": "신도들",
-      "frater": "",
-      "fraternal": "",
-      "friar": "",
-      "pal": ""
+      "fraternal": "형제의, 형제 같은",
+      "friar": "탁발 수도사"
     }
   },
   {
     "rank": 66,
-    "root": "fraud",
-    "meaning": ["cheating", "속임수", "속이다"],
+    "root": "fraud(fraud-)",
+    "meaning": ["속임수"],
     "origin": ["fraus", "fraudis"],
     "from": "Latin",
     "ex": {
-      "defraud": "사취하다",
-      "fraud": "사기",
-      "fraudster": "사기꾼[범]",
-      "fraudulent": "사기를치는[치기위한]",
+      "fraud": "사기, 사기꾼",
+      "fraudulent": "사기를 치는, 부정한",
+      "defraud": "속여 빼앗다",
+      "fraudster": "사기꾼",
       "fraudulently": "속여서"
+    },
+    "why": {
+      "fraud": "fraudis(속임수) → 남을 속여 이득을 챙김 → 사기",
+      "fraudulent": "fraud(속임수) + ulent(가득한) → 속임수로 가득한"
     }
   },
   {
     "rank": 67,
     "root": "free",
-    "meaning": ["자유", "free"],
+    "meaning": ["매이지 않은"],
     "origin": ["freo", "freon", "freogan"],
     "from": "OldEnglish",
     "ex": {
-      "free": "자유로운",
+      "free": "자유로운, 무료의",
       "freedom": "자유",
-      "freelance": "프리랜서[자유계약자]로일하는",
+      "freelance": "프리랜서로 일하는",
       "freely": "자유롭게",
-      "freeware": "프리웨어",
-      "freeway": "고속도로",
-      "freewill": "자유의지의"
+      "freewill": "자유 의지의, 자발적인",
+      "freeware": "무료 소프트웨어",
+      "freeway": "고속도로"
+    },
+    "why": {
+      "free": "freo(매이지 않은) → 자유로운 / 값에도 매이지 않는 → 무료의",
+      "freedom": "free(자유로운) + dom(상태) → 매이지 않은 상태 → 자유",
+      "freelance": "free(매이지 않은) + lance(창) → 돈 주는 편에서 싸우던 창병 → 프리랜서",
+      "freely": "free(자유로운) + ly → 자유롭게",
+      "freewill": "free(자유로운) + will(뜻) → 제 뜻대로 하는 → 자발적인"
     }
   },
   {
     "rank": 68,
-    "root": "freeze",
-    "meaning": ["얼다", "freeze"],
-    "origin": ["freosan", "forst", "frost"],
+    "root": "freeze(freez-, fros-, froz-)",
+    "meaning": ["얼다"],
+    "origin": ["freosan", "frost"],
     "from": "OldEnglish",
     "ex": {
-      "freeze": "얼다",
-      "freezing": "꽁꽁얼게[너무나]추운",
+      "freeze": "얼다, 얼리다",
       "frost": "서리",
-      "frosted": "반투명인",
+      "freezing": "꽁꽁 얼게 추운",
+      "frosted": "서리가 낀, 반투명한",
       "frozen": "냉동된"
+    },
+    "why": {
+      "freeze": "freosan(얼다) → 물이 얼다",
+      "frost": "fros(얼다) + t(명사) → 이슬이 얼어붙은 것 → 서리"
     }
   },
   {
     "rank": 69,
-    "root": "frequent",
-    "meaning": ["잦은", "빈번한", "frequent"],
+    "root": "frequent(frequen-)",
+    "meaning": ["붐비는", "잦은"],
     "origin": ["frequens"],
     "from": "Latin",
-    "ex": { "frequency": "빈도", "frequent": "잦은", "frequently": "자주" }
+    "ex": {
+      "frequency": "빈도, 주파수",
+      "frequent": "잦은, 빈번한",
+      "frequently": "자주, 빈번히"
+    },
+    "why": {
+      "frequency": "frequent(잦은) + cy(상태) → 얼마나 잦은지 → 빈도",
+      "frequent": "frequens(붐비는) → 사람이 자꾸 드나드는 → 잦은",
+      "frequently": "frequent(잦은) + ly → 자주"
+    }
   },
   {
     "rank": 70,
     "root": "fresh",
-    "meaning": ["신선한", "fresh"],
+    "meaning": ["신선한"],
     "origin": ["fersc", "frec"],
     "from": "OldEnglish",
-    "ex": { "fresh": "신선한" }
+    "ex": {
+      "fresh": "신선한, 새로운"
+    },
+    "why": {
+      "fresh": "fersc(소금기 없는) → 절이지 않고 갓 나온 → 신선한"
+    }
   },
   {
     "rank": 71,
     "root": "friend",
-    "meaning": ["친구", "frend"],
+    "meaning": ["친구"],
     "origin": ["freond"],
     "from": "OldEnglish",
     "ex": {
-      "friendly": "친절한[우호적인]",
-      "friendship": "교우관계",
+      "friendly": "친절한, 우호적인",
+      "friendship": "우정",
       "unfriendly": "비우호적인"
+    },
+    "why": {
+      "friendly": "friend(친구) + ly(~다운) → 친구 같은 → 친절한",
+      "friendship": "friend(친구) + ship(관계) → 친구 사이 → 우정"
     }
   },
   {
     "rank": 72,
-    "root": "frig",
-    "meaning": ["차가운", "cold"],
-    "origin": ["frigere", "frigerare", "frigus", "frigor-"],
+    "root": "frig(frig-, friger-)",
+    "meaning": ["차가운"],
+    "origin": ["frigus", "frigerare"],
     "from": "Latin",
     "ex": {
-      "refrigerate": "냉장하다[냉장고에보관하다]",
+      "refrigerate": "냉장하다",
       "refrigerator": "냉장고"
+    },
+    "why": {
+      "refrigerate": "re(다시) + friger(차가운) + ate(하다) → 도로 차갑게 하다 → 냉장하다",
+      "refrigerator": "refrigerate(냉장하다) + or(것) → 차갑게 두는 기계 → 냉장고"
     }
   },
   {
     "rank": 73,
     "root": "fright",
-    "meaning": ["놀라다", "fright"],
+    "meaning": ["무서움"],
     "origin": ["fryhto", "fyrhtu", "fyrhtan"],
     "from": "OldEnglish",
     "ex": {
-      "affright": "공포",
-      "fright": "놀람",
-      "frighten": "겁먹게[놀라게]만들다",
-      "frightened": "겁먹은",
+      "fright": "놀람, 두려움",
+      "frighten": "겁먹게 하다",
       "frightening": "무서운",
-      "frightful": "끔찍한[엉망인]"
+      "affright": "겁먹게 하다, 공포",
+      "frightened": "겁먹은",
+      "frightful": "끔찍한, 무서운"
+    },
+    "why": {
+      "fright": "fyrhtu(무서움) → 갑자기 무서워 놀람",
+      "frighten": "fright(무서움) + en(~하게 하다) → 겁먹게 하다",
+      "frightening": "frighten(겁먹게 하다) + ing(~하는) → 무서운"
     }
   },
   {
     "rank": 74,
     "root": "frog",
-    "meaning": ["개구리", "frog"],
+    "meaning": ["개구리"],
     "origin": ["frogga", "frosc", "forsc", "frox"],
     "from": "OldEnglish",
-    "ex": { "frog": "개구리" }
+    "ex": {
+      "frog": "개구리"
+    },
+    "why": {
+      "frog": "frogga(개구리) → 지금도 그대로 개구리"
+    }
   },
   {
     "rank": 75,
     "root": "from",
-    "meaning": ["from"],
+    "meaning": ["~에서 떠나"],
     "origin": ["fram"],
     "from": "OldEnglish",
-    "ex": { "fro": "저쪽으로", "from": "…에서" }
+    "ex": {
+      "from": "~에서, ~로부터",
+      "fro": "저쪽으로"
+    },
+    "why": {
+      "from": "fram(앞으로, 떠나서) → 어떤 곳을 떠나서 → ~로부터"
+    }
   },
   {
     "rank": 76,
-    "root": "front",
-    "meaning": ["이마", "앞", "forehead"],
+    "root": "front(front-)",
+    "meaning": ["이마", "앞"],
     "origin": ["frons", "frontis"],
     "from": "Latin",
     "ex": {
-      "confront": "닥치다",
-      "confrontation": "대치",
-      "confrontational": "대립을일삼는",
-      "forefront": "맨끝",
-      "front": "앞면[앞부분]"
+      "confront": "맞서다, 직면하다",
+      "confrontation": "대치, 대결",
+      "front": "앞, 앞면",
+      "confrontational": "대결적인, 대립을 일삼는",
+      "forefront": "맨 앞, 선두"
+    },
+    "why": {
+      "confront": "con(함께) + front(이마) → 이마를 맞대다 → 맞서다",
+      "confrontation": "confront(맞서다) + ation(명사) → 맞섬 → 대치",
+      "front": "frontis(이마) → 얼굴의 앞쪽 → 앞면"
     }
   },
   {
     "rank": 77,
     "root": "fruct(fruct-, frug-)",
-    "meaning": ["fruit"],
-    "origin": ["rux", "frugis", "fuuctus"],
+    "meaning": ["열매", "쓸모"],
+    "origin": ["frux", "frugis", "fructus"],
     "from": "Latin",
-    "ex": { "frugal": "절약하는", "frugality": "절약" }
+    "ex": {
+      "frugal": "검소한, 절약하는",
+      "frugality": "검소, 절약"
+    },
+    "why": {
+      "frugal": "frug(열매, 쓸모) + al(~한) → 쓸모 있는 데만 쓰는 → 검소한",
+      "frugality": "frugal(검소한) + ity(성질) → 검소함"
+    },
+    "far": ["frugal", "frugality"]
   },
   {
     "rank": 78,
-    "root": "frust",
-    "meaning": ["injury", "harm"],
-    "origin": ["fraus", "frustra", "frustrari", "frustratus"],
+    "root": "frustr(frustr-)",
+    "meaning": ["헛되이"],
+    "origin": ["frustra", "frustrari"],
     "from": "Latin",
-    "ex": { "frustrate": "좌절감을주다", "frustration": "불만" }
+    "ex": {
+      "frustrate": "좌절시키다",
+      "frustration": "좌절, 불만"
+    },
+    "why": {
+      "frustrate": "frustr(헛되이) + ate(하다) → 애쓴 것을 헛되게 하다 → 좌절시키다",
+      "frustration": "frustrate(좌절시키다) + ion(명사) → 좌절"
+    }
   },
   {
     "rank": 79,
-    "root": "fug(fug-, fugit-)",
-    "meaning": ["달아나다", "flee"],
+    "root": "fug(fug-, -fuge)",
+    "meaning": ["달아나다"],
     "origin": ["fugere"],
     "from": "Latin",
     "ex": {
-      "centrifugal": "원심",
-      "centrifuge": "원심분리기",
+      "centrifugal": "원심력의, 중심에서 멀어지는",
+      "centrifuge": "원심 분리기",
       "fugitive": "도망자",
-      "refuge": "피난",
+      "refuge": "피난, 피난처",
       "refugee": "난민"
+    },
+    "why": {
+      "centrifugal": "centri(중심) + fug(달아나다) + al(~한) → 중심에서 달아나는",
+      "centrifuge": "centri(중심) + fuge(달아나다) → 돌려서 중심에서 멀어지게 하는 기계",
+      "fugitive": "fugit(달아나다) + ive(~하는) → 달아난 사람 → 도망자",
+      "refuge": "re(뒤로) + fuge(달아나다) → 물러나 몸을 피하는 곳 → 피난처",
+      "refugee": "refuge(피난) + ee(~하는 사람) → 피난한 사람 → 난민"
     }
   },
   {
     "rank": 80,
-    "root": "full",
-    "meaning": ["가득한", "full"],
-    "origin": ["full", "ful", "fyllo", "fyllu"],
+    "root": "full(full, fill)",
+    "meaning": ["가득한"],
+    "origin": ["full", "fyllan"],
     "from": "OldEnglish",
     "ex": {
-      "fill": "채우다[메우다]",
-      "fulfil": "실현[성취]하다",
-      "fulfilment": "이행",
+      "fill": "채우다",
+      "fulfil": "이행하다, 달성하다",
       "full": "가득한",
-      "fully": "완전히"
+      "fully": "완전히, 충분히",
+      "fulfilment": "이행"
+    },
+    "why": {
+      "fill": "full(가득한) → 가득하게 하다 → 채우다",
+      "fulfil": "full(가득) + fill(채우다) → 약속이나 꿈을 꽉 채우다 → 이루다",
+      "full": "full(가득한) → 빈 데 없이 가득한",
+      "fully": "full(가득한) + ly → 빠짐없이 → 완전히"
     }
   },
   {
     "rank": 81,
-    "root": "fun",
-    "meaning": ["즐거운", "fun"],
-    "origin": ["fonne", "fon", "fonnen", "fonned"],
+    "root": "fun(fun, fon-)",
+    "meaning": ["바보처럼 굴다"],
+    "origin": ["fonnen", "fonned"],
     "from": "MiddleEnglish",
     "ex": {
-      "fond": "애정을느끼는[좋아하는]",
-      "fun": "재미[즐거움]",
-      "funny": "우스운",
-      "unfunny": "우습지[재미있지]않은"
-    }
+      "fond": "좋아하는, 애정을 느끼는",
+      "fun": "재미, 즐거움",
+      "funny": "우스운, 재미있는",
+      "unfunny": "우습지 않은, 재미없는"
+    },
+    "why": {
+      "fond": "fon(바보처럼 굴다) + ed(~한) → 바보처럼 푹 빠진 → 좋아하는",
+      "fun": "fonnen(바보로 만들다) → 놀려 먹는 장난 → 재미",
+      "funny": "fun(재미) + y(~한) → 재미있는 → 우스운"
+    },
+    "far": ["fond", "fun", "funny"]
   },
   {
     "rank": 82,
-    "root": "funct",
-    "meaning": ["수행하다", "perform"],
+    "root": "funct(funct-)",
+    "meaning": ["맡은 일을 하다"],
     "origin": ["fungi", "functus"],
     "from": "Latin",
-    "ex": { "function": "기능", "functional": "기능위주의", "fungible": "대체" }
-  },
-  {
-    "rank": 83,
-    "root": "fund",
-    "meaning": ["기초", "found", "bottom"],
-    "origin": ["fundus", "fundare"],
-    "from": "Latin",
     "ex": {
-      "co-founder": "공동창설[창립]자",
-      "found": "설립하다",
-      "foundation": "토대[기초]",
-      "founder": "창립자",
-      "fund": "기금[자금]",
-      "fundament": "궁둥이",
-      "fundamental": "근본[본질]적인",
-      "fundamentalist": "근본주의신자",
-      "fundamentally": "근본[본질]적으로",
-      "funding": "자금",
-      "profound": "엄청난[깊은]",
-      "profundity": "깊이",
-      "unfounded": "근거없는"
+      "function": "기능, 작용하다",
+      "functional": "기능적인, 실용적인",
+      "fungible": "대체할 수 있는"
+    },
+    "why": {
+      "function": "funct(맡은 일을 하다) + ion(명사) → 맡아서 해내는 일 → 기능",
+      "functional": "function(기능) + al(~의) → 기능을 살린 → 실용적인"
     }
   },
   {
-    "rank": 84,
-    "root": "funeral",
-    "meaning": ["장례", "funeral"],
-    "origin": ["funeralia", "funeralis", "funus", "funeris"],
+    "rank": 83,
+    "root": "fund(fund-, found-)",
+    "meaning": ["바닥", "기초"],
+    "origin": ["fundus", "fundare"],
     "from": "Latin",
-    "ex": { "funeral": "장례식의" }
+    "ex": {
+      "found": "설립하다",
+      "foundation": "토대, 기초, 재단",
+      "founder": "설립자, 창립자",
+      "fundamental": "근본적인",
+      "fundamentally": "근본적으로",
+      "profound": "깊은, 심오한",
+      "profundity": "깊이, 심오함",
+      "fund": "기금, 자금",
+      "co-founder": "공동 설립자",
+      "fundament": "토대, 기초",
+      "fundamentalist": "근본주의자",
+      "funding": "자금",
+      "unfounded": "근거 없는"
+    },
+    "why": {
+      "found": "fundare(바닥을 다지다) → 밑바닥부터 세우다 → 설립하다",
+      "foundation": "found(바닥을 다지다) + ation(명사) → 다져 놓은 밑바탕 → 토대",
+      "founder": "found(설립하다) + er(사람) → 설립한 사람",
+      "fund": "fundus(바닥) → 밑에 깔아 둔 돈 → 밑천 → 기금",
+      "fundamental": "fundament(밑바탕) + al(~의) → 바탕이 되는 → 근본적인",
+      "fundamentally": "fundamental(근본적인) + ly → 근본적으로",
+      "profound": "pro(앞으로) + found(바닥) → 바닥까지 내려간 → 깊은",
+      "profundity": "profund(깊은) + ity(성질) → 깊이"
+    },
+    "far": ["fund"]
+  },
+  {
+    "rank": 84,
+    "root": "funer(funer-)",
+    "meaning": ["장례"],
+    "origin": ["funus", "funeris"],
+    "from": "Latin",
+    "ex": {
+      "funeral": "장례식"
+    },
+    "why": {
+      "funeral": "funer(장례) + al(~의) → 장례를 치르는 일 → 장례식"
+    }
   },
   {
     "rank": 85,
-    "root": "fungi",
-    "meaning": ["균류"],
-    "origin": ["-"],
+    "root": "fung(fungi-)",
+    "meaning": ["곰팡이", "균류"],
+    "origin": ["fungus"],
     "from": "Latin",
-    "ex": { "fungicide": "살진균제" }
+    "ex": {
+      "fungicide": "살진균제"
+    }
   },
   {
     "rank": 86,
     "root": "fur",
-    "meaning": ["털", "fur"],
+    "meaning": ["털"],
     "origin": ["forrer", "fourrer", "fuerre"],
     "from": "French",
-    "ex": { "furry": "털로덮인" }
+    "ex": {
+      "furry": "털로 덮인"
+    }
   },
   {
     "rank": 87,
-    "root": "furn",
-    "meaning": ["공급", "furnish", "provide"],
-    "origin": ["furniss", "forniss", "furnir", "fornir", "fourniture"],
+    "root": "furn(furn-, -form)",
+    "meaning": ["갖추어 주다", "해내다"],
+    "origin": ["furnir", "fornir"],
     "from": "French",
     "ex": {
-      "furnish": "비치하다",
-      "furnishing": "가구",
+      "furnish": "비치하다, 제공하다",
       "furniture": "가구",
-      "perform": "행하다[수행하다/실시하다]",
-      "performance": "공연",
-      "performer": "연기자[연주자]"
+      "perform": "수행하다, 공연하다",
+      "performance": "공연, 수행",
+      "performer": "연기자, 연주자",
+      "furnishing": "가구"
+    },
+    "why": {
+      "furnish": "furn(갖추어 주다) + ish(~하다) → 필요한 것을 갖추다 → 비치하다",
+      "furniture": "furn(갖추어 주다) + iture(것) → 방에 갖추어 둔 것 → 가구",
+      "perform": "per(끝까지) + form(해내다) → 맡은 일을 끝까지 해내다 → 수행하다",
+      "performance": "perform(공연하다) + ance(명사) → 공연, 수행",
+      "performer": "perform(공연하다) + er(사람) → 공연하는 사람"
     }
   },
   {
     "rank": 88,
-    "root": "fus(fus-, fund-)",
-    "meaning": ["붓다", "녹이다", "pour"],
-    "origin": ["fundere", "fusus", "fus-"],
+    "root": "fus(fus-, fund-, found-)",
+    "meaning": ["붓다", "녹이다"],
+    "origin": ["fundere", "fusus"],
     "from": "Latin",
     "ex": {
-      "confound": "어리둥절[당혹]하게만들다",
-      "confuse": "혼란시키다",
-      "confusion": "혼란",
-      "fund": "붓다[따르다]",
-      "fuse": "붓다[따르다]",
+      "confound": "어리둥절하게 하다",
+      "confuse": "혼란시키다, 혼동하다",
+      "confusion": "혼란, 혼동",
+      "fuse": "녹여 붙이다, 융합하다",
       "fusion": "융합",
-      "infuse": "불어넣다[스미게하다]",
-      "profuse": "많은",
+      "infuse": "불어넣다, 우려내다",
+      "profuse": "많은, 넘치는",
+      "refund": "환불하다, 환불",
+      "refusal": "거절, 거부",
+      "refuse": "거절하다, 거부하다",
       "profusion": "다량",
-      "refund": "환불",
-      "refusal": "거절",
-      "refuse": "거절[거부]하다",
-      "transfusion": "투입"
-    }
+      "transfusion": "수혈"
+    },
+    "why": {
+      "confound": "con(함께) + found(붓다) → 한데 부어 뒤섞다 → 어리둥절하게 하다",
+      "confuse": "con(함께) + fus(붓다) → 한데 부어 뒤섞다 → 헷갈리게 하다",
+      "confusion": "confuse(혼란시키다) + ion(명사) → 뒤섞여 헷갈림 → 혼란",
+      "fuse": "fus(녹이다) → 녹여서 하나로 붙이다",
+      "fusion": "fus(녹이다) + ion(명사) → 녹아서 하나가 됨 → 융합",
+      "infuse": "in(안에) + fus(붓다) → 속에 부어 넣다 → 불어넣다",
+      "profuse": "pro(앞으로) + fus(붓다) → 콸콸 쏟아부은 → 넘치는",
+      "refund": "re(도로) + fund(붓다) → 받은 돈을 도로 쏟아 주다 → 환불하다",
+      "refusal": "refuse(거절하다) + al(명사) → 거절",
+      "refuse": "re(도로) + fus(붓다) → 준 것을 도로 쏟아 내다 → 거절하다"
+    },
+    "far": ["refusal", "refuse"]
   },
   {
-    "like": 0,
-    "rank": 89,
-    "root": "feit",
-    "meaning": "만들다",
-    "origin": [
-      "fic",
-      "fict",
-      "fac",
-      "fact",
-      "fec",
-      "fig",
-      "fy",
-      "feit",
-      "etc.",
-      "수정요~~~~~~~~~~ 어원설명"
-    ],
-    "ex": { "forfeit": "몰수당하다" },
-    "moreEx": [
-      "fac의 어근은 활용도가 매우 높다, 매우 많은 단어들을 몰고 다니는 superhero다. (보통 fic-fac-fec '픽팩펙'으로 소리내어 암기한다)",
-      "counterfeit 가짜의, 위조의 / forfeit 몰수당하다 / surfeit 과다, 초과"
-    ]
-  },
-  {
-    "like": 0,
     "rank": 90,
-    "root": "ferv",
-    "meaning": ["불로 타다 (burn)", "불로 끓다(boil)"],
-    "origin": ["ferv", "fer", "ferm", "fir", "\"to fire or burn or boil\""],
+    "root": "ferv(ferv-, ferm-)",
+    "meaning": ["끓다"],
+    "origin": ["fervere", "fermentum"],
+    "from": "Latin",
     "ex": {
       "ferment": "발효하다",
       "fervent": "열렬한",
-      "effervescent": "거품이",
-      "effervesce": "거품이",
-      "effervescencet": "거품이"
+      "effervescent": "거품이 이는, 활기찬",
+      "fervid": "열렬한",
+      "fervor": "열정, 열렬함",
+      "effervesce": "거품이 부글부글 끓다"
     },
-    "role": ["Root"],
-    "moreEx": [
-      "ferment 발효하다",
-      "fervent 열렬한 / fervid 열의, 열렬한 / fervor 열렬, 열정",
-      "effervescent 거품이 부글부글 끓는 / effervesce 거품이 부글부글 끓다",
-      "effervescencet 거품이 남"
-    ]
+    "why": {
+      "effervescent": "ef(밖으로) + ferv(끓다) + escent(~해지는) → 부글부글 끓어오르는",
+      "ferment": "ferm(끓다) + ment(것) → 끓듯 부글거리며 익다 → 발효하다",
+      "fervent": "ferv(끓다) + ent(~하는) → 마음이 펄펄 끓는 → 열렬한",
+      "fervid": "ferv(끓다) + id(~한) → 마음이 끓어오르는 → 열렬한",
+      "fervor": "ferv(끓다) + or(명사) → 끓어오르는 마음 → 열정"
+    }
   },
   {
-    "like": 0,
-    "rank": 91,
-    "root": "fic",
-    "meaning": ["만들다 (make)", "행하다(do/act)"],
-    "origin": [
-      "fic",
-      "fict",
-      "fac",
-      "fact",
-      "fec",
-      "fy",
-      "feas",
-      "\"to make or do\""
-    ],
-    "ex": {
-      "fiction": "소설",
-      "proficient": "능숙한",
-      "sufficient": "충분한",
-      "superficial": "피상적인",
-      "officious": "간섭하는",
-      "deficient": "부족한"
-    },
-    "moreEx": [
-      "fic는 fac의 어근은 활용도가 매우 높다, 매우 많은 단어들을 몰고 다니는 superhero다. (보통 fic-fac-fec '픽팩펙'으로 소리내어 암기한다)",
-      "fiction 소설",
-      "proficient 능숙한 / sufficient 충분한 / superficial 피상적인",
-      "fictional 허구의, 소설의 / officious 간섭하는",
-      "deficient 부족한 / prolific 다산의, 다작의",
-      "munificent 인심좋은, 후한"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 92,
-    "root": "fl",
-    "meaning": ["치다", "때리다 (strike)"],
-    "origin": ["fl", "flict", "to strike"],
-    "ex": { "afflict": "쳐서", "inflict": "쳐서", "conflict": "서로" },
-    "moreEx": [
-      "afflict 쳐서 괴롭히다 / inflict 쳐서 해를 가하다 / conflict 서로 치는 투쟁",
-      "flip, flap, flop, flip-flop, flippant"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 93,
-    "root": "flor",
-    "meaning": "향기나는 꽃 (flower)",
-    "origin": ["flor", "fl", "to flow or lower"],
-    "ex": { "floral": "꽃의" },
-    "role": ["Florence 플로렌스 (이탈리아 피렌쩨 Firenze) , 여자 이름"],
-    "moreEx": [
-      "'flor'은 향기(flagrance)가 흘러(flow)가는 아름다운 꽃(flower)이라는 뜻이다. fl(=flow)의 확장된 형태(extended form of root 'fl(=flow)라고 볼 수 있다.",
-      "floral 꽃의"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 94,
-    "root": "for",
-    "meaning": "힘 (force)",
-    "origin": ["for", "forc", "fort", "\"power\""],
-    "ex": { "fortress": "요새" },
-    "role": ["Root"],
-    "moreEx": ["fortress 요새", "force 힘, 권력 / fort (힘이 있는) 요새, 진지"]
-  },
-  {
-    "like": 0,
-    "rank": 95,
-    "root": "fran",
-    "meaning": "마음 (mind/heart)",
-    "origin": [
-      "fran",
-      "fren",
-      "phrem",
-      "\"mind or heart\" [refer to the root \"phren\" in this dict.]"
-    ],
-    "ex": {},
-    "role": ["Root"],
-    "moreEx": [
-      "frantic (정신이 나가서) 광적인",
-      "frenetic 열광적인, 광적인 / frenzy 열광, 광포",
-      "phren(=fr=mind) + o(=combining vowel) + log(=words or learning) + y(=noun suffix) -> 인간의 두개골(skull or head)를 보고 그 사람의 마음을 읽는 학문 -> 골상학",
-      ""
-    ]
-  },
-  {
-    "like": 0,
     "rank": 96,
-    "root": "fy",
-    "meaning": "만들다",
-    "origin": null,
-    "ex": { "signify": "의미하다", "uglify": "흉하게", "tamefy": "길들이다" },
-    "moreEx": [
-      "signify 의미하다 / uglify 흉하게 하다 / tamefy 길들이다",
-      "ratify 승인, 인가 / vilify 비방하다, 욕하다"
-    ]
+    "root": "-fy(-fy, -ify)",
+    "meaning": ["~하게 만들다"],
+    "origin": ["-ficare"],
+    "from": "Latin",
+    "ex": {
+      "signify": "의미하다, 나타내다",
+      "ratify": "비준하다, 승인하다",
+      "vilify": "비방하다, 헐뜯다",
+      "uglify": "흉하게 하다"
+    },
+    "why": {
+      "ratify": "rat(확정된) + ify(만들다) → 확실한 것으로 만들다 → 비준하다",
+      "signify": "sign(표시) + ify(만들다) → 표시로 만들어 보이다 → 의미하다",
+      "vilify": "vil(천한) + ify(만들다) → 천한 사람으로 만들다 → 비방하다"
+    }
+  },
+  {
+    "rank": 97,
+    "root": "fortun(fortun-)",
+    "meaning": ["운"],
+    "origin": ["fortuna"],
+    "from": "Latin",
+    "ex": {
+      "fortune": "운, 재산",
+      "fortunate": "운 좋은",
+      "unfortunate": "운이 나쁜, 불행한",
+      "unfortunately": "불행하게도"
+    },
+    "why": {
+      "fortune": "fortuna(운) → 운이 가져다준 것 → 재산",
+      "fortunate": "fortun(운) + ate(~한) → 운이 좋은",
+      "unfortunate": "un(아닌) + fortunate(운 좋은) → 운이 없는",
+      "unfortunately": "unfortunate(운이 나쁜) + ly → 불행하게도"
+    }
   }
 ]

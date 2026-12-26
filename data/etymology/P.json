@@ -2,1081 +2,1535 @@
   {
     "rank": 1,
     "root": "pack",
-    "meaning": ["포장하자", "번들"],
-    "origin": ["pakki(OldNorse)"],
-    "from": "",
+    "meaning": ["꾸러미", "싸다"],
+    "origin": ["pakki"],
+    "from": "OldNorse",
     "ex": {
-      "package": "상자[봉지등]",
+      "package": "소포, 꾸러미",
       "packaging": "포장재",
-      "packed": "꽉들어찬"
+      "packed": "꽉 들어찬"
+    },
+    "why": {
+      "package": "pack(싸다) + age(것) → 싸 놓은 것 → 꾸러미"
     }
   },
   {
     "rank": 2,
-    "root": "paed(peed-, ped-)",
+    "root": "paed(paed-, ped-)",
     "meaning": ["아이"],
-    "origin": ["pais", "paidos", "paidikos(Greek)"],
-    "from": "",
+    "origin": ["pais", "paidos"],
+    "from": "Greek",
     "ex": {
-      "page": "페이지",
-      "pedagogue": "교사",
-      "pedant": "지나치게규칙을찾는[세세한것에얽매이는]사람",
-      "pedantic": "지나치게규칙을찾는[세세한것에얽매이는]"
-    }
+      "pedagogue": "교사, 깐깐한 선생",
+      "pedant": "지나치게 따지는 사람",
+      "pedantic": "지나치게 따지는"
+    },
+    "why": {
+      "pedagogue": "ped(아이) + agogue(이끄는 사람) → 아이를 이끄는 사람 → 선생",
+      "pedant": "ped(아이) + ant(사람) → 아이를 가르치는 선생 → 아는 체하는 사람",
+      "pedantic": "pedant(지나치게 따지는 사람) + ic(~한) → 시시콜콜 따지는"
+    },
+    "far": ["pedant", "pedantic"]
   },
   {
     "rank": 3,
-    "root": "pare",
-    "meaning": ["준비", "order"],
-    "origin": ["parare(Latin)"],
-    "from": "",
+    "root": "pare(pare-, par-, pair)",
+    "meaning": ["준비하다", "갖추다"],
+    "origin": ["parare"],
+    "from": "Latin",
     "ex": {
-      "apparatus": "기구",
-      "disparate": "이질적인부분들[사람들]로이뤄진",
-      "empire": "",
-      "incomparable": "비할데가없는",
-      "parade": "",
-      "pare": "벗기다[깎다]",
-      "preparation": "준비[대비]",
-      "prepare": "준비하다[시키다]",
-      "rampart": "성곽",
-      "repair": "수리[보수/수선]하다",
-      "separate": "분리된",
-      "separately": "따로따로",
-      "separation": "",
-      "several": "각각[각자]의"
-    }
+      "apparatus": "기구, 장치",
+      "preparation": "준비, 대비",
+      "prepare": "준비하다",
+      "repair": "수리하다, 고치다",
+      "separate": "분리된, 떼어 놓다",
+      "separately": "따로따로, 별도로",
+      "separation": "분리, 헤어짐",
+      "disparate": "이질적인, 서로 다른",
+      "empire": "제국",
+      "parade": "행진, 퍼레이드",
+      "pare": "껍질을 벗기다, 깎다",
+      "several": "몇몇의, 여러",
+      "rampart": "성곽"
+    },
+    "why": {
+      "apparatus": "ap(~에) + parat(준비하다) + us(것) → 쓰려고 갖춰 둔 것",
+      "disparate": "dis(따로) + par(갖추다) + ate(~한) → 따로 갈라 놓은",
+      "empire": "em(안에) + pire(준비하다) → 갖추라고 명령하다 → 명령이 미치는 땅",
+      "parade": "par(갖추다) + ade(명사) → 잘 차려 갖추고 보여 줌 → 행진",
+      "pare": "parare(준비하다) → 먹을 수 있게 다듬다 → 깎다",
+      "preparation": "prepare(준비하다) + ation(명사) → 준비",
+      "prepare": "pre(미리) + par(갖추다) → 미리 갖추다",
+      "repair": "re(다시) + pair(갖추다) → 다시 쓸 수 있게 갖추다 → 고치다",
+      "separate": "se(떨어져) + par(갖추다) + ate(하다) → 따로 떼어 두다",
+      "separately": "separate(분리된) + ly → 따로따로",
+      "separation": "separate(떼어 놓다) + ion(명사) → 분리",
+      "several": "sever(따로 떨어진) + al(~한) → 하나하나 따로인 → 여럿의"
+    },
+    "far": ["disparate", "empire", "parade", "pare", "several"]
   },
   {
     "rank": 4,
-    "root": "part",
-    "meaning": ["나누다"],
-    "origin": ["partiri", "parti", "partir", "partire", "pars(Latin)"],
-    "from": "",
+    "root": "part(part-, parti-)",
+    "meaning": ["나누다", "부분"],
+    "origin": ["pars", "partiri"],
+    "from": "Latin",
     "ex": {
-      "apart": "떨어져",
-      "champertous": "소송을원조하기로약속한",
-      "champerty": "소송원조[대리]",
-      "compart": "구획하다",
-      "compartment": "객실",
-      "depart": "떠나다[출발하다]",
-      "impart": "전하다",
-      "jeopardy": "위험",
-      "outcome": "결과",
-      "part": "일부",
-      "partial": "",
+      "apart": "떨어져, 따로",
+      "compartment": "칸, 객실",
+      "depart": "떠나다, 출발하다",
+      "impart": "전하다, 알려 주다",
+      "part": "부분, 일부",
+      "partial": "부분적인, 편파적인",
       "participant": "참가자",
-      "participate": "참가[참여]하다",
-      "particle": "입자[조각]",
-      "particular": "특정한",
-      "partition": "칸막이",
-      "partly": "부분적으로",
-      "parts": "부품",
-      "portfolio": "서류가방",
-      "portion": "부분[일부]",
-      "sport": "스포츠[운동/경기]",
-      "support": "지지[옹호/재청]하다",
-      "supportive": "지원하는"
-    }
+      "participate": "참가하다, 참여하다",
+      "particle": "입자, 작은 조각",
+      "particular": "특정한, 특별한",
+      "partition": "칸막이, 분할",
+      "partly": "부분적으로, 어느 정도",
+      "portion": "부분, 몫",
+      "proportion": "비율",
+      "jeopardy": "위험",
+      "champertous": "소송 이익을 나누기로 한",
+      "champerty": "소송 이익 분배 약정",
+      "compart": "칸으로 나누다",
+      "parts": "부품"
+    },
+    "why": {
+      "apart": "a(~에) + part(부분, 쪽) → 한쪽에 따로 떨어져",
+      "compartment": "com(함께) + part(나누다) + ment(것) → 나누어 놓은 칸",
+      "depart": "de(떨어져) + part(나누다) → 갈라져 나가다 → 떠나다",
+      "impart": "im(안에) + part(나누다) → 내 것을 나누어 주다 → 전하다",
+      "jeopardy": "jeo(게임) + pardy(나뉜) → 반반으로 갈린 승부 → 위험",
+      "part": "part(나누다) → 나눈 조각 → 부분",
+      "partial": "part(부분) + ial(~의) → 부분의 → 한쪽 편만 드는",
+      "participant": "parti(부분) + cip(잡다) + ant(사람) → 한 부분을 맡은 사람",
+      "participate": "parti(부분) + cip(잡다) + ate(하다) → 한 부분을 맡다",
+      "particle": "parti(부분) + cle(작은 것) → 아주 작은 조각",
+      "particular": "particul(작은 부분) + ar(~의) → 작은 한 부분만 콕 집은",
+      "partition": "parti(나누다) + tion(명사) → 나눔, 나누어 놓은 벽",
+      "partly": "part(부분) + ly → 부분적으로",
+      "portion": "port(나눈 몫) + ion(명사) → 나누어 받은 몫",
+      "proportion": "pro(~에 대해) + portion(몫) → 몫의 비율"
+    },
+    "far": ["jeopardy"]
   },
   {
     "rank": 5,
-    "root": "path",
-    "meaning": ["감정", "feeling", "질병"],
-    "origin": ["patheia", "pathein", "paskhein", "pathetikos", "pathos(Greek)"],
-    "from": "",
+    "root": "path(path-, -pathy)",
+    "meaning": ["느낌", "병"],
+    "origin": ["pathos"],
+    "from": "Greek",
     "ex": {
-      "antipathy": "",
-      "empathy": "감정이입",
-      "incompatible": "양립할수없는",
-      "naturopathy": "자연요법",
-      "passion": "격정",
-      "passive": "",
+      "sympathetic": "동정적인, 공감하는",
+      "sympathy": "동정, 공감",
+      "antipathy": "반감, 혐오",
+      "empathy": "공감, 감정 이입",
+      "naturopathy": "자연 요법",
       "pathogen": "병원균",
-      "pathogenic": "발병시키는",
+      "pathogenic": "병을 일으키는",
       "pathologist": "병리학자",
-      "pathology": "병리학",
-      "patience": "참을성",
-      "sympathetic": "동정적인",
-      "sympathy": "동정"
+      "pathology": "병리학"
+    },
+    "why": {
+      "sympathetic": "sym(함께) + path(느낌) + etic(~한) → 같이 느껴 주는",
+      "sympathy": "sym(함께) + path(느낌) + y(명사) → 남의 마음을 함께 느낌"
     }
   },
   {
     "rank": 6,
-    "root": "pati(pati-, pass-)",
-    "meaning": ["고통", "감정", "suffer", "feel"],
-    "origin": ["pati", "passus(Latin)"],
-    "from": "",
+    "root": "pati(pati-, pat-, pass-)",
+    "meaning": ["겪다", "견디다"],
+    "origin": ["pati", "passus"],
+    "from": "Latin",
     "ex": {
-      "compassion": "연민",
-      "compassionate": "연민어린",
-      "compatible": "호환이되는",
-      "impatient": "짜증난[안달하는]",
-      "incompatible": "양립할수없는",
-      "passion": "격정",
-      "passionate": "욕정[열정]을느끼는[보이는]",
-      "passive": "",
-      "patience": "참을성",
-      "patient": "환자"
-    }
+      "compassion": "연민, 동정심",
+      "compassionate": "연민 어린, 인정 많은",
+      "compatible": "호환되는, 잘 맞는",
+      "impatient": "참을성 없는, 안달하는",
+      "passive": "수동적인, 소극적인",
+      "patience": "인내, 참을성",
+      "patient": "환자, 참을성 있는",
+      "passion": "열정, 격정",
+      "incompatible": "호환되지 않는, 양립할 수 없는",
+      "passionate": "열정적인"
+    },
+    "why": {
+      "compassion": "com(함께) + pass(겪다) + ion(명사) → 남의 아픔을 함께 겪음",
+      "compassionate": "compassion(연민) + ate(~한) → 연민 어린",
+      "compatible": "com(함께) + pat(견디다) + ible(할 수 있는) → 함께 지낼 만한",
+      "impatient": "im(아닌) + patient(참을성 있는) → 참지 못하는",
+      "passion": "pass(겪다) + ion(명사) → 고통을 겪음 → 앓을 만큼 강한 감정",
+      "passive": "pass(겪다) + ive(~하는) → 남이 하는 대로 겪는 → 수동적인",
+      "patience": "pati(견디다) + ence(명사) → 견디는 힘",
+      "patient": "pati(견디다) + ent(~하는) → 아픔을 견디는 사람 → 환자"
+    },
+    "far": ["passion"]
   },
   {
     "rank": 7,
-    "root": "patr",
+    "root": "patr(patr-, patri-, pater-)",
     "meaning": ["아버지"],
     "origin": ["pater", "patris"],
-    "from": "",
+    "from": "Latin",
     "ex": {
-      "father": "아버지[아비]가되다",
-      "patience": "참을성",
+      "father": "아버지",
+      "patriot": "애국자",
+      "patron": "후원자, 단골손님",
+      "patronize": "깔보듯 대하다, 후원하다",
+      "repatriate": "본국으로 송환하다",
+      "repatriation": "본국 송환",
+      "pattern": "무늬, 양식",
       "patriarch": "가장",
       "patriarchy": "가부장제",
-      "patriate": "처음으로본국에보내다",
-      "patriot": "애국자",
-      "patrol": "",
-      "patron": "후원자",
-      "patronise": "",
-      "patronize": "가르치려들다",
-      "pattern": "양식",
-      "repatriate": "본국으로송환하다",
-      "repatriation": "본국송환"
-    }
+      "patriate": "(권한을) 본국으로 옮기다",
+      "patronise": "깔보듯 대하다, 후원하다"
+    },
+    "why": {
+      "father": "pater 와 한 뿌리에서 나온 말(p 가 f 로 바뀜) → 아버지",
+      "patriot": "patri(아버지의 땅) + ot(사람) → 조국을 사랑하는 사람",
+      "patron": "patr(아버지) + on(사람) → 아버지처럼 돌봐 주는 사람",
+      "patronize": "patron(보호자) + ize(하다) → 아버지처럼 굴며 가르치려 들다",
+      "pattern": "patron(본보기가 되는 주인) → 보고 따라 하는 본 → 무늬",
+      "repatriate": "re(도로) + patri(아버지의 땅) + ate(하다) → 조국으로 돌려보내다",
+      "repatriation": "repatriate(본국으로 송환하다) + ion(명사) → 본국 송환"
+    },
+    "far": ["pattern"]
   },
   {
     "rank": 8,
-    "root": "pauc",
-    "meaning": ["few"],
-    "origin": ["paucus", "pauper(Latin)"],
-    "from": "",
-    "ex": { "poor": "가난한", "poverty": "가난" }
+    "root": "pauc(pauc-, pau-, pover-)",
+    "meaning": ["적은"],
+    "origin": ["paucus", "pauper"],
+    "from": "Latin",
+    "ex": {
+      "poor": "가난한, 형편없는",
+      "poverty": "가난, 빈곤"
+    },
+    "why": {
+      "poor": "pauper(버는 것이 적은) → 가진 것이 적은 → 가난한",
+      "poverty": "pover(가진 것이 적은) + ty(상태) → 가난"
+    }
   },
   {
     "rank": 9,
-    "root": "pelago",
+    "root": "pelago(pelag-, pelago-)",
     "meaning": ["바다"],
-    "origin": ["pelagos", "pelagikos(Greek)"],
-    "from": "",
-    "ex": { "archipelago": "다도해" }
-  },
-  {
-    "rank": 10,
-    "root": "pell(pell-, puls-)",
-    "meaning": ["drive", "push"],
-    "origin": ["pellere", "pulsus"],
-    "from": "",
+    "origin": ["pelagos"],
+    "from": "Greek",
     "ex": {
-      "compel": "강요[강제]하다",
-      "compulsory": "",
-      "impulse": "충동",
-      "impulsive": "충동적인",
-      "pulse": "",
-      "push": "밀다"
+      "archipelago": "군도, 다도해"
+    },
+    "why": {
+      "archipelago": "archi(으뜸) + pelago(바다) → 섬이 많은 에게해 → 섬이 모인 바다"
     }
   },
   {
     "rank": 11,
-    "root": "pend",
-    "meaning": ["메달다", "hang"],
-    "origin": ["pendere", "pensare(Latin)"],
-    "from": "",
+    "root": "pend(pend-, pens-)",
+    "meaning": ["매달다", "무게를 달다"],
+    "origin": ["pendere", "pensare"],
+    "from": "Latin",
     "ex": {
-      "depend": "의지하다",
-      "dependent": "의존[의지]하는",
-      "dispense": "나누어주다",
-      "expend": "쏟다[들이다]",
-      "expenditure": "지출",
-      "expense": "돈",
+      "depend": "의지하다, ~에 달려 있다",
+      "dependent": "의존하는, 부양가족",
+      "independent": "독립한, 독립적인",
+      "independently": "독립하여, 따로",
+      "penchant": "애호, 몹시 좋아함",
+      "pendant": "펜던트, 목걸이 장식",
+      "ponder": "곰곰이 생각하다",
+      "suspend": "매달다, 중단하다",
+      "compensate": "보상하다",
+      "expenditure": "지출, 비용",
+      "expense": "비용, 지출",
       "expensive": "비싼",
-      "independent": "독립된",
-      "independently": "독립하여",
-      "penchant": "애호",
-      "pendant": "펜던트",
       "pension": "연금",
-      "ponder": "숙고하다",
-      "spend": "쓰다[들이다]",
-      "suspend": "매달다",
-      "suspense": "서스펜스"
-    }
+      "spend": "(돈, 시간을) 쓰다",
+      "dispense": "나누어 주다, 조제하다",
+      "expend": "(돈, 힘을) 들이다, 쏟다",
+      "suspense": "긴장감, 서스펜스"
+    },
+    "why": {
+      "depend": "de(아래로) + pend(매달리다) → ~에 매달려 있다 → 의지하다",
+      "dependent": "depend(의지하다) + ent(~하는) → 의지하는",
+      "expenditure": "expend(돈을 쓰다) + iture(명사) → 쓴 돈 → 지출",
+      "expense": "ex(밖으로) + pens(무게를 달다) → 돈을 달아 내줌 → 비용",
+      "expensive": "expense(비용) + ive(~한) → 돈이 많이 드는",
+      "independent": "in(아닌) + dependent(의존하는) → 남에게 기대지 않는",
+      "independently": "independent(독립한) + ly → 독립하여",
+      "penchant": "pench(기울다) + ant(~하는) → 마음이 한쪽으로 기욺 → 애호",
+      "pendant": "pend(매달리다) + ant(~하는 것) → 매달려 있는 장식",
+      "pension": "pens(무게를 달다) + ion(명사) → 돈을 달아 치러 줌 → 연금",
+      "ponder": "ponder(무게를 재다) → 마음속으로 무게를 재 보다 → 숙고하다",
+      "spend": "expendere(돈을 달아 내주다)에서 앞부분이 떨어진 말 → 돈을 쓰다",
+      "suspend": "sus(아래에서) + pend(매달다) → 공중에 매달아 두다 → 잠시 멈추다",
+      "compensate": "com(함께) + pens(무게를 달다) → 양쪽 무게를 맞추다 → 보상하다"
+    },
+    "far": ["expenditure", "expense", "expensive", "pension", "spend"]
   },
   {
     "rank": 12,
-    "root": "perit(peri-, perit-, pert-)",
-    "meaning": ["실험", "경험", "노력"],
-    "origin": ["peritus(Latin)"],
-    "from": "",
+    "root": "peri(peri-, per-)",
+    "meaning": ["시도하다", "겪어 보다"],
+    "origin": ["experiri", "peritus"],
+    "from": "Latin",
     "ex": {
-      "experience": "경험[경력]",
-      "experiment": "실험",
+      "experience": "경험, 겪다",
+      "experiment": "실험, 실험하다",
       "expert": "전문가",
-      "expertise": "전문지식[기술]"
+      "expertise": "전문 지식, 전문 기술"
+    },
+    "why": {
+      "experience": "ex(밖으로) + peri(해 보다) + ence(명사) → 직접 해 봄 → 경험",
+      "experiment": "ex(밖으로) + peri(해 보다) + ment(명사) → 직접 해 보고 알아냄",
+      "expert": "ex(완전히) + pert(해 보다) → 충분히 해 본 사람 → 전문가",
+      "expertise": "expert(전문가) + ise(명사) → 전문가의 솜씨"
     }
   },
   {
     "rank": 13,
-    "root": "pet",
-    "meaning": ["찾다"],
-    "origin": ["petere(Latin)"],
-    "from": "",
+    "root": "pet(pet-, petit-, peat)",
+    "meaning": ["향해 가다", "구하다"],
+    "origin": ["petere"],
+    "from": "Latin",
     "ex": {
-      "appetite": "",
-      "centripetal": "구심",
-      "compete": "경쟁하다",
-      "competence": "능숙함",
-      "competent": "능숙한",
-      "competition": "경쟁",
-      "competitive": "경쟁을하는",
-      "competitor": "경쟁자[경쟁상대]",
-      "impetus": "자극",
-      "petition": "",
-      "repeat": "반복하다",
-      "repetition": "반복[되풀이]"
-    }
+      "appetite": "식욕, 욕구",
+      "centripetal": "중심으로 향하는, 구심의",
+      "compete": "경쟁하다, 겨루다",
+      "competition": "경쟁, 대회",
+      "competitive": "경쟁하는, 경쟁력 있는",
+      "competitor": "경쟁자, 참가자",
+      "impetus": "추진력, 자극",
+      "petition": "청원, 탄원서",
+      "repeat": "반복하다, 되풀이하다",
+      "repetition": "반복, 되풀이",
+      "competence": "능력, 능숙함",
+      "competent": "유능한, 능숙한"
+    },
+    "why": {
+      "appetite": "ap(~쪽으로) + pet(구하다) + ite(명사) → 먹을 것을 구하는 마음",
+      "centripetal": "centri(중심) + pet(향해 가다) + al(~의) → 중심으로 향하는",
+      "compete": "com(함께) + pet(구하다) → 같은 것을 함께 구하다 → 겨루다",
+      "competence": "competent(유능한) + ce(명사) → 유능함 → 능력",
+      "competent": "com(함께) + pet(향해 가다) + ent(~하는) → 일에 딱 들어맞는",
+      "competition": "compete(경쟁하다) + ition(명사) → 경쟁",
+      "competitive": "compete(경쟁하다) + itive(~하는) → 경쟁하는",
+      "competitor": "compete(경쟁하다) + itor(사람) → 겨루는 사람",
+      "impetus": "im(안으로) + pet(향해 가다) → 밀고 나아가는 힘",
+      "petition": "petit(구하다) + ion(명사) → 해 달라고 청하는 글",
+      "repeat": "re(다시) + peat(향해 가다) → 같은 데로 다시 가다 → 되풀이하다",
+      "repetition": "re(다시) + petit(향해 가다) + ion(명사) → 다시 함 → 반복"
+    },
+    "far": ["competence", "competent"]
   },
   {
     "rank": 14,
-    "root": "phan-(phan-, phen-, phase-,)",
-    "meaning": ["appear", "show", "visible"],
-    "origin": ["phainein", "phantos", "phainomenon", "phasis(Greek)"],
-    "from": "",
+    "root": "phan(phan-, phen-, phas-, fan-)",
+    "meaning": ["보이다", "나타나다"],
+    "origin": ["phainein", "phasis"],
+    "from": "Greek",
     "ex": {
       "emphasis": "강조",
       "emphasize": "강조하다",
-      "fan": "팬",
-      "fancy": "공상",
-      "fantastic": "기막히게좋은",
-      "fantasy": "공상[상상]",
-      "phase": "단계적으로하다",
-      "phenomenal": "경이적인"
-    }
+      "fantastic": "환상적인, 기막히게 좋은",
+      "phenomenal": "경이적인, 놀랄 만한",
+      "phenomenon": "현상",
+      "fancy": "화려한, 공상",
+      "phase": "단계, 시기",
+      "fantasy": "공상, 상상"
+    },
+    "why": {
+      "emphasis": "em(안에) + phas(보이다) + is(명사) → 속뜻을 또렷이 드러냄",
+      "emphasize": "emphasis(강조) + ize(하다) → 강조하다",
+      "fancy": "fantasy(공상)가 줄어든 말 → 머릿속에 떠올려 본 것 → 공상",
+      "fantastic": "fantas(보이게 하다) + tic(~한) → 상상 속에나 보일 듯한",
+      "phase": "phasis(나타남) → 달이 모양을 바꿔 나타나는 모습 → 단계",
+      "phenomenal": "phenomenon(눈에 띄는 일) + al(~의) → 놀랄 만한",
+      "phenomenon": "phaino(나타나다) → 눈에 나타나 보이는 것, 현상"
+    },
+    "far": ["fancy", "phase"]
   },
   {
     "rank": 15,
-    "root": "phil(phil-, -phile)",
-    "meaning": ["사랑(loving)"],
-    "origin": ["philos", "philikos", "philein", "philia", "philtron(Greek)"],
-    "from": "",
+    "root": "phil(phil-, philo-, -phile)",
+    "meaning": ["사랑하다"],
+    "origin": ["philos"],
+    "from": "Greek",
     "ex": {
-      "bibliophile": "애서가",
-      "bibliophilia": "책좋아하는사람",
-      "biophilia": "생명애",
       "philosopher": "철학자",
       "philosophy": "철학",
-      "technophile": "신기술에열광하는사람"
-    }
-  },
-  {
-    "rank": 16,
-    "root": "photo",
-    "meaning": ["빛", "light"],
-    "origin": ["photos(Greek)"],
-    "from": "",
-    "ex": {
-      "photo": "사진",
-      "photochromy": "천연색사진술",
-      "photograph": "사진",
-      "photography": "사진[촬영]술",
-      "photon": "광자",
-      "photosynthesis": "광합성"
-    }
-  },
-  {
-    "rank": 17,
-    "root": "physi",
-    "meaning": ["자연"],
-    "origin": ["physis", "phusis(Greek)"],
-    "from": "",
-    "ex": {
-      "astrophysics": "천체물리학",
-      "chemicophysics": "물리화학",
-      "physic": "약",
-      "physical": "육체[신체]의",
-      "physician": "의사",
-      "physics": "물리학",
-      "physiognomy": "얼굴모습[생김새]"
+      "bibliophile": "애서가",
+      "bibliophilia": "책 사랑",
+      "biophilia": "생명애",
+      "technophile": "신기술에 열광하는 사람"
+    },
+    "why": {
+      "philosopher": "philo(사랑하다) + soph(지혜) + er(사람) → 지혜를 사랑하는 사람",
+      "philosophy": "philo(사랑하다) + soph(지혜) + y(명사) → 지혜를 사랑함"
     }
   },
   {
     "rank": 18,
-    "root": "plain",
-    "meaning": ["평지"],
-    "origin": ["planus(Latin)"],
-    "from": "",
+    "root": "plan(plan-, plain, plane)",
+    "meaning": ["평평한"],
+    "origin": ["planus"],
+    "from": "Latin",
     "ex": {
       "aeroplane": "비행기",
       "airplane": "비행기",
       "explain": "설명하다",
-      "explanation": "해명",
-      "piano": "",
-      "plain": "분명한",
+      "explanation": "설명, 해명",
+      "plain": "분명한, 평범한",
+      "plane": "비행기, 평면",
+      "piano": "피아노",
       "plan": "계획",
-      "plane": "비행기",
-      "unexplained": "설명되지않은",
-      "unplanned": "미리계획하지않은"
-    }
+      "unexplained": "설명되지 않은",
+      "unplanned": "계획하지 않은"
+    },
+    "why": {
+      "aeroplane": "aero(공중) + plane(평평한 면) → 넓적한 날개로 공중에 뜨는 것",
+      "airplane": "air(공중) + plane(평평한 면) → 넓적한 날개로 공중에 뜨는 것",
+      "explain": "ex(완전히) + plain(평평한) → 울퉁불퉁한 것을 펴다 → 알기 쉽게 풀다",
+      "explanation": "explain(설명하다) + ation(명사) → 설명",
+      "piano": "planus(평평한) → 고르고 여린 소리로 → 여리게도 치는 악기 → 피아노",
+      "plain": "planus(평평한) → 가리는 것 없이 훤한 → 분명한",
+      "plan": "planus(평평한) → 평평한 바닥에 그린 도면 → 계획",
+      "plane": "planus(평평한) → 평평한 면 → 넓적한 날개로 나는 비행기"
+    },
+    "far": ["piano", "plan"]
   },
   {
     "rank": 19,
-    "root": "plang(plang-, planct- , plag-)",
-    "meaning": ["lament"],
-    "origin": ["plangere", "planctus(Latin)"],
-    "from": "",
+    "root": "plang(plang-, plain-, plag-)",
+    "meaning": ["치다", "가슴을 치며 울다"],
+    "origin": ["plangere"],
+    "from": "Latin",
     "ex": {
-      "complain": "불평[항의]하다",
-      "complaint": "불평[항의]",
-      "plague": "전염병"
-    }
+      "complain": "불평하다, 항의하다",
+      "complaint": "불평, 항의",
+      "plague": "전염병, 역병"
+    },
+    "why": {
+      "complain": "com(완전히) + plain(가슴을 치며 울다) → 억울하다고 하소연하다",
+      "complaint": "complain(불평하다) + t(명사) → 불평",
+      "plague": "plaga(내리치는 매) → 하늘이 내리친 재앙 → 전염병"
+    },
+    "far": ["plague"]
   },
   {
     "rank": 20,
     "root": "plant",
-    "meaning": ["싹틔움"],
-    "origin": ["plantare", "planta(Latin)"],
-    "from": "",
+    "meaning": ["심다"],
+    "origin": ["plantare", "planta"],
+    "from": "Latin",
     "ex": {
-      "implant": "심다[뿌리내리게하다]",
-      "plant": "식물",
-      "transplant": "이식하다"
+      "implant": "심다, 이식하다",
+      "plant": "식물, 심다",
+      "transplant": "이식하다, 옮겨 심다"
+    },
+    "why": {
+      "implant": "im(안에) + plant(심다) → 몸이나 땅속에 심다",
+      "plant": "planta(새싹) → 땅에 심는 싹 → 식물",
+      "transplant": "trans(건너) + plant(심다) → 다른 곳으로 옮겨 심다"
     }
   },
   {
     "rank": 21,
-    "root": "plas",
-    "meaning": ["엉겨진", "mould"],
-    "origin": ["plastikos", "plastos", "plassein"],
-    "from": "",
+    "root": "plas(plas-, plast-)",
+    "meaning": ["빚다", "모양을 만들다"],
+    "origin": ["plassein", "plastikos"],
+    "from": "Greek",
     "ex": {
-      "neuroplasticity": "신경가소성",
-      "plastic": "플라스틱",
-      "plasticity": "가소성"
+      "plastic": "플라스틱, 모양을 바꾸기 쉬운",
+      "neuroplasticity": "신경 가소성",
+      "plasticity": "가소성(모양이 바뀌는 성질)"
+    },
+    "why": {
+      "plastic": "plast(빚다) + ic(~한) → 마음대로 빚을 수 있는 재료"
     }
   },
   {
     "rank": 22,
-    "root": "plat",
-    "meaning": ["평지", "넓다"],
-    "origin": ["platus", "plateia(Greek)"],
-    "from": "",
+    "root": "plat(plat-, plac-)",
+    "meaning": ["넓은", "평평한"],
+    "origin": ["platys", "plateia"],
+    "from": "Greek",
     "ex": {
-      "place": "장소",
-      "plate": "접시",
-      "replace": "대신[대체]하다",
-      "replacement": "교체"
-    }
-  },
-  {
-    "rank": 23,
-    "root": "plet(plet-, ple-)",
-    "meaning": ["채우다", "fill"],
-    "origin": ["plere(Latin)"],
-    "from": "",
-    "ex": {
-      "accomplish": "완수하다",
-      "accomplishment": "업적",
-      "complement": "보완하다",
-      "complete": "가능한최대의",
-      "completely": "완전히",
-      "compliment": "칭찬",
-      "comply": "따르다[준수하다]",
-      "implement": "시행하다",
-      "implementation": "이행",
-      "manipulate": "조종하다",
-      "manipulation": "교묘한처리",
-      "supplement": "보충[추가]",
-      "supply": "공급[제공]하다"
-    }
+      "plate": "접시, 판",
+      "place": "장소, 두다",
+      "replace": "대신하다, 교체하다",
+      "replacement": "교체, 대신하는 사람"
+    },
+    "why": {
+      "place": "plateia(넓은 길, 광장) → 사람들이 모이는 곳 → 장소",
+      "plate": "plat(평평한) → 납작한 그릇 → 접시",
+      "replace": "re(다시) + place(두다) → 그 자리에 다시 놓다 → 대신하다",
+      "replacement": "replace(대신하다) + ment(명사) → 대신함"
+    },
+    "far": ["place", "replace", "replacement"]
   },
   {
     "rank": 24,
-    "root": "plic",
-    "meaning": ["접은", "fold"],
-    "origin": ["plicare", "plicatus(Latin)"],
-    "from": "",
+    "root": "plic(plic-, ply-, ploy-, plex-)",
+    "meaning": ["접다", "겹"],
+    "origin": ["plicare"],
+    "from": "Latin",
     "ex": {
-      "applicable": "해당[적용]되는",
-      "applicant": "",
-      "application": "지원[신청]",
-      "apply": "신청하다",
-      "complicate": "복잡하게만들다",
+      "complicate": "복잡하게 만들다",
       "complicated": "복잡한",
-      "complication": "",
-      "display": "전시",
-      "employ": "고용하다",
-      "employability": "취직능력",
-      "employable": "고용자격을갖춘",
+      "complication": "복잡한 문제, 합병증",
+      "display": "전시하다, 전시",
+      "explicit": "분명한, 명시적인",
+      "implicit": "암시된, 내포된",
+      "imply": "암시하다, 넌지시 나타내다",
+      "replicate": "복제하다, 모사하다",
+      "reply": "대답하다, 답장",
+      "complex": "복잡한",
+      "simple": "간단한",
+      "applicable": "해당되는, 적용되는",
+      "applicant": "지원자, 신청자",
+      "application": "지원, 적용",
+      "apply": "신청하다, 적용하다",
+      "employ": "고용하다, 쓰다",
       "employer": "고용주",
-      "employment": "",
-      "explicit": "분명한",
-      "exploit": "위업",
-      "implicit": "암시된",
-      "imply": "넌지시나타내다[비치다]",
-      "plicate": "주름이있는",
-      "replicate": "모사[복제]하다",
-      "reply": "대답하다",
-      "splay": "벌리다[벌어지다/펴지다]",
-      "triplicate": "3배하다",
-      "uncomplicated": "복잡하지않은",
-      "unemployed": "실직한"
-    }
+      "employment": "고용, 취업",
+      "exploit": "이용하다, 착취하다",
+      "unemployed": "실직한, 실업자인",
+      "employability": "취업 능력",
+      "employable": "고용할 만한",
+      "plicate": "주름이 있는, 접힌",
+      "splay": "(손가락, 다리를) 벌리다",
+      "triplicate": "세 통으로 된, 세 배의",
+      "uncomplicated": "복잡하지 않은, 단순한"
+    },
+    "why": {
+      "applicable": "apply(적용하다) + able(할 수 있는) → 적용할 수 있는",
+      "applicant": "apply(지원하다) + ant(사람) → 지원하는 사람",
+      "application": "apply(신청하다) + cation(명사) → 신청",
+      "apply": "ap(~에) + ply(접다) → ~에 포개어 붙이다 → 적용하다, 신청하다",
+      "complicate": "com(함께) + plic(접다) + ate(하다) → 여러 겹 접어 얽히게 하다",
+      "complicated": "complicate(복잡하게 만들다) + ed(~된) → 복잡해진",
+      "complication": "complicate(복잡하게 만들다) + ion(명사) → 복잡해진 것",
+      "display": "dis(반대) + play(접다) → 접힌 것을 펴 보이다 → 전시하다",
+      "employ": "em(안에) + ploy(접다) → 일 안으로 끌어들이다 → 고용하다",
+      "employer": "employ(고용하다) + er(사람) → 고용하는 사람",
+      "employment": "employ(고용하다) + ment(명사) → 고용",
+      "explicit": "ex(밖으로) + plic(접다) + it(~된) → 접힌 것을 펴서 다 보이는",
+      "exploit": "ex(밖으로) + ploit(접다) → 펼쳐서 속을 꺼내 쓰다 → 이용하다",
+      "implicit": "im(안에) + plic(접다) + it(~된) → 속에 접어 넣어 안 보이는",
+      "imply": "im(안에) + ply(접다) → 말 속에 접어 넣다 → 넌지시 비치다",
+      "replicate": "re(다시) + plic(접다) + ate(하다) → 똑같이 겹쳐 만들다",
+      "reply": "re(도로) + ply(접다) → 말을 되접어 보내다 → 대답하다",
+      "unemployed": "un(아닌) + employed(고용된) → 고용되지 않은",
+      "complex": "com(함께) + plex(엮다) → 함께 엮인 → 복잡한",
+      "simple": "sim(하나) + ple(접다) → 한 겹의, 단순한"
+    },
+    "far": [
+      "applicable",
+      "applicant",
+      "application",
+      "apply",
+      "employ",
+      "employer",
+      "employment",
+      "exploit",
+      "unemployed"
+    ]
   },
   {
     "rank": 25,
-    "root": "polis",
+    "root": "polis(polis, poli-, polit-)",
     "meaning": ["도시", "시민"],
-    "origin": ["polites", "polis", "politikos", "polios(Greek)"],
-    "from": "",
+    "origin": ["polis", "polites"],
+    "from": "Greek",
     "ex": {
-      "metropolis": "주요도시",
+      "metropolis": "대도시, 주요 도시",
       "police": "경찰",
-      "policy": "정책",
-      "politic": "현명한",
+      "policy": "정책, 방침",
       "politician": "정치인",
-      "politics": "정치"
-    }
+      "politics": "정치, 정치학",
+      "metropolitan": "대도시의",
+      "politic": "현명한, 신중한"
+    },
+    "why": {
+      "metropolis": "metro(어머니) + polis(도시) → 어머니 격인 도시 → 대도시",
+      "police": "politeia(도시를 다스리는 일) → 도시의 질서를 지키는 일 → 경찰",
+      "policy": "politeia(도시를 다스리는 일) → 다스리는 방법 → 정책",
+      "politic": "polit(시민) + ic(~의) → 나랏일을 할 줄 아는 → 현명한",
+      "politician": "politic(정치의) + ian(사람) → 정치를 하는 사람",
+      "politics": "polit(시민) + ics(학문) → 시민의 나랏일을 다루는 일 → 정치",
+      "metropolitan": "metro(어머니) + polis(도시) → 어머니 도시, 대도시"
+    },
+    "far": ["politic"]
   },
   {
     "rank": 26,
-    "root": "pollin(pollin-)",
-    "meaning": ["가루"],
-    "origin": ["pollen", "pollinis(Greek)"],
-    "from": "",
-    "ex": { "pollen": "꽃가루", "pollinate": "수분", "pollination": "수분" }
-  },
-  {
-    "rank": 27,
-    "root": "pon",
-    "meaning": ["두다", "놓다"],
-    "origin": ["ponere", "positus(Latin)"],
-    "from": "",
+    "root": "pollin(pollin-, pollen)",
+    "meaning": ["고운 가루"],
+    "origin": ["pollen", "pollinis"],
+    "from": "Latin",
     "ex": {
-      "component": "요소",
-      "compose": "",
-      "composite": "합성의",
-      "composition": "구성요소들",
-      "compost": "퇴비",
-      "deposit": "착수금[보증금]",
-      "disillusionment": "환멸",
-      "disposable": "사용후버리게되어있는",
-      "dispose": "배치하다",
-      "expose": "드러내다",
-      "impose": "도입[시행]하다",
-      "imposter": "사칭하는사람",
-      "opponent": "",
-      "oppose": "반대하다",
-      "opposite": "다른편[쪽]의[건너편의]",
-      "pose": "제기하다",
-      "position": "위치",
-      "positive": "긍정적인",
-      "positively": "분명히",
-      "postpone": "연기하다",
-      "proponent": "지지자",
-      "propose": "제안[제의]하다",
-      "proposition": "",
-      "suppose": "생각하다"
+      "pollen": "꽃가루",
+      "pollinate": "꽃가루를 옮기다, 수분하다",
+      "pollination": "꽃가루받이, 수분"
+    },
+    "why": {
+      "pollen": "pollen(고운 가루) → 꽃에서 나는 고운 가루 → 꽃가루"
     }
   },
   {
     "rank": 28,
-    "root": "pot",
-    "meaning": ["강력"],
-    "origin": ["potere", "potis(Latin)"],
-    "from": "",
+    "root": "pot(pot-, poss-, pow-)",
+    "meaning": ["힘", "할 수 있다"],
+    "origin": ["potere", "posse"],
+    "from": "Latin",
     "ex": {
-      "empower": "권한을주다",
-      "empowerment": "권한[기능]",
-      "possess": "소유[소지/보유]하다",
-      "possessive": "소유욕이강한",
-      "possible": "",
-      "potent": "강한[강력한]",
-      "potential": "가능성이있는",
-      "potentially": "가능성있게",
-      "power": "힘[세력]"
-    }
+      "empower": "권한을 주다, 힘을 실어 주다",
+      "empowerment": "권한 부여, 자율권",
+      "possible": "가능한",
+      "potent": "강력한, 효능이 센",
+      "potential": "잠재적인, 잠재력",
+      "potentially": "잠재적으로, 어쩌면",
+      "power": "힘, 권력",
+      "possess": "소유하다, 지니다",
+      "possessive": "소유욕이 강한"
+    },
+    "why": {
+      "empower": "em(하게 하다) + power(힘) → 힘을 갖게 하다",
+      "empowerment": "empower(권한을 주다) + ment(명사) → 권한을 줌",
+      "possess": "pos(힘 있는) + sess(앉다) → 주인으로 자리를 차지하다 → 소유하다",
+      "possible": "poss(할 수 있다) + ible(~할 만한) → 할 수 있는",
+      "potent": "pot(힘) + ent(~한) → 힘이 있는",
+      "potential": "potent(힘이 있는) + ial(~의) → 힘을 속에 지닌",
+      "potentially": "potential(잠재적인) + ly → 잠재적으로",
+      "power": "potere(할 수 있다) → 해낼 수 있는 힘"
+    },
+    "far": ["possess"]
   },
   {
     "rank": 29,
-    "root": "prehend",
-    "meaning": ["잡다", "grasp"],
-    "origin": ["prehendere", "prendere(Latin)"],
-    "from": "",
+    "root": "prehend(prehend-, prehens-, pris-)",
+    "meaning": ["잡다"],
+    "origin": ["prehendere"],
+    "from": "Latin",
     "ex": {
-      "apprehend": "체포하다",
-      "apprentice": "수습생",
+      "apprehend": "체포하다, 이해하다",
       "comprehend": "이해하다",
-      "comprehensive": "포괄적인",
-      "comprise": "",
-      "enterprise": "기업",
-      "prey": "먹이[사냥감]",
-      "prison": "교도소",
-      "prize": "상",
-      "surprise": "놀라게하다",
+      "comprehensive": "포괄적인, 종합적인",
+      "comprise": "~로 이루어지다, 구성하다",
+      "prey": "먹이, 사냥감",
+      "prison": "교도소, 감옥",
+      "predator": "포식자",
+      "apprentice": "수습생, 견습생",
+      "enterprise": "기업, 큰 사업",
+      "surprise": "놀라게 하다, 놀람",
       "surprising": "놀라운",
-      "surprisingly": "놀랄만큼"
-    }
+      "surprisingly": "놀랍게도"
+    },
+    "why": {
+      "apprehend": "ap(~을) + prehend(잡다) → 꽉 붙잡다 → 체포하다",
+      "apprentice": "ap(~을) + prent(잡다) + ice(사람) → 일을 붙잡고 배우는 사람",
+      "comprehend": "com(함께) + prehend(잡다) → 머릿속에 움켜쥐다 → 이해하다",
+      "comprehensive": "com(함께) + prehens(잡다) + ive(~하는) → 한데 다 싸잡는",
+      "comprise": "com(함께) + pris(잡다) → 한데 잡아 담다 → ~로 이루어지다",
+      "enterprise": "enter(사이에) + pris(잡다) → 손에 잡고 벌이는 일 → 사업",
+      "prey": "praeda(붙잡은 것) → 사냥해서 잡은 것 → 먹이",
+      "prison": "pris(잡다) + on(명사) → 붙잡아 가두는 곳",
+      "surprise": "sur(위에서) + pris(잡다) → 갑자기 덮쳐 잡다 → 놀라게 하다",
+      "surprising": "surprise(놀라게 하다) + ing(~하는) → 놀라운",
+      "surprisingly": "surprising(놀라운) + ly → 놀랍게도",
+      "predator": "praeda(먹이) → 먹이를 잡아먹는 동물"
+    },
+    "far": [
+      "apprentice",
+      "enterprise",
+      "surprise",
+      "surprising",
+      "surprisingly"
+    ]
   },
   {
     "rank": 30,
-    "root": "press",
-    "meaning": ["누르다", "press"],
-    "origin": ["premere", "pressus", "pressare(Latin)"],
-    "from": "",
+    "root": "press(press-, prin-)",
+    "meaning": ["누르다"],
+    "origin": ["premere", "pressus"],
+    "from": "Latin",
     "ex": {
-      "acupressure": "지압",
-      "depress": "우울[암울]하게만들다",
-      "depressed": "우울한[암울한]",
-      "depression": "우울증",
-      "express": "나타내다",
-      "expression": "표현",
-      "impress": "깊은인상을주다",
-      "impression": "인상[느낌]",
+      "depress": "우울하게 하다",
+      "depression": "우울증, 불경기",
+      "express": "표현하다, 나타내다",
+      "expression": "표현, 표정",
+      "impress": "깊은 인상을 주다",
+      "impression": "인상, 느낌",
       "impressive": "인상적인",
-      "oppress": "탄압[억압]하다",
-      "oppression": "압박",
-      "press": "신문",
-      "pressure": "압박",
+      "oppress": "억압하다, 탄압하다",
+      "oppression": "억압, 탄압",
+      "press": "누르다, 언론",
+      "pressure": "압력, 압박",
       "print": "인쇄하다",
-      "suppress": "진압하다"
+      "suppress": "진압하다, 억누르다",
+      "acupressure": "지압",
+      "depressed": "우울한"
+    },
+    "why": {
+      "depress": "de(아래로) + press(누르다) → 마음을 내리누르다",
+      "depression": "depress(내리누르다) + ion(명사) → 마음이나 경기가 눌린 상태",
+      "express": "ex(밖으로) + press(누르다) → 속마음을 짜내어 보이다",
+      "expression": "express(표현하다) + ion(명사) → 표현",
+      "impress": "im(안에) + press(누르다) → 마음에 꾹 눌러 새기다",
+      "impression": "impress(인상을 주다) + ion(명사) → 마음에 새겨진 것",
+      "impressive": "impress(인상을 주다) + ive(~하는) → 인상을 주는",
+      "oppress": "op(맞서) + press(누르다) → 힘으로 짓누르다",
+      "oppression": "oppress(억압하다) + ion(명사) → 억압",
+      "press": "pressare(누르다) → 눌러 찍는 인쇄기 → 신문, 언론",
+      "pressure": "press(누르다) + ure(명사) → 누르는 힘",
+      "print": "premere(누르다) → 종이에 눌러 찍다 → 인쇄하다",
+      "suppress": "sup(아래로) + press(누르다) → 밑으로 눌러 버리다"
     }
   },
   {
     "rank": 31,
-    "root": "prime",
-    "meaning": ["제일(제1)"],
-    "origin": ["primus(Latin)"],
-    "from": "",
+    "root": "prime(prim-, prem-)",
+    "meaning": ["첫째", "으뜸"],
+    "origin": ["primus"],
+    "from": "Latin",
     "ex": {
-      "premier": "",
+      "premier": "수상, 으뜸의",
+      "primary": "주된, 초등의",
+      "prime": "주된, 최상급의",
+      "primitive": "원시의, 원시적인",
+      "subprime": "비우량의, 신용이 낮은",
+      "principle": "원칙",
+      "principal": "주된",
+      "prior": "이전의",
       "primadonna": "프리마돈나",
       "primaeval": "태고의",
-      "primary": "주된",
-      "prime": "주된",
-      "primeval": "태고의",
-      "primitive": "원시사회의",
-      "subprime": "비우량의"
+      "primeval": "태고의"
+    },
+    "why": {
+      "premier": "prem(첫째) + ier(사람) → 으뜸가는 사람 → 수상",
+      "primary": "prim(첫째) + ary(~의) → 첫째가는 → 주된",
+      "prime": "primus(첫째) → 첫째가는 → 주된",
+      "primitive": "primit(맨 처음) + ive(~한) → 맨 처음 시대의",
+      "subprime": "sub(아래) + prime(최상급의) → 최상급보다 아래인",
+      "principle": "prin(첫째) + cip(잡다) → 처음 잡는 근본 → 원리",
+      "principal": "prin(첫째) + cip(잡다) → 첫째가 되는, 주된",
+      "prior": "prior(더 앞선) ← prim(첫째) → 먼저의, 사전의"
     }
   },
   {
     "rank": 32,
-    "root": "proach",
+    "root": "proach(proach-, proxim-, prox-)",
     "meaning": ["가까이"],
-    "origin": ["proximus", "proximare", "prope(Latin)"],
-    "from": "",
+    "origin": ["prope", "proximus"],
+    "from": "Latin",
     "ex": {
-      "approach": "접근법",
-      "approximate": "거의정확한",
-      "approximately": "거의",
-      "proximity": "가까움[근접]",
-      "reproach": "비난"
-    }
+      "approach": "다가가다, 접근법",
+      "approximate": "대략의, 거의 정확한",
+      "approximately": "대략, 거의",
+      "reproach": "비난하다, 비난",
+      "proximity": "가까움, 근접"
+    },
+    "why": {
+      "approach": "ap(~쪽으로) + proach(가까이) → 가까이 다가가다",
+      "approximate": "ap(~에) + proxim(가장 가까운) + ate(~한) → 거의 가까운",
+      "approximately": "approximate(대략의) + ly → 대략",
+      "reproach": "re(다시) + proach(가까이) → 잘못을 코앞에 들이대다 → 나무라다"
+    },
+    "far": ["reproach"]
   },
   {
     "rank": 33,
-    "root": "propri",
-    "meaning": ["자기자신"],
-    "origin": ["proprius", "proprivo", "proprietas(Latin)"],
-    "from": "",
+    "root": "propri(propri-, proper)",
+    "meaning": ["자기 자신의"],
+    "origin": ["proprius"],
+    "from": "Latin",
     "ex": {
+      "property": "재산, 특성",
       "appropriate": "적절한",
-      "appropriately": "적당하게",
-      "improperly": "적절하지않게",
+      "appropriately": "적절하게",
       "inappropriate": "부적절한",
-      "proper": "적절한",
-      "properly": "제대로",
-      "property": "재산"
-    }
+      "proper": "적절한, 제대로 된",
+      "properly": "제대로, 적절히",
+      "improperly": "적절하지 않게"
+    },
+    "why": {
+      "appropriate": "ap(~에) + propri(자기 자신의) + ate(~한) → 자기에게 꼭 맞는",
+      "appropriately": "appropriate(적절한) + ly → 적절하게",
+      "inappropriate": "in(아닌) + appropriate(적절한) → 적절하지 않은",
+      "proper": "proprius(자기 자신의) → 제 것처럼 꼭 맞는 → 적절한",
+      "properly": "proper(적절한) + ly → 제대로",
+      "property": "proper(자기 자신의) + ty(명사) → 자기 것 → 재산"
+    },
+    "far": [
+      "appropriate",
+      "appropriately",
+      "inappropriate",
+      "proper",
+      "properly"
+    ]
   },
   {
-    "rank": 34,
-    "root": "punct(punct-, pung)",
-    "meaning": ["찌르다"],
-    "origin": ["pungere", "punctus(Latin)"],
-    "from": "",
-    "ex": {
-      "acupuncture": "침술",
-      "appoint": "임명[지명]하다",
-      "pivot": "중심점[축]",
-      "point": "의견[주장]",
-      "punch": "",
-      "punctual": "시간을지키는[엄수하는]",
-      "punctuate": "간간이끼어들다",
-      "punctuation": "구두점",
-      "puncture": "펑크"
-    }
-  },
-  {
-    "rank": 35,
-    "root": "pute",
-    "meaning": ["생각"],
-    "origin": ["putare(Latin)"],
-    "from": "",
-    "ex": {
-      "compute": "계산[산출]하다",
-      "depute": "위임하다",
-      "deputy": "부-[-보/대행[대리]",
-      "dispute": "분쟁",
-      "reputation": "평판",
-      "repute": "평판"
-    }
-  },
-  {
-    "like": 0,
     "rank": 36,
-    "root": "pal",
-    "meaning": ["치고(strike)", "만져서(touch)", "느끼다(feel)"],
-    "origin": ["pal", "palp", "\"strike or touch or feel\""],
-    "ex": { "palpable": "감지할" },
-    "moreEx": [
-      "palp는 strike라는 라틴어에서 온 것으로 보지만, 근원적으로 보면 인도유럽어족의 pel, pul, pol 등과 같은 느낌이다.",
-      "[Proto-Indo-European root, pel, pul, pol  meaning \"to thrust, strike, drive.\" ]",
-      "관련 단어는 propel, repel, pulse등이 있다. 다른 어근 참조바람.",
-      "palpable 감지할 수 있는, 명백한"
-    ]
+    "root": "palp(palp-)",
+    "meaning": ["만지다"],
+    "origin": ["palpare"],
+    "from": "Latin",
+    "ex": {
+      "palpable": "뚜렷한, 손에 잡힐 듯한"
+    },
+    "why": {
+      "palpable": "palp(만지다) + able(할 수 있는) → 만져질 만큼 뚜렷한"
+    }
   },
   {
-    "like": 0,
     "rank": 37,
-    "root": "par",
-    "meaning": "분만이나 출생",
-    "origin": ["par", "bear(낳다) or produce(아이를 생산하다)"],
+    "root": "par(par-, -parous)",
+    "meaning": ["낳다"],
+    "origin": ["parere"],
+    "from": "Latin",
     "ex": {
-      "parent": "출생을",
-      "primipara": "초산부",
-      "nullipara": "무분만녀",
-      "multipara": "다분만녀",
+      "parent": "부모",
+      "primipara": "초산부, 첫아이를 낳은 여성",
+      "nullipara": "아이를 낳은 적 없는 여성",
+      "multipara": "아이를 여럿 낳은 여성",
       "parturition": "분만",
-      "oviparous": "난생의",
-      "uniparous": "하나만",
-      "viviparous": "태생의"
+      "oviparous": "난생의, 알을 낳는",
+      "uniparous": "한 번에 하나만 낳는",
+      "viviparous": "태생의, 새끼를 낳는"
     },
-    "moreEx": [
-      "par은 어근 per처럼 모음만 바뀌어서도 사용된다. 예로 repertoire는 우리말로 노래 레퍼토리라고 하는 것인데 자신이 생산하여 만든 저장창고와 같은 노래 모음을 말한다.",
-      "어근 tocia (분만)이 같은 뜻이다",
-      "parent 출생을 하게 한 부모님들",
-      "primipara 초산부 / nullipara 무분만녀 / multipara 다분만녀 / parturition 분만 / oviparous 난생의 / uniparous 하나만 낳는 / viviparous 태생의"
-    ]
+    "why": {
+      "parent": "par(낳다) + ent(사람) → 낳아 준 사람"
+    }
   },
   {
-    "like": 0,
     "rank": 38,
-    "root": "ped",
-    "meaning": "발 (foot)",
-    "origin": ["ped", "foot"],
+    "root": "ped(ped-, pedi-)",
+    "meaning": ["발"],
+    "origin": ["pes", "pedis"],
+    "from": "Latin",
     "ex": {
-      "pedal": "발로",
+      "pedal": "페달",
       "pedestrian": "보행자",
-      "expedition": "탐험",
-      "impede": "방해하다"
+      "expedition": "원정, 탐험",
+      "impede": "방해하다, 지연시키다"
     },
-    "role": ["Root"],
-    "moreEx": [
-      "pedal 발로 밟는 페달 / pedestrian 보행자",
-      "expedition 탐험 / impede 방해하다"
-    ]
+    "why": {
+      "pedal": "ped(발) + al(~의) → 발로 밟는 것",
+      "pedestrian": "pedestr(걸어 다니는) + ian(사람) → 걸어 다니는 사람",
+      "expedition": "ex(밖으로) + ped(발) + ition(명사) → 묶인 발을 풀고 나섬",
+      "impede": "im(안에) + ped(발) → 발을 묶어 두다 → 방해하다"
+    }
   },
   {
-    "like": 0,
-    "rank": 39,
-    "root": "pel",
-    "meaning": ["밀다(push)", "치다(strike)", "몰다(drive)"],
-    "origin": [
-      "pel",
-      "pul",
-      "to drive, strike, thrust   [refer to the other suffix 'pul' in this dict.]"
-    ],
-    "ex": {
-      "pulse": "밀고",
-      "appeal": "호소하다",
-      "compel": "강제하다",
-      "impel": "재촉하다",
-      "impulse": "충동",
-      "propel": "추진하다",
-      "repel": "반박하다"
-    },
-    "moreEx": [
-      "pulse 밀고 치는 맥박",
-      "appeal 호소하다 / compel 강제하다 / impel 재촉하다 / impulse 충동 / propel 추진하다 / repel 반박하다"
-    ]
-  },
-  {
-    "like": 0,
     "rank": 40,
-    "root": "pen",
-    "meaning": "뾰죽한 것(pointed)으로 벌을 주다(punish)",
-    "origin": ["pen", "pun", "pain", "to punish"],
-    "ex": { "penality": "벌을", "pain": "고통" },
-    "role": ["Root"],
-    "moreEx": ["penality 벌을 주는 것인 '체벌' / pain 고통"]
+    "root": "pen(pen-, pun-, pain)",
+    "meaning": ["벌"],
+    "origin": ["poena"],
+    "from": "Latin",
+    "ex": {
+      "penalty": "벌금, 벌칙",
+      "pain": "고통, 아픔"
+    },
+    "why": {
+      "pain": "poena(벌) → 벌받을 때의 괴로움 → 고통",
+      "penalty": "pen(벌) + alty → 어기면 받는 벌"
+    },
+    "far": ["pain"]
   },
   {
-    "like": 0,
     "rank": 41,
-    "root": "pep",
-    "meaning": "요리한(cook) 음식을 소화시키다(digest)",
-    "origin": ["pep", "peps", "pept", "to cook or digest"],
-    "ex": {},
-    "role": ["Root"],
-    "moreEx": ["peptic 소화의, 소화제"]
+    "root": "pep(pep-, pept-)",
+    "meaning": ["소화하다"],
+    "origin": ["peptein"],
+    "from": "Greek",
+    "ex": {
+      "peptic": "소화의"
+    }
   },
   {
-    "like": 0,
-    "rank": 42,
-    "root": "per",
-    "meaning": ["시도(try)하고 시험(test)하고", "경험(experience)하다"],
-    "origin": [
-      "per",
-      "peri",
-      "pr",
-      "to try or test    [refer to the root 'pr' in this dict.]"
-    ],
-    "ex": {},
-    "moreEx": [
-      "어근 per은 실제로 pr등과 같은 동족의 어근이다.  매우 중요한 의미를 갖는 어근이니 반드시 숙지하여야 한다. 매우 많은 단어들을 생산한다."
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 43,
-    "root": "pher",
-    "meaning": ["나르다(carry)", "참다(bear)"],
-    "origin": [
-      "pher",
-      "fer",
-      "\"to carry or bear or bring\"    [from Greek pherein \"to carry\" ]"
-    ],
-    "ex": {},
-    "moreEx": ["pheromone"]
-  },
-  {
-    "like": 0,
     "rank": 44,
     "root": "phon",
-    "meaning": ["소리(sound)", "파장(wave)"],
-    "origin": ["phon", "sound"],
-    "ex": { "phone": "소리를", "telephone": "멀리", "megaphone": "확성기" },
-    "moreEx": [
-      "phone 소리를 듣고 말하는 전화기",
-      "telephone 멀리 소리를 가게 하는 전화기 / megaphone 확성기"
-    ]
+    "meaning": ["소리"],
+    "origin": ["phone"],
+    "from": "Greek",
+    "ex": {
+      "phone": "전화, 전화기",
+      "telephone": "전화기",
+      "microphone": "마이크",
+      "symphony": "교향곡",
+      "megaphone": "확성기"
+    },
+    "why": {
+      "phone": "telephone(멀리 + 소리)을 줄인 말 → 전화",
+      "telephone": "tele(멀리) + phone(소리) → 멀리서 소리를 주고받는 기계",
+      "microphone": "micro(작은) + phon(소리) → 작은 소리를 키우는 기구",
+      "symphony": "sym(함께) + phony(소리) → 함께 어우러진 소리"
+    }
   },
   {
-    "like": 0,
     "rank": 45,
-    "root": "phot",
-    "meaning": ["빛(light)", "파장(wave)"],
-    "origin": ["phot", "phos", "\"light\""],
-    "ex": { "photograph": "사진", "photosynthesis": "광합성" },
-    "moreEx": [
-      "photograph 사진 / photosynthesis 광합성",
-      "phosphatase (빛을 발산하는 물질인)  포스파타아제"
-    ]
+    "root": "photo(photo-, phos-)",
+    "meaning": ["빛"],
+    "origin": ["phos", "photos"],
+    "from": "Greek",
+    "ex": {
+      "photograph": "사진",
+      "photosynthesis": "광합성",
+      "photo": "사진",
+      "photography": "사진 촬영, 사진술",
+      "phosphatase": "인산 분해 효소",
+      "photochromy": "천연색 사진술",
+      "photon": "광자"
+    },
+    "why": {
+      "photograph": "photo(빛) + graph(그리다) → 빛으로 그린 그림",
+      "photosynthesis": "photo(빛) + synthesis(합성) → 빛으로 양분을 만드는 일",
+      "photo": "photograph(빛으로 그린 그림)를 줄인 말 → 사진",
+      "photography": "photo(빛) + graphy(그리는 기술) → 빛으로 그리는 기술"
+    }
   },
   {
-    "like": 0,
     "rank": 46,
-    "root": "phren",
-    "meaning": "마음 (mind/heart)",
-    "origin": ["phren", "fren", "fran", "\"mind\""],
-    "role": ["Root"],
-    "ex": {},
-    "moreEx": [
-      "phrenic 심적인, 정신적인 / frantic (정신이 엇나가서) 광적인",
-      "phren(=fr=mind) + o(=combining vowel) + log(=words or learning) + y(=noun suffix) -> 인간의 두개골(skull or head)를 보고 그 사람의 마음을 읽는 학문 -> 골상학"
-    ]
+    "root": "phren(phren-, fren-)",
+    "meaning": ["마음", "정신"],
+    "origin": ["phren"],
+    "from": "Greek",
+    "ex": {
+      "phrenic": "횡격막의",
+      "frantic": "제정신이 아닌, 미친 듯한",
+      "frenetic": "열광적인, 광적인",
+      "frenzy": "광란, 열광"
+    },
+    "why": {
+      "frantic": "fran(정신) + tic(~한) → 정신에 탈이 난 → 미친 듯한",
+      "phrenic": "phren(마음이 깃든 곳으로 여긴 횡격막) → 횡격막의"
+    }
   },
   {
-    "like": 0,
-    "rank": 47,
-    "root": "phth",
-    "meaning": ["사용하고", "소비되어(consume/waste)", "없어져 죽는다(die)."],
-    "origin": ["phth", "\"use or waste or die\""],
-    "role": ["Root"],
-    "ex": {},
-    "moreEx": [
-      "phth(=waste or die) + is + is(=suffix) -> 소비되어 없어지는 것 -> 소모성 질환"
-    ]
-  },
-  {
-    "like": 0,
     "rank": 48,
-    "root": "phys",
-    "meaning": "자연 (nature)",
-    "origin": ["phys", "phisi", "physio", "\"nature\"   [physis]"],
-    "ex": {},
-    "role": ["Root"],
-    "moreEx": [
-      "physics (자연을 공부하는) 물리학",
-      "physio(=nature) + log(=words or study or learning) + y(noun suffix) -> 자연적인 생리를 연구하는 학문 -> 생리학"
-    ]
+    "root": "physi(physi-, phys-)",
+    "meaning": ["자연", "몸"],
+    "origin": ["physis"],
+    "from": "Greek",
+    "ex": {
+      "physics": "물리학",
+      "physical": "신체의, 물리적인",
+      "physician": "(내과) 의사",
+      "astrophysics": "천체물리학",
+      "chemicophysics": "물리화학",
+      "physic": "약",
+      "physiognomy": "얼굴 생김새, 관상"
+    },
+    "why": {
+      "physics": "phys(자연) + ics(학문) → 자연의 이치를 밝히는 학문",
+      "physical": "physic(자연, 몸) + al(~의) → 몸의, 자연의",
+      "physician": "physic(몸을 고치는 의술) + ian(사람) → 의사"
+    }
   },
   {
-    "like": 0,
     "rank": 49,
-    "root": "phyt",
-    "meaning": ["태어나서 존재하고(be/exist)", "자라는(grow)", "식물(plant)"],
-    "origin": [
-      "phyt",
-      "phyto",
-      "phyton",
-      "\"be or exist or grow\" [from Greek phyton \"plant\"]"
-    ],
-    "ex": { "phytochemical": "피토케미칼" },
-    "role": ["Root", "Prefix"],
-    "moreEx": [
-      "phytochemical 피토케미칼",
-      "phyto(=grow or plant) + pl(=strike or wander) + ankt + on(=suffix) -> 식물성 플랑크톤 / plankton : 이리저리 치면서 돌아다니는 것 -> 플랑크톤",
-      "모음앞에서 어근 phyt을 사용. 자음앞에서는 phyto가 사용된다."
-    ]
+    "root": "phyt(phyt-, phyto-)",
+    "meaning": ["식물"],
+    "origin": ["phyton"],
+    "from": "Greek",
+    "ex": {
+      "phytochemical": "식물성 화학 물질"
+    }
   },
   {
-    "like": 0,
     "rank": 50,
-    "root": "pl",
-    "meaning": ["컵에 물을 가득(full)", "채우다(fill)"],
-    "origin": [
-      "pl",
-      "plen",
-      "plet",
-      "ply",
-      "pli",
-      "\"full or fill\"   [from Latin plere/plenus]"
-    ],
-    "ex": {},
-    "role": ["Root"],
-    "moreEx": ["plenty (가득차서) 풍부", "complete (모두 차서) 완전한"]
+    "root": "plen(plen-, plet-, ple-)",
+    "meaning": ["가득 찬", "채우다"],
+    "origin": ["plere", "plenus"],
+    "from": "Latin",
+    "ex": {
+      "plenty": "많음, 풍부한 양",
+      "complete": "완전한, 끝마치다",
+      "accomplish": "완수하다, 해내다",
+      "accomplishment": "업적, 성취",
+      "complement": "보완하다, 보완물",
+      "completely": "완전히",
+      "comply": "따르다, 준수하다",
+      "implement": "시행하다, 도구",
+      "implementation": "시행, 이행",
+      "supplement": "보충, 보충하다",
+      "supply": "공급하다, 공급",
+      "compliment": "칭찬, 칭찬하다",
+      "manipulate": "조종하다, 교묘히 다루다",
+      "manipulation": "조종, 교묘한 처리"
+    },
+    "why": {
+      "plenty": "plen(가득 찬) + ty(상태) → 가득 차 있음",
+      "complete": "com(모두) + plet(채우다) → 빠짐없이 다 채운",
+      "accomplish": "ac(~을) + compl(모두 채우다) + ish(하다) → 다 채워 끝내다",
+      "accomplishment": "accomplish(해내다) + ment(것) → 해낸 일",
+      "complement": "com(완전히) + ple(채우다) + ment(것) → 모자란 곳을 채우는 것",
+      "completely": "complete(완전한) + ly → 완전히",
+      "compliment": "com(완전히) + pli(채우다) + ment(것) → 예의를 다 채운 말",
+      "comply": "com(완전히) + ply(채우다) → 요구한 것을 다 채우다 → 따르다",
+      "implement": "im(안에) + ple(채우다) + ment(것) → 약속한 것을 채우다",
+      "implementation": "implement(시행하다) + ation(명사) → 시행",
+      "manipulate": "mani(손) + pul(채우다) + ate(하다) → 손안에 쥐고 다루다",
+      "manipulation": "manipulate(조종하다) + ion(명사) → 조종",
+      "supplement": "sup(아래에서) + ple(채우다) + ment(것) → 모자란 만큼 채움",
+      "supply": "sup(아래에서) + ply(채우다) → 모자란 것을 채워 주다 → 공급하다"
+    },
+    "far": ["compliment", "manipulate", "manipulation"]
   },
   {
-    "like": 0,
     "rank": 51,
-    "root": "ple",
-    "meaning": ["[접미사] 접어진 겹(fold)", "배(times)"],
-    "origin": ["ple", "ble", "\"fold or times\""],
-    "ex": { "multiple": "몇겹의" },
-    "role": ["Suffix"],
-    "moreEx": [
-      "접미사 ple는 어근 'pl' (=fold)와 같은 어족이다.",
-      "multiple 몇겹의",
-      "multiple 몇겹의 / quadruple 4배의"
-    ]
+    "root": "-ple(-ple, -ble)",
+    "meaning": ["겹", "배"],
+    "origin": ["-plus"],
+    "from": "Latin",
+    "ex": {
+      "multiple": "다수의, 여러 겹의",
+      "quadruple": "4배의"
+    },
+    "why": {
+      "multiple": "multi(많은) + ple(겹) → 여러 겹으로 된"
+    }
   },
   {
-    "like": 0,
     "rank": 52,
-    "root": "pnea",
-    "meaning": "숨을 쉬다(breathe)",
-    "origin": [
-      "pnea",
-      "pneu",
-      "\"breathe or wind\" [from PIE root pneu & Greek pnea]"
-    ],
-    "ex": { "pneumonia": "폐염", "apnea": "무호흡" },
-    "moreEx": ["pneumonia 폐염", "apnea 무호흡"]
+    "root": "pne(-pnea, pneu-)",
+    "meaning": ["숨"],
+    "origin": ["pnein", "pneuma"],
+    "from": "Greek",
+    "ex": {
+      "pneumonia": "폐렴",
+      "apnea": "무호흡"
+    }
   },
   {
-    "like": 0,
-    "rank": 53,
-    "root": "point",
-    "meaning": "한 점(point)을 찌르다(prick)",
-    "origin": [
-      "pun",
-      "punct",
-      "pung",
-      "point",
-      "to prick or point [refer to the root 'pun' in this dict.]"
-    ],
-    "ex": { "appoint": "어디로" },
-    "role": ["Root"],
-    "moreEx": [
-      "appoint 어디로 자리를 찍어서 임명하다, 어디에서 자리를 찍어 약속하다"
-    ]
-  },
-  {
-    "like": 0,
     "rank": 54,
     "root": "port",
-    "meaning": ["나르다", "운반하다 (carry)"],
-    "origin": ["port", "\"to carry\""],
-    "ex": { "import": "수입하다", "export": "수출하다" },
-    "role": ["Root"],
-    "moreEx": ["import 수입하다 / export 수출하다"]
+    "meaning": ["나르다"],
+    "origin": ["portare"],
+    "from": "Latin",
+    "ex": {
+      "import": "수입하다",
+      "export": "수출하다",
+      "report": "알리다",
+      "support": "지지하다",
+      "transport": "운송하다"
+    },
+    "why": {
+      "import": "im(안으로) + port(나르다) → 나라 안으로 들여오다",
+      "export": "ex(밖으로) + port(나르다) → 나라 밖으로 내보내다",
+      "report": "re(되돌려) + port(나르다) → 가져와 알리다",
+      "support": "sup(아래에서) + port(나르다) → 밑에서 떠받치다",
+      "transport": "trans(가로질러) + port(나르다) → 건너편으로 실어 나르다"
+    }
   },
   {
-    "like": 0,
     "rank": 55,
-    "root": "pos",
-    "meaning": ["놓아(put)", "두다(place)"],
-    "origin": ["pos", "pon", "pound", "to put or place"],
+    "root": "pos(pos-, pon-)",
+    "meaning": ["놓다", "두다"],
+    "origin": ["ponere", "positus"],
+    "from": "Latin",
     "ex": {
-      "pose": "두다",
-      "positive": "긍정적인",
-      "impose": "부과하다",
+      "pose": "자세를 취하다, 제기하다",
+      "impose": "부과하다, 강요하다",
       "propose": "제안하다",
-      "purpose": "목적",
-      "suppose": "가정하다"
+      "purpose": "목적, 의도",
+      "component": "요소, 부품",
+      "compose": "구성하다, 작곡하다",
+      "composite": "합성의, 복합의",
+      "composition": "구성, 작곡",
+      "deposit": "예금하다, 보증금",
+      "disposable": "일회용의",
+      "dispose": "배치하다, 처리하다",
+      "expose": "드러내다, 노출시키다",
+      "opponent": "상대, 반대자",
+      "oppose": "반대하다",
+      "opposite": "반대편의, 정반대의",
+      "position": "위치, 자리",
+      "postpone": "연기하다, 미루다",
+      "proponent": "지지자, 제안자",
+      "proposition": "제안, 명제",
+      "compound": "합성물; 혼합하다",
+      "positive": "긍정적인, 확신하는",
+      "suppose": "가정하다, 추측하다",
+      "positively": "분명히, 긍정적으로",
+      "post": "우편",
+      "compost": "퇴비",
+      "imposter": "사칭하는 사람, 사기꾼"
     },
-    "role": ["Root"],
-    "moreEx": [
-      "pose 두다 / positive 긍정적인",
-      "impose 부과하다 / propose 제안하다 / purpose 목적 / suppose 가정하다"
-    ]
+    "why": {
+      "pose": "pos(놓다) → 몸을 어떤 모양으로 놓다 → 자세를 취하다",
+      "positive": "posit(놓인) + ive(~한) → 딱 놓여 확실한 → 긍정적인",
+      "impose": "im(위에) + pos(놓다) → 남의 위에 짐을 얹다 → 부과하다",
+      "propose": "pro(앞에) + pos(놓다) → 의견을 앞에 내놓다",
+      "purpose": "pur(앞에) + pos(놓다) → 앞에 세워 둔 목표",
+      "suppose": "sup(아래에) + pos(놓다) → 생각 밑에 깔아 두다 → 가정하다",
+      "component": "com(함께) + pon(놓다) + ent(것) → 함께 놓여 전체를 이루는 것",
+      "compose": "com(함께) + pos(놓다) → 한데 모아 놓아 만들다",
+      "composite": "com(함께) + posite(놓인) → 여럿이 함께 놓인",
+      "composition": "com(함께) + posit(놓다) + ion(명사) → 모아 놓아 만든 것",
+      "deposit": "de(아래에) + posit(놓다) → 내려놓아 맡기다 → 예금하다",
+      "disposable": "dispose(치우다) + able(할 수 있는) → 쓰고 치워 버릴 수 있는",
+      "dispose": "dis(따로) + pos(놓다) → 따로따로 놓다 → 배치하다, 치우다",
+      "expose": "ex(밖으로) + pos(놓다) → 밖에 내놓다 → 드러내다",
+      "opponent": "op(맞서) + pon(놓다) + ent(사람) → 맞은편에 놓인 사람",
+      "oppose": "op(맞서) + pos(놓다) → 맞은편에 놓다 → 반대하다",
+      "opposite": "op(맞서) + posite(놓인) → 맞은편에 놓인",
+      "position": "posit(놓다) + ion(명사) → 놓인 자리",
+      "positively": "positive(확신하는, 긍정적인) + ly → 분명히",
+      "postpone": "post(뒤에) + pon(놓다) → 뒤로 미뤄 놓다",
+      "proponent": "pro(앞에) + pon(놓다) + ent(사람) → 의견을 앞에 내놓는 사람",
+      "proposition": "pro(앞에) + posit(놓다) + ion(명사) → 앞에 내놓은 의견",
+      "compound": "com(함께) + pound(놓다) → 함께 놓아 섞은 것",
+      "post": "pos(놓다) → 길가에 세워 둔 기둥 → 게시, 우편"
+    },
+    "far": ["positive", "suppose", "positively", "post"]
   },
   {
-    "like": 0,
     "rank": 56,
-    "root": "prob",
-    "meaning": [
-      "시도하다(try)",
-      "시험하다(test)",
-      "좋다고 생각하다(consider good)"
-    ],
-    "origin": [
-      "prob",
-      "prov",
-      "proof",
-      "pro",
-      "to try or test or consider good  [refer to the root 'prov']"
-    ],
+    "root": "prob(prob-, prov-, proof)",
+    "meaning": ["시험하다", "좋다고 인정하다"],
+    "origin": ["probare", "probus"],
+    "from": "Latin",
     "ex": {
-      "probable": "있을법한",
+      "probable": "있을 법한, 그럴듯한",
       "prove": "증명하다",
-      "approve": "찬성하다",
-      "improve": "개량하다",
+      "approve": "찬성하다, 승인하다",
       "reprove": "꾸짖다",
-      "disprove": "옳지",
-      "probe": "철저한",
-      "probity": "정직성",
-      "reprobate": "비난하다"
+      "disprove": "틀렸음을 입증하다",
+      "probe": "철저히 조사하다",
+      "probity": "정직, 청렴",
+      "reprobate": "타락한 사람, 비난하다",
+      "approbation": "승인, 칭찬",
+      "proof": "증거, 증명",
+      "disapprove": "비난하다, 못마땅하게 생각하다",
+      "probation": "수습 기간, 보호 관찰"
     },
-    "role": ["Root"],
-    "moreEx": [
-      "어근 'prob'와 'prov'는 앞으로(pro)라는 의미가 우선 들어가 있다. 앞으로 내밀어서, 무엇인가를 증명(proof)하기 위해서 시도하고(try), 테스트하고(test), 좋다고 결론을 내어 생각하는 것(consider good)을 말한다.",
-      "probable 있을법한 / prove 증명하다",
-      "approve 찬성하다 / improve 개량하다 / reprove 꾸짖다",
-      "approbation 칭찬, 허가 / disapprove 비난하다, 못마땅하게 생각하다 / disprove 옳지 않음을 증명하다 /",
-      "opprobrium 불명예, 치욕 / probe 철저한 조사 / probation 시험, 시험기간 / probity 정직성 / reprobate 비난하다",
-      "probe 철저한 조사 / probation 시험, 시험기간 / probity 정직성"
-    ]
+    "why": {
+      "probable": "prob(좋다고 인정하다) + able(할 만한) → 인정할 만한 → 그럴듯한",
+      "prove": "prov(시험하다) → 시험해서 참임을 보이다",
+      "approve": "ap(~에) + prov(좋다고 인정하다) → 좋다고 인정해 주다",
+      "reprove": "re(반대로) + prov(좋다고 인정하다) → 잘못이라고 말하다",
+      "disprove": "dis(반대) + prove(증명하다) → 틀렸음을 증명하다",
+      "probe": "prob(시험하다) → 시험하듯 파고들어 살피다",
+      "probity": "prob(좋은) + ity(성질) → 됨됨이가 좋음 → 정직",
+      "reprobate": "re(반대로) + prob(좋다고 인정하다) → 나쁘다고 내쳐진 사람",
+      "approbation": "ap(~에) + prob(좋다고 인정하다) + ation(명사) → 좋다고 인정함",
+      "proof": "prov(시험하다) → 시험해서 참임을 보인 것"
+    }
   },
   {
-    "like": 0,
-    "rank": 57,
-    "root": "prov",
-    "meaning": [
-      "시도하다(try)",
-      "시험하다(test)",
-      "좋다고 생각하다(consider good)"
-    ],
-    "origin": [
-      "prov",
-      "prob",
-      "proof",
-      "pro",
-      "to try or test or consider good  [refer to the root 'prob']"
-    ],
-    "ex": { "approve": "해보고" },
-    "moreEx": [
-      "어근 'prob'와 'prov'는 앞으로(pro)라는 의미가 우선 들어가 있다. 앞으로 내밀어서, 무엇인가를 증명(proof)하기 위해서 시도하고(try), 테스트하고(test), 좋다고 결론을 내어 생각하는 것(consider good)을 말한다.",
-      "proof 증거, 증명",
-      "approve 해보고 좋다고 인정하다, 찬성하다"
-    ]
-  },
-  {
-    "like": 0,
     "rank": 58,
-    "root": "pug",
-    "meaning": "싸우다 (fight)",
-    "origin": ["pug", "pugn", "to fight"],
-    "role": ["Root"],
-    "ex": { "pugnacious": "호전적인", "impugn": "의문을", "pugilist": "권투" },
-    "moreEx": [
-      "pugnacious 호전적인 / impugn 의문을 제기하다, 논박하다 / pugilist 권투 선수 / repugnant 혐오스러운, 불쾌한"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 59,
-    "root": "pul",
-    "meaning": ["밀다(push)", "치다(strike)", "몰다(drive)"],
-    "origin": [
-      "pel",
-      "pul",
-      "to drive, strike, thrust   [refer to the other suffix 'pel' in this dict.]"
-    ],
-    "ex": { "pulse": "밀고" },
-    "role": ["Root"],
-    "moreEx": ["pulse 밀고 치는 맥박"]
-  },
-  {
-    "like": 0,
-    "rank": 60,
-    "root": "pun",
-    "meaning": "한 점(point)을 찌르다(prick)",
-    "origin": [
-      "pun",
-      "punct",
-      "pung",
-      "punch",
-      "point",
-      "poign",
-      "to prick or point    [refer to the root 'point' in this dict.]"
-    ],
+    "root": "pugn(pug-, pugn-)",
+    "meaning": ["싸우다", "주먹"],
+    "origin": ["pugnare", "pugnus"],
+    "from": "Latin",
     "ex": {
-      "punctual": "시간의",
-      "punctuate": "구두점을",
-      "puncture": "찔러서",
-      "punch": "한",
-      "compunction": "양심의",
-      "acupuncture": "침술",
-      "expunge": "지워버리다",
-      "pungent": "찌를듯이"
+      "pugnacious": "호전적인, 싸우기 좋아하는",
+      "impugn": "의문을 제기하다, 비난하다",
+      "pugilist": "권투 선수",
+      "repugnant": "혐오스러운, 불쾌한"
     },
-    "role": ["Root"],
-    "moreEx": [
-      "punctual 시간의 점을 정확히 지키는 / punctuate 구두점을 찍다 / puncture 찔러서 난 구멍 / punch 한 방 찌른 펀치",
-      "compunction 온 몸으로 찌르듯이 느끼는 양심의 가책",
-      "acupuncture 침술 / compunction 양심의 가책, 죄책감 / expunge 지워버리다 / poignant 강렬한, 가슴아픈 /            pungent 찌를듯이 날카로운",
-      "pungent 찌를듯이 날카로운 / punctilious 세심한, 꼼꼼한"
-    ]
+    "why": {
+      "pugnacious": "pugn(싸우다) + acious(~하기 좋아하는) → 싸우기 좋아하는",
+      "impugn": "im(맞서) + pugn(싸우다) → 말로 맞서 싸우다 → 따지다"
+    }
   },
   {
-    "like": 0,
+    "rank": 59,
+    "root": "pel(pel-, puls-)",
+    "meaning": ["밀다", "몰다"],
+    "origin": ["pellere", "pulsus"],
+    "from": "Latin",
+    "ex": {
+      "pulse": "맥박",
+      "compel": "강요하다, 억지로 ~하게 하다",
+      "compulsory": "의무적인, 강제적인",
+      "impulse": "충동, 자극",
+      "impulsive": "충동적인",
+      "push": "밀다",
+      "impel": "재촉하다, ~하게 만들다",
+      "propel": "나아가게 하다, 추진하다",
+      "repel": "물리치다, 쫓아 버리다",
+      "appeal": "호소하다, 관심을 끌다"
+    },
+    "why": {
+      "pulse": "puls(치다) → 피가 밀려와 톡톡 치는 것 → 맥박",
+      "compel": "com(함께) + pel(몰다) → 한쪽으로 몰아붙이다 → 강요하다",
+      "compulsory": "com(함께) + puls(몰다) + ory(~하는) → 몰아붙여 하게 하는",
+      "impulse": "im(안에) + puls(밀다) → 마음속에서 확 떠미는 힘",
+      "impulsive": "impulse(충동) + ive(~한) → 충동적인",
+      "push": "pulsare(밀어 치다)가 줄어든 말 → 밀다",
+      "appeal": "ap(~에게) + peal(몰다) → 남에게 말로 다가가다 → 호소하다",
+      "impel": "im(안에) + pel(밀다) → 마음을 떠밀어 하게 하다",
+      "propel": "pro(앞으로) + pel(밀다) → 앞으로 밀다",
+      "repel": "re(뒤로) + pel(밀다) → 뒤로 밀어내다"
+    },
+    "far": ["appeal"]
+  },
+  {
+    "rank": 60,
+    "root": "punct(punct-, pung-, point)",
+    "meaning": ["찌르다", "점"],
+    "origin": ["pungere", "punctum"],
+    "from": "Latin",
+    "ex": {
+      "punctual": "시간을 잘 지키는",
+      "punch": "주먹으로 치다, 구멍을 뚫다",
+      "compunction": "양심의 가책",
+      "pungent": "톡 쏘는, 자극적인",
+      "poignant": "가슴 아픈, 사무치는",
+      "punctilious": "꼼꼼한, 격식을 차리는",
+      "appoint": "임명하다, 정하다",
+      "point": "점, 요점",
+      "expunge": "지워 버리다, 삭제하다",
+      "punctuate": "구두점을 찍다, 간간이 끼어들다",
+      "puncture": "펑크, 찔린 구멍",
+      "acupuncture": "침술",
+      "punctuation": "구두점"
+    },
+    "why": {
+      "punctual": "punct(점) + ual(~의) → 정해진 한 시점에 딱 맞추는",
+      "punch": "punch(찌르다) → 찌르듯 주먹을 뻗다 → 치다",
+      "compunction": "com(강하게) + punct(찌르다) + ion(명사) → 양심이 콕콕 찔림",
+      "expunge": "ex(밖으로) + pung(찌르다) → 이름에 점을 찍어 빼다 → 지우다",
+      "pungent": "pung(찌르다) + ent(~하는) → 코나 혀를 콕 찌르는",
+      "poignant": "poign(찌르다) + ant(~하는) → 가슴을 찌르는",
+      "punctilious": "punct(점) + ili(작은) + ous(~한) → 작은 점까지 챙기는",
+      "appoint": "ap(~에) + point(점) → 한 점을 콕 찍어 정하다 → 임명하다",
+      "point": "punctum(콕 찔러 생긴 점) → 점 → 콕 집는 핵심"
+    },
+    "far": ["expunge"]
+  },
+  {
     "rank": 61,
     "root": "put",
-    "meaning": ["머리에 무엇인가를 놓아서(put)", "생각하다(think)"],
-    "origin": ["put", "think 생각하다"],
+    "meaning": ["생각하다", "셈하다"],
+    "origin": ["putare"],
+    "from": "Latin",
     "ex": {
       "computer": "컴퓨터",
-      "dispute": "논쟁하다",
-      "output": "산출하다",
-      "repute": "평가하다"
+      "dispute": "논쟁하다, 분쟁",
+      "compute": "계산하다, 산출하다",
+      "reputation": "평판, 명성",
+      "count": "세다",
+      "deputy": "대리인, 부책임자",
+      "repute": "평판",
+      "depute": "대리로 맡기다, 위임하다"
     },
-    "role": [
-      "인간은 무엇인가를 마음에 둔다(=put). 마음에 두고 생각하는 것이다. 뇌에 무엇인가가 들어가서 도는 것을 연상한다. Computer는 모든 것(com)이 생각하여(put) 돌아가는 것(er)을 의미한다."
-    ],
-    "moreEx": [
-      "computer 컴퓨터 / dispute 논쟁하다 / output 산출하다 / repute 평가하다"
-    ]
+    "why": {
+      "computer": "com(함께) + put(셈하다) + er(것) → 셈하는 기계",
+      "dispute": "dis(따로) + put(생각하다) → 생각이 서로 갈리다 → 논쟁하다",
+      "compute": "com(함께) + put(셈하다) → 모두 모아 셈하다",
+      "deputy": "de(떼어) + put(생각하다) → 따로 정해 맡긴 사람 → 대리인",
+      "reputation": "re(거듭) + put(생각하다) + ation(명사) → 남들이 거듭 하는 생각",
+      "count": "com(함께) + put(생각하다) → 한데 헤아리다 → 세다"
+    },
+    "far": ["deputy"]
   },
   {
-    "like": 0,
     "rank": 62,
     "root": "putr",
-    "meaning": ["오래 두어(put)", "썩은(rotten)"],
-    "origin": ["putr", "rotten"],
+    "meaning": ["썩은"],
+    "origin": ["puter", "putrere"],
+    "from": "Latin",
     "ex": {
       "putrefaction": "부패",
-      "putrescent": "부패한",
-      "putrid": "부패한"
-    },
-    "role": ["Root"],
-    "moreEx": ["putrefaction 부패 / putrescent 부패한 / putrid 부패한"]
+      "putrescent": "썩어 가는",
+      "putrid": "썩은, 악취 나는"
+    }
   },
   {
-    "like": 0,
     "rank": 63,
-    "root": "pyr",
-    "meaning": "불(fire)",
-    "origin": ["pyr", "fire"],
-    "role": ["Root"],
-    "ex": { "pyre": "불을" },
-    "moreEx": ["pyre 불을 때기 위한 장작더미"]
+    "root": "pyr(pyr-, pyro-)",
+    "meaning": ["불"],
+    "origin": ["pyr"],
+    "from": "Greek",
+    "ex": {
+      "pyre": "화장용 장작더미"
+    },
+    "why": {
+      "pyre": "pyr(불) → 불을 붙이려고 쌓은 장작더미"
+    }
+  },
+  {
+    "rank": 64,
+    "root": "popul(popul-, publ-)",
+    "meaning": ["사람들"],
+    "origin": ["populus", "publicus"],
+    "from": "Latin",
+    "ex": {
+      "population": "인구",
+      "public": "대중의, 공공의",
+      "popularity": "인기",
+      "publication": "출판, 발표",
+      "popular": "인기 있는",
+      "populate": "~에 살다",
+      "publish": "출판하다",
+      "republic": "공화국"
+    },
+    "why": {
+      "population": "popul(사람들) + ation → 사는 사람의 수",
+      "public": "publ(사람들) + ic(~의) → 모든 사람의",
+      "popularity": "popular(인기 있는) + ity",
+      "publication": "publ(사람들) + ication → 사람들에게 내놓음",
+      "popular": "popul(사람들) → 사람들의 → 인기 있는",
+      "populate": "popul(사람들) + ate(하게 하다) → 사람이 살게 하다",
+      "publish": "publicare(공개하다) ← publicus(사람들의) → 널리 알리다",
+      "republic": "res(일) + publica(공공의) → 공공의 일, 공화국"
+    }
+  },
+  {
+    "rank": 65,
+    "root": "priv(priv-)",
+    "meaning": ["따로 떼어 낸"],
+    "origin": ["privus", "privare"],
+    "from": "Latin",
+    "ex": {
+      "privilege": "특권",
+      "privately": "사적으로",
+      "deprivation": "박탈, 궁핍",
+      "privacy": "사생활",
+      "private": "개인적인",
+      "deprive": "빼앗다"
+    },
+    "why": {
+      "privilege": "priv(따로) + leg(법) → 한 사람만을 위한 법",
+      "privately": "private(개인의) + ly",
+      "deprivation": "deprive(빼앗다) + ation",
+      "privacy": "priv(개인의) + acy(상태) → 남과 떨어진 상태 → 사생활",
+      "private": "priv(개인의) → 공공과 떨어진 → 사적인",
+      "deprive": "de(완전히) + priv(떼어 놓다) → 가진 것을 떼어 내다 → 빼앗다"
+    }
+  },
+  {
+    "rank": 66,
+    "root": "poe(poe-)",
+    "meaning": ["짓다"],
+    "origin": ["poiein"],
+    "from": "Greek",
+    "ex": {
+      "poetry": "시",
+      "poetic": "시적인",
+      "poem": "시",
+      "poet": "시인"
+    },
+    "why": {
+      "poetry": "poet(시인) + ry → 시인이 짓는 글",
+      "poetic": "poet(시인) + ic(~의)",
+      "poem": "poe(만들다, 짓다) → 지어낸 글 → 시",
+      "poet": "poe(만들다, 짓다) + t(사람) → 짓는 사람 → 시인"
+    }
+  },
+  {
+    "rank": 67,
+    "root": "prac(prac-, prag-)",
+    "meaning": ["행하다"],
+    "origin": ["prattein", "praktikos"],
+    "from": "Greek",
+    "ex": {
+      "practitioner": "개업 의사, 실무자",
+      "pragmatic": "실용적인",
+      "practically": "사실상, 실제로",
+      "practical": "실용적인",
+      "practice": "연습"
+    },
+    "why": {
+      "practitioner": "practice(실무) + ian + er → 실제로 일하는 사람",
+      "pragmatic": "prag(행하다) + matic → 실제로 해 보는",
+      "practically": "practical(실제의) + ly",
+      "practical": "prac(행하다) + tical(~의) → 실제로 행하는 → 실용적인",
+      "practice": "prac(행하다) → 되풀이하여 행함 → 연습, 관행"
+    }
+  },
+  {
+    "rank": 68,
+    "root": "pan(pan-)",
+    "meaning": ["빵"],
+    "origin": ["panis"],
+    "from": "Latin",
+    "ex": {
+      "pantry": "식료품 저장실",
+      "accompaniment": "반주, 곁들이는 것",
+      "company": "회사, 동료",
+      "accompany": "동행하다",
+      "companion": "동반자"
+    },
+    "why": {
+      "company": "com(함께) + pan(빵) → 빵을 나눠 먹는 사이 → 동료, 회사",
+      "pantry": "pan(빵) + try → 빵을 두던 방",
+      "accompaniment": "accompany(함께 가다) + ment",
+      "accompany": "ac(~에) + com(함께) + pan(빵) → 빵을 나눠 먹는 벗 → 동행하다",
+      "companion": "com(함께) + pan(빵) → 빵을 나눠 먹는 사람 → 동반자"
+    },
+    "far": ["company", "accompany", "companion"]
+  },
+  {
+    "rank": 69,
+    "root": "psych(psych-)",
+    "meaning": ["마음"],
+    "origin": ["psyche"],
+    "from": "Greek",
+    "ex": {
+      "psychologist": "심리학자",
+      "psychological": "심리적인",
+      "psychiatrist": "정신과 의사",
+      "psychology": "심리학"
+    },
+    "why": {
+      "psychologist": "psych(마음) + olog(학문) + ist(사람)",
+      "psychological": "psychology(심리학) + ical(~의)",
+      "psychiatrist": "psych(마음) + iatr(치료) + ist(사람)",
+      "psychology": "psyche(마음) + logy(학문) → 마음을 연구하는 학문"
+    }
+  },
+  {
+    "rank": 70,
+    "root": "pac(pac-, peac-)",
+    "meaning": ["평화"],
+    "origin": ["pax", "pacis"],
+    "from": "Latin",
+    "ex": {
+      "peaceful": "평화로운",
+      "Pacific": "태평양의",
+      "pacify": "진정시키다",
+      "peace": "평화"
+    },
+    "why": {
+      "peaceful": "peace(평화) + ful(가득한)",
+      "pacific": "pac(평화) + fic(만드는) → 잔잔한 바다",
+      "pacify": "pac(평화) + ify(하게 하다)",
+      "peace": "pac(평화) → 평화, 고요"
+    }
+  },
+  {
+    "rank": 71,
+    "root": "pret(pret-, preci-, pric-)",
+    "meaning": ["값"],
+    "origin": ["pretium"],
+    "from": "Latin",
+    "ex": {
+      "price": "가격",
+      "precious": "귀중한",
+      "depreciate": "가치가 떨어지다",
+      "appreciation": "감사, 감상",
+      "appreciate": "고마워하다",
+      "praise": "칭찬하다"
+    },
+    "why": {
+      "price": "pric(값) → 물건의 값",
+      "precious": "preci(값) + ous(~한) → 값이 많이 나가는",
+      "depreciate": "de(아래로) + preci(값) → 값이 내려가다",
+      "appreciation": "appreciate(가치를 알아보다) + ion",
+      "appreciate": "ap(~에) + preci(값) → 값어치를 매기다 → 진가를 알다, 고마워하다",
+      "praise": "pretium(값) → 값어치를 매기다 → 높이 평가하다, 칭찬"
+    },
+    "far": ["praise"]
+  },
+  {
+    "rank": 72,
+    "root": "pict(pict-)",
+    "meaning": ["그리다"],
+    "origin": ["pingere", "pictus"],
+    "from": "Latin",
+    "ex": {
+      "picture": "그림, 사진",
+      "picturesque": "그림 같은",
+      "pictorial": "그림의",
+      "depict": "묘사하다"
+    },
+    "why": {
+      "picture": "pict(그리다) + ure → 그린 것",
+      "picturesque": "picture(그림) + esque(~ 같은)",
+      "pictorial": "pict(그리다) + orial(~의)",
+      "depict": "de(완전히) + pict(그리다) → 그려 내다 → 묘사하다"
+    }
+  },
+  {
+    "rank": 73,
+    "root": "par(par-, pair, peer)",
+    "meaning": ["같은"],
+    "origin": ["par"],
+    "from": "Latin",
+    "ex": {
+      "comparison": "비교",
+      "peer": "또래, 동료",
+      "disparity": "차이, 격차",
+      "comparable": "비슷한, 견줄 만한",
+      "compare": "비교하다",
+      "pair": "한 쌍"
+    },
+    "why": {
+      "comparison": "compare(비교하다) + ison",
+      "peer": "peer(같은) → 나이나 지위가 같은 사람",
+      "disparity": "dis(아닌) + par(같은) + ity → 같지 않음",
+      "comparable": "compare(비교하다) + able → 나란히 놓을 만한",
+      "compare": "com(함께) + par(같은) → 나란히 놓고 견주다 → 비교하다",
+      "pair": "par(같은) → 같은 것 둘 → 한 쌍"
+    }
+  },
+  {
+    "rank": 74,
+    "root": "pear(pear-, par-)",
+    "meaning": ["나타나다", "보이다"],
+    "origin": ["parere"],
+    "from": "Latin",
+    "ex": {
+      "apparent": "분명한, 겉보기의",
+      "transparent": "투명한",
+      "appearance": "겉모습, 출현",
+      "disappear": "사라지다",
+      "appear": "나타나다"
+    },
+    "why": {
+      "apparent": "ap(~에) + par(보이다) + ent → 눈에 보이는",
+      "transparent": "trans(통하여) + par(보이다) + ent → 비쳐 보이는",
+      "appearance": "appear(나타나다) + ance",
+      "disappear": "dis(반대) + appear(나타나다)",
+      "appear": "ap(~에) + par(보이다) → 눈앞에 보이다 → 나타나다"
+    }
+  },
+  {
+    "rank": 75,
+    "root": "pass(pass-, pace)",
+    "meaning": ["걸음", "지나가다"],
+    "origin": ["passus"],
+    "from": "Latin",
+    "ex": {
+      "passport": "여권",
+      "surpass": "능가하다",
+      "trespass": "무단 침입하다",
+      "pace": "속도, 걸음",
+      "passage": "통로",
+      "passenger": "승객"
+    },
+    "why": {
+      "passport": "pass(지나가다) + port(항구) → 항구를 지나게 해 주는 증서",
+      "surpass": "sur(넘어) + pass(지나가다) → 앞질러 가다",
+      "trespass": "tres(넘어) + pass(지나가다) → 경계를 넘어가다",
+      "pace": "pace(걸음) → 걷는 빠르기",
+      "passage": "pass(걸음, 지나가다) + age → 지나가는 길, 글의 한 대목",
+      "passenger": "pass(지나가다) + er(사람) → 지나가는 사람, 여행객"
+    }
+  },
+  {
+    "rank": 76,
+    "root": "port(port-, harbor)",
+    "meaning": ["항구"],
+    "origin": ["portus"],
+    "from": "Latin",
+    "ex": {
+      "airport": "공항",
+      "seaport": "항구 도시",
+      "passport": "여권",
+      "opportunity": "기회"
+    },
+    "why": {
+      "airport": "air(하늘) + port(항구) → 비행기가 드나드는 항구",
+      "seaport": "sea(바다) + port(항구)",
+      "opportunity": "op(향해) + port(항구) → 항구로 부는 순풍 → 알맞은 때",
+      "passport": "pass(통과) + port(항구) → 항구를 통과하는 증서"
+    },
+    "far": ["opportunity"]
   }
 ]

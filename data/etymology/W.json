@@ -2,112 +2,158 @@
   {
     "rank": 1,
     "root": "wait",
-    "meaning": ["wait"],
-    "origin": [""],
-    "from": "",
-    "ex": { "waiter": "종업원", "waitress": "웨이트리스" }
+    "meaning": ["기다리다", "시중들다"],
+    "origin": ["waitier"],
+    "from": "French",
+    "ex": {
+      "waiter": "종업원, 웨이터",
+      "waitress": "여종업원, 웨이트리스"
+    },
+    "why": {
+      "waiter": "wait(시중들다) + er(사람) → 손님 곁에서 시중드는 사람",
+      "waitress": "waiter(종업원) + ess(여자) → 여자 종업원"
+    }
   },
   {
     "rank": 2,
-    "root": "ward(ward-)",
-    "meaning": ["보호", "guard"],
-    "origin": ["(French)"],
-    "from": "",
+    "root": "ward(ward-, guard-)",
+    "meaning": ["지키다", "지켜보다"],
+    "origin": ["warder", "garder"],
+    "from": "French",
     "ex": {
-      "award": "상",
-      "garment": "",
-      "guard": "경비[감시/수비]요원",
-      "regard": "…을…으로여기다[평가하다]",
-      "reward": "보상",
-      "ward": "실[병동]",
+      "guard": "경비원, 지키다",
+      "regard": "~로 여기다, 존중",
+      "ward": "병동, 구역",
       "wardrobe": "옷장",
-      "ware": "물건[상품]",
-      "warrior": "전사"
-    }
+      "guardian": "수호자, 보호자",
+      "award": "상, 수여하다",
+      "reward": "보상, 보답하다"
+    },
+    "why": {
+      "award": "a(밖으로) + ward(살피다) → 살펴서 판정해 주다 → 상을 주다",
+      "guard": "guard(지키다) → 지키는 사람",
+      "regard": "re(강하게) + gard(살피다) → 눈여겨보다 → ~로 여기다",
+      "reward": "re(다시) + ward(살피다) → 한 일을 눈여겨보고 갚아 줌 → 보상",
+      "ward": "ward(지키다) → 지켜 보살피는 구역 → 병동",
+      "wardrobe": "ward(지키다) + robe(옷) → 옷을 보관하는 곳 → 옷장",
+      "guardian": "guard(지키다) + ian(~하는 사람) → 지켜 주는 사람 → 보호자"
+    },
+    "far": ["award", "reward"]
   },
   {
     "rank": 3,
     "root": "warm",
-    "meaning": ["warm"],
-    "origin": [""],
-    "from": "",
-    "ex": { "warming": "따뜻하게하기[되기]" }
+    "meaning": ["따뜻한"],
+    "origin": ["wearm"],
+    "from": "OldEnglish",
+    "ex": {
+      "warming": "따뜻하게 하기, 온난화"
+    }
   },
   {
     "rank": 4,
     "root": "weigh",
-    "meaning": ["weigh"],
-    "origin": [""],
-    "from": "",
-    "ex": { "outweigh": "…보다더크다[대단하다]" }
+    "meaning": ["무게가 나가다"],
+    "origin": ["wegan"],
+    "from": "OldEnglish",
+    "ex": {
+      "outweigh": "~보다 더 크다, 능가하다"
+    },
+    "why": {
+      "outweigh": "out(넘어서) + weigh(무게가 나가다) → 더 무겁다 → 더 중요하다"
+    }
   },
   {
     "rank": 5,
-    "root": "well",
-    "meaning": ["좋음"],
-    "origin": [""],
-    "from": "",
+    "root": "well(well, wel-, weal)",
+    "meaning": ["좋은", "잘"],
+    "origin": ["wel", "wela"],
+    "from": "OldEnglish",
     "ex": {
-      "unwell": "몸이편치않은",
-      "weal": "복리",
-      "wealth": "부",
-      "welfare": "안녕[행복]",
-      "well": "잘",
-      "wild": "야생의",
-      "will": "…일[할]것이다"
+      "wealth": "부, 재산",
+      "welfare": "복지, 안녕",
+      "well": "잘, 건강한",
+      "unwell": "몸이 편치 않은",
+      "weal": "복리"
+    },
+    "why": {
+      "wealth": "weal(잘 삶) + th(상태) → 잘사는 상태 → 부",
+      "welfare": "wel(잘) + fare(지내다) → 잘 지냄 → 복지",
+      "well": "wel(넉넉히, 좋게) → 잘"
     }
   },
   {
     "rank": 6,
     "root": "west",
-    "meaning": ["west"],
-    "origin": ["west(OldEnglish)"],
-    "from": "",
-    "ex": { "westerner": "서양인" }
+    "meaning": ["서쪽"],
+    "origin": ["west"],
+    "from": "OldEnglish",
+    "ex": {
+      "westerner": "서양인"
+    }
   },
   {
     "rank": 7,
     "root": "will",
-    "meaning": ["will"],
-    "origin": ["willjan", "wiljon-(OldEnglish)"],
-    "from": "",
-    "ex": { "unwilling": "꺼리는", "unwillingly": "마지못해" }
+    "meaning": ["바라다", "뜻"],
+    "origin": ["willan", "willa"],
+    "from": "OldEnglish",
+    "ex": {
+      "unwilling": "꺼리는, 마지못해 하는",
+      "unwillingly": "마지못해"
+    },
+    "why": {
+      "unwilling": "un(아닌) + will(바라다) + ing(~하는) → 하고 싶어 하지 않는"
+    }
   },
   {
     "rank": 8,
     "root": "wine",
-    "meaning": ["wine"],
-    "origin": [""],
-    "from": "",
-    "ex": { "winebibber": "술고래" }
+    "meaning": ["포도주"],
+    "origin": ["win", "vinum"],
+    "from": "OldEnglish",
+    "ex": {
+      "winebibber": "술고래"
+    }
   },
   {
     "rank": 9,
     "root": "work",
-    "meaning": ["work"],
-    "origin": [""],
-    "from": "",
-    "ex": { "working": "작동[운용/작용]" }
+    "meaning": ["일하다"],
+    "origin": ["weorc"],
+    "from": "OldEnglish",
+    "ex": {
+      "working": "일하는, 작동"
+    }
   },
   {
     "rank": 10,
     "root": "worse",
-    "meaning": ["더나쁜", "worse"],
-    "origin": ["wiersa", "wyrsa(OldEnglish)"],
-    "from": "",
-    "ex": { "worsen": "악화되다;악화시키다" }
+    "meaning": ["더 나쁜"],
+    "origin": ["wiersa", "wyrsa"],
+    "from": "OldEnglish",
+    "ex": {
+      "worsen": "악화되다, 악화시키다"
+    },
+    "why": {
+      "worsen": "worse(더 나쁜) + en(되다, 하다) → 더 나빠지다"
+    }
   },
   {
     "rank": 11,
     "root": "worth",
-    "meaning": ["가치", "값어치"],
-    "origin": ["weorþ(OldEnglish)"],
-    "from": "",
+    "meaning": ["가치"],
+    "origin": ["weorþ"],
+    "from": "OldEnglish",
     "ex": {
       "trustworthiness": "신뢰성",
-      "trustworthy": "신뢰할[믿을]수있는",
-      "untrustworthy": "신뢰할[믿을]수없는",
-      "unworthy": "자격이없는"
+      "trustworthy": "신뢰할 수 있는",
+      "untrustworthy": "신뢰할 수 없는",
+      "unworthy": "자격이 없는"
+    },
+    "why": {
+      "trustworthiness": "trustworthy(믿을 만한) + ness(성질) → 믿을 만함",
+      "trustworthy": "trust(믿음) + worth(가치) + y(~한) → 믿을 가치가 있는"
     }
   }
 ]

@@ -1,368 +1,724 @@
 [
   {
     "rank": 1,
-    "root": "vac",
-    "meaning": ["공허"],
-    "origin": ["vacare", "vocivos(Latin)"],
-    "from": "",
+    "root": "vac(vac-, void)",
+    "meaning": ["빈"],
+    "origin": ["vacare", "vacuus"],
+    "from": "Latin",
     "ex": {
-      "avoid": "방지하다",
-      "evacuate": "",
-      "unavoidable": "불가피한",
-      "vacancy": "결원",
-      "vacation": "휴가를보내다",
+      "evacuate": "대피시키다, 비우다",
+      "vacancy": "빈자리, 결원",
+      "vacation": "휴가, 방학",
       "vacuum": "진공",
-      "void": ""
-    }
+      "void": "빈 공간, 무효의",
+      "avoid": "피하다",
+      "unavoidable": "불가피한"
+    },
+    "why": {
+      "avoid": "a(밖으로) + void(빈) → 자리를 비우고 빠지다 → 피하다",
+      "evacuate": "e(밖으로) + vacu(빈) + ate(하다) → 사람을 내보내 비우다",
+      "unavoidable": "un(아닌) + avoid(피하다) + able(할 수 있는) → 피할 수 없는",
+      "vacancy": "vac(빈) + ancy(상태) → 비어 있음",
+      "vacation": "vac(빈) + ation(명사) → 일을 비우고 쉬는 때 → 휴가",
+      "vacuum": "vacu(빈) + um(것) → 텅 빈 공간 → 진공",
+      "void": "void(빈) → 텅 빈 → 효력이 없는"
+    },
+    "far": ["avoid", "unavoidable"]
   },
   {
     "rank": 2,
     "root": "vacc",
     "meaning": ["암소"],
-    "origin": ["vacca(Latin)"],
-    "from": "",
-    "ex": { "vaccine": "백신" }
+    "origin": ["vacca"],
+    "from": "Latin",
+    "ex": {
+      "vaccine": "백신"
+    },
+    "why": {
+      "vaccine": "vacc(암소) + ine(~의) → 소의 우두로 처음 만든 예방약 → 백신"
+    },
+    "far": ["vaccine"]
   },
   {
     "rank": 3,
-    "root": "vade(vade-, vad-, vas-)",
+    "root": "vad(vad-, vas-)",
     "meaning": ["가다"],
-    "origin": ["vadere(Latin)"],
-    "from": "",
+    "origin": ["vadere"],
+    "from": "Latin",
     "ex": {
-      "convey": "",
-      "evade": "피하다[모면하다]",
-      "invade": "침입[침략]하다",
-      "invasion": "침략[침입]"
+      "evade": "피하다, 모면하다",
+      "invade": "침입하다, 침략하다",
+      "invasion": "침략, 침입"
+    },
+    "why": {
+      "evade": "e(밖으로) + vad(가다) → 빠져나가다 → 피하다",
+      "invade": "in(안으로) + vad(가다) → 안으로 쳐들어가다",
+      "invasion": "in(안으로) + vas(가다) + ion(명사) → 안으로 쳐들어감"
     }
   },
   {
     "rank": 4,
-    "root": "val",
-    "meaning": ["힘", "strong"],
-    "origin": ["valere(Latin)"],
-    "from": "",
+    "root": "val(val-, vail-)",
+    "meaning": ["힘 있는", "가치 있는"],
+    "origin": ["valere"],
+    "from": "Latin",
     "ex": {
-      "avail": "도움이되다",
-      "availability": "유효성",
-      "available": "구할[이용할]수있는",
-      "equivalent": "동등한[맞먹는]",
-      "evaluate": "",
-      "prevail": "만연[팽배]하다",
-      "valid": "유효한[정당한]",
-      "validity": "유효함",
-      "valuable": "소중한",
+      "avail": "도움이 되다, 소용",
+      "availability": "이용 가능성",
+      "available": "이용할 수 있는, 구할 수 있는",
+      "equivalent": "동등한, 맞먹는",
+      "evaluate": "평가하다",
+      "prevail": "우세하다, 만연하다",
+      "valid": "유효한, 타당한",
+      "validity": "유효함, 타당성",
+      "valuable": "소중한, 귀중한",
       "value": "가치"
+    },
+    "why": {
+      "avail": "a(~에) + vail(힘 있는) → 힘이 되어 주다 → 도움이 되다",
+      "availability": "available(이용할 수 있는) + ity(성질) → 이용할 수 있음",
+      "available": "avail(도움이 되다) + able(할 수 있는) → 쓸 수 있는",
+      "equivalent": "equi(같은) + val(가치 있는) + ent(~한) → 가치가 같은",
+      "evaluate": "e(밖으로) + valu(가치) + ate(하다) → 가치를 밝혀내다",
+      "prevail": "pre(앞서) + vail(힘 있는) → 힘이 앞서다 → 우세하다",
+      "valid": "val(힘 있는) + id(~한) → 효력이 있는",
+      "validity": "valid(유효한) + ity(성질) → 유효함",
+      "valuable": "value(가치) + able(~할 만한) → 가치를 둘 만한",
+      "value": "val(가치 있는) → 지닌 값어치 → 가치"
     }
   },
   {
     "rank": 5,
     "root": "vari",
-    "meaning": ["변화", "vary"],
-    "origin": ["variare", "varius(Latin)"],
-    "from": "",
+    "meaning": ["바뀌다", "여러 가지의"],
+    "origin": ["variare", "varius"],
+    "from": "Latin",
     "ex": {
-      "variable": "",
-      "variate": "변량",
-      "variation": "변화[차이]",
-      "variety": "여러가지",
-      "various": "여러가지의",
-      "vary": "서로[각기]다르다"
+      "variable": "변하기 쉬운, 변수",
+      "variation": "변화, 변형",
+      "variety": "다양성, 여러 가지",
+      "various": "여러 가지의, 다양한",
+      "vary": "다르다, 달라지다",
+      "variate": "변량"
+    },
+    "why": {
+      "variable": "vari(바뀌다) + able(할 수 있는) → 바뀔 수 있는",
+      "variation": "vari(바뀌다) + ation(명사) → 바뀜 → 변화",
+      "variety": "vari(여러 가지의) + ety(상태) → 여러 가지로 있음",
+      "various": "vari(여러 가지의) + ous(~한) → 여러 가지의",
+      "vary": "vari(바뀌다) → 서로 다르게 바뀌다"
     }
-  },
-  {
-    "rank": 6,
-    "root": "vedere",
-    "meaning": ["보기", "view", "시야"],
-    "origin": ["vedere(Greek)"],
-    "from": "",
-    "ex": { "belvedere": "전망대" }
   },
   {
     "rank": 7,
-    "root": "vent(vent-, ven-)",
-    "meaning": ["오다", "come", "돌다"],
-    "origin": ["venire(Latin)"],
-    "from": "",
+    "root": "ven(ven-, vent-)",
+    "meaning": ["오다"],
+    "origin": ["venire"],
+    "from": "Latin",
     "ex": {
-      "advent": "도래",
-      "adventure": "모험",
-      "adventurous": "모험심이강한",
-      "avenue": "거리",
-      "circumvent": "피하다[면하다]",
-      "contravene": "위반[위배]하다",
-      "convene": "소집하다",
-      "convenience": "편의",
-      "convenient": "편리한",
-      "convention": "관습",
-      "covenant": "약속[계약]",
-      "event": "사건[일]",
-      "intervene": "개입하다",
-      "intervention": "사이에듦",
-      "invent": "발명하다",
-      "invention": "발명품",
-      "prevent": "막다[예방/방지하다]",
+      "advent": "도래, 출현",
+      "avenue": "거리, 대로",
+      "circumvent": "우회하다, 피해 가다",
+      "contravene": "위반하다",
+      "convene": "소집하다, 모이다",
+      "convention": "관습, 대회",
+      "covenant": "약속, 계약",
+      "event": "사건, 행사",
+      "intervene": "개입하다, 끼어들다",
+      "intervention": "개입, 중재",
+      "prevent": "막다, 예방하다",
       "prevention": "예방",
-      "revenue": "수익[수입/세입]",
-      "souvenir": "기념품[선물]",
-      "venture": "가다",
-      "venue": "장소"
-    }
+      "revenue": "수익, 세입",
+      "venue": "장소, 개최지",
+      "parvenu": "벼락부자",
+      "adventure": "모험",
+      "convenience": "편의, 편리",
+      "convenient": "편리한",
+      "invent": "발명하다",
+      "invention": "발명, 발명품",
+      "venture": "모험적 사업, 감행하다",
+      "eventual": "최후의, 궁극적인",
+      "adventurous": "모험심이 강한",
+      "souvenir": "기념품"
+    },
+    "why": {
+      "advent": "ad(~에) + vent(오다) → 우리에게 다가옴 → 도래",
+      "adventure": "ad(~에) + vent(오다) + ure(것) → 닥쳐올 일에 부딪침 → 모험",
+      "avenue": "a(~에) + ven(오다) + ue(것) → 다가가는 길 → 큰길",
+      "circumvent": "circum(둘레) + vent(오다) → 빙 돌아서 오다 → 피해 가다",
+      "contravene": "contra(반대로) + ven(오다) → 규칙과 반대로 오다 → 위반하다",
+      "convene": "con(함께) + ven(오다) → 한곳에 모여 오다",
+      "convenience": "con(함께) + ven(오다) + ience(명사) → 딱 맞아떨어짐 → 편리",
+      "convenient": "con(함께) + ven(오다) + ient(~한) → 딱 맞아떨어지는 → 편리한",
+      "convention": "con(함께) + vent(오다) + ion(것) → 모임, 모여서 정한 것",
+      "covenant": "co(함께) + ven(오다) + ant(것) → 모여서 뜻을 맞춘 것 → 약속",
+      "event": "e(밖으로) + vent(오다) → 밖으로 드러나 생긴 일 → 사건",
+      "intervene": "inter(사이에) + ven(오다) → 사이에 들어오다",
+      "intervention": "inter(사이에) + vent(오다) + ion(명사) → 사이에 들어옴",
+      "invent": "in(위에) + vent(오다) → 마주치다 → 찾아내다 → 발명하다",
+      "invention": "invent(발명하다) + ion(명사) → 발명",
+      "prevent": "pre(앞에) + vent(오다) → 먼저 앞에 와서 가로막다",
+      "prevention": "prevent(막다) + ion(명사) → 미리 막음",
+      "revenue": "re(다시) + ven(오다) + ue(것) → 되돌아오는 돈 → 수익",
+      "venture": "adventure(모험)에서 ad 가 떨어진 말 → 위험을 무릅쓴 일",
+      "venue": "ven(오다) + ue(것) → 사람들이 모여 오는 곳",
+      "eventual": "event(결과로 생긴 일) + ual(~의) → 결국에 생기는 → 최후의",
+      "parvenu": "par(통해) + ven(오다) + u(~한 사람) → 윗자리에 막 올라온 사람"
+    },
+    "far": [
+      "adventure",
+      "convenience",
+      "convenient",
+      "invent",
+      "invention",
+      "venture",
+      "eventual"
+    ]
   },
   {
     "rank": 8,
     "root": "ver",
-    "meaning": ["참됨"],
-    "origin": ["verus(Latin)"],
-    "from": "",
+    "meaning": ["참된"],
+    "origin": ["verus"],
+    "from": "Latin",
     "ex": {
-      "veracity": "진실성",
-      "verdict": "평결",
-      "verify": "확인하다",
-      "veritable": "진정한",
-      "verity": "진리",
-      "very": "매우"
-    }
+      "veracity": "진실성, 정확성",
+      "verdict": "평결, 판단",
+      "verify": "확인하다, 입증하다",
+      "veritable": "진정한, 참된",
+      "verity": "진리, 진실",
+      "very": "매우, 아주"
+    },
+    "why": {
+      "veracity": "ver(참된) + acity(성질) → 참됨 → 진실성",
+      "verdict": "ver(참된) + dict(말하다) → 참되게 내린 말 → 평결",
+      "verify": "ver(참된) + ify(만들다) → 참임을 밝히다",
+      "veritable": "verit(참됨) + able(~한) → 정말로 그러한",
+      "verity": "ver(참된) + ity(성질) → 참된 것 → 진리",
+      "very": "verus(참된) → 참으로, 정말로 → 매우"
+    },
+    "far": ["very"]
   },
   {
     "rank": 9,
-    "root": "verse",
-    "meaning": ["돌다"],
-    "origin": ["vertere", "versus(Latin)"],
-    "from": "",
+    "root": "vers(vers-, vert-, vort-)",
+    "meaning": ["돌리다", "돌다"],
+    "origin": ["vertere", "versus"],
+    "from": "Latin",
     "ex": {
-      "adverse": "",
+      "adverse": "부정적인, 불리한",
       "adversity": "역경",
-      "advert": "광고",
       "advertise": "광고하다",
       "anniversary": "기념일",
-      "avert": "방지하다",
-      "controversy": "논란",
-      "conversation": "대화",
-      "converse": "대화[이야기]를나누다",
-      "conversion": "전환",
-      "convert": "전환시키다[개조하다]",
-      "converter": "전환시키는사람[것]",
-      "divers": "여러종류의",
+      "controversy": "논란, 논쟁",
+      "conversion": "전환, 개조",
+      "convert": "전환하다, 개조하다",
       "diverse": "다양한",
-      "diversity": "",
-      "divert": "",
+      "diversity": "다양성",
+      "divert": "방향을 바꾸다, 주의를 돌리다",
       "divorce": "이혼",
-      "extrovert": "외향적인사람",
-      "introvert": "내성[내향]적인사람",
-      "reverse": "뒤바꾸다",
+      "extrovert": "외향적인 사람",
+      "introvert": "내향적인 사람",
+      "reverse": "뒤바꾸다, 반대의",
+      "versus": "~ 대, ~에 맞서",
+      "vertebra": "척추뼈",
+      "conversation": "대화",
+      "converse": "대화를 나누다",
       "universe": "우주",
-      "university": "대학",
-      "verse": "",
-      "version": "판[형태]",
-      "versus": "…대",
-      "vertebra": "등골뼈",
-      "vertical": "수직의"
-    }
+      "university": "대학교",
+      "verse": "운문, 시의 한 줄",
+      "version": "판, 버전",
+      "vertical": "수직의",
+      "advert": "광고",
+      "avert": "방지하다",
+      "converter": "변환기, 전환하는 것",
+      "divers": "여러 가지의"
+    },
+    "why": {
+      "adverse": "ad(~에) + vers(돌다) → 나에게 맞서 돌아선 → 불리한",
+      "adversity": "adverse(불리한) + ity(상태) → 불리한 처지 → 역경",
+      "advertise": "ad(~쪽으로) + vert(돌리다) + ise(하다) → 눈길을 돌리게 하다",
+      "anniversary": "anni(해) + vers(돌다) + ary(~의) → 해마다 돌아오는 날",
+      "controversy": "contro(반대로) + vers(돌다) + y(명사) → 맞서 돌아섬 → 논쟁",
+      "conversation": "converse(대화를 나누다) + ation(명사) → 대화",
+      "converse": "con(함께) + vers(돌다) → 함께 어울려 지내다 → 대화를 나누다",
+      "conversion": "con(완전히) + vers(돌리다) + ion(명사) → 다른 것으로 돌려놓음",
+      "convert": "con(완전히) + vert(돌리다) → 다른 것으로 돌려놓다",
+      "diverse": "di(따로) + vers(돌다) → 저마다 다른 쪽을 향한 → 다양한",
+      "diversity": "diverse(다양한) + ity(성질) → 다양함",
+      "divert": "di(딴 데로) + vert(돌리다) → 딴 쪽으로 돌리다",
+      "divorce": "di(따로) + vorce(돌다) → 서로 등을 돌려 갈라섬 → 이혼",
+      "extrovert": "extro(밖으로) + vert(돌리다) → 마음이 밖으로 향한 사람",
+      "introvert": "intro(안으로) + vert(돌리다) → 마음이 안으로 향한 사람",
+      "reverse": "re(뒤로) + vers(돌리다) → 거꾸로 돌리다 → 뒤바꾸다",
+      "universe": "uni(하나) + vers(돌다) → 하나로 돌아 모인 온 세상 → 우주",
+      "university": "univers(온전한 하나) + ity(상태) → 스승과 학생이 이룬 한 단체",
+      "verse": "vers(돌다) → 줄 끝에서 돌아가 새 줄을 쓰는 글 → 시",
+      "version": "vers(돌리다) + ion(것) → 다른 모양으로 바꿔 놓은 것 → 판",
+      "versus": "versus(~쪽으로 돌아선) → 상대를 마주 보는 → ~에 맞서",
+      "vertebra": "verte(돌다) + bra(것) → 몸을 돌리게 해 주는 마디뼈",
+      "vertical": "vertic(하늘이 도는 꼭대기) + al(~의) → 꼭대기에서 곧게 내린"
+    },
+    "far": [
+      "conversation",
+      "converse",
+      "universe",
+      "university",
+      "verse",
+      "version",
+      "vertical"
+    ]
   },
   {
     "rank": 10,
     "root": "vest",
-    "meaning": ["옷"],
-    "origin": ["vestigare", "vestigium", "vestis", "vestire(Latin)"],
-    "from": "",
-    "ex": { "invest": "투자하다", "investment": "투자", "vestment": "제의" }
+    "meaning": ["옷", "입히다"],
+    "origin": ["vestis", "vestire"],
+    "from": "Latin",
+    "ex": {
+      "invest": "투자하다",
+      "investment": "투자",
+      "vestment": "성직자의 예복"
+    },
+    "why": {
+      "invest": "in(안에) + vest(입히다) → 돈에 새 옷을 입히다 → 투자하다",
+      "investment": "invest(투자하다) + ment(명사) → 투자"
+    },
+    "far": ["invest", "investment"]
   },
   {
     "rank": 11,
     "root": "vestig",
-    "meaning": ["형적.흔적"],
-    "origin": ["vestigium", "vestigare(Latin)"],
-    "from": "",
+    "meaning": ["발자국", "흔적"],
+    "origin": ["vestigium", "vestigare"],
+    "from": "Latin",
     "ex": {
-      "investigate": "수사[조사]하다",
-      "investigation": "수사[조사]",
-      "investigator": "조사관"
+      "investigate": "조사하다, 수사하다",
+      "investigation": "조사, 수사",
+      "investigator": "조사관, 수사관"
+    },
+    "why": {
+      "investigate": "in(안으로) + vestig(발자국) + ate(하다) → 발자국을 쫓아 살피다",
+      "investigation": "investigate(조사하다) + ion(명사) → 조사",
+      "investigator": "investigate(조사하다) + or(사람) → 조사하는 사람"
     }
   },
   {
     "rank": 12,
     "root": "veter",
-    "meaning": ["old"],
-    "origin": ["vetus", "veteris", "veterinum(Latin)"],
-    "from": "",
+    "meaning": ["오래된", "늙은"],
+    "origin": ["vetus", "veteris"],
+    "from": "Latin",
     "ex": {
-      "veteran": "군인",
-      "veterinarian": "수의사",
-      "veterinary": "가축병치료와관련된"
+      "veteran": "참전 용사, 베테랑"
+    },
+    "why": {
+      "veteran": "veter(오래된) + an(사람) → 오래 겪어 노련한 사람"
     }
   },
   {
     "rank": 13,
     "root": "vindic(vindic-)",
-    "meaning": ["요구", "복수"],
-    "origin": ["vindex", "vindicare(Latin)"],
-    "from": "",
-    "ex": { "vindicate": "…의정당성을입증하다" }
+    "meaning": ["권리를 주장하다", "복수하다"],
+    "origin": ["vindex", "vindicare"],
+    "from": "Latin",
+    "ex": {
+      "vindicate": "정당성을 입증하다"
+    },
+    "why": {
+      "vindicate": "vindic(권리를 주장하다) + ate(하다) → 옳다고 내세워 밝히다"
+    }
   },
   {
     "rank": 14,
     "root": "viol",
-    "meaning": ["injury"],
-    "origin": ["violentus", "violare(Latin)"],
-    "from": "",
+    "meaning": ["힘으로 해치다"],
+    "origin": ["violare", "violentus"],
+    "from": "Latin",
     "ex": {
-      "violate": "위반하다[어기다]",
-      "violation": "",
-      "violence": "폭행",
-      "violent": "폭력적인"
+      "violate": "위반하다, 침해하다",
+      "violation": "위반, 침해",
+      "violence": "폭력, 폭행",
+      "violent": "폭력적인, 격렬한"
+    },
+    "why": {
+      "violate": "viol(힘으로 해치다) + ate(하다) → 법이나 권리를 해치다",
+      "violation": "violate(위반하다) + ion(명사) → 위반",
+      "violence": "viol(힘으로 해치다) + ence(명사) → 힘으로 해치는 일",
+      "violent": "viol(힘으로 해치다) + ent(~하는) → 힘으로 해치는"
     }
   },
   {
     "rank": 15,
-    "root": "vir",
+    "root": "vir(vir-, virt-)",
     "meaning": ["남자", "남자다움"],
-    "origin": ["vir", "virtus(Latin)"],
-    "from": "",
-    "ex": { "virtual": "사실상의", "virtue": "선" }
+    "origin": ["vir", "virtus"],
+    "from": "Latin",
+    "ex": {
+      "virtual": "사실상의, 가상의",
+      "virtue": "미덕, 선"
+    },
+    "why": {
+      "virtual": "virtu(힘, 효력) + al(~의) → 겉은 달라도 효력은 같은 → 사실상의",
+      "virtue": "virtus(남자다운 힘) → 사람이 갖출 훌륭함 → 미덕"
+    },
+    "far": ["virtual", "virtue"]
   },
   {
     "rank": 16,
     "root": "virus(virus-, vir-)",
-    "meaning": ["독", "poison"],
-    "origin": ["virus(Latin)"],
-    "from": "",
+    "meaning": ["독"],
+    "origin": ["virus"],
+    "from": "Latin",
     "ex": {
+      "virus": "바이러스",
       "coronavirus": "코로나바이러스",
-      "viral": "바이러스성의",
-      "virus": "바이러스"
+      "viral": "바이러스성의"
+    },
+    "why": {
+      "virus": "virus(독) → 독처럼 병을 일으키는 것 → 바이러스"
     }
   },
   {
     "rank": 17,
-    "root": "vis",
-    "meaning": ["보다", "see"],
-    "origin": ["visere", "videre", "visus(Latin)"],
-    "from": "",
+    "root": "vis(vis-, vid-, view)",
+    "meaning": ["보다"],
+    "origin": ["videre", "visus"],
+    "from": "Latin",
     "ex": {
-      "advice": "조언",
-      "advise": "조언하다",
-      "advisor": "고문",
-      "audiovisual": "시청각의",
-      "device": "장치[기구]",
-      "divide": "나뉘다[갈라지다]",
-      "envision": "마음속에그리다[상상하다]",
-      "envy": "부러움",
+      "envision": "마음속에 그리다, 상상하다",
       "evidence": "증거",
-      "evident": "분명한",
-      "evidential": "증거가되는",
-      "improvise": "뭐든있는것으로처리하다[만들다]",
-      "interview": "면접",
-      "invisible": "보이지않는",
-      "provide": "제공[공급]하다",
-      "provision": "공급",
+      "evident": "분명한, 명백한",
+      "improvise": "즉흥적으로 하다",
+      "interview": "면접, 인터뷰",
+      "invisible": "보이지 않는",
       "prudent": "신중한",
-      "review": "검토",
-      "revise": "변경[수정]하다",
-      "revision": "",
-      "revisit": "다시방문하다[찾다]",
-      "supervise": "감독[지휘/지도]하다",
-      "supervision": "",
-      "supervisor": "감독관",
-      "survey": "조사",
-      "video": "비디오",
-      "view": "견해[생각/의견/태도]",
-      "visa": "",
-      "visible": "",
-      "vision": "시력",
-      "visit": "방문하다[찾아가다]",
+      "review": "검토, 복습하다",
+      "revise": "수정하다, 변경하다",
+      "revision": "수정, 개정",
+      "supervise": "감독하다",
+      "supervision": "감독, 관리",
+      "supervisor": "감독관, 관리자",
+      "survey": "조사, 둘러보다",
+      "video": "비디오, 영상",
+      "view": "견해, 전망",
+      "visible": "눈에 보이는",
+      "vision": "시력, 전망",
+      "visit": "방문하다, 찾아가다",
       "visitor": "방문객",
-      "visual": "시각의"
-    }
+      "visual": "시각의",
+      "belvedere": "전망대",
+      "advice": "조언, 충고",
+      "advise": "조언하다, 충고하다",
+      "advisor": "고문, 조언자",
+      "envy": "부러움, 부러워하다",
+      "provide": "제공하다, 공급하다",
+      "provision": "공급, 대비",
+      "visa": "비자, 입국 사증",
+      "audiovisual": "시청각의",
+      "evidential": "증거가 되는",
+      "revisit": "다시 방문하다"
+    },
+    "why": {
+      "advice": "ad(~에) + vice(보다) → 내가 보기에 이렇다는 말 → 조언",
+      "advise": "ad(~에) + vis(보다) → 내가 보기에 이렇다고 말해 주다",
+      "advisor": "advise(조언하다) + or(사람) → 조언하는 사람",
+      "envision": "en(안에) + vision(보는 것) → 마음속에 그려 보다",
+      "envy": "en(~에 대고) + vy(보다) → 남의 것을 흘겨보다 → 부러워하다",
+      "evidence": "e(밖으로) + vid(보다) + ence(것) → 훤히 드러난 것 → 증거",
+      "evident": "e(밖으로) + vid(보다) + ent(~하는) → 훤히 드러나 보이는",
+      "improvise": "im(아닌) + pro(미리) + vis(보다) → 미리 보지 않고 바로 하다",
+      "interview": "inter(서로) + view(보다) → 서로 마주 보고 이야기함",
+      "invisible": "in(아닌) + vis(보다) + ible(할 수 있는) → 볼 수 없는",
+      "provide": "pro(앞을) + vid(보다) → 앞일을 내다보고 마련하다 → 제공하다",
+      "provision": "pro(앞을) + vis(보다) + ion(명사) → 앞일을 보고 마련함 → 공급",
+      "prudent": "providens(앞을 내다보는)가 줄어든 말 → 신중한",
+      "review": "re(다시) + view(보다) → 다시 살펴봄 → 검토",
+      "revise": "re(다시) + vis(보다) → 다시 보고 고치다",
+      "revision": "re(다시) + vis(보다) + ion(명사) → 다시 보고 고침",
+      "supervise": "super(위에서) + vis(보다) → 위에서 살펴보다 → 감독하다",
+      "supervision": "super(위에서) + vis(보다) + ion(명사) → 위에서 살펴봄 → 감독",
+      "supervisor": "supervise(감독하다) + or(사람) → 감독하는 사람",
+      "survey": "sur(위에서) + vey(보다) → 위에서 두루 살펴봄 → 조사",
+      "video": "video(나는 본다) → 눈으로 보는 것 → 영상",
+      "view": "view(보다) → 보는 눈, 보이는 경치",
+      "visa": "visa(살펴본) → 서류를 보았다는 표시 → 입국 허가",
+      "visible": "vis(보다) + ible(할 수 있는) → 볼 수 있는",
+      "vision": "vis(보다) + ion(명사) → 보는 힘 → 시력",
+      "visit": "vis(보다) + it(자꾸) → 자주 보러 가다 → 방문하다",
+      "visitor": "visit(방문하다) + or(사람) → 방문한 사람",
+      "visual": "vis(보다) + ual(~의) → 보는 것의 → 시각의",
+      "belvedere": "bel(아름다운) + vedere(보다) → 아름다운 경치를 보는 곳"
+    },
+    "far": [
+      "advice",
+      "advise",
+      "advisor",
+      "envy",
+      "provide",
+      "provision",
+      "visa"
+    ]
   },
   {
     "rank": 18,
     "root": "vit(vit-)",
-    "meaning": ["삶", "life"],
-    "origin": ["vita(Latin)"],
-    "from": "",
-    "ex": { "vital": "필수적인", "vitamin": "비타민" }
+    "meaning": ["생명", "삶"],
+    "origin": ["vita"],
+    "from": "Latin",
+    "ex": {
+      "vital": "필수적인, 생명의",
+      "vitamin": "비타민",
+      "survive": "살아남다",
+      "revive": "되살리다",
+      "vivid": "생생한"
+    },
+    "why": {
+      "vital": "vit(생명) + al(~의) → 생명에 꼭 필요한 → 필수적인",
+      "vitamin": "vit(생명) + amin(아민, 화합물 이름) → 생명에 필요한 영양소",
+      "survive": "sur(넘어서) + viv(살다) → 어려움을 넘어 살아남다",
+      "revive": "re(다시) + vive(살다) → 다시 살아나게 하다",
+      "vivid": "vivere(살다) → 살아 있는 듯한, 생생한"
+    }
   },
   {
     "rank": 19,
-    "root": "voc",
-    "meaning": ["소리", "voice"],
-    "origin": ["vocare", "vox", "vocis(Latin)"],
-    "from": "",
+    "root": "voc(voc-, vok-, voic-)",
+    "meaning": ["부르다", "목소리"],
+    "origin": ["vocare", "vox"],
+    "from": "Latin",
     "ex": {
-      "advocate": "지지하다[옹호하다]",
-      "equivocal": "모호한",
-      "evoke": "",
-      "invoke": "들먹이다[적용하다]",
-      "provoke": "",
+      "advocate": "옹호하다, 지지하다",
+      "equivocal": "모호한, 애매한",
+      "evoke": "불러일으키다",
+      "invoke": "들먹이다, 적용하다",
+      "provoke": "유발하다, 화나게 하다",
       "vocabulary": "어휘",
-      "vocal": "목소리의",
       "voice": "목소리",
-      "voiceless": "목소리가없는"
+      "vocation": "천직",
+      "vocal": "목소리의",
+      "voiceless": "목소리가 없는"
+    },
+    "why": {
+      "advocate": "ad(~쪽으로) + voc(부르다) + ate(하다) → 불려 와 편들다",
+      "equivocal": "equi(같은) + voc(목소리) + al(~의) → 두 뜻이 똑같이 들리는",
+      "evoke": "e(밖으로) + vok(부르다) → 기억이나 감정을 불러내다",
+      "invoke": "in(안으로) + vok(부르다) → 법이나 이름을 불러들이다",
+      "provoke": "pro(앞으로) + vok(부르다) → 앞으로 불러내 건드리다",
+      "vocabulary": "vocabul(부르는 이름, 낱말) + ary(모음) → 낱말 모음 → 어휘",
+      "voice": "vox(목소리) → 입으로 내는 소리 → 목소리",
+      "vocation": "voc(부르다) + ation → 부름받은 일, 천직"
     }
   },
   {
     "rank": 20,
-    "root": "vol",
-    "meaning": ["자유의지"],
-    "origin": ["voluntas", "velle(Latin)"],
-    "from": "",
+    "root": "vol(vol-, volunt-)",
+    "meaning": ["바라다", "뜻"],
+    "origin": ["velle", "voluntas"],
+    "from": "Latin",
     "ex": {
-      "benevolence": "자비심",
-      "benevolent": "자애로운",
+      "benevolent": "자애로운, 인정 많은",
       "voluntary": "자발적인",
-      "volunteer": "자원봉사자"
+      "volunteer": "자원봉사자, 자원하다",
+      "benevolence": "자비심"
+    },
+    "why": {
+      "benevolent": "bene(좋게) + vol(바라다) + ent(~하는) → 남이 잘되기를 바라는",
+      "voluntary": "volunt(스스로 바람) + ary(~의) → 스스로 바라서 하는",
+      "volunteer": "volunt(스스로 바람) + eer(사람) → 스스로 바라서 나선 사람"
     }
   },
   {
     "rank": 21,
-    "root": "volve",
-    "meaning": ["돌다"],
-    "origin": ["volvere"],
-    "from": "",
+    "root": "volv(volv-, volu-, volt-)",
+    "meaning": ["돌다", "둘둘 말다"],
+    "origin": ["volvere", "volutus"],
+    "from": "Latin",
     "ex": {
-      "evolution": "진화",
-      "evolve": "발달[진전]하다[시키다]",
-      "involve": "수반[포함]하다",
-      "involved": "관여하는",
-      "revolt": "반란",
-      "revolting": "혐오스러운",
-      "revolution": "혁명",
-      "revolve": "돌다[회전하다]",
-      "volume": "용량"
+      "involve": "수반하다, 관련시키다",
+      "involved": "관련된, 관여하는",
+      "revolt": "반란, 반항하다",
+      "revolution": "혁명, 회전",
+      "revolve": "돌다, 회전하다",
+      "evolution": "진화, 발전",
+      "evolve": "진화하다, 발달하다",
+      "volume": "부피, 음량, 책",
+      "revolting": "혐오스러운"
+    },
+    "why": {
+      "evolution": "e(밖으로) + volu(말다) + tion(명사) → 말린 것이 펼쳐짐 → 진화",
+      "evolve": "e(밖으로) + volv(말다) → 말린 것이 펼쳐지다 → 발달하다",
+      "involve": "in(안으로) + volv(말다) → 안으로 말려들게 하다",
+      "involved": "involve(관련시키다) + ed(~된) → 말려들어 있는",
+      "revolt": "re(거꾸로) + volt(돌다) → 반대로 돌아섬 → 반란",
+      "revolution": "re(다시) + volu(돌다) + tion(명사) → 세상을 뒤집음 → 혁명",
+      "revolve": "re(다시) + volv(돌다) → 빙빙 돌다",
+      "volume": "volu(둘둘 말다) + me(것) → 두루마리 책 → 책의 크기 → 부피"
+    },
+    "far": ["evolution", "evolve", "volume"]
+  },
+  {
+    "rank": 23,
+    "root": "vill(vill-)",
+    "meaning": ["시골집"],
+    "origin": ["villa"],
+    "from": "Latin",
+    "ex": {
+      "village": "마을",
+      "villa": "별장"
+    },
+    "why": {
+      "village": "villa(시골집) + age(모임) → 시골집이 모인 곳 → 마을",
+      "villa": "vill(농장) → 농장에 지은 큰 집, 별장"
     }
   },
   {
-    "like": 0,
-    "rank": 22,
-    "root": "ven",
-    "meaning": ["오다", "가다"],
-    "origin": "coming from Latin 'venire' (to come)",
+    "rank": 24,
+    "root": "via(via-, vi-, voy-)",
+    "meaning": ["길"],
+    "origin": ["via"],
+    "from": "Latin",
     "ex": {
-      "adventure": "모험",
-      "convene": "소집하다",
-      "convenient": "편리한",
-      "eventual": "최후의",
-      "parvenu": "벼락부자"
+      "via": "~을 거쳐",
+      "deviate": "벗어나다",
+      "voyage": "항해",
+      "envoy": "사절, 특사",
+      "obvious": "분명한",
+      "previous": "이전의",
+      "convey": "전달하다",
+      "trivial": "사소한"
     },
-    "moreEx": [
-      "avenue 거리, ~가 / adventure 모험 / convene 소집하다 / convenient 편리한",
-      "eventual 최후의 / intervene 중재하다, 사이에 오다",
-      "advent 도래, 출현 / circumvent 우회하다, 피하다 / contravene 역행하다, 위반하다 / parvenu 벼락부자",
-      "venue, venture, ventilate, adventitious, convent, covenant, event, invent, prevent, souvenir"
-    ]
+    "why": {
+      "via": "via(길) → 그 길을 지나서",
+      "deviate": "de(벗어나) + via(길) → 길에서 벗어나다",
+      "voyage": "voy(길) + age → 먼 길을 가는 일",
+      "envoy": "en(~위에) + voy(길) → 길 위로 떠나보낸 사람",
+      "trivial": "tri(셋) + via(길) → 세 갈래 길에서 나누는 흔한 이야기 → 사소한",
+      "obvious": "ob(앞에) + vi(길) → 길 한가운데 놓여 눈에 띄는 → 명백한",
+      "previous": "pre(앞) + vi(길) → 앞서 간 길 → 이전의",
+      "convey": "con(함께) + vey(길, 라틴어 via) → 길을 함께 가다 → 전달하다"
+    },
+    "far": ["trivial"]
   },
   {
-    "like": 0,
-    "rank": 23,
-    "root": "vil",
-    "meaning": "시골(country) 마을(village)의 농부(farmer)",
-    "origin": ["vil", "village or farmer"],
-    "ex": { "village": "마을" },
-    "moreEx": [
-      "귀족에 비해서, 교양도 없고, 글도 모르는, 과거의 시골 마을의 농부는 더럽고 나쁜 사람으로 인식이 되었다.",
-      "village 마을",
-      "vilify 헐뜯다, 중상모략하다"
-    ]
+    "rank": 25,
+    "root": "vinc(vinc-, vict-)",
+    "meaning": ["이기다"],
+    "origin": ["vincere", "victus"],
+    "from": "Latin",
+    "ex": {
+      "victor": "승리자",
+      "invincible": "무적의",
+      "evict": "쫓아내다",
+      "conviction": "확신; 유죄 판결",
+      "convince": "납득시키다",
+      "victory": "승리",
+      "convict": "유죄를 선고하다"
+    },
+    "why": {
+      "victor": "vict(이기다) + or(사람)",
+      "invincible": "in(아닌) + vinc(이기다) + ible(~할 수 있는) → 이길 수 없는",
+      "evict": "e(밖으로) + vict(이기다) → 이겨서 내보내다",
+      "conviction": "convict(완전히 이기다) + ion → 반박을 이겨 낸 믿음이나 판결",
+      "convince": "con(완전히) + vinc(이기다) → 논리로 이기다 → 설득하다",
+      "convict": "con(완전히) + vict(이기다) → 재판에서 죄를 밝히다 → 유죄로 하다",
+      "victory": "vict(이기다) + ory → 이긴 일, 승리"
+    },
+    "far": ["convict"]
+  },
+  {
+    "rank": 26,
+    "root": "vot(vot-, vow)",
+    "meaning": ["맹세하다"],
+    "origin": ["vovere", "votum"],
+    "from": "Latin",
+    "ex": {
+      "vow": "맹세하다; 맹세",
+      "devotion": "헌신",
+      "voter": "유권자",
+      "devote": "(시간·노력을) 쏟다",
+      "vote": "투표하다"
+    },
+    "why": {
+      "vow": "vow(맹세하다) → 굳게 약속하다",
+      "devotion": "de(완전히) + vot(맹세하다) + ion → 모두 바치겠다는 맹세",
+      "voter": "vote(투표하다) + er(사람)",
+      "vote": "vot(서약, 소원) → 뜻을 걸고 정하는 표",
+      "devote": "de(완전히) + vot(맹세하다) → 맹세하고 내놓다 → 바치다, 쏟다"
+    },
+    "far": ["vote"]
+  },
+  {
+    "rank": 27,
+    "root": "verb(verb-)",
+    "meaning": ["말"],
+    "origin": ["verbum"],
+    "from": "Latin",
+    "ex": {
+      "verbal": "말의, 구두의",
+      "proverb": "속담",
+      "adverb": "부사",
+      "verb": "동사"
+    },
+    "why": {
+      "verbal": "verb(말) + al(~의)",
+      "proverb": "pro(앞에) + verb(말) → 앞에 내세우는 말",
+      "adverb": "ad(덧붙여) + verb(동사) → 동사에 덧붙이는 말",
+      "verb": "verbum(말) → 문장의 중심이 되는 말, 동사"
+    }
+  },
+  {
+    "rank": 28,
+    "root": "van(van-, vain)",
+    "meaning": ["빈", "헛된"],
+    "origin": ["vanus"],
+    "from": "Latin",
+    "ex": {
+      "vain": "헛된, 자만하는",
+      "vanity": "허영심",
+      "vanish": "사라지다"
+    },
+    "why": {
+      "vain": "vain(빈) → 알맹이가 없는",
+      "vanity": "van(빈) + ity → 속이 빈 자랑",
+      "vanish": "e(밖으로) + vanus(빈) → 텅 비어 없어지다"
+    }
+  },
+  {
+    "rank": 29,
+    "root": "vag(vag-)",
+    "meaning": ["떠돌다"],
+    "origin": ["vagari", "vagus"],
+    "from": "Latin",
+    "ex": {
+      "vagrant": "부랑자",
+      "vaguely": "모호하게",
+      "extravagant": "사치스러운",
+      "vague": "모호한"
+    },
+    "why": {
+      "vagrant": "vag(떠돌다) + rant(사람)",
+      "extravagant": "extra(벗어나) + vag(떠돌다) → 한도 밖을 떠도는 → 지나친, 사치스러운",
+      "vaguely": "vague(모호한) + ly",
+      "vague": "vagus(떠도는) → 갈피 없이 떠도는, 모호한"
+    },
+    "far": ["extravagant", "vague"]
+  },
+  {
+    "rank": 30,
+    "root": "vig(vig-)",
+    "meaning": ["활기차다"],
+    "origin": ["vigere", "vigor"],
+    "from": "Latin",
+    "ex": {
+      "vigorous": "활발한, 격렬한",
+      "invigorate": "기운 나게 하다",
+      "vigor": "활력"
+    },
+    "why": {
+      "vigorous": "vigor(활력) + ous(~한)",
+      "invigorate": "in(안에) + vigor(활력) + ate(하다)",
+      "vigor": "vigere(활기차다) → 힘찬 기운, 활력"
+    }
   }
 ]

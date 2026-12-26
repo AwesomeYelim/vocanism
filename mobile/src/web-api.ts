@@ -12,6 +12,10 @@ export type RootWord = {
   origin: string[];
   from: string;
   ex: Record<string, string>;
+  // 예시 단어가 왜 이 어근인지: "con(함께) + struct(세우다) → 쌓아 세우다"
+  why?: Record<string, string>;
+  // 어원은 맞지만 지금 뜻이 어근 뜻에서 멀어진 단어
+  far?: string[];
 };
 
 // [단어, 뜻·예문 줄들]

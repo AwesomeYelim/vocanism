@@ -1,75 +1,117 @@
 [
   {
     "rank": 1,
-    "root": "ulent",
-    "meaning": ["fullof"],
-    "origin": ["ulentus(Latin)"],
-    "from": "",
-    "ex": { "corpulent": "뚱뚱한" }
+    "root": "-ulent",
+    "meaning": ["가득한"],
+    "origin": ["-ulentus"],
+    "from": "Latin",
+    "ex": {
+      "corpulent": "뚱뚱한, 비만한"
+    },
+    "why": {
+      "corpulent": "corp(몸) + ulent(가득한) → 몸에 살이 가득한 → 뚱뚱한"
+    }
   },
   {
     "rank": 2,
     "root": "ultim",
-    "meaning": ["가장먼", "가장멀리"],
-    "origin": ["ultimus(Latin)"],
-    "from": "",
-    "ex": { "ultimate": "궁극[최종]적인", "ultimately": "궁극적으로" }
+    "meaning": ["마지막", "가장 먼"],
+    "origin": ["ultimus"],
+    "from": "Latin",
+    "ex": {
+      "ultimate": "궁극적인, 최종의",
+      "ultimately": "궁극적으로, 결국"
+    },
+    "why": {
+      "ultimate": "ultim(마지막) + ate(~한) → 맨 끝에 있는 → 궁극적인",
+      "ultimately": "ultimate(궁극적인) + ly → 궁극적으로"
+    }
   },
   {
     "rank": 3,
-    "root": "und",
-    "meaning": ["파도", "wave"],
-    "origin": ["unda(Latin)"],
-    "from": "",
+    "root": "und(und-, ound-)",
+    "meaning": ["물결", "넘치다"],
+    "origin": ["unda", "undare"],
+    "from": "Latin",
     "ex": {
-      "abound": "아주많다",
-      "abundance": "풍부",
+      "abound": "많이 있다, 풍부하다",
+      "abundance": "풍부, 많음",
       "abundant": "풍부한",
-      "compound": "복합체",
       "surround": "둘러싸다"
-    }
+    },
+    "why": {
+      "abound": "ab(벗어나) + ound(물결) → 물결이 넘쳐흐르다 → 많이 있다",
+      "abundance": "ab(벗어나) + und(물결) + ance(명사) → 넘쳐흐를 만큼 많음",
+      "abundant": "ab(벗어나) + und(물결) + ant(~하는) → 넘쳐흐를 만큼 많은",
+      "surround": "sur(위로) + ound(물결) → 물이 넘쳐 에워싸다 → 둘러싸다"
+    },
+    "far": ["surround"]
   },
   {
     "rank": 4,
     "root": "urb",
     "meaning": ["도시"],
-    "origin": ["urbs", "urbis", "urb(Latin)"],
-    "from": "",
-    "ex": { "suburb": "", "suburban": "교외의", "urban": "도시의" }
+    "origin": ["urbs", "urbis"],
+    "from": "Latin",
+    "ex": {
+      "suburb": "교외",
+      "urban": "도시의",
+      "suburban": "교외의"
+    },
+    "why": {
+      "suburb": "sub(가까이) + urb(도시) → 도시 바로 곁 → 교외",
+      "urban": "urb(도시) + an(~의) → 도시의"
+    }
   },
   {
-    "like": 0,
     "rank": 5,
-    "root": "ure",
-    "meaning": [
-      "상태(condition)",
-      "특성(quality)",
-      "행동(action)",
-      "사물",
-      "그 것 (that which)"
-    ],
-    "origin": ["ure", "'state or quality or things'"],
+    "root": "-ure",
+    "meaning": ["행동", "결과"],
+    "origin": ["-ura"],
+    "from": "Latin",
     "ex": {
-      "capture": "잡는",
-      "creature": "피조물",
-      "departure": "출발",
+      "capture": "붙잡다, 포획",
+      "creature": "생물, 피조물",
+      "departure": "출발, 떠남",
       "furniture": "가구",
       "rupture": "파열"
     },
-    "role": ["Suffix"],
-    "moreEx": [
-      "capture 잡는 것인 '포착'",
-      "capture 잡는 것인 포착,포획 / creature 피조물 / departure 출발 / furniture 가구 / rupture 파열"
-    ]
+    "why": {
+      "capture": "capt(잡다) + ure(행동) → 붙잡음 → 포획",
+      "creature": "creat(만들다) + ure(결과) → 만들어진 것 → 생물",
+      "departure": "depart(떠나다) + ure(행동) → 떠남 → 출발",
+      "furniture": "furnit(갖추다) + ure(결과) → 집에 갖춰 놓은 것 → 가구"
+    }
   },
   {
-    "like": 0,
-    "rank": 6,
-    "root": "us",
-    "meaning": "[접미사] 것 (thing which)",
-    "origin": ["us", "\"Latin suffix\""],
-    "ex": { "focus": "초점", "impetus": "추진력" },
-    "role": ["Suffix"],
-    "moreEx": ["focus 초점 / impetus 추진력"]
+    "rank": 7,
+    "root": "uni(uni-, un-)",
+    "meaning": ["하나"],
+    "origin": ["unus"],
+    "from": "Latin",
+    "ex": {
+      "union": "연합, 조합",
+      "universe": "우주",
+      "unanimous": "만장일치의",
+      "reunion": "재회, 모임",
+      "universal": "보편적인",
+      "uniform": "교복",
+      "unit": "단위",
+      "unite": "통합하다",
+      "unify": "통일하다",
+      "unique": "독특한"
+    },
+    "why": {
+      "union": "uni(하나) + on → 하나로 뭉침",
+      "universe": "uni(하나) + vers(돌다) → 하나로 묶인 온 세상",
+      "unanimous": "un(하나) + anim(마음) + ous → 마음이 하나인",
+      "reunion": "re(다시) + union(하나 됨) → 다시 모임",
+      "universal": "universe(온 세상) + al → 온 세상에 통하는",
+      "uniform": "uni(하나) + form(모양) → 한 가지 모양, 균일한 옷",
+      "unit": "uni(하나) + t → 하나로 센 것, 단위",
+      "unite": "uni(하나) + te → 하나로 만들다",
+      "unify": "uni(하나) + fy(만들다) → 하나로 만들다",
+      "unique": "unus(하나) → 오직 하나뿐인, 독특한"
+    }
   }
 ]

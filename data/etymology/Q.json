@@ -2,107 +2,155 @@
   {
     "rank": 1,
     "root": "qual",
-    "meaning": ["품질"],
-    "origin": ["qualis(Latin)"],
-    "from": "",
+    "meaning": ["어떤 성질의"],
+    "origin": ["qualis"],
+    "from": "Latin",
     "ex": {
-      "qualification": "자격[자격증]",
-      "qualify": "자격[자격증]을얻다[취득하다]",
-      "quality": "질"
+      "qualification": "자격, 자격증",
+      "qualify": "자격을 얻다",
+      "quality": "질, 품질"
+    },
+    "why": {
+      "qualification": "qualify(자격을 얻다) + cation(명사) → 갖춘 자격",
+      "qualify": "qual(어떤 성질의) + ify(만들다) → 알맞은 성질을 갖추다",
+      "quality": "qual(어떤 성질의) + ity(상태) → 어떤 성질을 지녔는지 → 질"
     }
   },
   {
     "rank": 2,
-    "root": "quati-(quati, -cuti-, quass-, -cuss-)",
-    "meaning": ["shake"],
-    "origin": ["quatere(Latin)"],
-    "from": "",
+    "root": "cuss(-cuss-, quass-, quat-)",
+    "meaning": ["흔들다"],
+    "origin": ["quatere", "quassus"],
+    "from": "Latin",
     "ex": {
-      "discuss": "상의[의논/논의]하다",
-      "discussion": "논의",
-      "rescue": "구하다"
-    }
+      "discuss": "논의하다",
+      "discussion": "논의, 토론",
+      "rescue": "구조하다, 구하다"
+    },
+    "why": {
+      "discuss": "dis(따로) + cuss(흔들다) → 흔들어 낱낱이 가려 보다 → 논의하다",
+      "discussion": "discuss(논의하다) + ion(명사) → 논의",
+      "rescue": "re(다시) + es(밖으로) + cue(흔들다) → 흔들어 떼어 내다 → 구하다"
+    },
+    "far": ["discuss", "discussion", "rescue"]
   },
   {
     "rank": 3,
-    "root": "quest(quest, -quer-, -quir-, quesit-, -quisit-)",
-    "meaning": ["찾다", "ask"],
-    "origin": ["quaerere", "quaesitus(Latin)"],
-    "from": "",
+    "root": "quest(quest-, quer-, quir-, quis-)",
+    "meaning": ["찾다", "묻다"],
+    "origin": ["quaerere", "quaesitus"],
+    "from": "Latin",
     "ex": {
-      "acquire": "습득하다[얻다]",
-      "acquisition": "습득",
+      "acquire": "얻다, 습득하다",
+      "acquisition": "습득, 획득",
+      "enquire": "문의하다, 묻다",
+      "inquire": "묻다, 조사하다",
+      "inquiry": "문의, 조사",
+      "query": "질문, 문의",
+      "quest": "탐구, 탐색",
+      "question": "질문",
+      "questionnaire": "설문지",
+      "request": "요청하다, 요청",
+      "require": "필요로 하다, 요구하다",
+      "requirement": "필요조건, 요건",
+      "inquisitive": "호기심이 많은",
       "conquer": "정복하다",
       "conquest": "정복",
-      "enquire": "문의하다",
-      "inquire": "묻다",
-      "inquiry": "연구",
-      "query": "문의",
-      "quest": "",
-      "question": "질문",
-      "questionary": "설문지",
-      "questionnaire": "설문지",
-      "request": "요청[신청]",
-      "require": "필요[요구]하다",
-      "requirement": ""
+      "exquisite": "정교한, 매우 아름다운",
+      "perquisite": "부수입, 특전",
+      "questionary": "설문지"
+    },
+    "why": {
+      "acquire": "ac(~쪽으로) + quir(찾다) → 찾아서 손에 넣다",
+      "acquisition": "ac(~쪽으로) + quisit(찾다) + ion(명사) → 찾아서 얻음",
+      "conquer": "con(완전히) + quer(찾다) → 끝까지 찾아가 차지하다 → 정복하다",
+      "conquest": "con(완전히) + quest(찾다) → 끝까지 찾아가 차지함 → 정복",
+      "enquire": "en(안으로) + quir(묻다) → 속을 알려고 묻다",
+      "inquire": "in(안으로) + quir(묻다) → 속까지 캐묻다",
+      "inquiry": "inquire(묻다) + y(명사) → 묻고 조사함",
+      "query": "quer(묻다) + y(명사) → 묻는 말",
+      "quest": "quest(찾다) → 무엇을 찾아 나섬",
+      "question": "quest(묻다) + ion(명사) → 묻는 말",
+      "questionnaire": "question(질문) + aire(~에 관한 것) → 질문을 모아 놓은 종이",
+      "request": "re(거듭) + quest(찾다) → 달라고 거듭 청하다",
+      "require": "re(거듭) + quir(찾다) → 꼭 있어야 해서 거듭 찾다",
+      "requirement": "require(요구하다) + ment(것) → 요구되는 것",
+      "inquisitive": "in(안으로) + quisit(묻다) + ive(~하는) → 자꾸 캐묻는",
+      "exquisite": "ex(밖으로) + quisit(찾다) → 애써 찾아낸 → 빼어나게 고운",
+      "perquisite": "per(두루) + quisit(찾다) → 이리저리 찾아 얻은 것 → 부수입"
+    },
+    "far": ["conquer", "conquest", "exquisite", "perquisite"]
+  },
+  {
+    "rank": 4,
+    "root": "quadr(quadr-, quadru-, quart-)",
+    "meaning": ["넷"],
+    "origin": ["quattuor"],
+    "from": "Latin",
+    "ex": {
+      "quarter": "4분의 1, 15분",
+      "quadruped": "네발짐승"
+    },
+    "why": {
+      "quarter": "quart(넷째) + er(것) → 넷으로 나눈 하나"
     }
   },
   {
-    "like": 0,
-    "rank": 4,
-    "root": "quadr",
-    "origin": ["quadr", "quadru", "four(4라는 뜻)"],
-    "ex": {},
-    "moreEx": [
-      "quadruped = quadru(=four) + ped(=foot) => 4개의 다리를 가진 동물 => 4지 동물 (보통 포유동물)",
-      "quarter 4분의 1이라는 단어와 동족어원이다"
-    ]
-  },
-  {
-    "like": 0,
     "rank": 5,
-    "root": "quar",
-    "meaning": "불평하다(complain)",
-    "origin": ["quar", "quer", "to complain"],
-    "ex": { "quarrel": "불평하면서" },
-    "role": ["Root"],
-    "moreEx": ["quarrel 불평하면서 말다툼하다"]
-  },
-  {
-    "like": 0,
-    "rank": 6,
-    "root": "quer",
-    "meaning": "찾아(seek) 묻다(ask)",
-    "origin": ["quer", "quir", "quis", "ques", "\"to ask or seek\""],
+    "root": "quer(quer-, quar-)",
+    "meaning": ["불평하다"],
+    "origin": ["queri", "querella"],
+    "from": "Latin",
     "ex": {
-      "query": "질문",
-      "acquire": "찾아서",
-      "acquistion": "찾아서",
-      "conquest": "정복",
-      "conquer": "정복하다",
-      "inquisitive": "호기심이"
+      "quarrel": "말다툼, 다투다"
     },
-    "role": ["Root"],
-    "moreEx": [
-      "query 질문",
-      "acquire 찾아서 소유하다 / acquistion 찾아서 획득 / conquer (모든 것을 찾아) 정복 / conquest 정복",
-      "conquer 정복하다 / exquisite 정교한, 예민한 / inquire 묻다, 조사하다/ inquisitive 호기심이 많은, 질문을 많이 하는 /",
-      "perquisite 부수입, 임시수입 / quest 탐구, 탐색 / require 요구하다, 필요로 하다"
-    ]
+    "why": {
+      "quarrel": "quar(불평하다) + el(명사) → 서로 불평을 쏟아 냄 → 말다툼"
+    }
   },
   {
-    "like": 0,
     "rank": 7,
-    "root": "quit",
-    "meaning": "조용히(quiet) 자유를 주다(free)",
-    "origin": ["quit", "quiet", "quil", "quies", "quiem", "quiet or free"],
-    "ex": { "acquiesce": "말없이", "acquit": "무죄를" },
-    "role": ["Root"],
-    "moreEx": [
-      "quit (조용히 자유를 가지고) 그만두다 / quiet 조용한, 평온한",
-      "requite 갚다, 보답하다",
-      "acquiesce 말없이 따르다 / acquit 무죄를 선언하다, 석방하다 / disquiet 불안, 동요 /",
-      "quiescent 고요한, 잠잠한 / requiem 진혼곡, 애가 / tranquil 조용한, 평온한"
-    ]
+    "root": "quies(quies-, quiet-, quit-)",
+    "meaning": ["조용한", "쉬다"],
+    "origin": ["quies", "quietus"],
+    "from": "Latin",
+    "ex": {
+      "acquiesce": "묵묵히 따르다, 묵인하다",
+      "quiet": "조용한, 평온한",
+      "tranquil": "고요한, 평온한",
+      "quit": "그만두다",
+      "requite": "갚다, 보답하다",
+      "acquit": "무죄를 선언하다, 석방하다",
+      "disquiet": "불안, 동요",
+      "quiescent": "고요한, 잠잠한",
+      "requiem": "진혼곡, 애가"
+    },
+    "why": {
+      "acquiesce": "ac(~에) + quiesce(조용해지다) → 말없이 받아들이다",
+      "quit": "quietus(의무에서 풀려나 조용한) → 하던 일을 놓다 → 그만두다",
+      "quiet": "quietus(쉬고 있는) → 소리 없이 잠잠한",
+      "requite": "re(도로) + quit(의무에서 풀려난) → 갚아서 빚을 털다 → 갚다",
+      "tranquil": "tran(더없이) + quil(조용한) → 더없이 고요한"
+    },
+    "far": ["quit", "requite"]
+  },
+  {
+    "rank": 8,
+    "root": "quant(quant-)",
+    "meaning": ["얼마나 많은"],
+    "origin": ["quantus"],
+    "from": "Latin",
+    "ex": {
+      "quantify": "수량화하다",
+      "quantitative": "양적인",
+      "quantum": "양자",
+      "quantity": "양"
+    },
+    "why": {
+      "quantify": "quant(얼마나 많은) + ify(하다) → 양을 재다",
+      "quantitative": "quantity(양) + ative(~의)",
+      "quantum": "quant(얼마나 많은) → 에너지의 최소 양",
+      "quantity": "quantus(얼마나 많은) → 얼마나 많은가, 양"
+    }
   }
 ]

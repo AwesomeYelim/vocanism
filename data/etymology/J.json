@@ -1,227 +1,247 @@
 [
   {
-    "rank": 1,
-    "root": "jazz",
-    "meaning": ["재즈", "jazz"],
-    "origin": ["jasm"],
-    "from": "English",
-    "ex": { "jazz": "재즈" }
-  },
-  {
     "rank": 2,
-    "root": "Jean",
-    "meaning": ["Jean"],
-    "origin": ["-"],
-    "from": "English",
-    "ex": { "jeans": "바지" }
+    "root": "jean",
+    "meaning": ["제노바(도시 이름)"],
+    "origin": ["Gênes"],
+    "from": "French",
+    "ex": {
+      "jeans": "청바지"
+    },
+    "why": {
+      "jeans": "Gênes(제노바)에서 온 질긴 천 → 그 천으로 만든 바지 → 청바지"
+    },
+    "far": ["jeans"]
   },
   {
     "rank": 3,
-    "root": "ject",
-    "meaning": ["던지다", "throw"],
-    "origin": [
-      "jacere",
-      "iacere",
-      "icere",
-      "iacere",
-      "jacio",
-      "iacio",
-      "iectus"
-    ],
+    "root": "ject(ject-, jac-, jet)",
+    "meaning": ["던지다"],
+    "origin": ["jacere", "jactus"],
     "from": "Latin",
     "ex": {
-      "adjacent": "인접한",
-      "adject": "더하다",
+      "adjacent": "인접한, 가까운",
+      "inject": "주사하다, 주입하다",
+      "injection": "주사, 주입",
+      "jet": "제트기, 분출",
+      "object": "물건, 반대하다",
+      "objection": "반대, 이의",
+      "project": "계획, 과제",
+      "projection": "예상, 투사",
+      "reject": "거절하다, 거부하다",
+      "rejection": "거절, 거부",
       "adjective": "형용사",
+      "objective": "목표, 객관적인",
+      "subject": "주제, 과목",
+      "adject": "더하다",
       "conject": "추측하다",
       "conjecture": "추측",
-      "inject": "주사하다",
-      "injection": "주사",
-      "jet": "제트기",
-      "object": "물건",
-      "objectification": "객관화[대상화]",
-      "objection": "이의",
-      "objective": "목적",
-      "project": "계획[기획]",
-      "projection": "예상[추정]",
-      "reject": "거부[거절]하다",
-      "rejection": "거절",
-      "subject": "주제[대상/화제]",
-      "subjection": "정복",
-      "surmised": "던지다"
-    }
+      "objectification": "대상화",
+      "subjection": "복종, 종속"
+    },
+    "why": {
+      "adjacent": "ad(~에) + jac(던져져 놓이다) + ent(~한) → 바로 곁에 놓인",
+      "adjective": "ad(~에) + ject(던지다) + ive(~하는) → 명사 곁에 덧붙이는 말",
+      "inject": "in(안으로) + ject(던지다) → 몸 안으로 쏘아 넣다 → 주사하다",
+      "injection": "inject(주사하다) + ion(명사) → 주사",
+      "jet": "jet(던지다) → 세차게 내뿜다 → 가스를 내뿜어 나는 비행기",
+      "object": "ob(앞에) + ject(던지다) → 눈앞에 놓인 것 → 물건, 대상",
+      "objection": "ob(맞서) + ject(던지다) + ion(명사) → 맞서 던지는 말 → 반대",
+      "objective": "object(대상) + ive(~한) → 대상을 있는 그대로 보는 → 객관적인",
+      "project": "pro(앞으로) + ject(던지다) → 앞날을 향해 던져 놓은 생각 → 계획",
+      "projection": "project(앞으로 던지다) + ion(명사) → 앞날을 미리 그려 봄 → 예상",
+      "reject": "re(뒤로) + ject(던지다) → 도로 내던지다 → 거절하다",
+      "rejection": "reject(거절하다) + ion(명사) → 거절",
+      "subject": "sub(아래에) + ject(던지다) → 아래에 놓여 다뤄지는 것 → 주제"
+    },
+    "far": ["adjective", "objective", "subject"]
   },
   {
     "rank": 4,
-    "root": "joc(joc-)",
-    "meaning": ["농담", "jest"],
-    "origin": ["jocus", "iocus"],
+    "root": "joc(joc-, jok-)",
+    "meaning": ["농담"],
+    "origin": ["jocus"],
     "from": "Latin",
     "ex": {
-      "jewel": "보석",
-      "jewelry": "보석류",
-      "joc": "우스개",
-      "joke": "우스개",
+      "joke": "농담",
       "juggle": "저글링하다"
+    },
+    "why": {
+      "joke": "jocus(장난말) → 웃기려고 하는 말 → 농담"
     }
   },
   {
     "rank": 5,
     "root": "jog",
-    "meaning": ["jog"],
-    "origin": ["shoggen", "shog"],
+    "meaning": ["흔들다"],
+    "origin": ["shoggen"],
     "from": "MiddleEnglish",
-    "ex": { "jog": "조깅하다", "jogging": "조깅" }
+    "ex": {
+      "jog": "조깅하다, 천천히 달리다",
+      "jogging": "조깅"
+    },
+    "why": {
+      "jog": "jog(흔들다) → 몸을 들썩이며 가다 → 천천히 달리다"
+    }
   },
   {
     "rank": 6,
     "root": "journ(journ-)",
-    "meaning": ["하루", "day"],
-    "origin": ["diurnalis", "dies"],
+    "meaning": ["하루"],
+    "origin": ["diurnus", "dies"],
     "from": "Latin",
     "ex": {
-      "adjourn": "중단하다",
-      "journ": "하루",
-      "journal": "신문[잡지]",
-      "journalism": "저널리즘",
-      "journalist": "저널리스트",
-      "journey": "여행[여정/이동]",
-      "sojourn": "체류",
-      "sojourner": "일시체류자"
-    }
+      "adjourn": "중단하다, 휴회하다",
+      "journal": "일지, 학술지",
+      "journalism": "언론, 저널리즘",
+      "journalist": "기자, 언론인",
+      "sojourn": "체류하다, 체류",
+      "journey": "여행, 여정",
+      "sojourner": "잠시 머무는 사람, 체류자"
+    },
+    "why": {
+      "adjourn": "ad(~까지) + journ(하루) → 다른 날로 넘기다 → 휴회하다",
+      "journal": "journ(하루) + al(~의) → 날마다 적는 글 → 일지",
+      "journalism": "journal(신문, 잡지) + ism(활동) → 신문과 잡지를 만드는 일",
+      "journalist": "journal(신문, 잡지) + ist(사람) → 신문·잡지에 글을 쓰는 사람",
+      "journey": "journ(하루) + ey(명사) → 하루에 가는 길 → 여행",
+      "sojourn": "so(~동안) + journ(하루) → 하루를 묵다 → 잠시 머물다"
+    },
+    "far": ["journey"]
   },
   {
     "rank": 7,
-    "root": "joy",
-    "meaning": ["기쁨", "joy"],
-    "origin": ["joie", "joye", "joir", "jouir"],
+    "root": "joy(joy, -joic-)",
+    "meaning": ["기쁨"],
+    "origin": ["joie"],
     "from": "French",
     "ex": {
       "enjoy": "즐기다",
-      "enjoyable": "즐거운",
-      "enjoyment": "즐거움",
-      "joy": "기쁨[즐거움]",
-      "joyful": "아주기뻐하는",
-      "rejoice": "크게[대단히]기뻐하다"
+      "enjoyable": "즐거운, 재미있는",
+      "joy": "기쁨, 즐거움",
+      "joyful": "아주 기쁜, 즐거운",
+      "rejoice": "크게 기뻐하다",
+      "enjoyment": "즐거움"
+    },
+    "why": {
+      "enjoy": "en(만들다) + joy(기쁨) → 기쁨을 누리다 → 즐기다",
+      "enjoyable": "enjoy(즐기다) + able(~할 만한) → 즐길 만한 → 즐거운",
+      "joy": "joie(기뻐하는 마음) → 기쁨",
+      "joyful": "joy(기쁨) + ful(가득한) → 기쁨이 가득한",
+      "rejoice": "re(강하게) + joice(기뻐하다) → 크게 기뻐하다"
     }
   },
   {
     "rank": 8,
-    "root": "Judic(judic-, Jud, judge)",
-    "meaning": ["판단", "법(law)", "judge"],
-    "origin": ["iudex", "iudicis", "judex", "judicis", "judicare"],
+    "root": "judic(judic-, judg-, jud-)",
+    "meaning": ["판단하다", "재판"],
+    "origin": ["judex", "judicare"],
     "from": "Latin",
     "ex": {
-      "judge": "판단하다[여기다]",
+      "judge": "판단하다, 판사",
+      "judgment": "판단, 판결",
+      "judicial": "사법의, 재판의",
+      "jurisdiction": "관할권, 사법권",
+      "prejudice": "편견, 선입견",
+      "judicious": "분별 있는, 현명한",
+      "judiciary": "사법부, 사법의",
       "judgement": "판단력",
-      "judgemental": "비판[재단]을잘하는",
-      "judgment": "판단",
-      "Judic": "판단하다",
-      "judicial": "사법[재판]의",
-      "juridically": "",
-      "jurisdiction": "관할권",
-      "prejudice": "편견"
+      "judgemental": "함부로 판단하는, 비판적인",
+      "juridically": "법률상으로"
+    },
+    "why": {
+      "judge": "judex(법을 말하는 사람) → 재판관 → 옳고 그름을 판단하다",
+      "judgment": "judge(판단하다) + ment(명사) → 판단",
+      "judicial": "judic(재판) + ial(~의) → 재판의 → 사법의",
+      "jurisdiction": "juris(법) + dict(말하다) + ion(명사) → 판결할 권한 → 관할권",
+      "prejudice": "pre(미리) + judice(판단) → 알아보기 전에 미리 내린 판단",
+      "judicious": "judic(판단하다) + ious(~한) → 판단을 잘하는 → 현명한",
+      "judiciary": "judic(재판) + iary(~의) → 재판을 맡은 곳 → 사법부"
     }
   },
   {
-    "rank": 9,
-    "root": "jump",
-    "meaning": ["jump"],
-    "origin": ["-"],
-    "from": "Latin",
-    "ex": { "jumper": "스웨터" }
-  },
-  {
     "rank": 10,
-    "root": "junct(junct-, jung-, jun-)",
-    "meaning": ["결합", "join"],
-    "origin": ["junctus", "iunctus", "iungere"],
+    "root": "junct(junct-, join-)",
+    "meaning": ["잇다"],
+    "origin": ["jungere", "junctus"],
     "from": "Latin",
     "ex": {
-      "conjunct": "결합[연합]한",
-      "join": "연결하다[되다]",
-      "joint": "관절",
-      "junction": "교차로",
+      "join": "연결하다, 가입하다",
+      "joint": "관절, 공동의",
+      "junction": "교차로, 연결 지점",
+      "conjunct": "결합한, 공동의",
       "rejoin": "재가입하다",
       "subjunctive": "가정법"
+    },
+    "why": {
+      "join": "jungere(잇다) → 하나로 이어 붙이다 → 함께하다",
+      "joint": "joint(이어진) → 뼈와 뼈가 이어진 곳 → 관절",
+      "junction": "junct(잇다) + ion(명사) → 길이 이어지는 곳 → 교차로"
     }
   },
   {
     "rank": 11,
-    "root": "jure",
-    "meaning": ["맹세", "swear"],
-    "origin": ["jurare", "iurare", "iuris", "juris"],
+    "root": "jur(jur-, juris-)",
+    "meaning": ["법", "맹세하다"],
+    "origin": ["jus", "jurare"],
     "from": "Latin",
     "ex": {
-      "conjure": "마술을하다",
-      "injure": "부상을입다[입히다]",
-      "injured": "부상을입은",
-      "injury": "부상",
-      "jure": "맹세하다",
-      "juridical": "법률[사법/법관]의",
       "juror": "배심원",
-      "jury": "배심원단"
-    }
+      "jury": "배심원단",
+      "conjure": "마술을 하다, 불러내다",
+      "injure": "부상을 입히다",
+      "injured": "부상을 입은, 다친",
+      "injury": "부상, 상처",
+      "juridical": "법률의, 사법의"
+    },
+    "why": {
+      "conjure": "con(함께) + jur(맹세하다) → 주문을 외워 불러내다 → 마술을 하다",
+      "injure": "in(아닌) + jur(법) → 옳지 않은 짓을 하다 → 해치다",
+      "injured": "injure(부상을 입히다) + ed(~된) → 다친",
+      "injury": "in(아닌) + jur(법) + y(명사) → 부당하게 입은 해 → 부상",
+      "juror": "jur(맹세하다) + or(사람) → 바르게 판단하겠다고 맹세한 사람",
+      "jury": "jur(맹세하다) + y(모임) → 맹세한 사람들의 모임 → 배심원단"
+    },
+    "far": ["conjure", "injure", "injured", "injury"]
   },
   {
     "rank": 12,
     "root": "just(just-, jus-)",
-    "meaning": ["정의", "justice"],
-    "origin": ["iustus", "jus", "ius"],
+    "meaning": ["올바른", "공정한"],
+    "origin": ["justus", "jus"],
     "from": "Latin",
     "ex": {
-      "adjust": "조정[조절]하다",
-      "injustice": "불평등",
-      "just": "공정한",
-      "justice": "공평성",
-      "justifiably": "공명히",
-      "justification": "타당한[정당한]이유",
-      "justify": "옳음[타당함]을보여주다",
-      "readjust": "다시적응하다"
+      "adjust": "조정하다, 적응하다",
+      "injustice": "불의, 부당함",
+      "just": "공정한, 단지",
+      "justice": "정의, 공정",
+      "justification": "정당한 이유, 정당화",
+      "justify": "정당화하다",
+      "justifiably": "정당하게",
+      "readjust": "다시 적응하다, 재조정하다"
+    },
+    "why": {
+      "adjust": "ad(~에) + just(올바른, 꼭 맞는) → 꼭 맞게 하다 → 조정하다",
+      "injustice": "in(아닌) + justice(정의) → 정의롭지 못함",
+      "just": "justus(올바른) → 어긋남 없이 꼭 그만큼 → 단지",
+      "justice": "just(올바른) + ice(상태) → 올바름 → 정의",
+      "justification": "justify(정당화하다) + cation(명사) → 옳다고 할 만한 이유",
+      "justify": "just(올바른) + ify(만들다) → 옳은 것으로 만들다 → 정당화하다"
     }
   },
   {
     "rank": 13,
-    "root": "juven(junior-, junior)",
-    "meaning": ["젊음", "young"],
-    "origin": ["junior", "juvenis", "iunior", "iuvenis", "juvenior"],
+    "root": "juven(juven-, jun-)",
+    "meaning": ["젊은"],
+    "origin": ["juvenis"],
     "from": "Latin",
-    "ex": { "junior": "하급의", "juven": "", "juvenile": "청소년의" }
-  },
-  {
-    "like": 0,
-    "rank": 14,
-    "root": "jec",
-    "meaning": "던지다 (throw)",
-    "origin": ["jec", "ject", "'to throw'"],
-    "ex": { "object": "반대하다", "reject": "거절하다", "subject": "주제" },
-    "moreEx": ["object 반대하다 / reject 거절하다 / subject 주제"]
-  },
-  {
-    "like": 0,
-    "rank": 15,
-    "root": "jus",
-    "meaning": ["올바른(right)", "법(law)"],
-    "origin": [
-      "jus",
-      "just",
-      "jur",
-      "jud",
-      "\"right law\"    [refer to the root 'jur or jud' in this dict.]"
-    ],
     "ex": {
-      "justify": "정당화하다",
-      "adjust": "맞추다",
-      "maladjustment": "부적응",
-      "judicious": "현명한",
-      "prejudice": "편견",
-      "judiciary": "사법의"
+      "junior": "손아래의, 하급의",
+      "juvenile": "청소년의"
     },
-    "role": ["Root"],
-    "moreEx": [
-      "어근 jus, jur, jud은 같은 의미로서 자음만 변한 것이다.  '저스-저어-저드' 로 소리내어 반복하여 암기한다.",
-      "justify 정당화하다",
-      "adjust 맞추다 / maladjustment 부적응 / judicious 현명한 / prejudice 편견 / judiciary 사법의"
-    ]
+    "why": {
+      "junior": "jun(젊은) + ior(더 ~한) → 더 젊은 → 손아래의",
+      "juvenile": "juven(젊은) + ile(~의) → 젊은이의 → 청소년의"
+    }
   }
 ]

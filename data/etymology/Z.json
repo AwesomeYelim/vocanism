@@ -2,23 +2,33 @@
   {
     "rank": 1,
     "root": "zon",
-    "meaning": ["belt", "girdle"],
-    "origin": ["zonnunai", "zone", "zoster(Greek)"],
-    "from": "",
-    "ex": { "zone": "지역[지구/구역]", "zoster": "허리띠" }
+    "meaning": ["띠"],
+    "origin": ["zone", "zoster"],
+    "from": "Greek",
+    "ex": {
+      "zone": "지역, 구역",
+      "zoster": "허리띠"
+    },
+    "why": {
+      "zone": "zone(띠) → 띠처럼 둘러 나눈 땅 → 구역"
+    },
+    "far": ["zone"]
   },
   {
     "rank": 2,
     "root": "zoo",
-    "meaning": ["동물(animal)"],
-    "origin": ["zoion(Greek)"],
-    "from": "",
+    "meaning": ["동물"],
+    "origin": ["zoion"],
+    "from": "Greek",
     "ex": {
-      "Cryptozoology": "미확인생물의연구",
-      "Paleozoology": "고",
-      "Protozoology": "원생동물학",
       "zoo": "동물원",
+      "Cryptozoology": "미확인 동물 연구",
+      "Paleozoology": "고동물학",
+      "Protozoology": "원생동물학",
       "zoology": "동물학"
+    },
+    "why": {
+      "zoo": "zoological garden(동물 정원)을 줄인 말 → 동물원"
     }
   }
 ]

@@ -2,606 +2,822 @@
   {
     "rank": 1,
     "root": "ocean",
-    "meaning": ["대양", "ocean"],
+    "meaning": ["큰 바다"],
     "origin": ["okeanos"],
     "from": "Greek",
-    "ex": { "ocean": "대양", "oceanographer": "해양학자" }
+    "ex": {
+      "ocean": "대양, 바다",
+      "oceanographer": "해양학자"
+    },
+    "why": {
+      "ocean": "okeanos(땅을 둘러 흐르는 큰 강) → 육지를 둘러싼 큰 바다"
+    }
   },
   {
     "rank": 2,
-    "root": "ocul",
-    "meaning": ["눈", "eye"],
-    "origin": ["oculus", "oculare"],
+    "root": "ocul(ocul-)",
+    "meaning": ["눈"],
+    "origin": ["oculus"],
     "from": "Latin",
-    "ex": { "ocular": "눈[안구]의" }
+    "ex": {
+      "ocular": "눈의, 안구의"
+    }
   },
   {
     "rank": 3,
     "root": "od(od-, hod-)",
-    "meaning": ["길", "way"],
+    "meaning": ["길"],
     "origin": ["hodos"],
     "from": "Greek",
     "ex": {
+      "exodus": "탈출, 대이동",
+      "method": "방법",
+      "methodology": "방법론",
+      "episode": "사건, (방송) 1회분",
+      "period": "기간, 시대",
+      "periodic": "주기적인",
       "cathode": "음극",
       "diode": "다이오드",
       "electrode": "전극",
-      "episode": "사건[에피소드]",
-      "episodic": "가끔씩발생하는",
-      "episodically": "삽화적[에피소드풍]으로",
-      "exodus": "탈출[이동]",
-      "hode": "가는것[가기]",
-      "method": "방법",
-      "methodical": "질서정연한",
-      "methodically": "계통적으로",
-      "methodology": "방법론",
-      "period": "기간",
-      "periodic": "주기적인"
-    }
+      "episodic": "가끔 일어나는, 여러 토막으로 된",
+      "episodically": "가끔, 띄엄띄엄",
+      "methodical": "체계적인, 꼼꼼한",
+      "methodically": "체계적으로, 꼼꼼하게"
+    },
+    "why": {
+      "episode": "epi(덧붙여) + eis(안으로) + od(길) → 중간에 끼어든 이야기",
+      "exodus": "ex(밖으로) + od(길) → 밖으로 나가는 길 → 탈출",
+      "method": "met(뒤따라) + hod(길) → 뒤따라가는 길 → 일하는 방법",
+      "methodology": "method(방법) + ology(학문) → 방법을 다루는 이론",
+      "period": "peri(둘레) + od(길) → 한 바퀴 도는 길 → 되풀이되는 기간",
+      "periodic": "period(기간) + ic(~한) → 일정한 기간마다 되풀이되는"
+    },
+    "far": ["episode", "period", "periodic"]
   },
   {
     "rank": 4,
     "root": "odd",
-    "meaning": ["odd"],
+    "meaning": ["홀수의", "짝이 안 맞는"],
     "origin": ["oddi"],
     "from": "OldNorse",
-    "ex": { "oddly": "이상[특이]하게", "odds": "공산[가능성]" }
+    "ex": {
+      "odds": "가능성, 승산",
+      "oddly": "이상하게, 특이하게"
+    },
+    "why": {
+      "odds": "odd(짝이 안 맞는) + s → 양쪽이 기우는 차이 → 이길 가능성"
+    },
+    "far": ["odds"]
   },
   {
     "rank": 5,
-    "root": "ode",
-    "meaning": ["노래", "song"],
+    "root": "ode(ode, -ody, -edy)",
+    "meaning": ["노래"],
     "origin": ["oide"],
     "from": "Greek",
     "ex": {
+      "comedy": "희극, 코미디",
+      "tragedy": "비극, 참사",
       "comedian": "코미디언",
-      "comedy": "코미디",
-      "melody": "멜로디[선율]",
-      "ode": "시",
-      "tragedy": "비극"
-    }
+      "melody": "멜로디, 선율",
+      "ode": "(기리는) 시, 송시"
+    },
+    "why": {
+      "comedy": "com(잔치) + edy(노래) → 흥겨운 잔치 노래 → 희극",
+      "tragedy": "trag(염소) + edy(노래) → 염소 노래라 불린 옛 연극 → 비극"
+    },
+    "far": ["comedy", "tragedy"]
   },
   {
     "rank": 6,
-    "root": "odi",
-    "meaning": ["싫어함", "hate"],
+    "root": "odi(odi-, -noy)",
+    "meaning": ["미움", "싫어함"],
     "origin": ["odium"],
     "from": "Latin",
     "ex": {
-      "annoy": "짜증나게[약오르게]하다",
-      "annoyance": "짜증",
-      "annoyed": "짜증이난",
-      "ennui": "따분함"
+      "annoy": "짜증 나게 하다",
+      "annoyance": "짜증, 골칫거리",
+      "ennui": "권태, 따분함",
+      "annoyed": "짜증이 난"
+    },
+    "why": {
+      "annoy": "an(안에) + noy(미움) → 싫은 마음이 들게 하다 → 짜증 나게 하다",
+      "annoyance": "annoy(짜증 나게 하다) + ance(명사) → 짜증",
+      "ennui": "en(안에) + nui(싫어함) → 만사가 싫어진 상태 → 권태"
     }
   },
   {
     "rank": 7,
     "root": "off(off, of)",
-    "meaning": ["분리", "away"],
-    "origin": ["of", "af", "æf"],
+    "meaning": ["떨어져", "벗어나"],
+    "origin": ["of"],
     "from": "OldEnglish",
     "ex": {
-      "layoff": "일시[강제]해고[휴직]",
-      "off": "멀리",
-      "offload": "",
-      "offset": "상쇄[벌충]하다",
-      "offside": "오프사이드의",
-      "offspring": "자식",
-      "offstage": ""
-    }
+      "layoff": "정리 해고, 일시 해고",
+      "off": "떨어져, 꺼진",
+      "offspring": "자식, 새끼",
+      "offstage": "무대 밖에서",
+      "offset": "상쇄하다, 벌충하다",
+      "offload": "짐을 내리다, 떠넘기다",
+      "offside": "오프사이드의"
+    },
+    "why": {
+      "layoff": "lay(놓다) + off(떨어져) → 일자리에서 떼어 놓음 → 해고",
+      "off": "of(떨어져) → 붙어 있다가 떨어진",
+      "offset": "off(떨어져) + set(놓다) → 맞은편에 놓아 균형을 맞추다 → 상쇄하다",
+      "offspring": "off(떨어져) + spring(솟아나다) → 부모에게서 나온 것 → 자식",
+      "offstage": "off(벗어나) + stage(무대) → 무대를 벗어나"
+    },
+    "far": ["offset"]
   },
   {
     "rank": 8,
-    "root": "office",
-    "meaning": ["사무실", "직업", "office"],
-    "origin": ["officium", "opificium"],
+    "root": "offic(offic-, office)",
+    "meaning": ["맡은 일", "직무"],
+    "origin": ["officium"],
     "from": "Latin",
     "ex": {
-      "office": "근무처",
-      "officer": "장교",
-      "official": "공무[직무]상의",
-      "officially": "공식적으로[정식으로]"
+      "office": "사무실, 공직",
+      "officer": "장교, 공무원",
+      "official": "공식적인, 공무원",
+      "officially": "공식적으로"
+    },
+    "why": {
+      "office": "officium(맡은 일) → 맡은 일을 하는 곳 → 사무실",
+      "officer": "office(공직) + er(사람) → 공직을 맡은 사람",
+      "official": "office(공직) + ial(~의) → 공직의 → 공식적인",
+      "officially": "official(공식적인) + ly → 공식적으로"
     }
   },
   {
     "rank": 9,
     "root": "often",
-    "meaning": ["자주", "흔히", "often"],
+    "meaning": ["자주"],
     "origin": ["oft"],
     "from": "OldEnglish",
-    "ex": { "often": "자주" }
+    "ex": {
+      "often": "자주, 흔히"
+    },
+    "why": {
+      "often": "oft(자주)에 en 이 붙어 길어진 말 → 자주"
+    }
   },
   {
     "rank": 10,
     "root": "oil",
-    "meaning": ["올리브[오일/나무]", "기름", "oil"],
-    "origin": ["elaion", "elaia"],
+    "meaning": ["기름", "올리브"],
+    "origin": ["elaion"],
     "from": "Greek",
-    "ex": { "oil": "석유[기름]" }
+    "ex": {
+      "oil": "기름, 석유"
+    },
+    "why": {
+      "oil": "elaion(올리브기름) → 기름"
+    }
   },
   {
     "rank": 11,
     "root": "OK(OK, Okay)",
-    "meaning": ["OK", "Okay"],
-    "origin": ["OK"],
+    "meaning": ["좋아", "괜찮은"],
+    "origin": ["oll korrect"],
     "from": "AmericanEnglish",
-    "ex": { "OK": "네", "Okay": "괜찮은" }
+    "ex": {
+      "OK": "좋아, 괜찮은",
+      "Okay": "좋아, 괜찮은"
+    },
+    "why": {
+      "ok": "all correct 를 장난스럽게 쓴 oll korrect 의 첫 글자 → 좋아",
+      "okay": "OK 를 소리 나는 대로 적은 말 → 좋아"
+    }
   },
   {
     "rank": 12,
-    "root": "old",
-    "meaning": ["오래된", "old"],
-    "origin": ["ald", "eald"],
+    "root": "old(old, eld-)",
+    "meaning": ["나이 든", "오래된"],
+    "origin": ["eald"],
     "from": "OldEnglish",
     "ex": {
-      "elderly": "연세가드신",
-      "old": "나이[태어난지/만들어진지등]가…인",
+      "elderly": "연세가 드신",
+      "old": "늙은, 오래된",
       "olden": "옛날의",
       "older": "연상의"
+    },
+    "why": {
+      "elderly": "elder(더 나이 든) + ly(~한) → 나이가 지긋한",
+      "old": "eald(나이 든) → 늙은 → 오래된"
     }
   },
   {
     "rank": 13,
-    "root": "olesc(olesc, alesc)",
-    "meaning": ["성장", "증가", "growup"],
+    "root": "olesc(olesc-, alesc-, ult-)",
+    "meaning": ["자라다"],
     "origin": ["alescere"],
     "from": "Latin",
     "ex": {
-      "adolesce": "사춘[청년]기에이르다",
-      "adolescence": "청소년기",
-      "adolescent": "청소년",
-      "adult": "성인",
-      "adulthood": "성인",
-      "coalition": "연립정부"
-    }
+      "adolescent": "청소년, 청소년기의",
+      "adult": "성인, 어른",
+      "adulthood": "성인기, 성년",
+      "coalition": "연합, 연립 정부",
+      "adolesce": "청소년기에 이르다",
+      "adolescence": "청소년기"
+    },
+    "why": {
+      "adolescent": "ad(~쪽으로) + olesc(자라다) + ent(~하는) → 한창 자라는 사람",
+      "adult": "ad(~쪽으로) + ult(자란) → 다 자란 사람",
+      "adulthood": "adult(어른) + hood(시기) → 어른인 시기",
+      "coalition": "co(함께) + al(자라다) + ition(명사) → 함께 자라 하나가 됨"
+    },
+    "far": ["coalition"]
   },
   {
     "rank": 14,
-    "root": "om",
-    "meaning": ["염색체", "chromosom"],
-    "origin": ["-"],
-    "from": "Latin",
+    "root": "-ome(-ome, -om)",
+    "meaning": ["전체 묶음"],
+    "origin": ["Genom"],
+    "from": "German",
     "ex": {
-      "genom": "유전체",
-      "genome": "게놈",
-      "genomic": "게놈의",
-      "legume": "콩과식물"
+      "genome": "게놈, 유전체",
+      "genomic": "유전체의"
+    },
+    "why": {
+      "genome": "gen(유전자) + ome(전체 묶음) → 유전자 전체 → 유전체"
     }
   },
   {
     "rank": 15,
-    "root": "omen",
-    "meaning": ["재수없는"],
-    "origin": ["ominosus"],
-    "from": "Latin",
-    "ex": { "omen": "징조", "ominous": "불길한" }
-  },
-  {
-    "rank": 16,
-    "root": "omni",
-    "meaning": ["모두", "all"],
-    "origin": ["omnis", "omnibus"],
-    "from": "Latin",
-    "ex": { "bus": "버스", "omnibus": "옴니버스", "omnivore": "잡식동물" }
-  },
-  {
-    "rank": 17,
-    "root": "oner",
-    "meaning": ["짐[부담]", "load", "burden"],
-    "origin": ["onus", "oneris"],
+    "root": "omen(omen, omin-)",
+    "meaning": ["징조"],
+    "origin": ["omen"],
     "from": "Latin",
     "ex": {
-      "patron": "후원자",
-      "patronise": "가르치려들다",
-      "patronising": "잘난[윗사람인]체하는",
-      "patronize": "가르치려들다"
+      "ominous": "불길한",
+      "omen": "징조"
+    },
+    "why": {
+      "ominous": "omin(징조) + ous(~한) → 나쁜 일이 생길 징조인"
     }
   },
   {
+    "rank": 16,
+    "root": "omni(omni-)",
+    "meaning": ["모든"],
+    "origin": ["omnis", "omnibus"],
+    "from": "Latin",
+    "ex": {
+      "bus": "버스",
+      "omnibus": "옴니버스, 모음집",
+      "omnivore": "잡식 동물"
+    },
+    "why": {
+      "bus": "omnibus(모두를 위한 것)의 끝부분 → 누구나 타는 차 → 버스"
+    },
+    "far": ["bus"]
+  },
+  {
     "rank": 18,
-    "root": "onym",
-    "meaning": ["이름", "어(語)", "name"],
-    "origin": ["onuma", "onyma", "onoma"],
+    "root": "onym(onym-, -onym)",
+    "meaning": ["이름"],
+    "origin": ["onyma"],
     "from": "Greek",
     "ex": {
-      "acronym": "두문자어",
-      "anonymous": "익명인",
-      "cryptonym": "익명",
-      "onym": "이름",
-      "synonym": "동의어"
+      "synonym": "동의어, 유의어",
+      "acronym": "머리글자로 만든 말",
+      "anonymous": "익명의",
+      "cryptonym": "암호명, 숨긴 이름"
+    },
+    "why": {
+      "synonym": "syn(같은) + onym(이름) → 뜻이 같은 다른 이름"
     }
   },
   {
     "rank": 19,
-    "root": "ope(ope-, ops-)",
-    "meaning": ["목소리", "voice", "speak"],
+    "root": "ope(-ope, op-)",
+    "meaning": ["목소리"],
     "origin": ["ops", "opos"],
     "from": "Greek",
-    "ex": { "calliope": "증기오르간" }
+    "ex": {
+      "calliope": "증기 오르간"
+    }
   },
   {
     "rank": 20,
     "root": "open",
-    "meaning": ["열다", "open"],
-    "origin": ["open", "openian"],
+    "meaning": ["열린"],
+    "origin": ["open"],
     "from": "OldEnglish",
-    "ex": { "openly": "터놓고" }
-  },
-  {
-    "rank": 21,
-    "root": "oper(oper-, opera-)",
-    "meaning": ["일하다", "work"],
-    "origin": ["opus", "operis", "opera", "operari"],
-    "from": "Latin",
     "ex": {
-      "cooperate": "협력[합동]하다",
-      "cooperation": "협력",
-      "cooperative": "협력[협동]하는",
-      "opera": "오페라",
-      "operate": "작동[가동]되다",
-      "operatic": "가극의",
-      "operation": "수술",
-      "opus": "작품"
+      "openly": "터놓고, 공공연히"
+    },
+    "why": {
+      "openly": "open(열린) + ly → 숨김없이 터놓고"
     }
   },
   {
-    "rank": 22,
-    "root": "opinion",
-    "meaning": ["견해", "추측", "opinion"],
-    "origin": ["opinionem", "opinio", "opinari"],
+    "rank": 21,
+    "root": "oper(oper-, opus)",
+    "meaning": ["일", "일하다"],
+    "origin": ["opus", "operari"],
     "from": "Latin",
-    "ex": { "opinion": "의견[견해/생각]" }
+    "ex": {
+      "cooperate": "협력하다",
+      "cooperation": "협력, 협동",
+      "cooperative": "협력하는, 협동의",
+      "operate": "작동하다, 운영하다",
+      "operation": "작동, 수술",
+      "opera": "오페라",
+      "operatic": "오페라의",
+      "opus": "작품"
+    },
+    "why": {
+      "cooperate": "co(함께) + oper(일하다) + ate(하다) → 함께 일하다",
+      "cooperation": "cooperate(협력하다) + ion(명사) → 협력",
+      "cooperative": "cooperate(협력하다) + ive(~하는) → 협력하는",
+      "opera": "opera(일, 작품) → 음악으로 엮은 큰 작품 → 오페라",
+      "operate": "oper(일하다) + ate(하다) → 기계나 조직이 일하게 하다",
+      "operation": "operate(작동하다, 수술하다) + ion(명사) → 작동, 수술"
+    },
+    "far": ["opera"]
+  },
+  {
+    "rank": 22,
+    "root": "opin(opin-)",
+    "meaning": ["생각하다"],
+    "origin": ["opinari", "opinio"],
+    "from": "Latin",
+    "ex": {
+      "opinion": "의견, 견해"
+    },
+    "why": {
+      "opinion": "opin(생각하다) + ion(명사) → 생각한 것 → 의견"
+    }
   },
   {
     "rank": 23,
     "root": "ops(ops-, opt-)",
-    "meaning": ["눈", "eye"],
-    "origin": ["opsesthai", "optos", "optikos", "ops"],
+    "meaning": ["보다", "눈"],
+    "origin": ["opsis", "optikos"],
     "from": "Greek",
     "ex": {
+      "biopsy": "생체 검사, 조직 검사",
+      "optical": "시각적인, 광학의",
       "autopsy": "부검",
-      "biopsy": "생체[조직]검사",
-      "Europe": "유럽",
-      "European": "유럽인",
-      "optic": "눈[시력]의",
-      "optical": "시각적인",
+      "optic": "눈의, 시력의",
       "optics": "광학"
+    },
+    "why": {
+      "biopsy": "bi(생명) + ops(보다) + y(명사) → 산 조직을 떼어 들여다봄",
+      "optical": "opt(보다) + ical(~의) → 보는 것의"
     }
   },
   {
     "rank": 24,
-    "root": "opt",
-    "meaning": ["고르다", "choose"],
+    "root": "opt(opt-)",
+    "meaning": ["고르다"],
     "origin": ["optare"],
     "from": "Latin",
     "ex": {
-      "adopt": "입양하다",
-      "adoption": "입양",
-      "biopsy": "생체[조직]검사",
+      "adopt": "입양하다, 채택하다",
+      "adoption": "입양, 채택",
       "opt": "택하다",
-      "option": "선택"
+      "option": "선택, 선택권"
+    },
+    "why": {
+      "adopt": "ad(~쪽으로) + opt(고르다) → 골라서 내 쪽으로 받아들이다",
+      "adoption": "adopt(입양하다) + ion(명사) → 입양",
+      "opt": "optare(고르다) → 여럿 가운데 하나를 고르다",
+      "option": "opt(고르다) + ion(명사) → 고를 수 있는 것"
     }
   },
   {
     "rank": 25,
-    "root": "optim",
-    "meaning": ["최선의", "best"],
+    "root": "optim(optim-)",
+    "meaning": ["가장 좋은"],
     "origin": ["optimus"],
     "from": "Latin",
     "ex": {
-      "optimal": "최선의",
-      "optimism": "낙관론",
+      "optimal": "최적의, 최선의",
+      "optimism": "낙관주의, 낙관론",
       "optimistic": "낙관적인",
+      "optimist": "낙천주의자",
       "optimistically": "낙관적으로"
+    },
+    "why": {
+      "optimal": "optim(가장 좋은) + al(~한) → 가장 좋은",
+      "optimism": "optim(가장 좋은) + ism(생각) → 가장 좋게 되리라는 생각",
+      "optimistic": "optimist(낙관하는 사람) + ic(~한) → 잘되리라 믿는",
+      "optimist": "optim(가장 좋은) + ist(사람) → 최선을 기대하는 사람"
     }
   },
   {
     "rank": 26,
     "root": "or",
-    "meaning": ["아니면[또는]", "or"],
-    "origin": ["oþþe"],
+    "meaning": ["또는"],
+    "origin": ["oththe"],
     "from": "OldEnglish",
-    "ex": { "or": "아니면" }
+    "ex": {
+      "or": "또는, 아니면"
+    },
+    "why": {
+      "or": "oththe(둘 중 하나)가 짧아진 말 → 또는"
+    }
   },
   {
     "rank": 27,
-    "root": "or(or-)",
-    "meaning": ["입", "mouth"],
+    "root": "or(or-, os-)",
+    "meaning": ["입"],
     "origin": ["os", "oris"],
     "from": "Latin",
-    "ex": { "oral": "구두[구술/구전]의", "orally": "구두로" }
+    "ex": {
+      "oral": "입의, 구두의",
+      "orally": "구두로"
+    },
+    "why": {
+      "oral": "or(입) + al(~의) → 입으로 하는"
+    }
   },
   {
     "rank": 28,
-    "root": "ora(ora-)",
-    "meaning": ["말하다.speak"],
+    "root": "ora(ora-, orat-)",
+    "meaning": ["말하다", "빌다"],
     "origin": ["orare"],
     "from": "Latin",
     "ex": {
-      "adore": "흠모[사모]하다",
       "orate": "연설하다",
+      "adore": "흠모하다, 아주 좋아하다",
       "oration": "연설",
       "oratory": "웅변술"
+    },
+    "why": {
+      "orate": "or(말하다) + ate(하다) → 여러 사람 앞에서 말하다"
     }
   },
   {
     "rank": 29,
     "root": "orange",
-    "meaning": ["오렌지(나무)", "orange"],
-    "origin": ["orange", "orenge"],
-    "from": "French",
-    "ex": { "orange": "오렌지" }
+    "meaning": ["오렌지"],
+    "origin": ["naranj"],
+    "from": "Arabic",
+    "ex": {
+      "orange": "오렌지, 주황색"
+    },
+    "why": {
+      "orange": "아랍어 naranj(귤나무)가 프랑스어를 거쳐 온 말 → 오렌지"
+    }
   },
   {
     "rank": 30,
-    "root": "orb",
-    "meaning": ["원", "궤도", "circle"],
+    "root": "orb(orb-)",
+    "meaning": ["원", "궤도"],
     "origin": ["orbis", "orbita"],
     "from": "Latin",
-    "ex": { "exorbitant": "과도한", "orbit": "궤도" }
+    "ex": {
+      "orbit": "궤도",
+      "exorbitant": "과도한"
+    },
+    "why": {
+      "orbit": "orbita(바퀴 자국) → 둥글게 도는 길 → 궤도"
+    }
   },
   {
     "rank": 31,
-    "root": "orches",
-    "meaning": ["춤추다", "dance"],
+    "root": "orches(orches-, orchestr-)",
+    "meaning": ["춤추다"],
     "origin": ["orkheisthai"],
     "from": "Greek",
-    "ex": { "orchestra": "오케스트라" }
+    "ex": {
+      "orchestra": "오케스트라, 관현악단"
+    },
+    "why": {
+      "orchestra": "orches(춤추다) + tra(곳) → 무대 앞 춤추던 자리 → 그 자리의 악단"
+    },
+    "far": ["orchestra"]
   },
   {
     "rank": 32,
-    "root": "order",
-    "meaning": ["질서", "order"],
+    "root": "ord(ord-, ordin-, order)",
+    "meaning": ["순서", "질서"],
     "origin": ["ordo", "ordinis"],
     "from": "Latin",
     "ex": {
-      "coordinate": "조직화[편성]하다",
-      "coordination": "조직",
-      "coordinator": "동격으로하는것[사람]",
-      "disorder": "엉망",
-      "extraordinary": "기이한",
-      "order": "순서",
-      "ordinary": "보통의",
-      "ordination": "성직서임",
-      "ordnance": "포",
-      "subordinate": "종속된",
-      "subordination": "예속시킴"
-    }
+      "coordinate": "조정하다, 조직화하다",
+      "coordination": "조정, 협응",
+      "coordinator": "조정자, 진행 담당자",
+      "disorder": "무질서, 장애",
+      "extraordinary": "비범한, 놀라운",
+      "order": "순서, 명령",
+      "ordinary": "보통의, 평범한",
+      "subordinate": "종속된, 부하",
+      "subordination": "종속, 복종",
+      "ordination": "성직 임명, 서품",
+      "ordnance": "대포, 군수품"
+    },
+    "why": {
+      "coordinate": "co(함께) + ordin(순서) + ate(하다) → 서로 순서를 맞추다",
+      "coordination": "coordinate(조정하다) + ion(명사) → 조정",
+      "coordinator": "coordinate(조정하다) + or(사람) → 일을 맞춰 주는 사람",
+      "disorder": "dis(반대) + order(질서) → 질서가 깨진 상태",
+      "extraordinary": "extra(밖의) + ordinary(보통의) → 보통을 벗어난",
+      "order": "ordo(줄, 차례) → 차례대로 세움 → 순서, 명령",
+      "ordinary": "ordin(순서) + ary(~의) → 늘 하던 차례대로인 → 평범한",
+      "ordination": "ordin(순서) + ation(명사) → 성직자의 줄에 세움 → 성직 임명",
+      "ordnance": "ordinance(정돈, 명령)가 줄어든 말 → 군대가 갖춰 둔 것 → 대포",
+      "subordinate": "sub(아래) + ordin(순서) + ate(~한) → 순서가 아래인",
+      "subordination": "subordinate(종속된) + ion(명사) → 종속"
+    },
+    "far": ["ordination", "ordnance"]
   },
   {
     "rank": 33,
     "root": "organ(organ-)",
-    "meaning": ["시행하다", "도구기구"],
+    "meaning": ["도구", "기관"],
     "origin": ["organon"],
     "from": "Greek",
     "ex": {
-      "organ": "장기[기관]",
-      "organic": "유기농의",
+      "organ": "장기, 기관",
+      "organic": "유기농의, 유기적인",
+      "organise": "조직하다, 준비하다",
+      "organism": "유기체, 생물",
+      "organization": "조직, 단체",
+      "organize": "조직하다, 준비하다",
+      "organizer": "주최자, 조직자",
       "organisation": "조직",
-      "organise": "준비[조직]하다",
-      "organised": "조직화된",
-      "organiser": "조직자",
+      "organised": "조직된, 정돈된",
+      "organiser": "주최자, 조직자",
       "organising": "조직",
-      "organism": "유기체",
-      "organization": "조직",
-      "organize": "준비[조직]하다",
-      "organized": "조직화된",
-      "organizer": "조직자",
-      "organoid": "",
-      "orgiastic": ""
+      "organized": "조직된, 정돈된",
+      "organoid": "오가노이드(장기 유사체)"
+    },
+    "why": {
+      "organ": "organon(도구) → 몸에서 제 일을 하는 도구 → 기관",
+      "organic": "organ(기관) + ic(~의) → 살아 있는 몸에서 나온 → 유기농의",
+      "organise": "organ(기관) + ise(만들다) → 기관처럼 짜임새 있게 만들다",
+      "organism": "organ(기관) + ism(명사) → 여러 기관으로 짜인 몸 → 생물",
+      "organization": "organize(조직하다) + ation(명사) → 조직",
+      "organize": "organ(기관) + ize(만들다) → 기관처럼 짜임새 있게 만들다",
+      "organizer": "organize(조직하다) + er(사람) → 조직하는 사람"
     }
   },
   {
     "rank": 34,
     "root": "ori(ori-, ort-)",
-    "meaning": ["일으키다", "rise"],
-    "origin": ["oriri", "oriens", "orient", "origo"],
+    "meaning": ["떠오르다", "생겨나다"],
+    "origin": ["oriri"],
     "from": "Latin",
     "ex": {
-      "abort": "유산[낙태]시키다",
-      "abortion": "낙태",
-      "orient": "지향하게하다",
-      "orientation": "방향",
-      "origin": "기원",
-      "original": "원래[본래]의",
-      "originally": "원래",
-      "originate": "비롯되다"
-    }
+      "abort": "중단하다, 유산하다",
+      "abortion": "낙태, 임신 중절",
+      "origin": "기원, 출신",
+      "original": "원래의, 독창적인",
+      "originally": "원래, 처음에",
+      "originate": "비롯되다, 유래하다",
+      "orient": "방향을 맞추다, 동양",
+      "orientation": "방향, 적응 교육"
+    },
+    "why": {
+      "abort": "ab(잘못) + ort(생겨나다) → 생겨나다 말다 → 유산하다, 중단하다",
+      "abortion": "abort(유산하다) + ion(명사) → 낙태",
+      "orient": "ori(떠오르다) + ent(~하는) → 해 뜨는 동쪽 → 동쪽에 방향을 맞추다",
+      "orientation": "orient(방향을 맞추다) + ation(명사) → 방향을 잡아 줌",
+      "origin": "ori(생겨나다) + gin(명사) → 처음 생겨난 곳",
+      "original": "origin(기원) + al(~의) → 처음의 → 원래의",
+      "originally": "original(원래의) + ly → 원래",
+      "originate": "origin(기원) + ate(하다) → ~에서 처음 생겨나다"
+    },
+    "far": ["orient", "orientation"]
   },
   {
     "rank": 35,
-    "root": "ortho",
-    "meaning": ["올바름", "straight"],
+    "root": "ortho(orth-, ortho-)",
+    "meaning": ["곧은", "바른"],
     "origin": ["orthos"],
     "from": "Greek",
-    "ex": { "orthodox": "정통의" }
+    "ex": {
+      "orthodox": "정통의, 정설의"
+    },
+    "why": {
+      "orthodox": "ortho(바른) + dox(생각) → 바르다고 여기는 생각 → 정통의"
+    }
   },
   {
     "rank": 36,
     "root": "other",
-    "meaning": ["그밖의", "다른other"],
-    "origin": ["oþer", "other"],
+    "meaning": ["다른"],
+    "origin": ["other"],
     "from": "OldEnglish",
     "ex": {
-      "another": "또하나",
-      "other": "다른",
-      "otherwise": "그렇지않으면[않았다면]"
+      "another": "또 하나의, 다른",
+      "other": "다른, 그 밖의",
+      "otherwise": "그렇지 않으면, 달리"
+    },
+    "why": {
+      "another": "an(하나의) + other(다른) → 다른 하나의",
+      "other": "other(둘 중 다른 하나) → 다른",
+      "otherwise": "other(다른) + wise(방식) → 다른 방식이라면 → 그렇지 않으면"
     }
   },
   {
     "rank": 37,
-    "root": "oti",
-    "meaning": ["ease", "leisure"],
+    "root": "oti(oti-)",
+    "meaning": ["여가", "한가함"],
     "origin": ["otium"],
     "from": "Latin",
-    "ex": { "negotiate": "협상[교섭]하다", "negotiation": "협상" }
+    "ex": {
+      "negotiate": "협상하다",
+      "negotiation": "협상, 교섭"
+    },
+    "why": {
+      "negotiate": "neg(아니다) + oti(여가) + ate(하다) → 쉬지 않고 거래하다",
+      "negotiation": "negotiate(협상하다) + ion(명사) → 협상"
+    },
+    "far": ["negotiate", "negotiation"]
   },
   {
     "rank": 38,
-    "root": "ou",
-    "meaning": ["not"],
+    "root": "ou(ou-, u-)",
+    "meaning": ["없다", "아니다"],
     "origin": ["ou"],
     "from": "Greek",
-    "ex": { "utopia": "이상향" }
-  },
-  {
-    "rank": 39,
-    "root": "out(out, ut)",
-    "meaning": ["밖", "이상의", "out"],
-    "origin": ["ut"],
-    "from": "OldEnglish",
     "ex": {
-      "about": "이리저리움직여",
-      "but": "그러나[-이나]",
-      "checkout": "계산대",
-      "layout": "레이아웃[배치]",
-      "out": "으로부터",
-      "outcome": "결과",
-      "outcry": "격렬한반응[항의]",
-      "outdate": "구식이되게하다",
-      "outdated": "구식인",
-      "outer": "바깥표면의",
-      "outland": "변두리",
-      "outlandish": "이상한",
-      "outlet": "발산[배출]수단",
-      "outline": "개요를서술하다",
-      "outlook": "관점",
-      "outperform": "더나은결과를내다",
-      "output": "생산량",
-      "outside": "겉에",
-      "outsider": "국외자[아웃사이더]",
-      "outstanding": "뛰어난",
-      "outward": "표면상의",
-      "outwardly": "겉으로는",
-      "outweigh": "…보다더크다[대단하다]"
+      "utopia": "유토피아, 이상향"
     }
   },
   {
-    "rank": 40,
-    "root": "ove",
-    "meaning": ["over"],
-    "origin": ["ufan"],
+    "rank": 39,
+    "root": "out(out-)",
+    "meaning": ["밖으로", "넘어서"],
+    "origin": ["ut"],
     "from": "OldEnglish",
-    "ex": { "above": "…보다위에[위로]" }
+    "ex": {
+      "checkout": "계산대, 퇴실",
+      "layout": "배치, 레이아웃",
+      "out": "밖으로, 밖에",
+      "outcome": "결과",
+      "outcry": "격렬한 항의",
+      "outdated": "구식인",
+      "outer": "바깥쪽의",
+      "outlandish": "이상한, 기이한",
+      "outlet": "할인점, 배출구",
+      "outline": "개요, 윤곽",
+      "outlook": "전망, 관점",
+      "outperform": "더 나은 결과를 내다",
+      "output": "생산량, 출력",
+      "outside": "바깥쪽, 밖에",
+      "outsider": "외부인, 국외자",
+      "outstanding": "뛰어난, 두드러진",
+      "outward": "겉으로 보이는, 바깥쪽의",
+      "outwardly": "겉으로는",
+      "outweigh": "~보다 더 크다, 더 중요하다",
+      "about": "~에 대하여, 대략",
+      "but": "그러나, ~을 제외하고",
+      "outdate": "구식이 되게 하다",
+      "outland": "외딴 지방, 변두리"
+    },
+    "why": {
+      "about": "a(~에) + b(곁) + out(밖) → 둘레에 → 언저리에 → ~에 대하여",
+      "but": "b(곁) + ut(밖) → 바깥에 두고 → ~을 빼고 → 그러나",
+      "checkout": "check(확인하다) + out(밖으로) → 확인받고 나감 → 계산대",
+      "layout": "lay(놓다) + out(밖으로) → 펼쳐 놓은 모양 → 배치",
+      "out": "ut(밖으로) → 안에서 바깥으로",
+      "outcome": "out(밖으로) + come(오다) → 밖으로 나온 것 → 결과",
+      "outcry": "out(밖으로) + cry(외치다) → 여럿이 크게 외침 → 항의",
+      "outdated": "out(벗어난) + dated(날짜가 적힌) → 날짜가 지난 → 구식인",
+      "outer": "out(밖) + er(더 ~한) → 더 바깥에 있는",
+      "outlandish": "outland(외국) + ish(~ 같은) → 낯선 나라 것 같은 → 기이한",
+      "outlet": "out(밖으로) + let(내보내다) → 밖으로 내보내는 곳",
+      "outline": "out(바깥) + line(선) → 바깥 선만 그린 것 → 윤곽, 개요",
+      "outlook": "out(밖으로) + look(보다) → 밖을 내다봄 → 전망",
+      "outperform": "out(넘어서) + perform(해내다) → 남보다 잘 해내다",
+      "output": "out(밖으로) + put(놓다) → 밖으로 내놓은 것",
+      "outside": "out(바깥) + side(쪽) → 바깥쪽",
+      "outsider": "outside(바깥쪽) + er(사람) → 바깥에 있는 사람",
+      "outstanding": "out(밖으로) + standing(서 있는) → 툭 튀어나와 눈에 띄는",
+      "outward": "out(밖) + ward(~쪽의) → 바깥쪽의",
+      "outwardly": "outward(겉으로 보이는) + ly → 겉으로는",
+      "outweigh": "out(넘어서) + weigh(무게가 나가다) → 무게가 더 나가다"
+    },
+    "far": ["about", "but"]
   },
   {
     "rank": 41,
-    "root": "over",
-    "meaning": ["너무", "over"],
-    "origin": ["ofer", "uffera"],
+    "root": "over(over-, -ove)",
+    "meaning": ["위에", "지나치게"],
+    "origin": ["ofer", "ufan"],
     "from": "OldEnglish",
     "ex": {
-      "makeover": "수리",
-      "over": "…위에",
-      "overactive": "과민성의",
-      "overall": "종합[전반]적인",
+      "over": "~ 위에, 넘어서",
+      "overall": "전반적인, 종합적인",
       "overcome": "극복하다",
-      "overcomer": "",
-      "overconsumption": "과소비",
       "overestimate": "과대평가하다",
+      "above": "~보다 위에",
+      "makeover": "변신, 새 단장",
+      "overactive": "지나치게 활동적인",
+      "overcomer": "이겨 낸 사람",
+      "overconsumption": "과소비",
       "overestimation": "과대평가",
-      "overpopulation": "인구과잉[과밀]"
+      "overpopulation": "인구 과잉"
+    },
+    "why": {
+      "over": "ofer(위에) → 위로 넘어서",
+      "overall": "over(위에) + all(모두) → 모두를 덮는 → 전반적인",
+      "overcome": "over(넘어서) + come(오다) → 어려움을 넘어오다 → 이겨 내다",
+      "overestimate": "over(지나치게) + estimate(평가하다) → 실제보다 높게 보다",
+      "above": "a(~에) + b(곁) + ove(위) → 위쪽에"
     }
   },
   {
     "rank": 42,
-    "root": "ovo",
-    "meaning": ["알", "egg"],
+    "root": "ov(ov-, ovo-, oo-)",
+    "meaning": ["알"],
     "origin": ["ovum"],
     "from": "Latin",
     "ex": {
-      "oocyte": "난모",
+      "oocyte": "난모세포",
       "ovary": "난소",
       "ovulation": "배란",
-      "ovule": "밑씨[배주"
+      "ovule": "밑씨, 배주"
     }
   },
   {
     "rank": 43,
-    "root": "ox(ox-, oxo-)",
-    "meaning": ["산소의", "sharp", "acid"],
-    "origin": ["oxus", "oxys"],
+    "root": "ox(ox-, oxi-, oxy-)",
+    "meaning": ["산소", "신맛의"],
+    "origin": ["oxys"],
     "from": "Greek",
     "ex": {
-      "antioxidant": "산화[노화]방지제",
+      "antioxidant": "산화 방지제, 항산화제",
       "dioxide": "이산화물",
+      "oxidize": "산화시키다, 산화하다",
+      "oxygen": "산소",
       "monoxide": "일산화물",
       "oxidant": "산화제",
-      "oxide": "산화물",
-      "oxidize": "산화시키다",
-      "oxygen": "산소"
+      "oxide": "산화물"
+    },
+    "why": {
+      "antioxidant": "anti(막는) + oxidant(산화시키는 것) → 산화를 막는 것",
+      "dioxide": "di(둘) + oxide(산화물) → 산소 원자가 둘인 산화물",
+      "oxidize": "oxide(산화물) + ize(되게 하다) → 산소와 결합하게 하다",
+      "oxygen": "oxy(신맛의) + gen(낳다) → 산을 만든다고 여긴 기체 → 산소"
     }
   },
   {
-    "like": 0,
     "rank": 44,
-    "root": "olig",
-    "meaning": "작은(small/little)",
-    "origin": ["olig", "oligo", "\"small or little\""],
-    "role": ["Root"],
-    "ex": {},
-    "moreEx": [
-      "oligosaccharide (단당류같은 다당류인) 올리고당",
-      "olig(=small) + uri(=urine+ a(=suffix) -> 소변을 적게 누는 것 -> 소변 감소증"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 45,
-    "root": "oo",
-    "meaning": "동그랗거나 큰 공간(space); 계란 (egg)",
-    "origin": [
-      "[possibly] oo",
-      "round space or egg      [Etymology Dict : word-forming element meaning \"egg\" from Greek ōon.]"
-    ],
-    "ex": { "booth": "칸막이", "taboo": "금기", "room": "방" },
-    "role": ["Root"],
-    "moreEx": [
-      "부엉이 같은 두개의 눈을 가진 새(bird)를 연상하면 좋다.  동그란 모습의 큰 공간을 의미하기도 한다.",
-      "balloon 풍선,기구 / booth 칸막이 / taboo 금기 / room 방",
-      "oocyst / oocyte / oogenesis / oolite / oology"
-    ]
-  },
-  {
-    "like": 0,
-    "rank": 46,
-    "root": "ory",
-    "meaning": ["유사(lileness)", "특성(quality)", "행동(action)"],
-    "origin": ["ory", "ary", "likeness or quality or act"],
+    "root": "olig(olig-, oligo-)",
+    "meaning": ["적은"],
+    "origin": ["oligos"],
+    "from": "Greek",
     "ex": {
-      "preparatory": "준비의",
-      "promissory": "약속의",
-      "regulatory": "감독의"
-    },
-    "role": ["Suffix"],
-    "moreEx": ["preparatory 준비의 / promissory 약속의 / regulatory 감독의"]
+      "oligosaccharide": "올리고당"
+    }
   },
   {
-    "like": 0,
+    "rank": 46,
+    "root": "-ory(-ory, -ary)",
+    "meaning": ["~하는", "~의"],
+    "origin": ["-orius"],
+    "from": "Latin",
+    "ex": {
+      "regulatory": "규제하는, 단속하는",
+      "preparatory": "준비의",
+      "promissory": "약속의"
+    },
+    "why": {
+      "regulatory": "regulate(규제하다) + ory(~하는) → 규제하는"
+    }
+  },
+  {
     "rank": 47,
-    "root": "ous",
-    "meaning": "특성 (having the quality of)",
-    "origin": [
-      "ous",
-      "ious",
-      "itious",
-      "aceous",
-      "atious",
-      "uous",
-      "ulous",
-      "eous",
-      "\"having the quality of\""
-    ],
-    "role": ["Suffix"],
+    "root": "-ous(-ous, -ious, -uous)",
+    "meaning": ["~한", "~이 많은"],
+    "origin": ["-osus"],
+    "from": "Latin",
     "ex": {
       "dangerous": "위험한",
-      "fabulous": "전설적인",
-      "ridiculous": "우스운",
-      "tortuous": "뒤틀린",
-      "igneous": "불같은"
+      "fabulous": "기막히게 좋은, 전설적인",
+      "ridiculous": "웃기는, 터무니없는",
+      "tortuous": "구불구불한, 복잡한",
+      "igneous": "화성암의, 불로 생긴"
     },
-    "moreEx": [
-      "dangerous 위험한 / fabulous 전설적인 / ridiculous 우스운 / tortuous 뒤틀린",
-      "igneous 불같은 /  seb(=soap or grease or suet) + aceous(=adjective suffix) -> 기름이 찬 것의 -> 피지를 분비하는"
-    ]
+    "why": {
+      "dangerous": "danger(위험) + ous(~이 많은) → 위험이 많은",
+      "fabulous": "fabul(이야기) + ous(~한) → 옛이야기에나 나올 만큼 놀라운",
+      "ridiculous": "ridicul(웃음거리) + ous(~한) → 웃음거리가 될 만한",
+      "tortuous": "tort(비틀다) + uous(~한) → 이리저리 비틀린",
+      "igneous": "ign(불) + eous(~한) → 불에서 생긴"
+    }
+  },
+  {
+    "rank": 48,
+    "root": "own(own-)",
+    "meaning": ["가지다"],
+    "origin": ["agen"],
+    "from": "OldEnglish",
+    "ex": {
+      "owner": "주인, 소유자",
+      "ownership": "소유권"
+    },
+    "why": {
+      "owner": "own(가지다) + er(사람) → 가진 사람",
+      "ownership": "owner(주인) + ship(자격) → 주인인 자격"
+    }
   }
 ]
