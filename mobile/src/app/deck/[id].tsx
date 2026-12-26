@@ -1,18 +1,12 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import {
-  Alert,
-  FlatList,
-  Platform,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { FlatList, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { Button } from "@/components/button";
+import { confirm } from "@/components/confirm";
 import { Pressable } from "@/components/pressable";
+import { useScreenFit } from "@/components/screen-fit";
 import { colors } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import { lookupMeaning } from "@/web-api";
@@ -34,6 +28,7 @@ import { useDb } from "@/db/shared-db";
 export default function DeckScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const db = useDb();
+  const { bottom } = useScreenFit();
   const [title, setTitle] = useState("");
   const [cards, setCards] = useState<CardRow[]>([]);
   const [editing, setEditing] = useState<string | null>(null);
@@ -87,18 +82,13 @@ export default function DeckScreen() {
     router.back();
   };
 
-  // 웹의 Alert 는 버튼을 띄우지 못해 브라우저 확인 창을 씁니다
-  const confirmDelete = () => {
-    const message = `"${title}"을(를) 지울까요? 안의 단어도 함께 지워집니다.`;
-    if (Platform.OS === "web") {
-      if (window.confirm(message)) remove();
-      return;
-    }
-    Alert.alert("단어장 삭제", message, [
-      { text: "취소", style: "cancel" },
-      { text: "삭제", style: "destructive", onPress: remove },
-    ]);
-  };
+  const confirmDelete = () =>
+    confirm(
+      "단어장 삭제",
+      `"${title}"을(를) 지울까요? 안의 단어도 함께 지워집니다.`,
+      "삭제",
+      remove,
+    );
 
   return (
     <>
@@ -122,7 +112,7 @@ export default function DeckScreen() {
         }}
       />
       <FlatList
-        contentContainerStyle={styles.page}
+        contentContainerStyle={[styles.page, { paddingBottom: 16 + bottom }]}
         data={cards}
         keyExtractor={(c) => c.id}
         ListHeaderComponent={
@@ -188,14 +178,6 @@ export default function DeckScreen() {
             </Pressable>
           )
         }
-        ListFooterComponent={
-          <Button
-            title="단어장 삭제"
-            variant="danger"
-            onPress={confirmDelete}
-            style={styles.delete}
-          />
-        }
       />
     </>
   );
@@ -224,6 +206,5 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: "row", gap: 8, marginTop: 4 },
   flex: { flex: 1 },
-  delete: { marginTop: 24 },
   fill: { gap: 6, marginBottom: 4 },
 });

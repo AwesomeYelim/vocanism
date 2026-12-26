@@ -2,13 +2,13 @@ import { randomUUID } from "expo-crypto";
 import type { SQLiteDatabase } from "expo-sqlite";
 
 import { normalizeTerm, type ParsedLine } from "@/import/parse-lines";
-import { getSetting, setSetting } from "@/settings";
 import {
   gradeAnswer,
   nextSchedule,
   type ScheduleColumns,
   State,
 } from "@/review/scheduler";
+import { getMySetting, setMySetting } from "@/sync/account-db";
 
 export type SourceType = "paste" | "notion" | "csv" | "builtin" | "extension";
 
@@ -42,6 +42,13 @@ const startOfToday = () => {
   d.setHours(0, 0, 0, 0);
   return d.toISOString();
 };
+
+export async function countWords(db: SQLiteDatabase) {
+  const row = await db.getFirstAsync<{ n: number }>(
+    "SELECT COUNT(*) AS n FROM cards WHERE deleted_at IS NULL",
+  );
+  return row?.n ?? 0;
+}
 
 export async function listDecks(db: SQLiteDatabase) {
   const now = new Date().toISOString();
@@ -471,12 +478,12 @@ export function streakFromDays(days: Set<string>, now: Date) {
   return { streak, doneToday: days.has(today), freezes, frozenDays };
 }
 
-// 하루 목표 XP(이 기기에 저장)
+// 하루 목표 XP(이 기기에 계정마다 저장)
 export const DAILY_GOALS = [50, 100, 200];
 const GOAL_KEY = "dailyGoalXp";
 export const getDailyGoal = () =>
-  Number(getSetting(GOAL_KEY)) || DAILY_GOALS[0];
-export const setDailyGoal = (xp: number) => setSetting(GOAL_KEY, String(xp));
+  Number(getMySetting(GOAL_KEY)) || DAILY_GOALS[0];
+export const setDailyGoal = (xp: number) => setMySetting(GOAL_KEY, String(xp));
 
 // 레슨: 단어장을 넣은 순서대로 10단어씩 나눈 것. 앞 레슨을 다 봐야 다음 레슨이 열립니다
 export const LESSON_SIZE = 10;

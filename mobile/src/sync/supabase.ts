@@ -6,8 +6,8 @@ import { AppState, Platform } from "react-native";
 
 // 로그인과 기기 간 동기화용 Supabase. 공개(publishable) 키라 앱에 넣어도 되고,
 // 데이터는 표마다 "내 것만" 규칙(RLS, supabase/migrations/001_init.sql)으로 지켜집니다
-const SUPABASE_URL = "https://psbetvimhdordxdvftes.supabase.co";
-const SUPABASE_KEY = "sb_publishable_BNpXkcfWr4ZAc3eJXVRQLA_bkNxeI0B";
+export const SUPABASE_URL = "https://psbetvimhdordxdvftes.supabase.co";
+export const SUPABASE_KEY = "sb_publishable_BNpXkcfWr4ZAc3eJXVRQLA_bkNxeI0B";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: {
@@ -16,7 +16,7 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
-    // Google 로그인은 돌아온 주소의 code 를 로그인으로 바꾸는 방식(PKCE)입니다(sync.ts 의 Google 로그인)
+    // 카카오·Google 로그인은 돌아온 주소의 code 를 로그인으로 바꾸는 방식(PKCE)입니다(login.ts)
     flowType: "pkce",
   },
 });

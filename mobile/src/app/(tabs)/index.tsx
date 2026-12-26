@@ -29,14 +29,15 @@ import {
 } from "@/db/repo";
 import { useDb, useOtherTabWrites } from "@/db/shared-db";
 import { type SyncResult, syncAllNotion } from "@/import/notion-sync";
-import {
-  currentEmail,
-  finishGoogleRedirect,
-  lastSyncAt,
-  signOut,
-  syncNow,
-} from "@/sync/sync";
 import { scheduleReminders } from "@/review/reminder";
+import { dbOwner } from "@/sync/account-db";
+import {
+  type Account,
+  currentAccount,
+  finishRedirect,
+  watchAccount,
+} from "@/sync/login";
+import { lastSyncAt, syncNow } from "@/sync/sync";
 
 // 히트맵에 보여 줄 기간(약 4달)
 const HEATMAP_DAYS = 18 * 7;
@@ -49,14 +50,6 @@ export default function Home() {
   const [refreshing, setRefreshing] = useState(false);
   const [syncNote, setSyncNote] = useState<string | null>(null);
 
-  // Google 로그인에서 돌아왔으면 마무리하고, 실패하면 이유를 보여 줍니다
-  useEffect(() => {
-    finishGoogleRedirect().catch((e) =>
-      setSyncNote(
-        `Google 로그인에 실패했어요: ${e instanceof Error ? e.message : e}`,
-      ),
-    );
-  }, []);
   const [streak, setStreak] = useState<Awaited<
     ReturnType<typeof studyStreak>
   > | null>(null);
@@ -69,7 +62,10 @@ export default function Home() {
   const [retention, setRetention] = useState<
     { label: string; total: number; rate: number }[]
   >([]);
-  const [email, setEmail] = useState<string | null>(null);
+  const [account, setAccount] = useState<Account | null>(null);
+  useEffect(() => watchAccount(setAccount), []);
+  // 로그아웃하지 않았는데 로그인이 풀렸음(오래 안 열었거나 비밀번호를 바꿈). 단어는 그대로 보입니다
+  const [lost, setLost] = useState(false);
   const [cloudNote, setCloudNote] = useState<string | null>(null);
 
   const reload = useCallback(() => {
@@ -91,10 +87,10 @@ export default function Home() {
   const cloud = useCallback(
     async (force: boolean) => {
       try {
-        setEmail(await currentEmail());
         // 저장소가 열린 뒤에 맞춥니다. 열리는 중(로그인하고 돌아온 직후 등)에는 저장소 이름이 비어 있어
         // syncNow 가 이 계정 저장소가 아니라고 보고 그냥 건너뛰었습니다
         await db.getFirstAsync("SELECT 1");
+        setLost(!!dbOwner(db) && !(await currentAccount()));
         const r = await syncNow(db);
         if (r && (r.pulled || force))
           setCloudNote(`맞췄어요 · 받음 ${r.pulled} · 올림 ${r.pushed}`);
@@ -104,6 +100,17 @@ export default function Home() {
     },
     [db],
   );
+
+  // 카카오·Google 화면에서 돌아왔으면 로그인을 마무리하고 맞춥니다. 실패하면 이유를 보여 줍니다
+  useEffect(() => {
+    finishRedirect()
+      .then((note) => {
+        if (note === null) return;
+        if (note) setSyncNote(note);
+        return cloud(false);
+      })
+      .catch((e) => setSyncNote(e instanceof Error ? e.message : String(e)));
+  }, [cloud]);
 
   // 다른 기기와 먼저 맞춘 뒤 Notion 에서 새로 적은 단어를 가져옵니다(force 가 아니면 6시간에 한 번).
   // 먼저 맞춰야 다른 기기에서 지운 Notion 단어장을 가져오기가 되살리지 않습니다. 가져온 단어는 바로 올립니다
@@ -133,8 +140,6 @@ export default function Home() {
   useFocusEffect(
     useCallback(() => {
       reload();
-      // 로그인 상태는 Notion 가져오기를 기다리지 않고 바로 보여 줍니다(기다리는 동안 "로그인" 버튼으로 보이지 않게)
-      currentEmail().then(setEmail);
       sync(false);
     }, [reload, sync]),
   );
@@ -260,21 +265,31 @@ export default function Home() {
       ListEmptyComponent={
         <View style={styles.box}>
           <Text style={styles.section}>단어장을 만들어 볼까요</Text>
+          {account && (
+            <Text style={styles.muted}>
+              전에 모은 단어가 안 보이면 다른 방법으로 로그인한 것일 수 있어요.
+              로그아웃하고 전에 쓰던 방법으로 다시 로그인해 보세요.
+            </Text>
+          )}
           <Text style={styles.muted}>
-            웹에 게시한 Notion 페이지 링크를 넣으면 토글마다 단어장이 생기고,
-            이후 새로 적은 단어도 자동으로 들어와요. 이 기기(브라우저)에 한 번만
-            가져오면 돼요.
+            준비된 단어장을 고르거나, 가지고 있는 단어를 넣으면 바로 시작할 수
+            있어요.
           </Text>
           <Button
-            title="Notion 페이지 가져오기"
+            title="준비된 단어장 고르기"
+            onPress={() => router.push("/words")}
+          />
+          <Button
+            title="내 단어 붙여넣기"
+            variant="plain"
+            onPress={() => router.push("/import")}
+          />
+          <Button
+            title="Notion 에서 가져오기"
+            variant="plain"
             onPress={() =>
               router.push({ pathname: "/import", params: { mode: "notion" } })
             }
-          />
-          <Button
-            title="단어 붙여넣기"
-            variant="plain"
-            onPress={() => router.push("/import")}
           />
         </View>
       }
@@ -356,10 +371,10 @@ export default function Home() {
           </View>
           <View style={styles.box}>
             <Text style={styles.section}>다른 기기와 맞추기</Text>
-            {email ? (
+            {account ? (
               <>
                 <Text style={styles.muted}>
-                  {email}
+                  {account.label}
                   {lastSyncAt() &&
                     ` · 마지막 ${new Date(
                       lastSyncAt() as string,
@@ -368,19 +383,17 @@ export default function Home() {
                 {cloudNote && <Text style={styles.muted}>{cloudNote}</Text>}
                 <Text style={styles.muted}>첫 화면을 당기면 바로 맞춰요</Text>
                 <Button
-                  title="로그아웃"
+                  title="계정 · 로그아웃"
                   variant="plain"
-                  onPress={async () => {
-                    await signOut();
-                    setEmail(null);
-                    setCloudNote(null);
-                  }}
+                  onPress={() => router.push("/account")}
                 />
               </>
             ) : (
               <>
                 <Text style={styles.muted}>
-                  로그인하면 iPhone 과 웹이 같은 단어장·복습 기록을 써요
+                  {lost
+                    ? "로그인이 풀렸어요. 단어는 이 기기에 그대로 있고, 다시 로그인하면 이어서 맞춰요"
+                    : "로그인하면 iPhone 과 웹이 같은 단어장·복습 기록을 써요"}
                 </Text>
                 {cloudNote && <Text style={styles.muted}>{cloudNote}</Text>}
                 <Button

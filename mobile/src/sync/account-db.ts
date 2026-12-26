@@ -8,7 +8,7 @@ import {
 } from "@/settings";
 
 // 계정마다 기기 안 단어 저장소(SQLite 파일)를 따로 씁니다.
-// - 로그인 안 함: 손님 파일. 처음 로그인하면 그 손님 파일을 그 계정 것으로 넘깁니다(지금까지 모은 단어 유지)
+// - 로그인 안 함: 손님 파일. 로그인 화면에서 넣기로 하면(기본) 손님 파일의 단어를 그 계정 것으로 넘깁니다
 // - 로그아웃: 계정 파일은 그대로 두고 빈 손님 파일로 바꿉니다
 // - 다른 계정으로 로그인: 그 계정 파일(처음이면 새 파일 → 서버에서 받아 옴)
 // 이렇게 해야 한 기기에서 계정을 바꿔도 앞 사람 단어가 섞이거나 남의 계정으로 올라가지 않습니다
@@ -18,6 +18,10 @@ const GUEST = "db:guest";
 const ACTIVE = "db:activeUser";
 const userKey = (userId: string) => `db:user:${userId}`;
 const ownerKey = (file: string) => `db:owner:${file}`;
+// 로그인 화면에서 고른 것: 로그인 전에 모은 단어를 내 계정에 넣기(add) · 이 기기에 그대로 두기(leave)
+const GUEST_WORDS = "db:guestWords";
+// 이 계정 저장소에 더하려고 기다리는 손님 파일(guest-words.ts)
+const waitingKey = (file: string) => `db:waitingGuest:${file}`;
 
 export const fileOwner = (file: string) => getSetting(ownerKey(file));
 
@@ -34,11 +38,26 @@ function guestFile() {
   return next;
 }
 
+export const chooseGuestWords = (choice: "add" | "leave") =>
+  setSetting(GUEST_WORDS, choice);
+export const waitingGuest = (file: string) => getSetting(waitingKey(file));
+export const guestAdded = (file: string) => removeSetting(waitingKey(file));
+
 function userFile(userId: string) {
+  const choice = getSetting(GUEST_WORDS);
+  removeSetting(GUEST_WORDS);
   const saved = getSetting(userKey(userId));
-  if (saved) return saved;
-  // 이 계정 파일이 없으면 지금 손님 파일(로그인 전에 모은 단어)을 넘겨받습니다
-  const file = guestFile();
+  if (saved) {
+    // 이 계정 파일이 이미 있으면 손님 파일의 단어를 거기에 더합니다. 손님 파일은 계정 것으로 적어 다음 손님이 안 쓰게 합니다
+    if (choice === "add") {
+      const guest = guestFile();
+      setSetting(ownerKey(guest), userId);
+      setSetting(waitingKey(saved), guest);
+    }
+    return saved;
+  }
+  // 이 계정 파일이 없으면 손님 파일을 통째로 넘겨받거나, 따로 두기로 했으면 새 파일을 씁니다
+  const file = choice === "leave" ? `vocanism-${Date.now()}.db` : guestFile();
   setSetting(userKey(userId), file);
   setSetting(ownerKey(file), userId);
   return file;
@@ -56,9 +75,22 @@ export async function startupDatabase() {
   return databaseFor(getSetting(ACTIVE));
 }
 
-// 로그인·로그아웃 때 부릅니다. 그 계정(없으면 손님)이 쓸 저장소 파일 이름을 돌려줍니다
-export async function switchAccount(userId: string | null) {
-  if (userId) setSetting(ACTIVE, userId);
-  else removeSetting(ACTIVE);
+// 로그인했을 때 부릅니다. 그 계정이 쓸 저장소 파일 이름을 돌려줍니다
+export async function switchAccount(userId: string) {
+  setSetting(ACTIVE, userId);
   return databaseFor(userId);
 }
+
+// 로그아웃을 눌렀을 때 부릅니다. 이것 없이 로그인만 풀리면(토큰 만료 등) 보던 계정 저장소를 그대로 씁니다
+export const leaveAccount = () => removeSetting(ACTIVE);
+
+// 계정마다 따로 두는 기기 설정(하루 목표, 고정한 숙어). 한 기기를 여럿이 써도 서로 바꾸지 않습니다.
+// 그 계정이 아직 정하지 않았으면 로그인 전에 정한 값을 씁니다
+const myKey = (name: string) => {
+  const active = getSetting(ACTIVE);
+  return active ? `${name}:${active}` : name;
+};
+export const getMySetting = (name: string) =>
+  getSetting(myKey(name)) ?? getSetting(name);
+export const setMySetting = (name: string, value: string) =>
+  setSetting(myKey(name), value);

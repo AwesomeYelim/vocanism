@@ -3,8 +3,8 @@ import { openDatabaseAsync, type SQLiteDatabase } from "expo-sqlite";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
 
+import { BackButton } from "@/components/back-button";
 import { Pressable } from "@/components/pressable";
-import { useScreenFit } from "@/components/screen-fit";
 import { SelectionTranslate } from "@/components/selection-translate";
 import { colors } from "@/components/theme";
 import { migrateDbIfNeeded } from "@/db/schema";
@@ -20,6 +20,7 @@ import {
 } from "@/db/shared-db";
 import { sound } from "@/game/sound";
 import { startupDatabase, switchAccount } from "@/sync/account-db";
+import { addWaitingGuestWords } from "@/sync/guest-words";
 import { supabase } from "@/sync/supabase";
 
 // 주인이 이 시간 안에 안 보이면(잠든 창 등) 기다리는 이유를 보여 줍니다
@@ -46,7 +47,7 @@ if (Platform.OS === "web")
 
 // 원인을 iPhone 화면만 보고 알 수 있게, 실패하면 단계·시도 횟수·잠금·들어온 방법을 오류 아래 적습니다
 // BUILD 는 화면에 보이는 판 표시(예전 판이 캐시로 남아 있는지 가리려고). 열기 흐름을 고칠 때 올립니다
-const BUILD = "1223a";
+const BUILD = "1226a";
 const trace = { step: "lock", tries: 0 };
 async function describeState() {
   if (!multiTab) return `[${BUILD} · ${trace.step} · 한 탭 방식]`;
@@ -64,6 +65,10 @@ async function describeFailure(e: unknown) {
   const error = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
   return `${error}\n${await describeState()}`;
 }
+
+// 앞 저장소(계정)를 다 닫았는지. 닫는 도중에 새 저장소를 열면 expo-sqlite 가 둘을 같은 번호로 헷갈려
+// 방금 연 것을 닫힌 것으로 여기므로(Error code 21), 다 닫힌 뒤에 엽니다
+let previousClosed: Promise<unknown> = Promise.resolve();
 
 async function openWhenFree(file: string, gone: () => boolean) {
   for (let i = 1; ; i++) {
@@ -125,7 +130,8 @@ function useAccountDatabase(owner: boolean, onError: (e: unknown) => void) {
       const userId = session?.user.id;
       // 로그인 상태를 확인했으면 그 계정으로(이 기능 전부터 로그인해 있던 경우도 여기서 적어 둠)
       if (userId) switchAccount(userId).then(setFile);
-      else if (event === "SIGNED_OUT") switchAccount(null).then(setFile);
+      // 로그아웃을 눌렀으면 손님 저장소가 되고, 저절로 풀렸으면(토큰 만료 등) 보던 계정 저장소 그대로입니다
+      else if (event === "SIGNED_OUT") startupDatabase().then(setFile);
     });
     return () => data.subscription.unsubscribe();
   }, [owner, onError]);
@@ -134,8 +140,6 @@ function useAccountDatabase(owner: boolean, onError: (e: unknown) => void) {
 
 // 화면을 주소로 바로 열거나 새로고침해도 그 아래에 첫 화면(탭)을 깔아 둡니다("처음으로"·뒤로 가기가 첫 화면으로)
 export const unstable_settings = { anchor: "(tabs)" };
-
-const FULL = { backgroundColor: colors.background };
 
 export default function RootLayout() {
   const { owner, borrowed, stuck } = useTabRole();
@@ -150,6 +154,7 @@ export default function RootLayout() {
   const file = (owner ? ownFile : null) ?? borrowed?.file ?? null;
   // 파일(계정)이 바뀌면 화면을 새로 그립니다
   const shared = useMemo(() => (file ? switchableDatabase() : null), [file]);
+  useEffect(() => () => shared?.close(), [shared]);
 
   // 주인: 저장소를 열어 이 탭 화면과 다른 탭에 내어 줍니다
   useEffect(() => {
@@ -158,12 +163,18 @@ export default function RootLayout() {
     let host: ReturnType<typeof serveDatabase> | undefined;
     let gone = false;
     trace.step = "open";
-    openWhenFree(ownFile, () => gone)
+    const work = previousClosed
+      .then(() => openWhenFree(ownFile, () => gone))
       .then(async (db) => {
         opened = db;
-        if (gone) return db.closeAsync();
+        if (gone) return;
         trace.step = "migrate";
         await migrateDbIfNeeded(db);
+        trace.step = "guest";
+        // 못 더해도 계정 저장소는 엽니다
+        await addWaitingGuestWords(db, ownFile, (guest) =>
+          openWhenFree(guest, () => gone),
+        ).catch(() => undefined);
         if (gone) return;
         host = serveDatabase(db, ownFile);
         shared.use(host.db);
@@ -176,7 +187,9 @@ export default function RootLayout() {
       gone = true;
       shared.use(null);
       host?.close();
-      opened?.closeAsync().catch(() => undefined);
+      previousClosed = work
+        .then(() => opened?.closeAsync())
+        .catch(() => undefined);
     };
   }, [shared, owner, ownFile, file, fail]);
 
@@ -194,7 +207,6 @@ export default function RootLayout() {
   // 효과음 녹음을 미리 받아 두고, 쌓인 화면이 줄면(뒤로 가기) 소리를 냅니다
   useEffect(() => sound.load(), []);
   const depth = useRef(1);
-  const { bottom } = useScreenFit();
 
   if (dbError)
     return (
@@ -233,9 +245,10 @@ export default function RootLayout() {
       <SelectionTranslate />
       <Stack
         screenOptions={{
-          // 맨 아래 단추·글이 iPhone 홈 막대에 가리지 않게 비웁니다. 바탕이 화면 끝까지 이어지는 화면은 FULL 로 두고 스스로 비웁니다
-          contentStyle: { ...FULL, paddingBottom: bottom },
+          // iPhone 홈 막대 자리는 화면마다 내용 끝에서 비웁니다(useScreenFit). 여기서 비우면 화면 끝에 빈 띠가 남습니다
+          contentStyle: { backgroundColor: colors.background },
           headerBackButtonDisplayMode: "minimal",
+          ...(Platform.OS === "web" && { headerLeft: () => <BackButton /> }),
           headerTitleStyle: { fontWeight: "800" },
         }}
         screenListeners={{
@@ -246,27 +259,21 @@ export default function RootLayout() {
           },
         }}
       >
-        <Stack.Screen
-          name="(tabs)"
-          options={{ headerShown: false, contentStyle: FULL }}
-        />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="import" options={{ title: "단어장 추가" }} />
         <Stack.Screen name="login" options={{ title: "로그인" }} />
+        <Stack.Screen name="account" options={{ title: "계정" }} />
         <Stack.Screen
           name="boss"
           options={{ title: "보스전", gestureEnabled: false }}
         />
         <Stack.Screen name="deck/[id]" options={{ title: "단어장" }} />
-        <Stack.Screen
-          name="path/[id]"
-          options={{ title: "레슨", contentStyle: FULL }}
-        />
+        <Stack.Screen name="path/[id]" options={{ title: "레슨" }} />
         <Stack.Screen
           name="review"
           options={{
             title: "오늘의 복습",
             gestureEnabled: false,
-            contentStyle: FULL,
           }}
         />
       </Stack>

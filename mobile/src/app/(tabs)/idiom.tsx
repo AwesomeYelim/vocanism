@@ -14,7 +14,7 @@ import { WordText } from "@/components/word-text";
 import { saveCard } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
 import { entryToLine } from "@/import/builtin";
-import { getSetting, removeSetting, setSetting } from "@/settings";
+import { getMySetting, setMySetting } from "@/sync/account-db";
 import { type Entry, fetchEntries, indexOfToday } from "@/web-api";
 
 // 고정한 숙어. 웹의 핀(localStorage 'sI')과 같은 역할
@@ -22,7 +22,7 @@ const PIN_KEY = "pinnedIdiom";
 
 const readPinned = (): Entry | null => {
   try {
-    return JSON.parse(getSetting(PIN_KEY) ?? "null");
+    return JSON.parse(getMySetting(PIN_KEY) ?? "null");
   } catch {
     return null;
   }
@@ -51,10 +51,10 @@ export default function Idiom() {
   const togglePin = () => {
     if (!current) return;
     if (isPinned) {
-      removeSetting(PIN_KEY);
+      setMySetting(PIN_KEY, "null");
       setPinned(null);
     } else {
-      setSetting(PIN_KEY, JSON.stringify(current));
+      setMySetting(PIN_KEY, JSON.stringify(current));
       setPinned(current);
     }
   };

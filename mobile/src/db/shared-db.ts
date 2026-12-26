@@ -338,9 +338,17 @@ export function remoteDatabase(path: string) {
 // 주인 탭이 닫혀 이 탭이 주인이 돼도 보던 화면이 이어집니다. 안쪽이 없는 동안의 요청은 기다립니다
 export function switchableDatabase() {
   let inner: SQLiteDatabase | null = null;
+  let closed = false;
   let waiting: (() => void)[] = [];
+  const wake = () => {
+    waiting.forEach((w) => w());
+    waiting = [];
+  };
   const ready = async () => {
-    while (!inner) await new Promise<void>((r) => waiting.push(r));
+    while (!inner) {
+      if (closed) throw new Error("다른 계정으로 바뀌어 멈췄어요");
+      await new Promise<void>((r) => waiting.push(r));
+    }
     return inner;
   };
   const db = {
@@ -361,9 +369,13 @@ export function switchableDatabase() {
     db: db as unknown as SQLiteDatabase,
     use(next: SQLiteDatabase | null) {
       inner = next;
-      if (!next) return;
-      waiting.forEach((w) => w());
-      waiting = [];
+      if (next) wake();
+    },
+    // 계정이 바뀌어 더는 쓰지 않을 때. 기다리던 일이 매달려 있으면 다음 계정의 맞추기가 시작되지 못합니다
+    close() {
+      closed = true;
+      inner = null;
+      wake();
     },
   };
 }

@@ -1,11 +1,6 @@
-import * as Linking from "expo-linking";
-import { router } from "expo-router";
 import type { SQLiteDatabase } from "expo-sqlite";
-import * as WebBrowser from "expo-web-browser";
-import { Platform } from "react-native";
 
 import { oneTabAtATime } from "@/db/shared-db";
-import { beforeSignOut } from "@/review/reminder";
 import { dbOwner } from "@/sync/account-db";
 import { supabase } from "@/sync/supabase";
 import { getSetting, removeSetting, setSetting } from "@/settings";
@@ -16,7 +11,7 @@ import { getSetting, removeSetting, setSetting } from "@/settings";
 // 같은 Notion 토글·같은 단어를 두 기기가 따로 가져와 id 가 다르면, 받을 때 이 기기의 id 를 서버 id 로 바꿔 하나로 합칩니다
 
 type Table = "decks" | "cards" | "review_logs";
-type Row = Record<string, unknown>;
+export type Row = Record<string, unknown>;
 
 const COLUMNS: Record<Table, string[]> = {
   decks: [
@@ -60,8 +55,8 @@ const toLocal = (table: Table, row: Row) =>
 
 const placeholders = (n: number) => Array(n).fill("?").join(", ");
 
-async function insertRow(db: SQLiteDatabase, table: Table, row: Row) {
-  await db.runAsync(
+export function insertRow(db: SQLiteDatabase, table: Table, row: Row) {
+  return db.runAsync(
     `INSERT OR IGNORE INTO ${table} (${COLUMNS[table].join(", ")})
      VALUES (${placeholders(COLUMNS[table].length)})`,
     toLocal(table, row),
@@ -139,7 +134,10 @@ async function keepMoreReviewed(db: SQLiteDatabase, row: Row) {
 }
 
 async function applyPulled(db: SQLiteDatabase, table: Table, row: Row) {
-  if (table === "review_logs") return insertRow(db, table, row);
+  if (table === "review_logs") {
+    await insertRow(db, table, row);
+    return;
+  }
 
   let local = await db.getFirstAsync<{ updated_at: string }>(
     `SELECT updated_at FROM ${table} WHERE id = ?`,
@@ -164,6 +162,8 @@ async function pull(db: SQLiteDatabase, userId: string, table: Table) {
     const { data, error } = await supabase
       .from(table)
       .select("*")
+      // 받는 사이 다른 계정으로 바뀌었으면 아무 줄도 오지 않습니다(그 계정 줄을 이 저장소에 넣지 않게)
+      .eq("user_id", userId)
       .gt("server_updated_at", since)
       .order("server_updated_at")
       .limit(PAGE);
@@ -185,10 +185,12 @@ async function push(db: SQLiteDatabase, userId: string, table: Table, since: str
     `SELECT ${COLUMNS[table].join(", ")} FROM ${table} WHERE ${CHANGED_AT[table]} > ?`,
     since,
   );
-  for (let i = 0; i < rows.length; i += BATCH) {
+  // 누구 것인지 적어 올립니다. 올리는 사이 다른 계정으로 바뀌었으면 서버가 거절해서, 남의 계정에 들어가지 않습니다
+  const mine = rows.map((row) => ({ ...row, user_id: userId }));
+  for (let i = 0; i < mine.length; i += BATCH) {
     const { error } = await supabase
       .from(table)
-      .upsert(rows.slice(i, i + BATCH), {
+      .upsert(mine.slice(i, i + BATCH), {
         onConflict: "id",
         // 복습 기록은 더하기만(서버 규칙상 고칠 수 없음)
         ignoreDuplicates: table === "review_logs",
@@ -205,11 +207,14 @@ export type SyncSummary = { pulled: number; pushed: number; at: string };
 // 그 줄이 기준보다 이른 시각으로 남아 영영 안 올라가기 때문입니다. 이미 올린 줄은 서버가 같은 시각이면 무시합니다
 const PUSH_OVERLAP_MS = 10 * 60_000;
 
-let running: Promise<SyncSummary | null> | null = null;
+let running: { db: SQLiteDatabase; done: Promise<SyncSummary | null> } | null =
+  null;
 
-// 로그인 안 했으면 null. 한 번에 하나만 돕니다(브라우저 탭 여러 개여도 차례로)
+// 로그인 안 했으면 null. 한 번에 하나만 돕니다(브라우저 탭 여러 개여도 차례로).
+// 계정을 바꿔 저장소가 달라졌으면 앞 계정 것을 기다리지 않고 따로 합니다
 export function syncNow(db: SQLiteDatabase) {
-  running ??= oneTabAtATime("sync", async () => {
+  if (running?.db === db) return running.done;
+  const done = oneTabAtATime("sync", async () => {
     try {
       const { data } = await supabase.auth.getSession();
       const userId = data.session?.user.id;
@@ -234,86 +239,16 @@ export function syncNow(db: SQLiteDatabase) {
       setSetting("sync:lastAt", startedAt);
       return { pulled, pushed, at: startedAt };
     } finally {
-      running = null;
+      if (running?.db === db) running = null;
     }
   });
-  return running;
+  running = { db, done };
+  return done;
 }
+
+// 다음 맞추기 때 이 저장소를 처음부터 다시 올립니다(이미 있는 줄은 서버가 무시함).
+// 복습 기록은 푼 시각으로 골라 올려서, 늦게 더한 예전 기록은 이렇게 해야 올라갑니다
+export const uploadAgain = (db: SQLiteDatabase) =>
+  removeSetting(key(dbOwner(db) ?? "", "pushed"));
 
 export const lastSyncAt = () => getSetting("sync:lastAt");
-
-// 이메일·비밀번호 로그인. Supabase 기본 메일은 템플릿을 못 고쳐(자체 SMTP 필요) 코드 방식 대신 씁니다
-export async function signIn(email: string, password: string) {
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) throw new Error(error.message);
-}
-
-// 처음 쓰는 이메일이면 가입. 메일 확인을 켜 둔 프로젝트면 로그인 상태가 아직 없습니다
-export async function signUp(email: string, password: string) {
-  const { data, error } = await supabase.auth.signUp({ email, password });
-  if (error) throw new Error(error.message);
-  if (!data.session)
-    throw new Error("가입 확인 메일의 링크를 누른 뒤 다시 로그인해 주세요");
-}
-
-// Google 로그인. 웹은 Google 화면으로 갔다가 /app?code=… 로 돌아와 finishGoogleRedirect 가 마무리하고,
-// 폰 앱은 앱 안 브라우저로 열어 돌아온 code 로 바로 로그인합니다. 폰 앱에서 로그인했으면 true
-export async function signInWithGoogle() {
-  if (Platform.OS === "web") {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/app` },
-    });
-    if (error) throw new Error(error.message);
-    return false;
-  }
-  const redirectTo = Linking.createURL("login");
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: "google",
-    options: { redirectTo, skipBrowserRedirect: true },
-  });
-  if (error || !data.url)
-    throw new Error(error?.message ?? "Google 로그인 주소를 받지 못했어요");
-  const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
-  if (result.type !== "success") return false;
-  await exchangeCode(new URL(result.url).searchParams);
-  return true;
-}
-
-// 웹: Google 로그인에서 돌아온 주소(?code= 또는 ?error_description=)를 로그인으로 바꾸고,
-// 다시 열 때 또 시도하지 않게 주소에서 지웁니다(화면 이동기가 처음 주소를 다시 쓰므로 이동기로 지움).
-// 돌아오는 곳이 첫 화면이라 첫 화면이 부릅니다. 로그인되면 _layout 의 구독이 그 계정 저장소로 바꿉니다
-export async function finishGoogleRedirect() {
-  if (Platform.OS !== "web") return;
-  const params = new URLSearchParams(window.location.search);
-  if (!params.has("code") && !params.has("error_description")) return;
-  try {
-    await exchangeCode(params);
-  } finally {
-    router.setParams({ code: undefined, error: undefined, error_description: undefined });
-  }
-}
-
-async function exchangeCode(params: URLSearchParams) {
-  const failure = params.get("error_description");
-  if (failure) throw new Error(failure);
-  const code = params.get("code");
-  if (!code) throw new Error("Google 로그인 결과를 받지 못했어요");
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
-  if (error) throw new Error(error.message);
-}
-
-export async function currentEmail() {
-  const { data } = await supabase.auth.getSession();
-  return data.session?.user.email ?? null;
-}
-
-// 로그아웃해도 이 기기의 단어·기록은 그대로 둡니다.
-// 이 기기만 로그아웃합니다(기본값은 같은 계정의 모든 기기라, 다른 기기가 한 시간 안에 빈 저장소로 바뀜).
-// local 은 서버에 닿지 않아도 이 기기 세션을 먼저 지웁니다
-export async function signOut() {
-  // 웹은 이 기기 매일 알림도 끕니다(로그인한 계정 것이라). 못 꺼도 로그아웃은 합니다
-  await beforeSignOut().catch(() => undefined);
-  await supabase.auth.signOut({ scope: "local" });
-  removeSetting("sync:lastAt");
-}
