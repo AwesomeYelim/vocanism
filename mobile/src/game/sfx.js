@@ -32,9 +32,10 @@ const NAMES = { C: 0, Db: 1, D: 2, Eb: 3, E: 4, F: 5, Gb: 6, G: 7, Ab: 8, A: 9, 
 export const keyHz = name => 523.25 * 2 ** (NAMES[name] / 12);
 
 // ctx: AudioContext, out: 효과음을 보낼 노드(볼륨·잔향을 거는 쪽), base: samples 폴더 주소
-export function createSfx(ctx, out, base = 'assets/sfx/') {
-  const buf = {};
-  const ready = Promise.all(Object.entries(SAMPLES).map(([k, s]) => fetch(base + s.file)
+// loaded: 앞서 만든 묶음의 buf. 멈춘 AudioContext 를 버리고 새로 만들 때 넣으면 녹음을 다시 받지 않는다
+export function createSfx(ctx, out, base = 'assets/sfx/', loaded = null) {
+  const buf = loaded || {};
+  const ready = loaded ? Promise.resolve() : Promise.all(Object.entries(SAMPLES).map(([k, s]) => fetch(base + s.file)
     .then(r => r.arrayBuffer()).then(a => new Promise((ok, no) => ctx.decodeAudioData(a, ok, no)))
     .then(b => { buf[k] = b; }).catch(() => { /* 못 읽은 녹음은 소리 없이 넘어간다 */ })));
 
@@ -62,5 +63,5 @@ export function createSfx(ctx, out, base = 'assets/sfx/') {
   function step(t, { vol = .5 } = {}) {
     return play(STEPS[Math.floor(Math.random() * STEPS.length)], t, { vol, rate: .9 + Math.random() * .2 });
   }
-  return { ready, play, bell, jingle, step };
+  return { ready, play, bell, jingle, step, buf };
 }
