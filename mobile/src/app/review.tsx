@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -20,6 +19,7 @@ import { FriendScene } from "@/components/friend-scene";
 import { GoalBar } from "@/components/goal-bar";
 import { HopScene } from "@/components/hop-scene";
 import { Pop } from "@/components/pop";
+import { Pressable } from "@/components/pressable";
 import { ProgressBar } from "@/components/progress-bar";
 import { RootChips } from "@/components/root-chip";
 import { speak, SpeakButton } from "@/components/speak-button";
@@ -38,7 +38,7 @@ import {
 } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
 import { type HopMove, PAD_COLORS, petOfDay } from "@/game/hop";
-import { hopSound } from "@/game/hop-sound";
+import { sound } from "@/game/sound";
 import { answerFeedback } from "@/review/feedback";
 import { scheduleReminders } from "@/review/reminder";
 import { loadRootIndex } from "@/review/roots";
@@ -122,7 +122,6 @@ export default function Review() {
   const game = GAME && !sceneFailed;
 
   useEffect(() => {
-    if (GAME) hopSound.load();
     buildSession(
       db,
       deck ? { deckId: deck, index: lessonIndex } : undefined,
@@ -150,7 +149,7 @@ export default function Review() {
   const [todayXp, setTodayXp] = useState<number | null>(null);
   useEffect(() => {
     if (!finished) return;
-    if (GAME) hopSound.finish();
+    sound.finish();
     saving.current.then(() => {
       xpStats(db).then((after) => setLevels((l) => l && { ...l, after }));
       todayStats(db).then((t) => setTodayXp(t.correct * XP_PER_CORRECT));
@@ -200,8 +199,8 @@ export default function Review() {
   // hop: 캐릭터가 발판으로 뛰는 답(짝 맞추기의 짝 하나하나는 뛰지 않음)
   const score = (correct: boolean, hop = true) => {
     const nextCombo = correct ? combo + 1 : 0;
-    if (game) hopSound.answer(correct, nextCombo, hop);
-    else answerFeedback(correct);
+    if (game) sound.answer(correct, nextCombo, hop);
+    else answerFeedback(correct, nextCombo);
     setCombo((c) => (correct ? c + 1 : 0));
     setBestCombo((b) => Math.max(b, nextCombo));
   };
@@ -437,11 +436,13 @@ export default function Review() {
         <>
           <Button
             title="확인"
+            sfx={null}
             onPress={() => answer(typed)}
             disabled={!typed.trim()}
           />
           <Button
             title="모르겠어요"
+            sfx={null}
             variant="plain"
             onPress={() => answer("")}
           />
@@ -457,6 +458,7 @@ export default function Review() {
         return (
           <Pressable
             key={option}
+            sfx={null}
             onPress={() => answer(option)}
             style={({ pressed }) => [
               styles.option,
@@ -625,6 +627,7 @@ function MatchBoard({
           {question.options.map((meaning) => (
             <Pressable
               key={meaning}
+              sfx={null}
               disabled={isDone(meaning)}
               onPress={() => chooseMeaning(meaning)}
               style={({ pressed }) => [

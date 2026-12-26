@@ -1,14 +1,8 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useEffect, useRef, useState } from "react";
-import {
-  Animated,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Animated, Platform, StyleSheet, Text, View } from "react-native";
 
+import { Pressable } from "@/components/pressable";
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { type CardRow, masteryOf } from "@/db/repo";
@@ -61,6 +55,7 @@ export function RootChips({
         {roots.map((root) => (
           <Pressable
             key={root.root}
+            sfx="open"
             onPress={() => setOpen(open === root.root ? null : root.root)}
             style={[styles.chip, open === root.root && styles.chipOn]}
           >
@@ -175,6 +170,7 @@ function RootPanel({
               </Text>
               <Pressable
                 hitSlop={8}
+                sfx="save"
                 disabled={saved.has(word)}
                 onPress={() =>
                   onSave(word, meaning).then(() =>

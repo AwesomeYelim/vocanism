@@ -1,19 +1,17 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from "react-native";
+import { StyleSheet, Text, View, type ViewStyle } from "react-native";
 
+import { Pressable } from "@/components/pressable";
 import { colors } from "@/components/theme";
+import type { UiSound } from "@/game/sound";
 
 type Props = {
   title: string;
   icon?: keyof typeof MaterialCommunityIcons.glyphMap;
   onPress: () => void;
   variant?: "primary" | "plain" | "danger";
+  // 누르는 소리(components/pressable.tsx)
+  sfx?: UiSound | null;
   disabled?: boolean;
   style?: ViewStyle;
 };
@@ -33,11 +31,13 @@ export function Button({
   icon,
   onPress,
   variant = "primary",
+  sfx,
   disabled,
   style,
 }: Props) {
   return (
     <Pressable
+      sfx={sfx}
       onPress={onPress}
       disabled={disabled}
       style={[styles.base, disabled && styles.dim, style]}

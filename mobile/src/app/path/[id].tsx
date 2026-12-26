@@ -12,7 +12,6 @@ import {
   Image,
   type ImageSourcePropType,
   Platform,
-  Pressable,
   StyleSheet,
   Text,
   View,
@@ -20,11 +19,13 @@ import {
 import Svg, { Path } from "react-native-svg";
 
 import { Friend } from "@/components/friend";
+import { Pressable } from "@/components/pressable";
 import { ProgressBar } from "@/components/progress-bar";
 import { Sea } from "@/components/sea";
 import { colors } from "@/components/theme";
 import { deckLessons, getDeck, type Lesson } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
+import { sound } from "@/game/sound";
 
 // 다음 섬까지의 거리. 다리 그림을 이 거리에 맞춰 그렸으므로 art/index.html 의 STEP_X·STEP_Y 와 같아야 합니다
 const SWAY = 64;
@@ -131,6 +132,7 @@ export default function LessonPath() {
           title: title || "레슨",
           headerRight: () => (
             <Pressable
+              sfx="open"
               onPress={() =>
                 router.push({ pathname: "/deck/[id]", params: { id } })
               }
@@ -237,6 +239,7 @@ function LessonIsland({
   const rise = useRef(new Animated.Value(1)).current;
   useEffect(() => {
     if (!current) return;
+    sound.rise();
     rise.setValue(0);
     Animated.spring(rise, {
       toValue: 1,
@@ -283,6 +286,7 @@ function LessonIsland({
             ]}
           >
             <Pressable
+              sfx="start"
               onPress={onPress}
               accessibilityLabel={`레슨 ${index + 1}`}
               style={[styles.touch, { left: x - TOUCH / 2 }]}

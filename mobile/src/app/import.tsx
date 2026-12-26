@@ -2,7 +2,6 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useMemo, useState } from "react";
 import {
   KeyboardAvoidingView,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -11,6 +10,7 @@ import {
 } from "react-native";
 
 import { Button } from "@/components/button";
+import { Pressable } from "@/components/pressable";
 import { colors } from "@/components/theme";
 import { createDeck } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
@@ -108,7 +108,12 @@ function PasteForm() {
         {unsure > 0 &&
           ` · 확인 필요 ${unsure}개 (저장 후 단어장에서 고칠 수 있어요)`}
       </Text>
-      <Button title="저장" onPress={save} disabled={!lines.length || saving} />
+      <Button
+        title="저장"
+        sfx="save"
+        onPress={save}
+        disabled={!lines.length || saving}
+      />
     </>
   );
 }

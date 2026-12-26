@@ -20,6 +20,7 @@ import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { addMnemonic, type CardRow, leechCards } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
+import { sound } from "@/game/sound";
 import { answerFeedback } from "@/review/feedback";
 import { isTypedCorrect } from "@/review/session";
 
@@ -77,6 +78,7 @@ export default function Boss() {
         </Text>
         <Button
           title="다시 도전"
+          sfx="start"
           onPress={() => {
             setHearts(HEARTS);
             setMissed(null);
@@ -97,7 +99,8 @@ export default function Boss() {
   const submit = (given: string) => {
     if (missed) return;
     const correct = isTypedCorrect(given, card.term);
-    answerFeedback(correct);
+    // 맞힌 단어가 늘수록 소리가 한 음씩 높아집니다
+    answerFeedback(correct, cards.length - queue.length);
     setTyped("");
     if (correct) {
       Animated.sequence([
@@ -209,11 +212,13 @@ export default function Boss() {
           />
           <Button
             title="공격"
+            sfx={null}
             onPress={() => submit(typed)}
             disabled={!typed.trim()}
           />
           <Button
             title="모르겠어요"
+            sfx={null}
             variant="plain"
             onPress={() => submit("")}
           />
@@ -228,6 +233,7 @@ function Victory({ cards }: { cards: CardRow[] }) {
   const db = useDb();
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(false);
+  useEffect(() => sound.finish(), []);
 
   const save = async () => {
     for (const card of cards) {
@@ -277,7 +283,7 @@ function Victory({ cards }: { cards: CardRow[] }) {
         </>
       ) : (
         <>
-          <Button title="연상 저장" onPress={save} />
+          <Button title="연상 저장" sfx="save" onPress={save} />
           <Button
             title="처음으로"
             variant="plain"

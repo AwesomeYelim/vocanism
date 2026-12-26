@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
-  Pressable,
   StyleSheet,
   Text,
   TextInput,
@@ -10,6 +9,7 @@ import {
 } from "react-native";
 
 import { ChipBar } from "@/components/chip-bar";
+import { Pressable } from "@/components/pressable";
 import { colors } from "@/components/theme";
 import { fetchEtymology, type RootWord } from "@/web-api";
 
@@ -60,6 +60,7 @@ export default function Roots() {
         {LETTERS.map((l) => (
           <Pressable
             key={l}
+            sfx="flip"
             onPress={() => {
               setLetter(l);
               setQuery("");
@@ -117,7 +118,7 @@ function RootRow({
   const meaning = word.meaning.join(", ");
 
   return (
-    <Pressable onPress={onPress} style={styles.row}>
+    <Pressable sfx="open" onPress={onPress} style={styles.row}>
       <Text style={styles.root}>{word.root.replace(/\([^)]*\)/g, "")}</Text>
       <Text style={styles.meaning}>{meaning || "-"}</Text>
       {open && (

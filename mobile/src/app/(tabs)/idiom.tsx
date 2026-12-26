@@ -85,8 +85,13 @@ export default function Idiom() {
           <WordText key={i} text={line} style={styles.line} />
         ))}
       </View>
-      <Button title="다른 숙어 보기" onPress={showAnother} />
-      <Button title="내 단어장에 담기" variant="plain" onPress={save} />
+      <Button title="다른 숙어 보기" sfx="flip" onPress={showAnother} />
+      <Button
+        title="내 단어장에 담기"
+        variant="plain"
+        sfx="save"
+        onPress={save}
+      />
       {savedNote && <Text style={styles.note}>{savedNote}</Text>}
       <Button
         title={isPinned ? "고정 풀기" : "이 숙어 고정"}

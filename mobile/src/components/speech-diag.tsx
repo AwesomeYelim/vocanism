@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
 
 import { colors } from "@/components/theme";
-import { hopSound } from "@/game/hop-sound";
+import { sound } from "@/game/sound";
 
 // iPhone 에서 듣기 문제를 자동으로 읽을 때 소리가 나지 않는 까닭을 가리려고 잠시 넣은 기록입니다. 원인을 찾으면 지웁니다.
 // 읽을 때마다 브라우저의 상태(speaking·pending 을 1·0 으로)를 읽기 전 → 바로 뒤 → 1.5초 뒤로 적고,
@@ -91,7 +91,7 @@ export function watchSpeech(from: From, blank?: SpeechSynthesisUtterance) {
   const read: Read = {
     head: `${LABEL[from]}${
       from === "auto" ? ` ${++autoCount}번째` : ""
-    }(누름 ${pressed}, 장치 ${hopSound.state()})`,
+    }(누름 ${pressed}, 장치 ${sound.state()})`,
     flags: [flag()],
     events: [],
     keep: blank,

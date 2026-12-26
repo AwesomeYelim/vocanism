@@ -1,8 +1,9 @@
 import { Stack } from "expo-router";
 import { openDatabaseAsync, type SQLiteDatabase } from "expo-sqlite";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Platform, StyleSheet, Text, View } from "react-native";
 
+import { Pressable } from "@/components/pressable";
 import { SelectionTranslate } from "@/components/selection-translate";
 import { colors } from "@/components/theme";
 import { migrateDbIfNeeded } from "@/db/schema";
@@ -16,6 +17,7 @@ import {
   switchableDatabase,
   watchOwner,
 } from "@/db/shared-db";
+import { sound } from "@/game/sound";
 import { startupDatabase, switchAccount } from "@/sync/account-db";
 import { supabase } from "@/sync/supabase";
 
@@ -186,6 +188,10 @@ export default function RootLayout() {
     };
   }, [shared, owner, borrowed]);
 
+  // 효과음 녹음을 미리 받아 두고, 쌓인 화면이 줄면(뒤로 가기) 소리를 냅니다
+  useEffect(() => sound.load(), []);
+  const depth = useRef(1);
+
   if (dbError)
     return (
       <View style={styles.other}>
@@ -226,6 +232,13 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.background },
           headerBackButtonDisplayMode: "minimal",
           headerTitleStyle: { fontWeight: "800" },
+        }}
+        screenListeners={{
+          state: (e) => {
+            const { length } = e.data.state.routes;
+            if (length < depth.current) sound.back();
+            depth.current = length;
+          },
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

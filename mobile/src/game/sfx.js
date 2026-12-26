@@ -16,6 +16,9 @@ export const SAMPLES = {
   chime: { file: 'wind-chime.mp3', hz: 486 }, // 풍경 한 번 흔들기 2.6초. 486Hz 가 가장 크게 울려 속도로 조를 맞출 수 있다
   sit: { file: 'cloth-sit.mp3' }, // 옷깃이 풀썩, 앉거나 무릎 꿇을 때 0.8초
   splash: { file: 'water-splash.mp3' }, // 물에 첨벙 빠지는 소리 1초
+  bleat: { file: 'lamb-bleat.mp3' }, // 새끼 양이 떨며 우는 소리 0.6초
+  coin: { file: 'coin.mp3' }, // 동전 몇 개가 짤랑 0.3초
+  glass: { file: 'bottle-clink.mp3' }, // 유리병 두 개가 톡 부딪히는 소리 0.3초
   step1: { file: 'footstep-1.mp3' }, step2: { file: 'footstep-2.mp3' }, step3: { file: 'footstep-3.mp3' }, step4: { file: 'footstep-4.mp3' }, step5: { file: 'footstep-5.mp3' },
 };
 const STEPS = ['step1', 'step2', 'step3', 'step4', 'step5'];

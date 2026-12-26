@@ -5,7 +5,6 @@ import {
   Alert,
   FlatList,
   Platform,
-  Pressable,
   StyleSheet,
   Text,
   TextInput,
@@ -13,6 +12,7 @@ import {
 } from "react-native";
 
 import { Button } from "@/components/button";
+import { Pressable } from "@/components/pressable";
 import { colors } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import { lookupMeaning } from "@/web-api";
@@ -163,7 +163,12 @@ export default function DeckScreen() {
                   onPress={() => setEditing(null)}
                   style={styles.flex}
                 />
-                <Button title="저장" onPress={saveEdit} style={styles.flex} />
+                <Button
+                  title="저장"
+                  sfx="save"
+                  onPress={saveEdit}
+                  style={styles.flex}
+                />
               </View>
             </View>
           ) : (

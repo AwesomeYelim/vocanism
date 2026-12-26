@@ -5,13 +5,13 @@ import {
   Easing,
   Image,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
 
+import { Pressable } from "@/components/pressable";
 import { Sea } from "@/components/sea";
 import { colors } from "@/components/theme";
 import { type Deck, listDecks } from "@/db/repo";
@@ -133,6 +133,7 @@ function Island({ deck, delay }: { deck: Deck; delay: number }) {
 
   return (
     <Pressable
+      sfx="open"
       style={({ pressed }) => [styles.island, pressed && styles.pressed]}
       onPress={() =>
         router.push({ pathname: "/path/[id]", params: { id: deck.id } })

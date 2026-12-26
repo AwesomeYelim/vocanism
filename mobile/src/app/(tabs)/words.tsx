@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
-  Pressable,
   StyleSheet,
   Text,
   View,
@@ -11,6 +10,7 @@ import {
 
 import { Button } from "@/components/button";
 import { ChipBar } from "@/components/chip-bar";
+import { Pressable } from "@/components/pressable";
 import { SpeakButton } from "@/components/speak-button";
 import { colors } from "@/components/theme";
 import { WordText } from "@/components/word-text";
@@ -107,6 +107,7 @@ export default function Words() {
         {dirs.map((d) => (
           <Pressable
             key={d}
+            sfx="flip"
             onPress={() => setDir(d)}
             style={[styles.chip, d === dir && styles.chipOn]}
           >
@@ -134,6 +135,7 @@ export default function Words() {
                   : `${nameOf(dir)} ${entries.length}단어 통째로 담기`
               }
               variant="plain"
+              sfx="save"
               onPress={addDeck}
               disabled={adding}
             />
@@ -155,6 +157,7 @@ export default function Words() {
                 <Text style={styles.term}>{term}</Text>
                 <SpeakButton text={term} />
                 <Pressable
+                  sfx="save"
                   onPress={() => saveOne([term, lines])}
                   disabled={saved.has(term)}
                   hitSlop={8}
@@ -174,6 +177,7 @@ export default function Words() {
             <View style={styles.footer}>
               <Button
                 title="다른 10개 보기"
+                sfx="flip"
                 variant="plain"
                 onPress={() =>
                   setToday(

@@ -1,8 +1,9 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { setAudioModeAsync } from "expo-audio";
 import * as Speech from "expo-speech";
-import { Pressable, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 
+import { Pressable } from "@/components/pressable";
 import { watchSpeech } from "@/components/speech-diag";
 import { colors } from "@/components/theme";
 
@@ -38,6 +39,7 @@ export function SpeakButton({
   return (
     <Pressable
       accessibilityLabel={label}
+      sfx={null}
       hitSlop={8}
       onPress={() => speak(text)}
       style={[

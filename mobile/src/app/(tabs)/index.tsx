@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
@@ -9,6 +9,7 @@ import { FriendScene } from "@/components/friend-scene";
 import { GoalBar } from "@/components/goal-bar";
 import { Heatmap } from "@/components/heatmap";
 import { MasteryRing } from "@/components/mastery-ring";
+import { Pressable } from "@/components/pressable";
 import { StatTile } from "@/components/stat-tile";
 import { colors } from "@/components/theme";
 import {
@@ -229,6 +230,7 @@ export default function Home() {
               )}
               <Button
                 title="오늘의 복습 시작"
+                sfx="start"
                 icon="play"
                 onPress={() => router.push("/review")}
                 disabled={!hasCards}
@@ -236,6 +238,7 @@ export default function Home() {
               {leeches > 0 && (
                 <Button
                   title={`보스전 · 자주 잊는 단어 ${leeches}개`}
+                  sfx="start"
                   icon="sword-cross"
                   variant="plain"
                   onPress={() => router.push("/boss")}
@@ -277,6 +280,7 @@ export default function Home() {
       }
       renderItem={({ item }) => (
         <Pressable
+          sfx="open"
           style={({ pressed }) => [styles.deck, pressed && styles.deckPressed]}
           onPress={() =>
             router.push({ pathname: "/path/[id]", params: { id: item.id } })

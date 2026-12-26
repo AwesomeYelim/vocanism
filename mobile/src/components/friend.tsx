@@ -6,11 +6,12 @@ import {
   Image,
   type ImageSourcePropType,
   Platform,
-  Pressable,
   StyleSheet,
 } from "react-native";
 
+import { Pressable } from "@/components/pressable";
 import { petOfDay } from "@/game/hop";
+import { sound } from "@/game/sound";
 
 // 캐릭터(Kenney Cube Pets, CC0)의 그림. public/pets 의 3D 모델을 복습 장면과 같은 빛으로 미리 그려 둔 것이라,
 // 3D 장면을 띄우지 않는 화면에서도 같은 친구를 보여 줄 수 있습니다
@@ -54,7 +55,11 @@ export function Friend({ size, hops = 1 }: { size: number; hops?: number }) {
   const height = -0.26 * size;
   return (
     <Pressable
-      onPress={jump}
+      sfx={null}
+      onPress={() => {
+        sound.hop();
+        jump();
+      }}
       accessibilityLabel="오늘의 친구"
       style={[styles.box, { width: size }]}
     >
