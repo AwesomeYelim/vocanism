@@ -1,8 +1,8 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Tabs } from "expo-router/js-tabs";
 import { Image, StyleSheet, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useScreenFit } from "@/components/screen-fit";
 import { colors } from "@/components/theme";
 import { sound } from "@/game/sound";
 
@@ -26,8 +26,12 @@ const TABS = [
   },
 ] as const;
 
-// 탭 줄의 높이(기본 49). 엄지로 누르기 쉽게 키웠습니다. iPhone 아래쪽 막대 자리는 따로 더합니다
+// 탭 줄의 크기(기본 높이는 49). 엄지로 누르기 쉽게 키웠고, 화면을 줄여 보는 기기에서도 같은 크기로 보이게 zoom 을 곱합니다.
+// 한 칸의 안쪽 높이(위아래 여백 5 씩 뺀 54) 안에 아이콘 칸 34 와 이름 18 이 들어갑니다. 홈 막대 자리는 따로 더합니다
 const BAR_HEIGHT = 64;
+const ICON = 28;
+const PILL = { width: 60, height: 32 };
+const LABEL = { size: 13, line: 18 };
 
 function LogoTitle() {
   return (
@@ -43,16 +47,25 @@ function LogoTitle() {
 }
 
 export default function TabsLayout() {
-  const insets = useSafeAreaInsets();
+  const { zoom, bottom } = useScreenFit();
   return (
     <Tabs
       screenListeners={{ tabPress: () => sound.ui("flip") }}
       screenOptions={{
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: { height: BAR_HEIGHT + insets.bottom },
-        tabBarIconStyle: styles.tabIcon,
-        tabBarLabelStyle: styles.tabLabel,
+        tabBarStyle: {
+          height: BAR_HEIGHT * zoom + bottom,
+          paddingBottom: bottom,
+        },
+        tabBarIconStyle: {
+          width: PILL.width * zoom,
+          height: (PILL.height + 2) * zoom,
+        },
+        tabBarLabelStyle: [
+          styles.tabLabel,
+          { fontSize: LABEL.size * zoom, lineHeight: LABEL.line * zoom },
+        ],
         headerTitleStyle: styles.headerTitle,
         sceneStyle: { backgroundColor: colors.background },
       }}
@@ -68,10 +81,16 @@ export default function TabsLayout() {
             ...(tab.name === "index" && { headerTitle: () => <LogoTitle /> }),
             // 지금 탭은 아이콘 뒤에 하늘색 알약을 깔아 한눈에 보이게 합니다
             tabBarIcon: ({ color, focused }) => (
-              <View style={[styles.pill, focused && styles.pillOn]}>
+              <View
+                style={[
+                  styles.pill,
+                  { width: PILL.width * zoom, height: PILL.height * zoom },
+                  focused && styles.pillOn,
+                ]}
+              >
                 <MaterialCommunityIcons
                   name={tab.icon}
-                  size={28}
+                  size={ICON * zoom}
                   color={color as string}
                 />
               </View>
@@ -88,21 +107,8 @@ const styles = StyleSheet.create({
   logo: { width: 28, height: 28, borderRadius: 7 },
   logoText: { fontSize: 20, fontWeight: "800", color: colors.text },
   headerTitle: { fontWeight: "800" },
-  // 탭 한 칸의 안쪽 높이(BAR_HEIGHT 에서 위아래 여백 5 씩 뺀 54) 안에 아이콘 칸 34 와 이름 18 이 들어갑니다
-  tabIcon: { width: 60, height: 34 },
-  tabLabel: {
-    fontSize: 13,
-    lineHeight: 18,
-    fontWeight: "700",
-    // 폭 320 인 작은 폰의 칸(안쪽 54)보다 "목표 단어"(57)가 넓어, 잘리지 않고 여백으로 조금 나가게 합니다
-    maxWidth: 62,
-  },
-  pill: {
-    width: 60,
-    height: 32,
-    borderRadius: 16,
-    alignItems: "center",
-    justifyContent: "center",
-  },
+  // 폭 320 인 작은 폰의 칸(안쪽 54)보다 "목표 단어"(57)가 넓어, 잘리지 않고 여백으로 조금 나가게 합니다
+  tabLabel: { fontWeight: "700", maxWidth: "115%" },
+  pill: { borderRadius: 99, alignItems: "center", justifyContent: "center" },
   pillOn: { backgroundColor: colors.primarySoft },
 });

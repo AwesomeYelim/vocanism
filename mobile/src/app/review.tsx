@@ -11,7 +11,6 @@ import {
 } from "react-native";
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button } from "@/components/button";
 import { FlipCard } from "@/components/flip-card";
@@ -22,6 +21,7 @@ import { Pop } from "@/components/pop";
 import { Pressable } from "@/components/pressable";
 import { ProgressBar } from "@/components/progress-bar";
 import { RootChips } from "@/components/root-chip";
+import { useScreenFit } from "@/components/screen-fit";
 import { speak, SpeakButton } from "@/components/speak-button";
 import { SpeechDiag } from "@/components/speech-diag";
 import { StatTile } from "@/components/stat-tile";
@@ -87,6 +87,7 @@ const GAME = Platform.OS === "web";
 // 맞히면 "다음" 없이 바로 건너가고(방금 맞힌 단어의 어근 칩은 다음 문제 아래에 남음), 틀리면 물에 빠져 정답을 보여 줍니다
 export default function Review() {
   const db = useDb();
+  const { bottom } = useScreenFit();
   const { deck, lesson } = useLocalSearchParams<{
     deck?: string;
     lesson?: string;
@@ -506,7 +507,7 @@ export default function Review() {
       <View style={styles.screen}>
         {header}
         <ScrollView
-          contentContainerStyle={styles.page}
+          contentContainerStyle={[styles.page, { paddingBottom: 20 + bottom }]}
           keyboardShouldPersistTaps="handled"
         >
           {topPart}
@@ -547,7 +548,10 @@ export default function Review() {
         </View>
         <ScrollView
           style={styles.dock}
-          contentContainerStyle={styles.dockPage}
+          contentContainerStyle={[
+            styles.dockPage,
+            { paddingBottom: 12 + bottom },
+          ]}
           keyboardShouldPersistTaps="handled"
         >
           {isMatch ? (
@@ -669,7 +673,7 @@ function Finished({
   after?: Level;
   todayXp: number | null;
 }) {
-  const insets = useSafeAreaInsets();
+  const { bottom } = useScreenFit();
   const correct = results.filter((r) => r.correct).length;
   const earned = results.filter((r) => r.correct && r.due).length;
   const levelUp = before && after && after.level > before.level;
@@ -741,7 +745,7 @@ function Finished({
           </Text>
         )}
       </ScrollView>
-      <View style={[styles.footer, { paddingBottom: 12 + insets.bottom }]}>
+      <View style={[styles.footer, { paddingBottom: 12 + bottom }]}>
         <Button title="처음으로" onPress={() => router.back()} />
       </View>
     </View>

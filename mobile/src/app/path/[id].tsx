@@ -21,6 +21,7 @@ import Svg, { Path } from "react-native-svg";
 import { Friend } from "@/components/friend";
 import { Pressable } from "@/components/pressable";
 import { ProgressBar } from "@/components/progress-bar";
+import { useScreenFit } from "@/components/screen-fit";
 import { Sea } from "@/components/sea";
 import { colors } from "@/components/theme";
 import { deckLessons, getDeck, type Lesson } from "@/db/repo";
@@ -109,6 +110,7 @@ function Place({ picture, x, y }: { picture: Picture; x: number; y: number }) {
 export default function LessonPath() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const db = useDb();
+  const { bottom } = useScreenFit();
   const [title, setTitle] = useState("");
   const [lessons, setLessons] = useState<Lesson[] | null>(null);
 
@@ -174,7 +176,10 @@ export default function LessonPath() {
           </View>
           <FlatList
             data={rows}
-            contentContainerStyle={styles.list}
+            contentContainerStyle={[
+              styles.list,
+              { paddingBottom: 28 + bottom },
+            ]}
             keyExtractor={(row) => (row === "goal" ? row : String(row.index))}
             getItemLayout={(_, index) => ({
               length: index ? ROW : GOAL_ROW,
@@ -470,7 +475,7 @@ const styles = StyleSheet.create({
   },
   count: { fontSize: 15, fontWeight: "800", color: colors.text },
   // 레슨이 적으면 첫 레슨이 화면 아래에 오게
-  list: { flexGrow: 1, justifyContent: "flex-end", paddingBottom: 28 },
+  list: { flexGrow: 1, justifyContent: "flex-end" },
   row: { height: ROW, alignItems: "center" },
   lane: { width: WIDTH, height: ROW },
   picture: { position: "absolute" },

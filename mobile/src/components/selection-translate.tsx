@@ -35,6 +35,10 @@ const unlockSpeech = () => {
 const removeTooltips = () =>
   document.querySelectorAll(".vocanism-tooltip").forEach((el) => el.remove());
 
+// 아래 탭 줄의 높이(탭이 없는 화면이면 0)
+const tabBarHeight = () =>
+  document.querySelector("[role=tablist]")?.getBoundingClientRect().height ?? 0;
+
 const isFormTarget = (target: EventTarget | null) =>
   target instanceof Element &&
   !!target.closest("input, textarea, select, .vocanism-tooltip");
@@ -56,7 +60,7 @@ async function showFor(selection: Selection, touch: boolean) {
           position: "fixed",
           left: "12px",
           right: "12px",
-          bottom: "72px",
+          bottom: `${Math.max(72, tabBarHeight() + 8)}px`,
           fontSize: "16px",
           padding: "10px 12px",
           borderRadius: "10px",

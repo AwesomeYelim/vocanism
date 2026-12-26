@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
 
 import { Pressable } from "@/components/pressable";
+import { useScreenFit } from "@/components/screen-fit";
 import { SelectionTranslate } from "@/components/selection-translate";
 import { colors } from "@/components/theme";
 import { migrateDbIfNeeded } from "@/db/schema";
@@ -134,6 +135,8 @@ function useAccountDatabase(owner: boolean, onError: (e: unknown) => void) {
 // 화면을 주소로 바로 열거나 새로고침해도 그 아래에 첫 화면(탭)을 깔아 둡니다("처음으로"·뒤로 가기가 첫 화면으로)
 export const unstable_settings = { anchor: "(tabs)" };
 
+const FULL = { backgroundColor: colors.background };
+
 export default function RootLayout() {
   const { owner, borrowed, stuck } = useTabRole();
   // 저장소를 못 열면 빈 화면 대신 이유를 보여 줍니다(브라우저가 지원하지 않는 경우 등)
@@ -191,6 +194,7 @@ export default function RootLayout() {
   // 효과음 녹음을 미리 받아 두고, 쌓인 화면이 줄면(뒤로 가기) 소리를 냅니다
   useEffect(() => sound.load(), []);
   const depth = useRef(1);
+  const { bottom } = useScreenFit();
 
   if (dbError)
     return (
@@ -229,7 +233,8 @@ export default function RootLayout() {
       <SelectionTranslate />
       <Stack
         screenOptions={{
-          contentStyle: { backgroundColor: colors.background },
+          // 맨 아래 단추·글이 iPhone 홈 막대에 가리지 않게 비웁니다. 바탕이 화면 끝까지 이어지는 화면은 FULL 로 두고 스스로 비웁니다
+          contentStyle: { ...FULL, paddingBottom: bottom },
           headerBackButtonDisplayMode: "minimal",
           headerTitleStyle: { fontWeight: "800" },
         }}
@@ -241,7 +246,10 @@ export default function RootLayout() {
           },
         }}
       >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="(tabs)"
+          options={{ headerShown: false, contentStyle: FULL }}
+        />
         <Stack.Screen name="import" options={{ title: "단어장 추가" }} />
         <Stack.Screen name="login" options={{ title: "로그인" }} />
         <Stack.Screen
@@ -249,10 +257,17 @@ export default function RootLayout() {
           options={{ title: "보스전", gestureEnabled: false }}
         />
         <Stack.Screen name="deck/[id]" options={{ title: "단어장" }} />
-        <Stack.Screen name="path/[id]" options={{ title: "레슨" }} />
+        <Stack.Screen
+          name="path/[id]"
+          options={{ title: "레슨", contentStyle: FULL }}
+        />
         <Stack.Screen
           name="review"
-          options={{ title: "오늘의 복습", gestureEnabled: false }}
+          options={{
+            title: "오늘의 복습",
+            gestureEnabled: false,
+            contentStyle: FULL,
+          }}
         />
       </Stack>
     </DbProvider>
