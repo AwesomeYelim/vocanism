@@ -28,8 +28,7 @@ export async function POST(req: Request) {
 
     const result = await sendPush(to, {
       title: '알림을 켰어요',
-      // 시각은 vercel.json 의 crons(한국 9시·19시)와 같게 적습니다
-      body: '매일 오전 9시쯤과 저녁 7시쯤, 복습할 단어가 있으면 알려 드릴게요',
+      body: '복습할 단어가 있으면 알려 드릴게요',
       tag: 'test',
     });
     if (result === 'gone') {

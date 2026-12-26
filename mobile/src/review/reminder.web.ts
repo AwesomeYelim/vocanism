@@ -134,7 +134,7 @@ async function upload(db: SQLiteDatabase, sub: PushSubscription) {
   return data === true;
 }
 
-// 구독을 서버에 처음 올린 직후 서버에서 알림을 하나 보냅니다(서버 → 푸시 서버 → 이 기기까지 되는지, 몇 시에 오는지 알려 줌).
+// 구독을 서버에 처음 올린 직후 서버에서 알림을 하나 보냅니다(서버 → 푸시 서버 → 이 기기까지 되는지).
 // 구독마다 한 번만 보내고, 겹쳐 불려도 두 번 보내지 않게 보내기 전에 적어 둡니다
 async function hello(sub: PushSubscription) {
   if (getSetting(GREETED_KEY) === sub.endpoint) return;
