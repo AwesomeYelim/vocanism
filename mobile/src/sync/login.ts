@@ -9,6 +9,7 @@ import { router } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
 
+import { releaseDatabase } from "@/db/leave";
 import { beforeSignOut } from "@/review/reminder";
 import { getSetting, removeSetting, setSetting } from "@/settings";
 import { leaveAccount } from "@/sync/account-db";
@@ -112,6 +113,8 @@ async function visit(
   });
   if (error || !data.url) throw failure(error?.code, error?.message);
   if (web) {
+    // 돌아온 화면이 저장소를 바로 열 수 있게 먼저 놓습니다
+    await releaseDatabase();
     window.location.assign(data.url);
     return false;
   }

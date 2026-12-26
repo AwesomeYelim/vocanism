@@ -7,6 +7,7 @@ import { BackButton } from "@/components/back-button";
 import { Pressable } from "@/components/pressable";
 import { SelectionTranslate } from "@/components/selection-translate";
 import { colors } from "@/components/theme";
+import "@/db/leave";
 import { migrateDbIfNeeded } from "@/db/schema";
 import {
   DB_LOCK,
@@ -47,7 +48,7 @@ if (Platform.OS === "web")
 
 // 원인을 iPhone 화면만 보고 알 수 있게, 실패하면 단계·시도 횟수·잠금·들어온 방법을 오류 아래 적습니다
 // BUILD 는 화면에 보이는 판 표시(예전 판이 캐시로 남아 있는지 가리려고). 열기 흐름을 고칠 때 올립니다
-const BUILD = "1226b";
+const BUILD = "1226c";
 const trace = { step: "lock", tries: 0 };
 async function describeState() {
   if (!multiTab) return `[${BUILD} · ${trace.step} · 한 탭 방식]`;
@@ -219,10 +220,10 @@ export default function RootLayout() {
     return (
       <View style={styles.other}>
         <Text style={styles.otherText}>
-          이 브라우저에서 단어 저장소를 열지 못했어요.{"\n"}
+          단어 저장소를 열지 못했어요.{"\n"}
+          앱을 완전히 닫았다가 다시 열어 주세요.{"\n"}
+          로그인해 두었다면 단어와 기록은 서버에 그대로 있어요.{"\n\n"}
           {dbError}
-          {multiTab &&
-            "\n\nSafari 의 다른 vocanism 탭을 닫고 다시 시도해 주세요."}
         </Text>
         {multiTab && (
           <Pressable

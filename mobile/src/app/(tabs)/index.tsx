@@ -1,6 +1,12 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 import { Button } from "@/components/button";
 import { GoalBar } from "@/components/goal-bar";
@@ -44,6 +50,10 @@ const HEATMAP_DAYS = 18 * 7;
 export default function Home() {
   const db = useDb();
   const [decks, setDecks] = useState<Deck[]>([]);
+  // 단어장이 정말 없는 것과 아직 못 읽은 것을 가립니다(이력이 사라진 것처럼 보이지 않게)
+  const [loaded, setLoaded] = useState(false);
+  // 새 기기에서 로그인한 뒤 서버의 단어와 기록을 처음 받는 중
+  const [receiving, setReceiving] = useState(false);
   const [stats, setStats] = useState({ answered: 0, correct: 0 });
   const [refreshing, setRefreshing] = useState(false);
   const [syncNote, setSyncNote] = useState<string | null>(null);
@@ -69,7 +79,10 @@ export default function Home() {
   const reload = useCallback(() => {
     // 계정을 바꾸는 순간 앞 계정 저장소가 닫히면 그 조회는 실패하는데, 새 저장소로 화면이 다시 그려지므로 버립니다
     Promise.all([
-      listDecks(db).then(setDecks),
+      listDecks(db).then((d) => {
+        setDecks(d);
+        setLoaded(true);
+      }),
       todayStats(db).then(setStats),
       studyStreak(db).then(setStreak),
       xpStats(db).then(setLevel),
@@ -88,15 +101,21 @@ export default function Home() {
         // 저장소가 열린 뒤에 맞춥니다. 열리는 중(로그인하고 돌아온 직후 등)에는 저장소 이름이 비어 있어
         // syncNow 가 이 계정 저장소가 아니라고 보고 그냥 건너뛰었습니다
         await db.getFirstAsync("SELECT 1");
-        setLost(!!dbOwner(db) && !(await currentAccount()));
+        const signedIn = await currentAccount();
+        setLost(!!dbOwner(db) && !signedIn);
+        setReceiving(!!signedIn && !lastSyncAt());
         const r = await syncNow(db);
         if (r && (r.pulled || force))
           setCloudNote(`맞췄어요 · 받음 ${r.pulled} · 올림 ${r.pushed}`);
+        // 받은 단어를 바로 보여 줍니다
+        if (r?.pulled) reload();
       } catch (e) {
         setCloudNote(e instanceof Error ? e.message : String(e));
+      } finally {
+        setReceiving(false);
       }
     },
-    [db],
+    [db, reload],
   );
 
   // 카카오·Google 화면에서 돌아왔으면 로그인을 마무리하고 맞춥니다. 실패하면 이유를 보여 줍니다
@@ -194,15 +213,17 @@ export default function Home() {
             {/* 기록을 다 읽기 전에는 말하지 않습니다(단어장이 있는데 "단어장을 만들면"이 잠깐 보이지 않게) */}
             <VocanoScene
               message={
-                streak &&
-                greeting({
-                  hasCards,
-                  reached: xp >= goal,
-                  streak: streak.streak,
-                  doneToday: streak.doneToday,
-                  due,
-                  fresh,
-                })
+                receiving && !hasCards
+                  ? "내 단어를 받아 오고 있어요.\n잠깐만 기다려 주세요!"
+                  : streak &&
+                    greeting({
+                      hasCards,
+                      reached: xp >= goal,
+                      streak: streak.streak,
+                      doneToday: streak.doneToday,
+                      due,
+                      fresh,
+                    })
               }
             />
             <View style={styles.todayBody}>
@@ -252,35 +273,59 @@ export default function Home() {
         </View>
       }
       ListEmptyComponent={
-        <View style={styles.box}>
-          <Text style={styles.section}>단어장을 만들어 볼까요</Text>
-          {account && (
-            <Text style={styles.muted}>
-              전에 모은 단어가 안 보이면 다른 방법으로 로그인한 것일 수 있어요.
-              로그아웃하고 전에 쓰던 방법으로 다시 로그인해 보세요.
+        !loaded || receiving ? (
+          <View style={styles.box}>
+            <Text style={styles.section}>
+              {receiving
+                ? "내 단어와 기록을 받아 오고 있어요"
+                : "단어장을 여는 중이에요"}
             </Text>
-          )}
-          <Text style={styles.muted}>
-            준비된 단어장을 고르거나, 가지고 있는 단어를 넣으면 바로 시작할 수
-            있어요.
-          </Text>
-          <Button
-            title="준비된 단어장 고르기"
-            onPress={() => router.push("/words")}
-          />
-          <Button
-            title="내 단어 붙여넣기"
-            variant="plain"
-            onPress={() => router.push("/import")}
-          />
-          <Button
-            title="Notion 에서 가져오기"
-            variant="plain"
-            onPress={() =>
-              router.push({ pathname: "/import", params: { mode: "notion" } })
-            }
-          />
-        </View>
+            <Text style={styles.muted}>
+              {receiving
+                ? "처음 한 번은 조금 걸려요. 다 받으면 여기에 바로 보여요."
+                : "오래 걸리면 앱을 완전히 닫았다가 다시 열어 주세요."}
+            </Text>
+            <ActivityIndicator color={colors.primary} />
+          </View>
+        ) : (
+          <View style={styles.box}>
+            <Text style={styles.section}>단어장을 만들어 볼까요</Text>
+            {account && (
+              <>
+                <Text style={styles.muted}>
+                  {cloudNote && `${cloudNote}\n`}전에 모은 단어가 안 보이면 다시
+                  받아 보세요. 그래도 없으면 다른 방법으로 로그인한 것일 수
+                  있어요.
+                </Text>
+                <Button
+                  title="내 단어 다시 받기"
+                  onPress={onRefresh}
+                  disabled={refreshing}
+                />
+              </>
+            )}
+            <Text style={styles.muted}>
+              준비된 단어장을 고르거나, 가지고 있는 단어를 넣으면 바로 시작할 수
+              있어요.
+            </Text>
+            <Button
+              title="준비된 단어장 고르기"
+              onPress={() => router.push("/words")}
+            />
+            <Button
+              title="내 단어 붙여넣기"
+              variant="plain"
+              onPress={() => router.push("/import")}
+            />
+            <Button
+              title="Notion 에서 가져오기"
+              variant="plain"
+              onPress={() =>
+                router.push({ pathname: "/import", params: { mode: "notion" } })
+              }
+            />
+          </View>
+        )
       }
       renderItem={({ item }) => (
         <Pressable

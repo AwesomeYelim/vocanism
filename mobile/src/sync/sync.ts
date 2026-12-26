@@ -223,21 +223,26 @@ export type SyncSummary = { pulled: number; pushed: number; at: string };
 // 그 줄이 기준보다 이른 시각으로 남아 영영 안 올라가기 때문입니다. 이미 올린 줄은 서버가 같은 시각이면 무시합니다
 const PUSH_OVERLAP_MS = 10 * 60_000;
 
-let running: { db: SQLiteDatabase; done: Promise<SyncSummary | null> } | null =
-  null;
+let running: {
+  db: SQLiteDatabase;
+  userId: string;
+  done: Promise<SyncSummary | null>;
+} | null = null;
 
 // 로그인 안 했으면 null. 한 번에 하나만 돕니다(브라우저 탭 여러 개여도 차례로).
 // 계정을 바꿔 저장소가 달라졌으면 앞 계정 것을 기다리지 않고 따로 합니다
-export function syncNow(db: SQLiteDatabase) {
-  if (running?.db === db) return running.done;
+export async function syncNow(db: SQLiteDatabase) {
+  // 로그인부터 확인합니다. 로그인하기 전에 시작한 맞추기(할 일이 없음)를 로그인한 뒤의 맞추기가
+  // 같은 것으로 알고 함께 끝내면, 새 기기에서 이력을 받지 않습니다
+  const { data } = await supabase.auth.getSession();
+  const userId = data.session?.user.id;
+  // 이 저장소가 지금 계정 것일 때만(계정을 바꾸는 사이 다른 사람 단어를 올리지 않게)
+  if (!userId || dbOwner(db) !== userId) return null;
+  if (running?.db === db && running.userId === userId) return running.done;
   const done = oneTabAtATime("sync", async () => {
     try {
-      const { data } = await supabase.auth.getSession();
-      const userId = data.session?.user.id;
-      if (!userId) return null;
-      // 이 저장소가 지금 계정 것일 때만(계정을 바꾸는 사이 다른 사람 단어를 올리지 않게)
+      // 차례를 기다리는 사이 계정이 바뀌었을 수 있습니다
       if (dbOwner(db) !== userId) return null;
-
       const startedAt = new Date().toISOString();
       const since = getSetting(key(userId, "pushed")) ?? "";
       let pulled = 0;
@@ -255,10 +260,10 @@ export function syncNow(db: SQLiteDatabase) {
       setSetting("sync:lastAt", startedAt);
       return { pulled, pushed, at: startedAt };
     } finally {
-      if (running?.db === db) running = null;
+      if (running?.db === db && running.userId === userId) running = null;
     }
   });
-  running = { db, done };
+  running = { db, userId, done };
   return done;
 }
 
