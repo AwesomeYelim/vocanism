@@ -1,7 +1,7 @@
-import * as Speech from "expo-speech";
 import { useEffect } from "react";
 import { Platform } from "react-native";
 
+import { say } from "@/components/speak-button";
 import { watchSpeech } from "@/components/speech-diag";
 import { colors } from "@/components/theme";
 import { translate } from "@/web-api";
@@ -16,10 +16,7 @@ const TOUCH_DELAY_MS = 700;
 const SPEAKER_SVG =
   '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z"/></svg>';
 
-const speak = (text: string) => {
-  Speech.stop();
-  Speech.speak(text, { language: "en-US" });
-};
+const speak = (text: string) => say(text).catch(() => undefined);
 
 // iPhone Safari 는 누른 동작 안에서 한 번 읽어 준 뒤에야, 누르지 않고 읽는 것(듣기 문제가 나오자마자 읽기,
 // 고른 글자 읽기)도 소리를 냅니다. 누르기 시작(touchstart)은 누른 동작으로 치지 않아서 첫 클릭 때 빈 문장을 한 번 읽어 둡니다
@@ -28,7 +25,7 @@ const unlockSpeech = () => {
   if (speechUnlocked || !("speechSynthesis" in window)) return;
   speechUnlocked = true;
   const blank = new SpeechSynthesisUtterance("");
-  const watch = watchSpeech("unlock", blank);
+  const watch = watchSpeech("unlock", 0, blank);
   window.speechSynthesis.speak(blank);
   watch.after();
 };

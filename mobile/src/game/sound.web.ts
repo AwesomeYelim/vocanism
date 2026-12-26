@@ -97,6 +97,8 @@ export const sound = {
   load,
   // 소리 장치의 지금 상태(발음 진단 글에 적음, components/speech-diag.tsx)
   state: (): string => ctx?.state ?? "없음",
+  // 마지막으로 소리를 낸 뒤 지난 시간(ms, 발음 진단 글에 적음)
+  idle: () => performance.now() - pressedAt,
   // 단추를 누른 소리(components/pressable.tsx)
   ui(name: UiSound) {
     const t = now();
