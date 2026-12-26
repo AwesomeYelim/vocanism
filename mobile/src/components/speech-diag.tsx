@@ -72,6 +72,25 @@ function lines() {
     .join("\n");
 }
 
+// 실제 기기에서 무슨 일이 있었는지 화면을 보지 않고도 알 수 있게, 읽을 때마다 이 기록을 서버 기록에 남깁니다
+// (app/api/diag, 웹만. 한 번 열 때 몇 번까지만). 기기 종류와 소리 상태뿐이고 누구인지는 보내지 않습니다
+const MAX_REPORTS = 8;
+let reports = 0;
+function report() {
+  if (Platform.OS !== "web" || reports >= MAX_REPORTS) return;
+  reports++;
+  const session = (
+    navigator as { audioSession?: { type: string; state: string } }
+  ).audioSession;
+  fetch("/api/diag", {
+    method: "POST",
+    body: `${lines()}\n소리 세션 ${
+      session ? `${session.type}/${session.state}` : "없음"
+    } · 효과음 장치 ${sound.state()}`,
+    keepalive: true,
+  }).catch(() => undefined);
+}
+
 function publish() {
   snapshot = shown ? lines() : "";
   listeners.forEach((listener) => listener());
@@ -125,6 +144,7 @@ export function watchSpeech(from: From, blank?: SpeechSynthesisUtterance) {
       shown = true;
     }
     publish();
+    if (from !== "unlock") report();
   }, LATER_MS);
   return {
     callbacks: {
