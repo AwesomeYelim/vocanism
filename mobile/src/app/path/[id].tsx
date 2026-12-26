@@ -105,7 +105,7 @@ function Place({ picture, x, y }: { picture: Picture; x: number; y: number }) {
 
 // 단어장 하나의 레슨 길. 10단어씩 한 레슨이고, 앞 레슨을 다 봐야 다음 레슨이 열립니다.
 // 레슨 하나가 섬 하나입니다: 못 연 레슨은 바닷속 그림자이고, 차례가 되면 솟아오르고, 끝내면 다음 섬으로 다리가 놓입니다.
-// 왕관(최대 3개, 그 레슨 단어를 얼마나 익혔는지)이 늘수록 섬에 꽃·나무·집이 생기고, 맨 위에서 자던 큰 화산은 왕관을 다 모으면 깨어나 축포를 쏩니다.
+// 왕관(최대 3개, 그 레슨 단어를 얼마나 익혔는지)이 늘수록 섬에 꽃·나무·집이 생기고, 맨 위에서 자던 큰 화산은 레슨을 모두 끝내 도착하면 깨어나 축포를 쏩니다(왕관은 그 뒤에도 모읍니다).
 // 아래에서 위로 건너 올라가므로 첫 레슨이 맨 아래에 있습니다. 끝낸 레슨은 다시 눌러 연습할 수 있습니다
 export default function LessonPath() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -364,7 +364,8 @@ function LessonIsland({
   );
 }
 
-// 길 끝의 화산. 마지막 레슨을 끝내면 다리가 놓이고 보카노가 도착합니다
+// 길 끝의 화산. 마지막 레슨을 끝내면 다리가 놓이고 보카노가 도착해 화산이 깨어납니다.
+// 왕관을 다 모으는 데는 몇 주가 걸려서(복습 날짜가 돌아와야 함) 깨어나는 것은 거기에 묶지 않습니다
 function Goal({
   x,
   from,
@@ -384,7 +385,7 @@ function Goal({
     <View style={[styles.row, { height: GOAL_ROW }]}>
       <View style={[styles.lane, { height: GOAL_ROW }]}>
         <Place
-          picture={all ? PICTURES.volcanoParty : PICTURES.volcano}
+          picture={reached ? PICTURES.volcanoParty : PICTURES.volcano}
           x={x}
           y={y}
         />
@@ -397,11 +398,13 @@ function Goal({
           </>
         )}
         {/* 화산(축포를 쏠 때는 색종이) 바로 위 */}
-        <Sign x={x} y={y - (all ? 206 : 158)} tone="done">
+        <Sign x={x} y={y - (reached ? 206 : 158)} tone="done">
           <Text style={styles.signText}>
             {all
-              ? "왕관을 다 모았어요! 화산이 깨어났어요"
-              : `왕관 ${total}개를 모으면 화산이 깨어나요`}
+              ? "왕관을 다 모았어요!"
+              : reached
+              ? "화산이 깨어났어요! 왕관도 모아 봐요"
+              : "끝까지 건너면 화산이 깨어나요"}
           </Text>
         </Sign>
       </View>
