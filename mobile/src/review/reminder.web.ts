@@ -10,8 +10,8 @@ import { supabase } from "@/sync/supabase";
 // 서버(Supabase push_subscriptions)에 올리고, 서버(app/api/push/tick)가 매일 REMINDER_HOURS 시(한국 시간)에 보냅니다.
 // 문구는 앱을 열 때마다 새로 올립니다. 구독은 로그인한 계정 것이라 로그아웃하면 풉니다
 const DAYS_AHEAD = 7;
-// 시험 알림을 이미 보낸 구독 주소(이 기기에 저장)
-const GREETED_KEY = "reminder:greeted";
+// 시험 알림을 이미 보낸 구독 주소(이 기기에 저장). 서버의 보내는 방식을 고치면 숫자를 올려 한 번 더 보내 봅니다
+const GREETED_KEY = "reminder:greeted2";
 
 // 푸시 서명 키(VAPID)의 공개 쪽이라 비밀이 아닙니다(서버 libs/push.ts 와 같은 값).
 // 개인 키는 서버(Vercel 환경 변수 VAPID_PRIVATE_KEY)에만 둡니다

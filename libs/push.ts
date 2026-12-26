@@ -93,10 +93,11 @@ export async function sendPush(to: Target, message: Message) {
           publicKey: VAPID_PUBLIC_KEY,
           privateKey,
         },
+        // Topic(아직 안 닿은 알림을 새 것으로 바꾸는 머리글)은 붙이지 않습니다. 'daily' 를 붙였을 때 Apple 이
+        // 400 BadWebPushTopic 으로 거절해 iPhone 에 매일 알림이 하나도 안 갔습니다(2026-12-26).
+        // 알림 간격(10시간)이 TTL 보다 길어 두 개가 함께 기다릴 일도 없습니다
         TTL: TTL_SECONDS,
         urgency: 'normal',
-        // 같은 종류 알림이 아직 안 닿았으면 새 것으로 바꿔 둡니다
-        topic: message.tag,
       },
     );
     return 'sent';
