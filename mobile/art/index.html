@@ -33,7 +33,7 @@
       시작하는 것은 public 폴더).
     </p>
     <script type="module">
-      // 앱의 그림을 한곳에서 뽑습니다: 레슨 길의 섬·다리·화산, 캐릭터 보카노(webp), 앱 아이콘(png). 모두 직접 만든 모양입니다.
+      // 앱의 그림을 한곳에서 뽑습니다: 섬 지도의 섬·다리·화산, 캐릭터 보카노(webp), 앱 아이콘(png). 모두 직접 만든 모양입니다.
       // 섬을 보는 각도는 복습 장면(src/components/hop-scene.web.tsx)과 같고, 색은 src/components/theme.ts 의 새벽 바다입니다
       import * as THREE from "three";
       import {
@@ -46,7 +46,7 @@
       // 화면 1px 기준으로 3D 1칸이 몇 px 인지, 그리고 고해상도 화면용으로 몇 배로 뽑는지
       const UNIT = 46;
       const SCALE = 3;
-      // 레슨 길에서 다음 섬까지의 거리(px). src/app/path/[id].tsx 의 SWAY·ROW 와 같아야 다리가 맞습니다
+      // 섬 지도에서 다음 섬까지의 거리(px). src/app/(tabs)/map.tsx 의 SWAY·ROW 와 같아야 다리가 맞습니다
       const STEP_X = 64;
       const STEP_Y = 168;
 

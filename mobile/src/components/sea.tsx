@@ -4,9 +4,9 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
 import { colors } from "@/components/theme";
 
-// 바다 배경(섬 지도, 레슨 길). 먼 쪽인 위가 밝고 아래로 갈수록 짙어집니다
+// 바다 배경(섬 지도). 먼 쪽인 위가 밝고 아래로 갈수록 짙어집니다
 export function Sea() {
-  // 두 화면이 함께 떠 있을 수 있어 색 이름을 그림마다 다르게 씁니다(friend-scene.tsx 의 하늘과 같은 이유)
+  // 색 이름은 문서 전체에서 하나뿐이어야 해서 그림마다 다르게 씁니다
   const water = useId();
   return (
     <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>

@@ -485,43 +485,43 @@ export const getDailyGoal = () =>
   Number(getMySetting(GOAL_KEY)) || DAILY_GOALS[0];
 export const setDailyGoal = (xp: number) => setMySetting(GOAL_KEY, String(xp));
 
-// 레슨: 단어장을 넣은 순서대로 10단어씩 나눈 것. 앞 레슨을 다 봐야 다음 레슨이 열립니다
+// 레슨: 단어장을 넣은 순서대로 10단어씩 나눈 것. 섬·구간으로 묶는 것은 review/journey.ts
 export const LESSON_SIZE = 10;
 
-export type Lesson = {
-  index: number;
-  cards: CardRow[];
-  // 왕관 0~3: 다 봄 → 다 복습 단계 → 다 익힘(3주 이상 기억)
-  crowns: number;
-  locked: boolean;
-};
-
-export async function deckLessons(db: SQLiteDatabase, deckId: string) {
-  const cards = await db.getAllAsync<CardRow>(
-    `SELECT * FROM cards WHERE deck_id = ? AND deleted_at IS NULL AND needs_check = 0
-     ORDER BY created_at`,
-    deckId,
+// 섬 지도의 길에 놓을 카드 전부. 먼저 만든 단어장부터, 그 안에서는 넣은 순서대로
+export const journeyCards = (db: SQLiteDatabase) =>
+  db.getAllAsync<
+    Pick<CardRow, "id" | "deck_id" | "state" | "stability"> & { title: string }
+  >(
+    `SELECT c.id, c.deck_id, c.state, c.stability, d.title
+     FROM cards c JOIN decks d ON d.id = c.deck_id
+     WHERE c.deleted_at IS NULL AND d.deleted_at IS NULL AND c.needs_check = 0
+     ORDER BY d.created_at, d.id, c.created_at, c.id`,
   );
-  const lessons: Lesson[] = [];
-  for (let i = 0; i < cards.length; i += LESSON_SIZE) {
-    const part = cards.slice(i, i + LESSON_SIZE);
-    const crowns = part.every((c) => c.state !== State.New)
-      ? part.every((c) => c.state === State.Review)
-        ? part.every((c) => c.stability >= MASTERED_STABILITY)
-          ? 3
-          : 2
-        : 1
-      : 0;
-    const prev = lessons[lessons.length - 1];
-    lessons.push({
-      index: lessons.length,
-      cards: part,
-      crowns,
-      locked: !!prev && (prev.locked || prev.crowns === 0),
-    });
-  }
-  return lessons;
+
+// 가장 최근에 처음 배운 카드
+export async function lastLearnedCard(db: SQLiteDatabase) {
+  const row = await db.getFirstAsync<{ card_id: string }>(
+    `SELECT card_id FROM review_logs WHERE prev_state = ?
+     ORDER BY reviewed_at DESC LIMIT 1`,
+    State.New,
+  );
+  return row?.card_id ?? null;
 }
+
+// 단어장의 index 번째 레슨 단어(journeyCards 와 같은 순서)
+export const lessonCards = (
+  db: SQLiteDatabase,
+  deckId: string,
+  index: number,
+) =>
+  db.getAllAsync<CardRow>(
+    `SELECT * FROM cards WHERE deck_id = ? AND deleted_at IS NULL AND needs_check = 0
+     ORDER BY created_at, id LIMIT ? OFFSET ?`,
+    deckId,
+    LESSON_SIZE,
+    LESSON_SIZE * index,
+  );
 
 // 간격별 기억률: 익힌 카드(복습 단계)를 며칠 만에 다시 봤을 때 처음에 맞힌 비율
 export const RETENTION_BUCKETS = ["1일", "2~7일", "8~30일", "31일 이상"];

@@ -2,8 +2,8 @@ import type { SQLiteDatabase } from "expo-sqlite";
 
 import {
   type CardRow,
-  deckLessons,
   distractorPool,
+  lessonCards,
   todayQueue,
 } from "@/db/repo";
 import { State } from "@/review/scheduler";
@@ -183,7 +183,7 @@ export async function buildSession(
   lesson?: { deckId: string; index: number },
 ) {
   const cards = lesson
-    ? (await deckLessons(db, lesson.deckId))[lesson.index]?.cards ?? []
+    ? await lessonCards(db, lesson.deckId, lesson.index)
     : await todayQueue(db, SESSION_SIZE);
   // 막 복습 단계에 들어선 카드(뜻이 서로 다른 것)가 넉넉하면 몇 장을 짝 맞추기 한 문제로 묶습니다
   const matchable = shuffle(cards).filter(

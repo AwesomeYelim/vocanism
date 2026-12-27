@@ -332,7 +332,7 @@ export default function Home() {
           sfx="open"
           style={({ pressed }) => [styles.deck, pressed && styles.deckPressed]}
           onPress={() =>
-            router.push({ pathname: "/path/[id]", params: { id: item.id } })
+            router.push({ pathname: "/map", params: { deck: item.id } })
           }
         >
           <MasteryRing

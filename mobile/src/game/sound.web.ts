@@ -115,7 +115,7 @@ export const sound = {
     kit.step(t + 0.12, { vol: 0.5 });
     kit.play("thud", t + 0.52, { vol: 0.3 });
   },
-  // 레슨 길에서 섬이 솟아오르는 물소리(낮고 작게). 누르지 않아도 나는 소리라 소리가 켜져 있을 때만 냅니다
+  // 섬 지도에서 섬이 솟아오르는 물소리(낮고 작게). 누르지 않아도 나는 소리라 소리가 켜져 있을 때만 냅니다
   rise() {
     if (ctx?.state === "running")
       kit?.play("splash", ctx.currentTime + 0.25, { vol: 0.3, rate: 0.75 });
