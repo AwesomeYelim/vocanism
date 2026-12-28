@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { readAloud } from '~/libs/voice';
 
+// 처음 부를 때 모델을 여느라 오래 걸립니다(기본 10초에 끊긴 적이 있음)
+export const maxDuration = 60;
+
 // 앱이 읽는 것은 단어와 짧은 표현이라 이보다 긴 글은 받지 않습니다(그런 글은 기기의 음성 합성으로 읽음)
 const MAX_LENGTH = 80;
 

@@ -1,4 +1,5 @@
 {
+  "fluid": true,
   "buildCommand": "npm run build:app && npm run build",
   "crons": [
     { "path": "/api/push/tick", "schedule": "0 0 * * *" },

@@ -1,7 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { InferenceSession, Tensor } from 'onnxruntime-node';
 import { phonemize } from 'phonemizer';
 
 // 영어 단어를 읽은 소리(WAV)를 만듭니다. 모델은 Kokoro-82M(Apache 2.0)이고 빌드 때 받습니다(libs/fetch-voice.mjs).
@@ -43,12 +42,19 @@ const SYMBOLS: [RegExp, string][] = [
 
 let voice: ReturnType<typeof load> | null = null;
 async function load() {
+  // onnxruntime 은 사용 통계를 Microsoft 로 보내는데, 불러오기 전에 이 값을 정해야 꺼집니다(docs/Privacy.md)
+  process.env.ORT_DISABLE_TELEMETRY = '1';
+  const { InferenceSession, Tensor } = await import('onnxruntime-node');
   const [session, style, tokenizer] = await Promise.all([
-    InferenceSession.create(path.join(DIR, 'model.onnx')),
+    // 배포 서버의 CPU 는 하나라, 여러 줄로 나누면 서로 기다리느라 오히려 느려집니다
+    InferenceSession.create(path.join(DIR, 'model.onnx'), {
+      intraOpNumThreads: 1,
+    }),
     readFile(path.join(DIR, 'voice.bin')),
     readFile(path.join(DIR, 'tokenizer.json'), 'utf8'),
   ]);
   return {
+    Tensor,
     session,
     style: new Float32Array(new Uint8Array(style).buffer),
     vocab: JSON.parse(tokenizer).model.vocab as Record<string, number>,
@@ -83,7 +89,7 @@ function toWav(sound: Float32Array) {
 }
 
 export async function readAloud(text: string) {
-  const { session, style, vocab } = await (voice ??= load());
+  const { Tensor, session, style, vocab } = await (voice ??= load());
   const phonemes = SYMBOLS.reduce(
     (out, [from, to]) => out.replace(from, to),
     (await phonemize(text, 'en-us')).join(' '),

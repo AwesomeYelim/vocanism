@@ -121,10 +121,16 @@ export default function Review() {
     sessionCards(
       db,
       deck ? { deckId: deck, index: lessonIndex } : undefined,
-    ).then((cards) => {
-      preload(cards.map((c) => c.term));
-      buildSession(db, cards).then(setQueue);
-    });
+    )
+      .then((cards) => buildSession(db, cards))
+      .then((questions) => {
+        // 나오자마자 읽어 줄 듣기 문제의 발음부터 받습니다
+        const [listen, rest] = [true, false].map((first) =>
+          questions.filter((q) => LISTEN.has(q.type) === first),
+        );
+        preload([...listen, ...rest].map((q) => q.card.term));
+        setQueue(questions);
+      });
     xpStats(db).then((before) => setLevels({ before }));
   }, [db, deck, lessonIndex]);
 

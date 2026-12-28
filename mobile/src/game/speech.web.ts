@@ -5,7 +5,7 @@
 // 서버가 받는 길이(app/api/speech/route.ts 의 MAX_LENGTH). 더 긴 글은 음성 합성으로 읽습니다
 const MAX_LENGTH = 80;
 // 파일이 이 시간(ms) 안에 안 오면 음성 합성으로 읽습니다
-const WAIT_MS = 4000;
+const WAIT_MS = 6000;
 // 음성 합성은 읽던 것을 멈춘 직후에 시킨 글을 빠뜨리는 일이 있어 이만큼(ms) 쉬었다 읽습니다
 const AFTER_CANCEL_MS = 200;
 // 소리 없는 아주 짧은 WAV
