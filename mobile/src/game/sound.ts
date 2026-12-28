@@ -5,8 +5,6 @@ export type UiSound = "tap" | "start" | "open" | "flip" | "save";
 
 export const sound = {
   load() {},
-  state: () => "없음",
-  idle: () => Infinity,
   ui(_name: UiSound) {},
   back() {},
   hop() {},

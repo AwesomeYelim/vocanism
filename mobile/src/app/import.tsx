@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { router } from "expo-router";
 import { useMemo, useState } from "react";
 import {
   KeyboardAvoidingView,
@@ -25,12 +25,8 @@ type Mode = "paste" | "notion";
 
 // 단어장 추가: 붙여넣기(한 줄 = 단어 뜻) 또는 웹에 게시한 Notion 페이지 링크
 export default function Import() {
-  // 첫 화면의 "Notion 페이지 가져오기"는 Notion 탭으로 바로 엽니다
-  const params = useLocalSearchParams<{ mode?: Mode }>();
   const { bottom } = useScreenFit();
-  const [mode, setMode] = useState<Mode>(
-    params.mode === "notion" ? "notion" : "paste",
-  );
+  const [mode, setMode] = useState<Mode>("paste");
 
   return (
     <KeyboardAvoidingView behavior="padding" style={styles.flex}>
@@ -77,7 +73,9 @@ function PasteForm() {
         sourceType: "paste",
         lines,
       });
-      router.replace({ pathname: "/deck/[id]", params: { id } });
+      // 넣자마자 외울 수 있게 길의 새 섬으로 갑니다. 고칠 단어가 있으면 단어 목록부터 보여 줍니다
+      if (unsure) router.replace({ pathname: "/deck/[id]", params: { id } });
+      else router.dismissTo({ pathname: "/", params: { deck: id } });
     } finally {
       setSaving(false);
     }
@@ -172,7 +170,7 @@ function NotionForm() {
       />
       {message && <Text style={styles.result}>{message}</Text>}
       {message?.startsWith("단어장") && (
-        <Button title="처음으로" variant="plain" onPress={() => router.back()} />
+        <Button title="처음으로" variant="plain" onPress={() => router.dismissTo("/")} />
       )}
     </>
   );

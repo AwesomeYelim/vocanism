@@ -2,44 +2,8 @@ import type { ReactNode } from "react";
 import Svg, { Circle, Path } from "react-native-svg";
 
 // 직접 그린 아이콘. 보카노와 같은 둥근 모서리에 색은 둘뿐입니다(a 가 몸통, b 가 강조).
-// 아래 탭과 숫자 칸처럼 앱의 얼굴이 되는 곳에 쓰고, 뒤로·목록 같은 흔한 단추는 MaterialCommunityIcons 를 그대로 씁니다
+// 맨 위 줄과 숫자 칸처럼 앱의 얼굴이 되는 곳에 쓰고, 뒤로·목록 같은 흔한 단추는 MaterialCommunityIcons 를 그대로 씁니다
 const DRAW = {
-  home: (a: string, b: string) => (
-    <>
-      <Path
-        d="M16 5.5L27 14.5V25A2.5 2.5 0 0 1 24.5 27.5H7.5A2.5 2.5 0 0 1 5 25V14.5Z"
-        fill={a}
-        stroke={a}
-        strokeWidth={3}
-        strokeLinejoin="round"
-      />
-      <Path d="M12.5 29V21A3.5 3.5 0 0 1 19.5 21V29Z" fill={b} />
-    </>
-  ),
-  // 바다 위의 보카노
-  island: (a: string, b: string) => (
-    <>
-      <Path
-        d="M12.6 11.5C13.2 10.4 14 10 15 10H17C18 10 18.8 10.4 19.4 11.5L26 23.5H6Z"
-        fill={a}
-        stroke={a}
-        strokeWidth={2.5}
-        strokeLinejoin="round"
-      />
-      <Path
-        d="M12 12.5L16 18L20 12.5C19.3 10.6 18.5 9.5 17 9.5H15C13.5 9.5 12.7 10.6 12 12.5Z"
-        fill={b}
-      />
-      <Circle cx={16} cy={5} r={2.2} fill={b} />
-      <Path
-        d="M3 28C5.2 26.3 7.4 26.3 9.6 28S14 29.7 16.2 28S20.6 26.3 22.8 28S27 29.7 29 28"
-        fill="none"
-        stroke={a}
-        strokeWidth={2.6}
-        strokeLinecap="round"
-      />
-    </>
-  ),
   // 뿌리를 내린 새싹
   root: (a: string, b: string) => (
     <>
@@ -52,31 +16,6 @@ const DRAW = {
         strokeWidth={2.9}
         strokeLinecap="round"
       />
-    </>
-  ),
-  bubble: (a: string, b: string) => (
-    <>
-      <Path
-        d="M9 5H23A5 5 0 0 1 28 10V17A5 5 0 0 1 23 22H16L10 27.5V22H9A5 5 0 0 1 4 17V10A5 5 0 0 1 9 5Z"
-        fill={a}
-        stroke={a}
-        strokeWidth={1.5}
-        strokeLinejoin="round"
-      />
-      <Circle cx={11.5} cy={13.5} r={2.3} fill={b} />
-      <Circle cx={20.5} cy={13.5} r={2.3} fill={b} />
-    </>
-  ),
-  flag: (a: string, b: string) => (
-    <>
-      <Path
-        d="M9.5 6.5H25.5L22 12.2L25.5 18H9.5Z"
-        fill={b}
-        stroke={b}
-        strokeWidth={2.5}
-        strokeLinejoin="round"
-      />
-      <Path d="M8 5V28" stroke={a} strokeWidth={3.2} strokeLinecap="round" />
     </>
   ),
   // 로고의 불씨

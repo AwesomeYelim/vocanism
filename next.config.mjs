@@ -2,6 +2,22 @@
 const nextConfig = {
   // reactStrictMode: true,
 
+  // 발음 만들기(app/api/speech): 실행 파일이 든 패키지라 묶지 않고 그대로 쓰고, 빌드 때 받은 모델(voice/)을 함께 올립니다.
+  // 함수 하나의 크기 한도가 250MB 라 서버(리눅스 x64)가 안 쓰는 실행 파일은 뺍니다(.npmrc 에서도 그래픽카드용은 안 받음)
+  serverExternalPackages: ['onnxruntime-node', 'phonemizer'],
+  outputFileTracingIncludes: {
+    '/api/speech': [
+      './voice/*',
+      './node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime.so.1',
+    ],
+  },
+  outputFileTracingExcludes: {
+    '/api/speech': [
+      './node_modules/onnxruntime-node/bin/napi-v6/{darwin,win32}/**',
+      './node_modules/onnxruntime-node/bin/napi-v6/linux/arm64/**',
+    ],
+  },
+
   // /app 은 모바일 앱(mobile/)을 웹으로 내보낸 것(public/app, 배포 때 빌드)입니다
   async headers() {
     return [
@@ -25,7 +41,7 @@ const nextConfig = {
     ];
   },
   // 화면은 앱(/app) 하나로 통일합니다. 예전 웹 화면 주소는 같은 내용이 있는 앱 화면으로 보냅니다
-  // (어근 사전 → 어근 탭). 예전 화면 코드는 지웠습니다(되돌리려면 그 커밋을 되돌림)
+  // (어근 사전 → 어근 사전 화면). 예전 화면 코드는 지웠습니다(되돌리려면 그 커밋을 되돌림)
   async redirects() {
     return [
       { source: '/', destination: '/app', permanent: false },

@@ -2,7 +2,7 @@ import { Platform, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 // iPhone 맨 아래 홈 막대(끝에서 13pt 까지)에 닿지 않게 비우는 높이(pt).
-// 애플이 알려 주는 안전 영역(34pt)을 다 비우면 탭 이름 아래에 빈자리가 크게 남습니다
+// 애플이 알려 주는 안전 영역(34pt)을 다 비우면 맨 아래 단추 밑에 빈자리가 크게 남습니다
 const HOME_BAR = 20;
 // 홈 막대가 있는 둥근 화면 iPhone 의 긴 쪽은 812pt 이상이고, 맨 위 상태 표시줄은 높아도 62pt 입니다
 const ROUND_IPHONE = 812;

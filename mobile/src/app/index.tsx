@@ -2,6 +2,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  ActivityIndicator,
   Animated,
   FlatList,
   Image,
@@ -11,18 +12,32 @@ import {
   Text,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 
+import { BrandIcon } from "@/components/brand-icon";
 import { Button } from "@/components/button";
 import { islandName, LessonSheet } from "@/components/lesson-sheet";
+import { Logo } from "@/components/logo";
 import { Pressable } from "@/components/pressable";
 import { ProgressBar } from "@/components/progress-bar";
+import { useScreenFit } from "@/components/screen-fit";
 import { Sea } from "@/components/sea";
-import { colors, column, GAP } from "@/components/theme";
+import { colors, column, GAP, radius } from "@/components/theme";
 import { Vocano } from "@/components/vocano";
+import {
+  getDailyGoal,
+  studyStreak,
+  todayStats,
+  XP_PER_CORRECT,
+} from "@/db/repo";
 import { useDb, useOtherTabWrites } from "@/db/shared-db";
 import { sound } from "@/game/sound";
+import { preload } from "@/game/speech";
 import { type Island, type Journey, loadJourney } from "@/review/journey";
+import { sessionCards } from "@/review/session";
+import { finishRedirect } from "@/sync/login";
+import { useAccount, useSync } from "@/sync/use-sync";
 
 // 다음 섬까지의 거리. 다리 그림을 이 거리에 맞춰 그렸으므로 art/index.html 의 STEP_X·STEP_Y 와 같아야 합니다
 const SWAY = 64;
@@ -35,6 +50,11 @@ const GOAL_ROW = 314;
 // 첫 구간의 이름표 줄과, 덜 찬 마지막 구간의 안내 줄의 높이
 const MARK_ROW = 52;
 const HINT_ROW = 96;
+// 맨 위 줄의 높이와, 화면 아래에 뜬 단추에 길이 가리지 않게 비우는 높이
+const BAR = 56;
+const DOCK = 84;
+// 시작 단추의 높이. 화면을 줄여 보는 기기에서도 누르기 쉽게 zoom 을 곱합니다
+const BUTTON = 52;
 // 섬 하나에서 누를 수 있는 자리의 폭과, 섬 위 단추의 높이
 const TOUCH = 176;
 const PAD_Y = CENTER_Y - 8;
@@ -46,40 +66,40 @@ const VOLCANO_BOX: Picture["box"] = [280, 297, 136, 185];
 // 그림(art/index.html 에서 3D 로 그림)의 크기와, 섬 가운데가 그림 안의 어디인지
 const PICTURES = {
   sunken: {
-    source: require("../../../assets/images/map/sunken.webp"),
+    source: require("../../assets/images/map/sunken.webp"),
     box: [224, 234, 112, 136],
   },
   padOpen: {
-    source: require("../../../assets/images/map/pad-open.webp"),
+    source: require("../../assets/images/map/pad-open.webp"),
     box: [84, 70, 42, 34],
   },
   padDone: {
-    source: require("../../../assets/images/map/pad-done.webp"),
+    source: require("../../assets/images/map/pad-done.webp"),
     box: [84, 70, 42, 34],
   },
   bridgeRight: {
-    source: require("../../../assets/images/map/bridge-right.webp"),
+    source: require("../../assets/images/map/bridge-right.webp"),
     box: [168, 220, 52, 196],
   },
   bridgeLeft: {
-    source: require("../../../assets/images/map/bridge-left.webp"),
+    source: require("../../assets/images/map/bridge-left.webp"),
     box: [168, 220, 116, 196],
   },
   volcano: {
-    source: require("../../../assets/images/map/volcano.webp"),
+    source: require("../../assets/images/map/volcano.webp"),
     box: VOLCANO_BOX,
   },
   volcanoParty: {
-    source: require("../../../assets/images/map/volcano-party.webp"),
+    source: require("../../assets/images/map/volcano-party.webp"),
     box: VOLCANO_BOX,
   },
 } satisfies Record<string, Picture>;
 // 왕관 0~3개일 때의 섬: 갓 솟은 모래섬 → 풀과 꽃 → 나무 → 집과 깃발
 const ISLANDS: Picture[] = [
-  require("../../../assets/images/map/island-0.webp"),
-  require("../../../assets/images/map/island-1.webp"),
-  require("../../../assets/images/map/island-2.webp"),
-  require("../../../assets/images/map/island-3.webp"),
+  require("../../assets/images/map/island-0.webp"),
+  require("../../assets/images/map/island-1.webp"),
+  require("../../assets/images/map/island-2.webp"),
+  require("../../assets/images/map/island-3.webp"),
 ].map((source) => ({ source, box: [224, 234, 112, 136] }));
 
 type Picture = {
@@ -144,32 +164,68 @@ function toRows({ sections }: Journey) {
   return rows.reverse();
 }
 
-// 섬 지도. 내 단어장을 만든 순서대로 이은 길 하나입니다(묶는 법은 review/journey.ts).
+// 첫 화면. 내 단어장을 만든 순서대로 이은 길 하나이고(묶는 법은 review/journey.ts), 아래 단추 하나가 지금 할 것을 바로 시작합니다.
+// 길에 없는 것(단어장 목록, 어근 사전, 기록, 계정)은 오른쪽 위의 메뉴에 있습니다(app/menu.tsx).
 // 섬 하나가 단어장 하나이고, 누르면 그 섬의 레슨 목록이 올라옵니다. 단어장의 첫 섬은 늘 떠 있고, 큰 단어장의 다음 섬은 앞 섬을 끝내야 솟아오릅니다.
 // 섬을 끝내면 다음 섬으로 다리가 놓이고, 왕관(최대 3개, 단어를 얼마나 익혔는지)이 늘수록 꽃·나무·집이 생깁니다.
 // 구간 끝에서 자던 화산은 구간의 섬을 모두 한 번씩 끝내면 깨어납니다. 왕관은 몇 주가 걸려서 거기에 묶지 않습니다.
-// 주소에 deck 이 있으면(첫 화면의 단어장) 그 단어장의 섬으로 가서 레슨 목록을 엽니다
-export default function IslandMap() {
+// 주소에 deck 이 있으면(단어장 목록에서 고름) 그 단어장의 섬으로 가서 레슨 목록을 엽니다
+export default function Home() {
   const db = useDb();
+  const { zoom, bottom } = useScreenFit();
   const { deck } = useLocalSearchParams<{ deck?: string }>();
   const [journey, setJourney] = useState<Journey | null>(null);
   const [openKey, setOpenKey] = useState<string | null>(null);
   // 화면에 보여 줄 줄. 같은 줄로 다시 갈 수도 있어 객체로 둡니다
   const [target, setTarget] = useState<{ key: string } | null>(null);
+  const [today, setToday] = useState({ streak: 0, xp: 0 });
   const list = useRef<FlatList<Row>>(null);
 
+  // 계정을 바꾸는 순간 앞 계정 저장소가 닫히면 그 조회는 실패하는데, 새 저장소로 화면이 다시 그려지므로 버립니다
   const reload = useCallback(
     () =>
-      loadJourney(db).then(
-        (next) => {
+      Promise.all([loadJourney(db), studyStreak(db), todayStats(db)]).then(
+        ([next, { streak }, { correct }]) => {
           setJourney(next);
+          setToday({ streak, xp: correct * XP_PER_CORRECT });
           return next;
         },
         () => null,
       ),
     [db],
   );
+  // 다른 탭에서 복습·가져오기를 했으면 이 탭으로 돌아올 때 다시 읽습니다
   useOtherTabWrites(reload);
+
+  const { account, lost } = useAccount();
+  const { receiving, notes, sync } = useSync(reload);
+  useFocusEffect(
+    useCallback(() => {
+      sync(false);
+    }, [sync]),
+  );
+  // 카카오·Google 화면에서 돌아왔으면 로그인을 마무리하고 맞춥니다. 실패하면 이유를 보여 줍니다
+  const [loginNote, setLoginNote] = useState("");
+  useEffect(() => {
+    finishRedirect()
+      .then((note) => {
+        if (note === null) return;
+        setLoginNote(note);
+        return sync(false);
+      })
+      .catch((e) => setLoginNote(e instanceof Error ? e.message : String(e)));
+  }, [sync]);
+
+  // 단추를 눌러 시작할 판의 발음을 미리 받아 둡니다(듣기 문제가 나오자마자 소리가 나게)
+  const step = journey?.step;
+  const stepKey = step && JSON.stringify(step);
+  useEffect(() => {
+    if (step)
+      sessionCards(db, step.lesson ?? undefined).then(
+        (cards) => preload(cards.map((c) => c.term)),
+        () => undefined,
+      );
+  }, [db, stepKey]);
   useFocusEffect(
     useCallback(() => {
       let left = false;
@@ -224,48 +280,30 @@ export default function IslandMap() {
     // rows 는 돌아올 때마다 새로 만들어지므로, 옮길 곳이 정해졌을 때만 움직입니다
   }, [target]);
 
-  const section =
-    journey?.sections.find((s) => s.islands.includes(journey.current!)) ??
-    journey?.sections[journey.sections.length - 1];
   const open = islands.find((i) => i.key === openKey);
+  const note = loginNote || (lost && "로그인이 풀렸어요. 눌러서 다시 로그인");
 
   return (
-    <View style={styles.screen}>
-      <Sea />
-      {journey && !section && (
-        <View style={styles.empty}>
-          <Text style={styles.emptyText}>단어장을 만들면 섬이 생겨요</Text>
-          <Button
-            title="준비된 단어장 고르기"
-            onPress={() => router.push("/words")}
+    <View style={styles.flex}>
+      <TopBar {...today} />
+      <View style={styles.screen}>
+        <Sea />
+        {journey && !rows.length && (
+          <Start
+            receiving={receiving}
+            signedIn={!!account}
+            note={notes.cloud}
+            onRetry={() => sync(true)}
           />
-        </View>
-      )}
-      {journey && section && (
-        <>
-          <View style={styles.summary}>
-            <MaterialCommunityIcons
-              name="volcano"
-              size={22}
-              color={colors.accent}
-              style={styles.summaryIcon}
-            />
-            <Text style={styles.count}>
-              구간 {journey.sections.indexOf(section) + 1}
-            </Text>
-            <ProgressBar
-              ratio={section.done / section.total}
-              color={colors.accent}
-              style={styles.flex}
-            />
-            <Text style={styles.count}>
-              레슨 {section.done}/{section.total}
-            </Text>
-          </View>
+        )}
+        {!!rows.length && (
           <FlatList
             ref={list}
             data={rows}
-            contentContainerStyle={styles.list}
+            contentContainerStyle={[
+              styles.list,
+              { paddingBottom: DOCK * zoom + bottom },
+            ]}
             keyExtractor={(row) => row.id}
             getItemLayout={(_, index) => ({
               length: rows[index].height,
@@ -300,9 +338,142 @@ export default function IslandMap() {
               </View>
             )}
           />
-        </>
+        )}
+        {!!note && (
+          <Pressable
+            disabled={!lost}
+            onPress={() => router.push("/login")}
+            style={styles.note}
+          >
+            <Text style={styles.noteText}>{note}</Text>
+          </Pressable>
+        )}
+        {!!rows.length && (
+          <View style={[styles.dock, { paddingBottom: GAP + bottom }]}>
+            {step ? (
+              <Button
+                title={
+                  step.lesson
+                    ? `레슨 ${step.lesson.index + 1} 시작`
+                    : `복습 ${step.words}개 시작`
+                }
+                style={{ height: BUTTON * zoom }}
+                icon="play"
+                sfx="start"
+                onPress={() =>
+                  router.push({
+                    pathname: "/review",
+                    params: step.lesson
+                      ? {
+                          deck: step.lesson.deckId,
+                          lesson: String(step.lesson.index),
+                        }
+                      : {},
+                  })
+                }
+              />
+            ) : (
+              <Button
+                title="오늘 할 것을 다 했어요 · 단어 더 넣기"
+                variant="plain"
+                style={{ height: BUTTON * zoom }}
+                onPress={() => router.push("/import")}
+              />
+            )}
+          </View>
+        )}
+        {open && <LessonSheet island={open} onClose={() => setOpenKey(null)} />}
+      </View>
+    </View>
+  );
+}
+
+// 맨 위 줄: 연속 일수와 오늘 목표까지 찬 막대(누르면 공부 기록), 메뉴
+function TopBar({ streak, xp }: { streak: number; xp: number }) {
+  const { top } = useSafeAreaInsets();
+  const goal = getDailyGoal();
+  return (
+    <View style={[styles.bar, { paddingTop: top }]}>
+      <View style={styles.barRow}>
+        <Pressable
+          sfx="open"
+          accessibilityLabel="공부 기록"
+          onPress={() => router.push("/record")}
+          style={styles.today}
+        >
+          <BrandIcon
+            name="spark"
+            size={26}
+            color={streak ? colors.accent : colors.idle}
+            accent={streak ? colors.cream : colors.idleSoft}
+          />
+          <Text style={styles.streak}>{streak}</Text>
+          <ProgressBar
+            ratio={xp / goal}
+            color={xp >= goal ? colors.correct : colors.accent}
+            style={styles.flex}
+          />
+        </Pressable>
+        <Pressable
+          sfx="open"
+          accessibilityLabel="메뉴"
+          onPress={() => router.push("/menu")}
+          style={styles.menu}
+        >
+          <MaterialCommunityIcons name="menu" size={28} color={colors.text} />
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+// 아직 단어가 없을 때: 어떤 단어로 시작할지만 묻습니다.
+// 로그인했는데 비어 있으면 전에 모은 단어를 못 받은 것일 수 있어 다시 받는 단추를 먼저 보여 줍니다
+function Start({
+  receiving,
+  signedIn,
+  note,
+  onRetry,
+}: {
+  receiving: boolean;
+  signedIn: boolean;
+  note?: string;
+  onRetry: () => void;
+}) {
+  return (
+    <View style={styles.start}>
+      <Logo />
+      <Vocano size={150} />
+      <Text style={styles.startTitle}>
+        {receiving
+          ? "내 단어와 기록을 받아 오고 있어요"
+          : "어떤 단어를 외울까요?"}
+      </Text>
+      {receiving ? (
+        <ActivityIndicator color={colors.primary} />
+      ) : (
+        <View style={styles.startButtons}>
+          {signedIn && (
+            <>
+              <Text style={styles.startNote}>
+                {note && `${note}\n`}전에 모은 단어가 안 보이면 다시 받아
+                보세요. 그래도 없으면 다른 방법으로 로그인한 것일 수 있어요.
+              </Text>
+              <Button title="내 단어 다시 받기" onPress={onRetry} />
+            </>
+          )}
+          <Button
+            title="준비된 단어장 고르기"
+            variant={signedIn ? "plain" : "primary"}
+            onPress={() => router.push("/words")}
+          />
+          <Button
+            title="내 단어 넣기"
+            variant="plain"
+            onPress={() => router.push("/import")}
+          />
+        </View>
       )}
-      {open && <LessonSheet island={open} onClose={() => setOpenKey(null)} />}
     </View>
   );
 }
@@ -580,21 +751,59 @@ const signs = StyleSheet.create({
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   shrink: { flexShrink: 1 },
-  // 레슨 목록이 올라올 때 아래 탭 위로 나오지 않게
   screen: { flex: 1, overflow: "hidden" },
-  empty: { ...column, padding: GAP, gap: 12 },
-  emptyText: { fontSize: 15, fontWeight: "600", color: colors.primaryEdge },
-  summary: {
-    flexDirection: "row",
+  bar: { backgroundColor: colors.surface },
+  // 불씨 그림의 빈 폭(5)만큼 당겨 아래 단추의 왼쪽 끝과 맞춥니다
+  barRow: { ...column, flexDirection: "row", paddingLeft: GAP - 5 },
+  today: { flex: 1, height: BAR, flexDirection: "row", alignItems: "center" },
+  streak: {
+    fontSize: 20,
+    fontWeight: "800",
+    color: colors.text,
+    marginLeft: 4,
+    marginRight: 14,
+  },
+  // 메뉴 그림의 오른쪽 끝도 빈 폭(3)만큼 당겨 단추의 오른쪽 끝과 맞춥니다
+  menu: {
+    width: 28 + GAP * 2,
+    marginRight: -3,
+    height: BAR,
     alignItems: "center",
-    gap: 10,
+    justifyContent: "center",
+  },
+  dock: { ...column, position: "absolute", bottom: 0, paddingHorizontal: GAP },
+  note: {
+    position: "absolute",
+    top: 10,
+    alignSelf: "center",
+    maxWidth: "90%",
     paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingVertical: 10,
+    borderRadius: radius.item,
     backgroundColor: colors.surface,
   },
-  // 불티가 위로 솟은 그림이라 글과 높이가 맞게 조금 내립니다
-  summaryIcon: { transform: [{ translateY: 1 }] },
-  count: { fontSize: 15, fontWeight: "800", color: colors.text },
+  noteText: { fontSize: 14, fontWeight: "700", color: colors.text },
+  start: {
+    ...column,
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 16,
+    padding: 24,
+  },
+  startTitle: {
+    fontSize: 22,
+    fontWeight: "800",
+    textAlign: "center",
+    color: colors.text,
+  },
+  startNote: {
+    fontSize: 14,
+    lineHeight: 20,
+    textAlign: "center",
+    color: colors.primaryEdge,
+  },
+  startButtons: { alignSelf: "stretch", gap: 10 },
   // 섬이 적으면 첫 섬이 화면 아래에 오게
   list: { flexGrow: 1, justifyContent: "flex-end" },
   row: { alignItems: "center" },

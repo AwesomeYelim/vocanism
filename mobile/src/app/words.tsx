@@ -33,7 +33,7 @@ const pickWords = (entries: Entry[], start: number) =>
     (_, i) => entries[(start + i) % entries.length],
   );
 
-// 오늘의 목표 단어: 단어장 고르기 → 오늘 10개, 다른 10개 보기.
+// 준비된 단어장: 단어장 고르기 → 오늘 10개, 다른 10개 보기.
 // 단어 하나는 "담은 단어"에, 단어장 통째로는 내 단어장에 담아 복습합니다
 export default function Words() {
   const db = useDb();
@@ -77,6 +77,10 @@ export default function Words() {
     };
   }, [db, dir]);
 
+  // 첫 화면의 길에서 그 단어장의 섬으로 갑니다
+  const study = (deck: string) =>
+    router.dismissTo({ pathname: "/", params: { deck } });
+
   const addDeck = async () => {
     if (!dir) return;
     setAdding(true);
@@ -88,6 +92,7 @@ export default function Words() {
         lines: entries.map(entryToLine),
       });
       setSavedDeckId(id);
+      study(id);
     } finally {
       setAdding(false);
     }
@@ -121,11 +126,10 @@ export default function Words() {
         <View style={styles.deckBar}>
           {savedDeckId ? (
             <Button
-              title={`${nameOf(dir)} 내 단어장에서 보기`}
-              variant="plain"
-              onPress={() =>
-                router.push({ pathname: "/deck/[id]", params: { id: savedDeckId } })
-              }
+              title={`${nameOf(dir)} 외우기`}
+              icon="play"
+              sfx="start"
+              onPress={() => study(savedDeckId)}
             />
           ) : (
             <Button

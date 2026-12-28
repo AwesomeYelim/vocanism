@@ -11,6 +11,8 @@
 # next.js
 # 모바일 앱 웹 빌드 (배포 때 npm run build:app 으로 만듦)
 /public/app/
+# 발음 모델 (빌드 때 libs/fetch-voice.mjs 가 받음)
+/voice/
 /.next/
 /out/
 

@@ -24,8 +24,9 @@ export const readFile = (...arg: string[]) => {
   }
 };
 
-export const readDirectories = (basePath: string) => {
-  const fullPath = path.join(process.cwd(), basePath);
+// data/ 아래 폴더 이름. 경로를 변수로 받으면 빌드가 저장소 전체(음성 모델까지)를 함수에 넣어 크기 한도를 넘습니다
+export const readDirectories = () => {
+  const fullPath = path.join(process.cwd(), 'data');
   const items = fs.readdirSync(fullPath);
 
   return items.filter((item) => {

@@ -1,12 +1,15 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 
 import {
+  dueAt,
   journeyCards,
   lastLearnedCard,
   LESSON_SIZE,
   MASTERED_STABILITY,
+  reviewedLast,
 } from "@/db/repo";
 import { State } from "@/review/scheduler";
+import { SESSION_SIZE } from "@/review/session";
 
 // 섬 지도의 길. 구간 → 섬 → 레슨(10단어) 순서로 묶습니다.
 // 섬은 단어장 하나이고(레슨 5개까지, 더 큰 단어장은 "제목 1", "제목 2" 로 이어짐), 화산은 구간 끝에 하나씩 있습니다.
@@ -127,7 +130,23 @@ export async function loadJourney(db: SQLiteDatabase) {
     : 0;
   const open = (i: Island) => !i.locked && !i.finished;
   const current = islands.slice(from).find(open) ?? islands.find(open) ?? null;
-  return { sections, current };
+  return { sections, current, step: await nextStep(db, current) };
+}
+
+// 지금 할 것 하나. 첫 화면의 단추가 이것을 바로 시작합니다.
+// 복습할 때가 된 단어가 있으면 복습부터 하고, 복습이 밀려 있어도 새 단어를 배울 수 있게 복습과 레슨을 번갈아 합니다.
+// 둘 다 없으면 null
+async function nextStep(db: SQLiteDatabase, current: Island | null) {
+  const { due } = await dueAt(db, new Date());
+  const lesson = current?.lessons.find((l) => !l.locked && !l.crowns);
+  if (due && !(lesson && (await reviewedLast(db))))
+    return { lesson: null, words: Math.min(due, SESSION_SIZE) };
+  return current && lesson
+    ? {
+        lesson: { deckId: current.deckId, index: lesson.index },
+        words: lesson.words,
+      }
+    : null;
 }
 
 export type Journey = Awaited<ReturnType<typeof loadJourney>>;

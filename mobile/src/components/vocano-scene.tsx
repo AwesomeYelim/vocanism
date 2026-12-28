@@ -28,16 +28,10 @@ const ISLE = { width: 180, height: 46 };
 // 축하 색종이 조각 수
 const PIECES = 24;
 
-// 새벽 바다의 작은 섬에 오늘의 보카노가 서서 한마디를 건네는 그림(첫 화면의 오늘 칸, 판 끝 화면).
-// 말풍선이 좁아 message 는 줄을 나눠 적습니다. party 면 활짝 웃으며 세 번 뛰고 색종이가 떨어집니다
-export function VocanoScene({
-  message,
-  party = false,
-}: {
-  message: string | null;
-  party?: boolean;
-}) {
-  // 첫 화면 위에 판 끝 화면이 뜨면 이 그림이 둘이라 색 이름을 그림마다 다르게 씁니다(같으면 숨은 쪽 것을 찾아 하늘이 빕니다)
+// 판 끝의 축하 그림. 새벽 바다의 작은 섬에서 오늘의 보카노가 활짝 웃으며 세 번 뛰고 한마디를 건네며, 색종이가 떨어집니다.
+// 말풍선이 좁아 message 는 줄을 나눠 적습니다
+export function VocanoScene({ message }: { message: string | null }) {
+  // 색 이름을 그림마다 다르게 씁니다(같으면 숨은 쪽 것을 찾아 하늘이 빕니다)
   const id = useId();
   return (
     <View style={styles.scene}>
@@ -76,7 +70,7 @@ export function VocanoScene({
         <Ellipse cx={90} cy={18} rx={62} ry={12} fill={colors.grass} />
       </Svg>
       <View style={styles.vocano}>
-        <Vocano size={122} hops={party ? 3 : 1} joy={party} />
+        <Vocano size={122} hops={3} joy />
       </View>
       {message && (
         <View style={styles.bubbleSpot}>
@@ -86,7 +80,7 @@ export function VocanoScene({
           </Pop>
         </View>
       )}
-      {party && <Confetti />}
+      <Confetti />
     </View>
   );
 }

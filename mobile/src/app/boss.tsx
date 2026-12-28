@@ -63,7 +63,7 @@ export default function Boss() {
         <Text style={styles.muted}>
           두 번 이상 잊은 단어가 생기면 보스가 나타나요.
         </Text>
-        <Button title="처음으로" onPress={() => router.back()} />
+        <Button title="처음으로" onPress={() => router.dismissTo("/")} />
       </View>
     );
 
@@ -90,7 +90,7 @@ export default function Boss() {
         <Button
           title="처음으로"
           variant="plain"
-          onPress={() => router.back()}
+          onPress={() => router.dismissTo("/")}
         />
       </View>
     );
@@ -282,7 +282,7 @@ function Victory({ cards }: { cards: CardRow[] }) {
           <Text style={styles.line}>
             메모에 저장했어요. 복습할 때 답 아래에 보여요.
           </Text>
-          <Button title="처음으로" onPress={() => router.back()} />
+          <Button title="처음으로" onPress={() => router.dismissTo("/")} />
         </>
       ) : (
         <>
@@ -290,7 +290,7 @@ function Victory({ cards }: { cards: CardRow[] }) {
           <Button
             title="처음으로"
             variant="plain"
-            onPress={() => router.back()}
+            onPress={() => router.dismissTo("/")}
           />
         </>
       )}

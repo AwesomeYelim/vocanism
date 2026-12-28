@@ -27,7 +27,7 @@ export const colors = {
   off: "#a8b6c5",
   offEdge: "#8c9db0",
   offText: "#a7abb5",
-  // 고르지 않은 탭의 아이콘(몸통, 강조)
+  // 아직 없는 것의 아이콘(몸통, 강조)
   idle: "#8a92a1",
   idleSoft: "#d3d8e0",
   correct: "#2b8560",

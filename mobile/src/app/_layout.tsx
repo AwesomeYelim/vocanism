@@ -139,8 +139,8 @@ function useAccountDatabase(owner: boolean, onError: (e: unknown) => void) {
   return file;
 }
 
-// 화면을 주소로 바로 열거나 새로고침해도 그 아래에 첫 화면(탭)을 깔아 둡니다("처음으로"·뒤로 가기가 첫 화면으로)
-export const unstable_settings = { anchor: "(tabs)" };
+// 화면을 주소로 바로 열거나 새로고침해도 그 아래에 첫 화면을 깔아 둡니다(뒤로 가기가 첫 화면으로)
+export const unstable_settings = { anchor: "index" };
 
 export default function RootLayout() {
   const { owner, borrowed, stuck } = useTabRole();
@@ -267,8 +267,14 @@ export default function RootLayout() {
           },
         }}
       >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="import" options={{ title: "단어장 추가" }} />
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="menu" options={{ title: "메뉴" }} />
+        <Stack.Screen name="decks" options={{ title: "내 단어장" }} />
+        <Stack.Screen name="import" options={{ title: "내 단어 넣기" }} />
+        <Stack.Screen name="words" options={{ title: "준비된 단어장" }} />
+        <Stack.Screen name="roots" options={{ title: "어근 사전" }} />
+        <Stack.Screen name="idiom" options={{ title: "오늘의 숙어" }} />
+        <Stack.Screen name="record" options={{ title: "공부 기록과 목표" }} />
         <Stack.Screen name="login" options={{ title: "로그인" }} />
         <Stack.Screen name="account" options={{ title: "계정" }} />
         <Stack.Screen
@@ -276,13 +282,9 @@ export default function RootLayout() {
           options={{ title: "보스전", gestureEnabled: false }}
         />
         <Stack.Screen name="deck/[id]" options={{ title: "단어장" }} />
-        <Stack.Screen name="path/[id]" options={{ title: "레슨" }} />
         <Stack.Screen
           name="review"
-          options={{
-            title: "오늘의 복습",
-            gestureEnabled: false,
-          }}
+          options={{ headerShown: false, gestureEnabled: false }}
         />
       </Stack>
     </DbProvider>

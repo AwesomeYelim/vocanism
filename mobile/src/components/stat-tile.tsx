@@ -11,7 +11,7 @@ const TONES = {
   check: [colors.correct, colors.surface],
 } as const;
 
-// 숫자 칸(첫 화면 맨 위, 판 끝 화면): 아이콘과 숫자, 그 아래 이름.
+// 숫자 칸(공부 기록, 판 끝 화면): 아이콘과 숫자, 그 아래 이름.
 // progress 를 주면 다음 단계까지 찬 만큼 막대로 보이고, off 면 아직 없는 것이라 회색입니다
 export function StatTile({
   icon,

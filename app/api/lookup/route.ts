@@ -9,7 +9,7 @@ let index: Map<string, Entry> | null = null;
 const buildIndex = () => {
   const map = new Map<string, Entry>();
 
-  readDirectories('data')
+  readDirectories()
     .filter((dir) => dir !== 'etymology')
     .forEach((dir) => {
       const words = readFile(dir, 'data') as { [key: string]: string[] };

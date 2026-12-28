@@ -1,11 +1,6 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 
-import {
-  type CardRow,
-  distractorPool,
-  lessonCards,
-  todayQueue,
-} from "@/db/repo";
+import { type CardRow, distractorPool, dueCards, lessonCards } from "@/db/repo";
 import { State } from "@/review/scheduler";
 
 // 카드가 익을수록 어려운 문제를 냅니다: 영→한 고르기 → 한→영 고르기 → 한→영 직접 쓰기.
@@ -31,8 +26,6 @@ export type Question = {
   options: string[];
   // 짝 맞추기에 묶인 카드들(card 는 그 첫 장)
   cards?: CardRow[];
-  // 연달아 맞혀 원래보다 올린 칸 수
-  boosted?: number;
 };
 
 export const SESSION_SIZE = 15;
@@ -91,7 +84,7 @@ const LADDER: ExerciseType[][] = [
   ["listen_type"],
 ];
 const CHOICE_MAX_STEP = 1;
-export const stepOf = (type: ExerciseType) =>
+const stepOf = (type: ExerciseType) =>
   LADDER.findIndex((types) => types.includes(type));
 
 // type 보다 steps 칸 어려운 문제 종류. 그 칸을 못 내면(예문이 없어 빈칸 불가 등) 한 칸씩 내려 봅니다.
@@ -177,14 +170,16 @@ const normalize = (text: string) =>
 export const isTypedCorrect = (typed: string, answer: string) =>
   normalize(typed) !== "" && normalize(typed) === normalize(answer);
 
-// 오늘의 복습(lesson 없음) 또는 단어장의 레슨 하나
-export async function buildSession(
+// 복습(lesson 없음) 또는 단어장의 레슨 하나에서 볼 카드
+export const sessionCards = (
   db: SQLiteDatabase,
   lesson?: { deckId: string; index: number },
-) {
-  const cards = lesson
-    ? await lessonCards(db, lesson.deckId, lesson.index)
-    : await todayQueue(db, SESSION_SIZE);
+) =>
+  lesson
+    ? lessonCards(db, lesson.deckId, lesson.index)
+    : dueCards(db, SESSION_SIZE);
+
+export async function buildSession(db: SQLiteDatabase, cards: CardRow[]) {
   // 막 복습 단계에 들어선 카드(뜻이 서로 다른 것)가 넉넉하면 몇 장을 짝 맞추기 한 문제로 묶습니다
   const matchable = shuffle(cards).filter(
     (c, i, all) =>

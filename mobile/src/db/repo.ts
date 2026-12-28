@@ -155,7 +155,7 @@ export async function findDeckBySource(
   return row?.id ?? null;
 }
 
-// 목표 단어·숙어 탭에서 하나씩 담는 단어장
+// 준비된 단어장·오늘의 숙어·어근 사전에서 하나씩 담는 단어장
 const SAVED = { sourceId: "saved", title: "담은 단어" };
 
 // 하나 담기. 이미 담은 단어면 false
@@ -309,30 +309,24 @@ export async function newCardsSeenToday(db: SQLiteDatabase) {
   return row?.n ?? 0;
 }
 
-// 오늘 할 카드: 복습할 때가 된 카드 먼저, 남는 자리에 새 카드(하루 한도 안에서)
-export async function todayQueue(db: SQLiteDatabase, size: number) {
-  const now = new Date().toISOString();
-  const due = await db.getAllAsync<CardRow>(
+// 복습할 때가 된 카드(오래된 것부터). 새 카드는 레슨에서 배웁니다
+export const dueCards = (db: SQLiteDatabase, size: number) =>
+  db.getAllAsync<CardRow>(
     `SELECT * FROM cards WHERE deleted_at IS NULL AND needs_check = 0
        AND state != ? AND due <= ? ORDER BY due LIMIT ?`,
     State.New,
-    now,
+    new Date().toISOString(),
     size,
   );
-  const newRoom = Math.min(
-    size - due.length,
-    DAILY_NEW_LIMIT - (await newCardsSeenToday(db)),
+
+// 오늘 마지막으로 답한 것이 복습이었는지(새로 배운 것이면 false)
+export async function reviewedLast(db: SQLiteDatabase) {
+  const row = await db.getFirstAsync<{ prev_state: number }>(
+    `SELECT prev_state FROM review_logs WHERE reviewed_at >= ?
+     ORDER BY reviewed_at DESC LIMIT 1`,
+    startOfToday(),
   );
-  const fresh =
-    newRoom > 0
-      ? await db.getAllAsync<CardRow>(
-          `SELECT * FROM cards WHERE deleted_at IS NULL AND needs_check = 0
-             AND state = ? ORDER BY created_at LIMIT ?`,
-          State.New,
-          newRoom,
-        )
-      : [];
-  return [...due, ...fresh];
+  return !!row && row.prev_state !== State.New;
 }
 
 // 보기(오답)용 다른 카드들. 같은 단어장 먼저, 모자라면 다른 단어장에서
