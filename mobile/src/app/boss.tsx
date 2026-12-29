@@ -19,22 +19,24 @@ import { ProgressBar } from "@/components/progress-bar";
 import { useScreenFit } from "@/components/screen-fit";
 import { SpeakButton } from "@/components/speak-button";
 import { colors, column, GAP, radius } from "@/components/theme";
-import { addMnemonic, type CardRow, leechCards } from "@/db/repo";
+import { addMnemonic, type CardRow } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
 import { sound } from "@/game/sound";
 import { answerFeedback } from "@/review/feedback";
-import { isTypedCorrect } from "@/review/session";
+import { bossCards, isTypedCorrect } from "@/review/session";
 
 const HEARTS = 3;
 const BOSS_SIZE = 120;
+
+type BossCard = Awaited<ReturnType<typeof bossCards>>[number];
 
 // 보스전: 자주 잊는 단어를 뜻만 보고 영어로 써서 괴물 "깜빡이"의 HP 를 깎습니다. 틀리면 하트가 줄고 그 단어는 뒤로 갑니다.
 // 연습용이라 복습 일정(FSRS)·복습 기록에는 남기지 않습니다. 이기면 단어마다 나만의 연상을 적어 메모에 남깁니다
 export default function Boss() {
   const db = useDb();
   const { bottom } = useScreenFit();
-  const [cards, setCards] = useState<CardRow[] | null>(null);
-  const [queue, setQueue] = useState<CardRow[]>([]);
+  const [cards, setCards] = useState<BossCard[] | null>(null);
+  const [queue, setQueue] = useState<BossCard[]>([]);
   const [hearts, setHearts] = useState(HEARTS);
   const [typed, setTyped] = useState("");
   const [missed, setMissed] = useState<CardRow | null>(null);
@@ -42,7 +44,7 @@ export default function Boss() {
   const hit = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    leechCards(db).then((found) => {
+    bossCards(db).then((found) => {
       setCards(found);
       setQueue(found);
     });
@@ -69,7 +71,8 @@ export default function Boss() {
 
   if (!queue.length) return <Victory cards={cards} />;
 
-  if (hearts === 0)
+  // 마지막 하트를 잃은 단어도 정답을 본 뒤에 끝냅니다
+  if (hearts === 0 && !missed)
     return (
       <View style={styles.center}>
         <BossMonster size={BOSS_SIZE} />
@@ -100,7 +103,7 @@ export default function Boss() {
 
   const submit = (given: string) => {
     if (missed) return;
-    const correct = isTypedCorrect(given, card.term);
+    const correct = isTypedCorrect(given, card.answers);
     // 맞힌 단어가 늘수록 소리가 한 음씩 높아집니다
     answerFeedback(correct, cards.length - queue.length);
     setTyped("");

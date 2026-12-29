@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Animated,
+  AppState,
   FlatList,
   Image,
   type ImageSourcePropType,
@@ -53,8 +54,6 @@ const HINT_ROW = 96;
 // 맨 위 줄의 높이와, 화면 아래에 뜬 단추에 길이 가리지 않게 비우는 높이
 const BAR = 56;
 const DOCK = 84;
-// 시작 단추의 높이. 화면을 줄여 보는 기기에서도 누르기 쉽게 zoom 을 곱합니다
-const BUTTON = 52;
 // 섬 하나에서 누를 수 있는 자리의 폭과, 섬 위 단추의 높이
 const TOUCH = 176;
 const PAD_Y = CENTER_Y - 8;
@@ -172,7 +171,7 @@ function toRows({ sections }: Journey) {
 // 주소에 deck 이 있으면(단어장 목록에서 고름) 그 단어장의 섬으로 가서 레슨 목록을 엽니다
 export default function Home() {
   const db = useDb();
-  const { zoom, bottom } = useScreenFit();
+  const { bottom } = useScreenFit();
   const { deck } = useLocalSearchParams<{ deck?: string }>();
   const [journey, setJourney] = useState<Journey | null>(null);
   const [openKey, setOpenKey] = useState<string | null>(null);
@@ -213,9 +212,15 @@ export default function Home() {
 
   const { account, lost } = useAccount();
   const { receiving, notes, sync } = useSync(reload);
+  // 다른 앱에 갔다 오거나 알림을 눌러 돌아왔을 때도 맞춥니다(어제 열어 둔 화면이 그대로 남지 않게)
   useFocusEffect(
     useCallback(() => {
       sync(false);
+      const back = AppState.addEventListener(
+        "change",
+        (state) => state === "active" && sync(false),
+      );
+      return () => back.remove();
     }, [sync]),
   );
   // 카카오·Google 화면에서 돌아왔으면 로그인을 마무리하고 맞춥니다. 실패하면 이유를 보여 줍니다
@@ -316,7 +321,7 @@ export default function Home() {
             data={rows}
             contentContainerStyle={[
               styles.list,
-              { paddingBottom: DOCK * zoom + bottom },
+              { paddingBottom: DOCK + bottom },
             ]}
             keyExtractor={(row) => row.id}
             getItemLayout={(_, index) => ({
@@ -372,7 +377,6 @@ export default function Home() {
                     ? `레슨 ${step.lesson.index + 1} 시작`
                     : `복습 ${step.words}개 시작`
                 }
-                style={{ height: BUTTON * zoom }}
                 icon="play"
                 sfx="start"
                 onPress={() =>
@@ -391,7 +395,6 @@ export default function Home() {
               <Button
                 title="오늘 할 것을 다 했어요 · 단어 더 넣기"
                 variant="plain"
-                style={{ height: BUTTON * zoom }}
                 onPress={() => router.push("/import")}
               />
             )}

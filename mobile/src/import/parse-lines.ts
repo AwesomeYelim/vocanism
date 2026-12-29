@@ -158,5 +158,18 @@ export const parseEntries = ({
   return out;
 };
 
+// 붙여넣은 줄의 번호·글머리("1. ", "- ")와, 단어와 뜻 사이의 기호("apple - 사과", "apple: 사과")를 뗍니다.
+// 남겨 두면 단어에 붙어 쓰기 문제에서 apple 이 오답이 됩니다.
+// Notion 줄에는 쓰지 않습니다: 이미 가져온 단어의 이름이 달라져 같은 단어가 한 번 더 들어옵니다
+const cleanLine = (line: string) =>
+  EXAMPLE_LINE.test(line.trim())
+    ? line
+    : line
+        .replace(/^\s*(\d+[.)]|[-•*])\s+/, "")
+        .replace(
+          /^([^가-힣\t]+?)(\s[-–—=]|[:,])\s+(?=[^A-Za-z\t]*[가-힣])/,
+          "$1\t",
+        );
+
 export const parseLines = (text: string) =>
-  parseEntries({ lines: text.split(/\r?\n/) });
+  parseEntries({ lines: text.split(/\r?\n/).map(cleanLine) });

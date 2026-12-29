@@ -16,6 +16,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { BrandIcon } from "@/components/brand-icon";
 import { Button } from "@/components/button";
 import { FlipCard } from "@/components/flip-card";
+import { Footer } from "@/components/footer";
 import { HopScene } from "@/components/hop-scene";
 import { Pop } from "@/components/pop";
 import { Pressable } from "@/components/pressable";
@@ -27,6 +28,7 @@ import { StatTile } from "@/components/stat-tile";
 import { colors, column, GAP, radius } from "@/components/theme";
 import { Vocano } from "@/components/vocano";
 import { VocanoScene } from "@/components/vocano-scene";
+import { WordRow } from "@/components/word-row";
 import { WordText } from "@/components/word-text";
 import {
   listAllCards,
@@ -52,6 +54,7 @@ import {
   type Question,
   sessionCards,
 } from "@/review/session";
+import { syncNow } from "@/sync/sync";
 
 type Level = Awaited<ReturnType<typeof xpStats>>;
 // counted 가 false 면 연습으로 푼 카드(복습 일정·XP 에 안 들어감)
@@ -63,11 +66,14 @@ const HINTS: Record<Question["type"], string> = {
   choose_term: "영어 표현을 고르세요",
   cloze: "빈칸에 들어갈 표현을 고르세요",
   match: "영어와 뜻을 짝지어 보세요",
+  learn: "새 단어예요. 먼저 읽어 보세요",
   type_term: "영어로 직접 써 보세요",
   listen_type: "듣고 영어로 써 보세요",
 };
 const LISTEN = new Set<Question["type"]>(["listen_meaning", "listen_type"]);
 const TYPED = new Set<Question["type"]>(["type_term", "listen_type"]);
+// 발판 대신 다리로 건너는 것
+const BRIDGE = new Set<Question["type"]>([...TYPED, "match", "learn"]);
 // 연달아 이만큼 맞힐 때마다 다음 문제를 한 칸 어렵게(최대 MAX_BOOST 칸). 틀리면 콤보와 함께 0
 const BOOST_EVERY = 3;
 const MAX_BOOST = 2;
@@ -78,7 +84,7 @@ const OPTION_LINES = 3;
 // 웹에서는 3D 건너기 장면이 화면을 채우고 문제·보기가 그 위에 뜹니다(components/hop-scene.web.tsx). 폰 앱은 아직 장면이 없습니다
 const GAME = Platform.OS === "web";
 
-// 한 판(최대 15문제, 레슨이면 그 레슨 10단어). 틀린 문제는 판 끝에 다시 나오고, 복습 일정에는 첫 답만 반영합니다.
+// 한 판(최대 15문제, 레슨이면 그 레슨 10단어). 처음 보는 단어는 다섯 개씩 뜻을 먼저 보여 주고 묻습니다. 틀린 문제는 판 끝에 다시 나오고, 복습 일정에는 첫 답만 반영합니다.
 // 화면에는 지금 풀 문제 하나와, 위에 나가기·남은 양만 둡니다. 연속으로 맞히면 콤보가 쌓이고 다음 문제가 어려워집니다.
 // 답을 내면 카드가 뒤집혀 정답을 보여 줍니다. 틀린 단어는 그 자리에서, 나머지는 판 끝에서 어근 칩으로 이어 봅니다.
 // 웹: 문제 하나가 강 한 줄입니다. 고르기 문제는 보기와 같은 색 발판으로, 쓰기·짝 맞추기는 다리로 건넙니다.
@@ -120,10 +126,7 @@ export default function Review() {
   const game = GAME && !sceneFailed;
 
   useEffect(() => {
-    sessionCards(
-      db,
-      deck ? { deckId: deck, index: lessonIndex } : undefined,
-    )
+    sessionCards(db, deck ? { deckId: deck, index: lessonIndex } : undefined)
       .then((cards) => buildSession(db, cards))
       .then((questions) => {
         // 나오자마자 읽어 줄 듣기 문제의 발음부터 받습니다
@@ -149,7 +152,8 @@ export default function Review() {
     shownAt.current = Date.now();
     // 듣기 문제는 나오자마자 읽어 줍니다
     if (current && LISTEN.has(current.type)) say(current.card.term);
-  }, [current]);
+    // 마지막 문제를 틀리면 같은 문제가 바로 뒤에 다시 나오므로 순서(pos)도 봅니다
+  }, [current, pos]);
 
   const finished = !!queue && queue.length > 0 && pos >= queue.length;
   useEffect(() => {
@@ -157,8 +161,9 @@ export default function Review() {
     sound.finish();
     saving.current.then(() => {
       xpStats(db).then((after) => setLevels((l) => l && { ...l, after }));
-      // 이 화면에서 앱을 닫아도 다음 알림이 방금 한 복습을 반영하게 알림 문구를 다시 잡습니다
+      // 이 화면에서 앱을 닫아도 다음 알림과 다른 기기가 방금 한 복습을 알게 합니다
       scheduleReminders(db).catch(() => undefined);
+      syncNow(db).catch(() => undefined);
     });
   }, [finished, db]);
 
@@ -173,7 +178,13 @@ export default function Review() {
     setMyCards(await listAllCards(db));
   };
 
-  if (!queue) return <ActivityIndicator style={styles.loading} />;
+  if (!queue)
+    return (
+      <View style={styles.screen}>
+        <LessonBar ratio={0} combo={0} />
+        <ActivityIndicator style={styles.loading} />
+      </View>
+    );
 
   if (!queue.length)
     return (
@@ -209,7 +220,7 @@ export default function Review() {
 
   const q = queue[pos];
   const result =
-    chosen === null || q.type === "match"
+    chosen === null || q.type === "match" || q.type === "learn"
       ? null
       : correctOf(q, chosen)
       ? "correct"
@@ -223,6 +234,10 @@ export default function Review() {
     setCombo((c) => (correct ? c + 1 : 0));
     setBestCombo((b) => Math.max(b, nextCombo));
   };
+
+  // 다리를 건너 다음 문제로
+  const cross = () =>
+    setMove({ id: ++moveId.current, pad: 0, correct: true, answerPad: 0 });
 
   // 카드마다 첫 답만 복습 일정에 넣습니다
   const record = (card: CardRow, correct: boolean) => {
@@ -258,18 +273,13 @@ export default function Review() {
     if (!correct) setQueue([...queue, q]);
   };
 
-  // 콤보가 쌓였으면 다음 문제를 더 어려운 종류로 바꿉니다. 다시 나온 문제와 짝 맞추기는 그대로
+  // 콤보가 쌓였으면 다음 문제를 더 어려운 종류로 바꿉니다. 다시 나온 문제는 그대로
   const next = async () => {
     if (moving.current) return;
     moving.current = true;
     const boost = Math.min(MAX_BOOST, Math.floor(combo / BOOST_EVERY));
     const upcoming = queue[pos + 1];
-    if (
-      boost > 0 &&
-      upcoming &&
-      upcoming.type !== "match" &&
-      !answered.current.has(upcoming.card.id)
-    ) {
+    if (boost > 0 && upcoming && !answered.current.has(upcoming.card.id)) {
       const type = harderType(upcoming.card, upcoming.type, boost);
       if (type) {
         const harder = await buildQuestion(db, upcoming.card, type);
@@ -286,10 +296,11 @@ export default function Review() {
     moving.current = false;
   };
 
-  const choice = q.type !== "match" && !TYPED.has(q.type);
+  const choice = !BRIDGE.has(q.type);
   // 웹에서는 틀렸을 때만 정답·메모·"다음"을 보여 줍니다(맞히면 캐릭터가 건너가며 바로 다음 문제)
   const showFeedback = game ? result === "wrong" : chosen !== null;
   const isMatch = q.type === "match";
+  const isLearn = q.type === "learn";
   const isTyped = TYPED.has(q.type);
   const matchPart = (
     <MatchBoard
@@ -305,13 +316,18 @@ export default function Review() {
       }}
       onDone={() => {
         setChosen("");
-        if (game)
-          setMove({
-            id: ++moveId.current,
-            pad: 0,
-            correct: true,
-            answerPad: 0,
-          });
+        if (game) cross();
+      }}
+    />
+  );
+  const learnPart = (
+    <NewWords
+      cards={q.cards ?? []}
+      onDone={() => {
+        if (chosen !== null) return;
+        setChosen("");
+        if (game) cross();
+        else next();
       }}
     />
   );
@@ -468,9 +484,9 @@ export default function Review() {
           contentContainerStyle={[styles.page, { paddingBottom: GAP + bottom }]}
           keyboardShouldPersistTaps="handled"
         >
-          {isMatch ? matchPart : cardPart}
-          {isMatch ? null : isTyped ? typedPart : optionsPart}
-          {feedbackPart}
+          {isLearn ? learnPart : isMatch ? matchPart : cardPart}
+          {isTyped ? typedPart : choice && optionsPart}
+          {!isLearn && feedbackPart}
         </ScrollView>
       </View>
     );
@@ -486,9 +502,7 @@ export default function Review() {
             item={item}
             lane={pos}
             padCounts={queue.map((item) =>
-              item.type === "match" || TYPED.has(item.type)
-                ? 1
-                : item.options.length,
+              BRIDGE.has(item.type) ? 1 : item.options.length,
             )}
             move={move}
             onArrive={next}
@@ -498,21 +512,23 @@ export default function Review() {
         </View>
         <View style={styles.stage} pointerEvents="box-none">
           <View style={styles.float}>
-            {!isMatch && cardPart}
+            {!isMatch && !isLearn && cardPart}
             {isTyped && typedPart}
           </View>
           <ScrollView
-            style={styles.dock}
+            style={[styles.dock, isLearn && styles.dockTall]}
             contentContainerStyle={[
               styles.dockPage,
               { paddingBottom: 12 + bottom },
             ]}
             keyboardShouldPersistTaps="handled"
           >
-            {isMatch ? (
-              <View style={styles.panel}>{matchPart}</View>
+            {isMatch || isLearn ? (
+              <View style={[styles.panel, isLearn && styles.solid]}>
+                {isLearn ? learnPart : matchPart}
+              </View>
             ) : (
-              !isTyped && optionsPart
+              choice && optionsPart
             )}
             {feedbackPart}
           </ScrollView>
@@ -553,7 +569,20 @@ function LessonBar({ ratio, combo }: { ratio: number; combo: number }) {
 }
 
 const correctOf = (q: Question, given: string) =>
-  TYPED.has(q.type) ? isTypedCorrect(given, q.answer) : given === q.answer;
+  q.answers ? isTypedCorrect(given, q.answers) : given === q.answer;
+
+// 처음 보는 단어 몇 개를 뜻과 함께 먼저 보여 줍니다. 바로 뒤에 이 단어들이 문제로 나옵니다
+function NewWords({ cards, onDone }: { cards: CardRow[]; onDone: () => void }) {
+  return (
+    <View style={styles.options}>
+      <Text style={styles.hint}>{HINTS.learn}</Text>
+      {cards.map((card) => (
+        <WordRow key={card.id} term={card.term} meaning={card.meaning} />
+      ))}
+      <Button title="문제 풀기" sfx="start" onPress={onDone} />
+    </View>
+  );
+}
 
 // 짝 맞추기: 왼쪽 영어 하나를 고른 뒤 오른쪽 뜻을 누릅니다.
 // 복습 일정에는 카드마다 첫 답만 들어가므로, 틀린 짝을 먼저 고른 영어는 나중에 맞혀도 틀린 것으로 남습니다
@@ -663,7 +692,6 @@ function Finished({
   hasRoots: (card: CardRow) => boolean;
   rootsPart: (card: CardRow) => ReactNode;
 }) {
-  const { bottom } = useScreenFit();
   const [showRoots, setShowRoots] = useState(false);
   const correct = results.filter((r) => r.correct).length;
   const earned = results.filter((r) => r.correct && r.counted).length;
@@ -718,30 +746,25 @@ function Finished({
               <View style={styles.resultBox}>
                 <Text style={styles.section}>틀린 단어</Text>
                 {wrong.map(({ card }) => (
-                  <View key={card.id} style={styles.resultRow}>
-                    <SpeakButton text={card.term} />
-                    <Text style={[styles.line, styles.flex]}>
-                      <Text style={styles.term}>{card.term}</Text>
-                      {"  "}
-                      {card.meaning}
-                    </Text>
-                  </View>
+                  <WordRow
+                    key={card.id}
+                    term={card.term}
+                    meaning={card.meaning}
+                  />
                 ))}
               </View>
             )}
           </>
         )}
       </ScrollView>
-      <View style={[styles.footer, { paddingBottom: 12 + bottom }]}>
-        <View style={styles.footerInner}>
-          <Button
-            title="계속"
-            onPress={() =>
-              rooted.length && !showRoots ? setShowRoots(true) : router.back()
-            }
-          />
-        </View>
-      </View>
+      <Footer>
+        <Button
+          title="계속"
+          onPress={() =>
+            rooted.length && !showRoots ? setShowRoots(true) : router.back()
+          }
+        />
+      </Footer>
     </View>
   );
 }
@@ -757,12 +780,16 @@ const styles = StyleSheet.create({
   },
   float: { paddingHorizontal: GAP, paddingVertical: 12, gap: 8 },
   dock: { flexGrow: 0, maxHeight: "55%" },
+  // 새 단어는 뜻이 길어도 다섯 개와 단추가 한 화면에 들어오게 더 높이 씁니다
+  dockTall: { maxHeight: "92%" },
   dockPage: { paddingHorizontal: GAP, paddingVertical: 12, gap: 8 },
   panel: {
     backgroundColor: "rgba(255,255,255,0.94)",
     borderRadius: radius.item,
     padding: 12,
   },
+  // 읽을 글이 많은 새 단어 칸은 뒤의 장면이 비치지 않게
+  solid: { backgroundColor: colors.surface },
   padOptions: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   padOption: {
     flexGrow: 1,
@@ -872,17 +899,8 @@ const styles = StyleSheet.create({
     padding: GAP,
     gap: 10,
   },
-  footerInner: { ...column, paddingHorizontal: GAP },
-  footer: {
-    paddingTop: 12,
-    backgroundColor: colors.surface,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
   section: { fontSize: 17, fontWeight: "700", color: colors.text },
-  term: { fontWeight: "800" },
   rooted: { gap: 8 },
-  resultRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   flex: { flex: 1 },
   line: { fontSize: 16, color: colors.text },
   muted: { fontSize: 14, color: colors.muted },

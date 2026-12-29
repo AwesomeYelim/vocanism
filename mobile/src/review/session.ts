@@ -1,6 +1,13 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 
-import { type CardRow, distractorPool, dueCards, lessonCards } from "@/db/repo";
+import {
+  type CardRow,
+  distractorPool,
+  dueCards,
+  leechCards,
+  lessonCards,
+  sameMeaningTerms,
+} from "@/db/repo";
 import { State } from "@/review/scheduler";
 
 // 카드가 익을수록 어려운 문제를 냅니다: 영→한 고르기 → 한→영 고르기 → 한→영 직접 쓰기.
@@ -23,20 +30,25 @@ const TYPE_MAX_LENGTH = 30;
 const canType = ({ term }: CardRow) =>
   term.length <= TYPE_MAX_LENGTH && normalize(term) !== "";
 
+// learn 은 문제가 아니라 처음 보는 단어를 먼저 보여 주는 화면입니다(답이 없고 기록하지 않음)
 export type Question = {
   card: CardRow;
-  type: ExerciseType;
+  type: ExerciseType | "learn";
   prompt: string;
   answer: string;
   options: string[];
-  // 짝 맞추기에 묶인 카드들(card 는 그 첫 장)
+  // 짝 맞추기에 묶인 카드들, 또는 먼저 보여 줄 새 단어들(card 는 그 첫 장)
   cards?: CardRow[];
+  // 쓰기 문제에서 맞다고 볼 답들
+  answers?: string[];
 };
 
 export const SESSION_SIZE = 15;
 const OPTION_COUNT = 4;
 // 짝 맞추기 한 문제에 묶는 카드 수
 const MATCH_SIZE = 4;
+// 새 단어를 한 번에 이만큼 보여 주고 바로 문제로 냅니다
+const LEARN_SIZE = 5;
 
 const shuffle = <T>(items: T[]) => {
   const out = [...items];
@@ -102,14 +114,14 @@ const LADDER: ExerciseType[][] = [
 ];
 const CHOICE_MAX_STEP = 1;
 const TYPE_STEP = 3;
-const stepOf = (type: ExerciseType) =>
-  LADDER.findIndex((types) => types.includes(type));
+const stepOf = (type: Question["type"]) =>
+  LADDER.findIndex((types) => types.some((t) => t === type));
 
 // type 보다 steps 칸 어려운 문제 종류. 그 칸을 못 내면(예문이 없어 빈칸 불가 등) 한 칸씩 내려 봅니다.
-// 더 올릴 수 없으면 null
+// 더 올릴 수 없으면(짝 맞추기, 새 단어 보기도) null
 export function harderType(
   card: CardRow,
-  type: ExerciseType,
+  type: Question["type"],
   steps: number,
 ): ExerciseType | null {
   const from = stepOf(type);
@@ -146,8 +158,12 @@ export async function buildQuestion(
       : toMeaning || type === "listen_type"
       ? card.term
       : card.meaning;
-  if (type === "type_term" || type === "listen_type")
-    return { card, type, prompt, answer, options: [] };
+  if (type === "listen_type")
+    return { card, type, prompt, answer, options: [], answers: [answer] };
+  if (type === "type_term") {
+    const answers = [answer, ...(await sameMeaningTerms(db, card.meaning))];
+    return { card, type, prompt, answer, options: [], answers };
+  }
 
   const wrong: string[] = [];
   for (const other of await distractorPool(db, card)) {
@@ -181,22 +197,42 @@ const matchQuestion = (cards: CardRow[]): Question => ({
   cards: shuffle(cards),
 });
 
-// 직접 쓴 답 비교: 대소문자·띄어쓰기·문장부호, 괄호 속 설명(sb, sth 등)과 ~ 는 무시합니다.
+const learnQuestion = (cards: CardRow[]): Question => ({
+  card: cards[0],
+  type: "learn",
+  prompt: "",
+  answer: "",
+  options: [],
+  cards,
+});
+
+// 직접 쓴 답 비교: 대소문자·띄어쓰기·하이픈·악센트·문장부호, 괄호 속 설명(sb, sth 등)과 ~ 는 무시합니다.
 // iPhone 자판은 ' 대신 ’ 를 넣으므로 같은 것으로 봅니다
 const normalize = (text: string) =>
   text
     .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/’/g, "'")
     .replace(/\([^)]*\)|~/g, " ")
-    .replace(/[^a-z0-9' -]/g, " ")
+    .replace(/[^a-z0-9' ]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 
 // "(bargaining) chip" 은 chip 과 bargaining chip 둘 다 맞습니다
-export const isTypedCorrect = (typed: string, answer: string) =>
+export const isTypedCorrect = (typed: string, answers: string[]) =>
   normalize(typed) !== "" &&
-  [answer, answer.replace(/[()]/g, "")].some(
-    (right) => normalize(right) === normalize(typed),
+  answers
+    .flatMap((answer) => [answer, answer.replace(/[()]/g, "")])
+    .some((right) => normalize(right) === normalize(typed));
+
+// 보스전에서 쓸 단어와 맞다고 볼 답들. 쓰기 문제처럼 긴 문장과 영어가 없는 단어는 뺍니다
+export const bossCards = async (db: SQLiteDatabase) =>
+  Promise.all(
+    (await leechCards(db)).filter(canType).map(async (card) => ({
+      ...card,
+      answers: [card.term, ...(await sameMeaningTerms(db, card.meaning))],
+    })),
   );
 
 // 복습(lesson 없음) 또는 단어장의 레슨 하나에서 볼 카드
@@ -209,24 +245,33 @@ export const sessionCards = (
     : dueCards(db, SESSION_SIZE);
 
 export async function buildSession(db: SQLiteDatabase, cards: CardRow[]) {
-  // 막 복습 단계에 들어선 카드(뜻이 서로 다른 것)가 넉넉하면 몇 장을 짝 맞추기 한 문제로 묶습니다
+  // 막 복습 단계에 들어선 카드(단어와 뜻이 서로 다른 것)가 넉넉하면 몇 장을 짝 맞추기 한 문제로 묶습니다
   const matchable = shuffle(cards).filter(
     (c, i, all) =>
       c.state === State.Review &&
       c.stability < TYPE_FROM_STABILITY &&
-      all.findIndex((o) => o.meaning === c.meaning) === i,
+      all.findIndex((o) => o.meaning === c.meaning || o.term === c.term) === i,
   );
   const grouped =
     matchable.length >= MATCH_SIZE ? matchable.slice(0, MATCH_SIZE) : [];
   const questions: Question[] = [];
   for (const card of shuffle(cards))
-    if (!grouped.includes(card)) questions.push(await buildQuestion(db, card));
+    if (card.state !== State.New && !grouped.includes(card))
+      questions.push(await buildQuestion(db, card));
   if (grouped.length)
     questions.splice(
       Math.floor(Math.random() * (questions.length + 1)),
       0,
       matchQuestion(grouped),
     );
+  // 처음 보는 단어는 몇 개씩 뜻을 먼저 보여 준 뒤 묻습니다(모르는 단어를 찍게 하지 않음)
+  const fresh = cards.filter((c) => c.state === State.New);
+  for (let i = 0; i < fresh.length; i += LEARN_SIZE) {
+    const part = fresh.slice(i, i + LEARN_SIZE);
+    questions.push(learnQuestion(part));
+    for (const card of shuffle(part))
+      questions.push(await buildQuestion(db, card));
+  }
   return questions;
 }
 

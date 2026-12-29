@@ -83,12 +83,16 @@ async function synthesize(text: string, mine: number) {
 }
 
 // 실제 iPhone 에서 파일로 잘 트는지 보려고, 앱을 연 뒤 처음 쓴 방법마다 한 번씩 서버 기록에 남깁니다(app/api/diag).
+// 줄여 본 iPhone 에서 앱이 원래 크기로 커졌는지도 봅니다(폭 520/390 이면 됨, 520/520 이면 안 됨. public/index.html).
 // 무슨 단어인지, 누구인지는 보내지 않습니다
 const reported = new Set<string>();
 function report(way: string) {
   if (reported.has(way)) return;
   reported.add(way);
-  fetch("/api/diag", { method: "POST", body: `발음: ${way}` }).catch(
-    () => undefined,
-  );
+  const root = document.getElementById("root");
+  const widths = `${document.documentElement.clientWidth}/${root?.offsetWidth}`;
+  fetch("/api/diag", {
+    method: "POST",
+    body: `발음: ${way} · 폭 ${widths}`,
+  }).catch(() => undefined);
 }

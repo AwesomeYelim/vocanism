@@ -50,6 +50,7 @@ export async function countWords(db: SQLiteDatabase) {
   return row?.n ?? 0;
 }
 
+// 내 단어장 목록. 방금 넣었거나 최근에 공부한 단어장부터
 export async function listDecks(db: SQLiteDatabase) {
   const now = new Date().toISOString();
   return db.getAllAsync<Deck>(
@@ -61,7 +62,8 @@ export async function listDecks(db: SQLiteDatabase) {
        SUM(CASE WHEN c.state != ? AND NOT (c.state = ? AND c.stability >= ?) THEN 1 ELSE 0 END) AS learning_count
      FROM decks d LEFT JOIN cards c ON c.deck_id = d.id AND c.deleted_at IS NULL
      WHERE d.deleted_at IS NULL
-     GROUP BY d.id ORDER BY d.created_at DESC`,
+     GROUP BY d.id
+     ORDER BY MAX(d.created_at, COALESCE(MAX(c.last_review), '')) DESC`,
     State.New,
     now,
     State.New,
@@ -232,12 +234,17 @@ export async function updateCard(
   );
 }
 
+// 단어장은 지웠는데 단어만 남은 것(다른 기기에서 지운 단어장을 이 기기에서 그사이 복습한 경우)을 뺍니다
+const IN_LIVE_DECK =
+  "deck_id IN (SELECT id FROM decks WHERE deleted_at IS NULL)";
+
 // 자주 잊는 단어(보스전): 두 번 이상 잊은 카드, 많이 잊은 순
 export const LEECH_LAPSES = 2;
 export async function leechCards(db: SQLiteDatabase, limit = 8) {
   return db.getAllAsync<CardRow>(
     `SELECT * FROM cards
-     WHERE deleted_at IS NULL AND lapses >= ? AND meaning != '' AND term != ''
+     WHERE deleted_at IS NULL AND ${IN_LIVE_DECK}
+       AND lapses >= ? AND meaning != '' AND term != ''
      ORDER BY lapses DESC, last_review DESC LIMIT ?`,
     LEECH_LAPSES,
     limit,
@@ -312,8 +319,8 @@ export async function newCardsSeenToday(db: SQLiteDatabase) {
 // 복습할 때가 된 카드(오래된 것부터). 새 카드는 레슨에서 배웁니다
 export const dueCards = (db: SQLiteDatabase, size: number) =>
   db.getAllAsync<CardRow>(
-    `SELECT * FROM cards WHERE deleted_at IS NULL AND needs_check = 0
-       AND state != ? AND due <= ? ORDER BY due LIMIT ?`,
+    `SELECT * FROM cards WHERE deleted_at IS NULL AND ${IN_LIVE_DECK}
+       AND needs_check = 0 AND state != ? AND due <= ? ORDER BY due LIMIT ?`,
     State.New,
     new Date().toISOString(),
     size,
@@ -340,6 +347,15 @@ export async function distractorPool(db: SQLiteDatabase, card: CardRow) {
     card.term,
     card.deck_id,
   );
+}
+
+// 뜻이 똑같은 내 단어들(cancel · call off). 뜻만 보고 쓰는 문제에서는 어느 것을 써도 맞습니다
+export async function sameMeaningTerms(db: SQLiteDatabase, meaning: string) {
+  const rows = await db.getAllAsync<{ term: string }>(
+    "SELECT term FROM cards WHERE deleted_at IS NULL AND meaning = ?",
+    meaning,
+  );
+  return rows.map((r) => r.term);
 }
 
 export async function recordAnswer(
@@ -484,7 +500,11 @@ export const setDailyGoal = (xp: number) => setMySetting(GOAL_KEY, String(xp));
 // 레슨: 단어장을 넣은 순서대로 10단어씩 나눈 것. 섬·구간으로 묶는 것은 review/journey.ts
 export const LESSON_SIZE = 10;
 
-// 섬 지도의 길에 놓을 카드 전부. 먼저 만든 단어장부터, 그 안에서는 넣은 순서대로
+// 단어장 안의 순서: 이미 배운 단어, 그다음 새 단어(각각 넣은 순서).
+// 넣은 순서로만 두면, 뜻이 없어 빠져 있던 단어를 채울 때 끝낸 레슨 사이에 새 단어가 끼어 그 뒤가 다시 잠깁니다
+const LESSON_ORDER = `c.state = ${State.New}, c.created_at, c.id`;
+
+// 섬 지도의 길에 놓을 카드 전부. 먼저 만든 단어장부터
 export const journeyCards = (db: SQLiteDatabase) =>
   db.getAllAsync<
     Pick<CardRow, "id" | "deck_id" | "state" | "stability"> & { title: string }
@@ -492,7 +512,7 @@ export const journeyCards = (db: SQLiteDatabase) =>
     `SELECT c.id, c.deck_id, c.state, c.stability, d.title
      FROM cards c JOIN decks d ON d.id = c.deck_id
      WHERE c.deleted_at IS NULL AND d.deleted_at IS NULL AND c.needs_check = 0
-     ORDER BY d.created_at, d.id, c.created_at, c.id`,
+     ORDER BY d.created_at, d.id, ${LESSON_ORDER}`,
   );
 
 // 가장 최근에 처음 배운 카드
@@ -512,8 +532,8 @@ export const lessonCards = (
   index: number,
 ) =>
   db.getAllAsync<CardRow>(
-    `SELECT * FROM cards WHERE deck_id = ? AND deleted_at IS NULL AND needs_check = 0
-     ORDER BY created_at, id LIMIT ? OFFSET ?`,
+    `SELECT * FROM cards c WHERE deck_id = ? AND deleted_at IS NULL AND needs_check = 0
+     ORDER BY ${LESSON_ORDER} LIMIT ? OFFSET ?`,
     deckId,
     LESSON_SIZE,
     LESSON_SIZE * index,
@@ -543,7 +563,7 @@ export async function dueAt(db: SQLiteDatabase, at: Date) {
   const row = await db.getFirstAsync<{ due: number; fresh: number }>(
     `SELECT SUM(CASE WHEN state != ? AND due <= ? THEN 1 ELSE 0 END) AS due,
             SUM(CASE WHEN state = ? THEN 1 ELSE 0 END) AS fresh
-     FROM cards WHERE deleted_at IS NULL AND needs_check = 0`,
+     FROM cards WHERE deleted_at IS NULL AND ${IN_LIVE_DECK} AND needs_check = 0`,
     State.New,
     at.toISOString(),
     State.New,

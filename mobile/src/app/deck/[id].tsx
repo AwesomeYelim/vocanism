@@ -1,12 +1,17 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { router, Stack, useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import {
+  router,
+  Stack,
+  useFocusEffect,
+  useLocalSearchParams,
+} from "expo-router";
+import { useCallback, useState } from "react";
 import { FlatList, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { Button } from "@/components/button";
 import { confirm } from "@/components/confirm";
+import { Footer } from "@/components/footer";
 import { Pressable } from "@/components/pressable";
-import { useScreenFit } from "@/components/screen-fit";
 import { colors, column, GAP, radius } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import { lookupMeaning } from "@/web-api";
@@ -23,27 +28,40 @@ import {
   updateCard,
 } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
+import { type Lesson, loadJourney } from "@/review/journey";
 
-// 단어장 안 카드 목록. "확인 필요" 카드는 위에 모아 두고 눌러서 고칩니다
+// 단어장 하나: 단어 목록과, 다음 레슨을 바로 시작하는 단추. "확인 필요" 카드는 위에 모아 두고 눌러서 고칩니다
 export default function DeckScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const db = useDb();
-  const { bottom } = useScreenFit();
   const [title, setTitle] = useState("");
   const [cards, setCards] = useState<CardRow[]>([]);
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState({ term: "", meaning: "" });
   const [filling, setFilling] = useState<string | null>(null);
+  // 이 단어장의 레슨들(뜻이 없는 단어뿐이면 비어 있음)
+  const [lessons, setLessons] = useState<Lesson[]>([]);
+  const next = lessons.find((l) => !l.locked && !l.crowns);
 
   const load = useCallback(async () => {
     const deck = await getDeck(db, id);
     setTitle(deck?.title ?? "");
     setCards(await listCards(db, id));
+    const { sections } = await loadJourney(db);
+    setLessons(
+      sections
+        .flatMap((s) => s.islands)
+        .filter((i) => i.deckId === id)
+        .flatMap((i) => i.lessons),
+    );
   }, [db, id]);
 
-  useEffect(() => {
-    load();
-  }, [load]);
+  // 레슨을 하고 돌아오면 다음 레슨으로 바뀌어 있게 다시 읽습니다
+  useFocusEffect(
+    useCallback(() => {
+      load();
+    }, [load]),
+  );
 
   const startEdit = (card: CardRow) => {
     setEditing(card.id);
@@ -112,7 +130,7 @@ export default function DeckScreen() {
         }}
       />
       <FlatList
-        contentContainerStyle={[styles.page, { paddingBottom: 16 + bottom }]}
+        contentContainerStyle={styles.page}
         data={cards}
         keyExtractor={(c) => c.id}
         ListHeaderComponent={
@@ -179,6 +197,30 @@ export default function DeckScreen() {
           )
         }
       />
+      {lessons.length > 0 && (
+        <Footer>
+          {next ? (
+            <Button
+              title={`레슨 ${next.index + 1} 시작`}
+              icon="play"
+              sfx="start"
+              onPress={() =>
+                router.push({
+                  pathname: "/review",
+                  params: { deck: id, lesson: String(next.index) },
+                })
+              }
+            />
+          ) : (
+            <Button
+              title="다시 연습하기"
+              onPress={() =>
+                router.dismissTo({ pathname: "/", params: { deck: id } })
+              }
+            />
+          )}
+        </Footer>
+      )}
     </>
   );
 }

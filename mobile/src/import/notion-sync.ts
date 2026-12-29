@@ -148,14 +148,21 @@ export async function notionSources(db: SQLiteDatabase) {
 export function syncAllNotion(db: SQLiteDatabase, force = false) {
   return oneTabAtATime("notion", async () => {
     const total: SyncResult = { decks: 0, added: 0, updated: 0 };
+    let failed: unknown;
     for (const source of await notionSources(db)) {
       const age = Date.now() - new Date(source.last_synced_at).getTime();
       if (!force && age < AUTO_SYNC_MS) continue;
-      const r = await syncNotionPage(db, source.url);
-      total.decks += r.decks;
-      total.added += r.added;
-      total.updated += r.updated;
+      try {
+        const r = await syncNotionPage(db, source.url);
+        total.decks += r.decks;
+        total.added += r.added;
+        total.updated += r.updated;
+      } catch (e) {
+        // 한 페이지가 막혀도(게시를 끔, 지움) 나머지 페이지는 가져옵니다
+        failed ??= e;
+      }
     }
+    if (failed && !total.decks) throw failed;
     return total;
   });
 }

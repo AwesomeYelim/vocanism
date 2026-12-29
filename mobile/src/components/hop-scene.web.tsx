@@ -470,7 +470,9 @@ export function HopScene(props: HopSceneProps) {
         flat
         camera={{ position: [1.8, 7, 3.2], near: -50, far: 100 }}
         onCreated={({ camera }) => camera.lookAt(0, 0, -2.8)}
-        style={{ background: WATER }}
+        // 줄여 본 iPhone 에서는 앱을 키워 그리는데(public/index.html), 장면까지 키우면 누른 자리가 어긋나 발판이 눌리지 않습니다.
+        // 키운 만큼 되돌려 장면은 화면 크기 그대로 그립니다
+        style={{ background: WATER, zoom: "calc(1 / var(--fit, 1))" }}
       >
         <World {...props} />
       </Canvas>
