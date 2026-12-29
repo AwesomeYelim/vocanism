@@ -73,6 +73,8 @@ const BOOST_EVERY = 3;
 const MAX_BOOST = 2;
 // 이보다 긴 문제 글(긴 뜻)은 카드에 들어가게 작은 글씨로
 const LONG_PROMPT = 20;
+// 뜻을 문단으로 적은 단어의 보기가 캐릭터를 가리지 않게 자르는 줄 수. 온전한 뜻은 답을 낸 뒤 카드 뒷면에 나옵니다
+const OPTION_LINES = 3;
 // 웹에서는 3D 건너기 장면이 화면을 채우고 문제·보기가 그 위에 뜹니다(components/hop-scene.web.tsx). 폰 앱은 아직 장면이 없습니다
 const GAME = Platform.OS === "web";
 
@@ -428,7 +430,10 @@ export default function Review() {
                 style={[styles.dot, { backgroundColor: PAD_COLORS[pad] }]}
               />
             )}
-            <Text style={[styles.optionText, game && styles.padText]}>
+            <Text
+              style={[styles.optionText, game && styles.padText]}
+              numberOfLines={OPTION_LINES}
+            >
               {option}
             </Text>
           </Pressable>
@@ -622,7 +627,9 @@ function MatchBoard({
                 flash === meaning && styles.wrong,
               ]}
             >
-              <Text style={styles.optionText}>{meaning}</Text>
+              <Text style={styles.optionText} numberOfLines={OPTION_LINES}>
+                {meaning}
+              </Text>
             </Pressable>
           ))}
         </View>

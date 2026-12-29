@@ -329,13 +329,15 @@ export async function reviewedLast(db: SQLiteDatabase) {
   return !!row && row.prev_state !== State.New;
 }
 
-// 보기(오답)용 다른 카드들. 같은 단어장 먼저, 모자라면 다른 단어장에서
+// 보기(오답)용 다른 카드들. 같은 단어장 먼저, 모자라면 다른 단어장에서.
+// 다른 단어장에 있는 같은 단어는 뜻만 조금 달라 정답이 둘이 되므로 뺍니다
 export async function distractorPool(db: SQLiteDatabase, card: CardRow) {
   return db.getAllAsync<{ term: string; meaning: string }>(
     `SELECT term, meaning FROM cards
-     WHERE deleted_at IS NULL AND needs_check = 0 AND id != ? AND meaning != ''
+     WHERE deleted_at IS NULL AND needs_check = 0 AND meaning != ''
+       AND lower(term) != lower(?)
      ORDER BY (deck_id = ?) DESC, RANDOM() LIMIT 12`,
-    card.id,
+    card.term,
     card.deck_id,
   );
 }

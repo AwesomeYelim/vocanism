@@ -36,7 +36,8 @@
     "DM을 보냈다 (DM-ed), DM을 받았다 (got DM-ed)",
     "that one time V from BTS found my music and posted it on his instagram DM-ed me : 한번은 BTS의 V가 나의 음악을 발견했고, 그의 인스타에 올리고, 나에게 DM을 보냈다"
   ],
-  "(동사) friend": [
+  "friend": [
+    "친구 추가하다, 친구 신청하다",
     "(동사) friend : 친구 추가를 하다, 친구 신청을 하다",
     "he friended me",
     "그가 날 친구신청을 했어",
@@ -49,8 +50,9 @@
     "당신이 안 한다는게 아냐, 당신은 일주일, 24시간을 일하잖아"
   ],
   "405 freeway": [
+    "캘리포니아의 405번 도로, 교통체증의 대명사",
     "405 freeway : 캘리포니아주에서 교통량이 어마어마하게 많기로 유명한 도로, 교통 체증의 대명사",
-    "but there is a massive pileup on the 405 ",
+    "but there is a massive pileup on the 405",
     "405번 도로에 어머어마한 차량이 이어지고 있어",
     "massive 거대한, 엄청난",
     "pileup 쌓이다, 밀림, 산적, 연쇄충돌",
@@ -92,7 +94,8 @@
     "혼란스러운 일",
     "이었어, 난 카드 대금을 지불했다고 생각했는데, 일주일이나 기한이 지난상태라는걸 알았지 뭐야"
   ],
-  "a flight of stair": [
+  "a flight of stairs": [
+    "한 층 분량의 계단",
     "a flight of stair or a flight of staircase 계단 층계 하나",
     "계단 층계 : flight",
     "계단 참 : landing",
@@ -194,7 +197,8 @@
     "stash 숨기다",
     "bush 덤불"
   ],
-  "a state of mind 마음상태, 마음가짐": [
+  "a state of mind": [
+    "마음 상태, 마음가짐",
     "a state of mind = a personal's mood and the effect that mood has on the person's thinking and behavior",
     "마음상태, 마음가짐",
     "age is nothing, but a state of mind, you know?",
@@ -221,18 +225,21 @@
     "였어, 방에 있는 누구도 웃질 않았어"
   ],
   "a teeny bit": [
+    "아주 조금",
     "a teeny bit 아주 조금, 매번 쓰는 a little bi, a bit 말고 이런 표현 써보는 것도 좋겠네요ㅎ",
     "mayne I was a teeny biy mad",
     "아마 전 조금 화가 났었어요",
     "a teeny bit 아주 조금, 매번 쓰는 a little bi, a bit 말고 이런 표현도 있어욤"
   ],
   "A.C.": [
+    "에어컨",
     "A.C. = air conditioner",
     "the A.C. kicked in",
     "에어컨이 켜졌던지요",
     "kick in (기계등이) 작동 되다"
   ],
   "A.P.": [
+    "고교의 대학 학점 선이수 과정",
     "A.P. = advanced placement",
     "미국대학 협의회에서 만든 고교 심화과정. 명문대학에서 이 과정을 거친 학생들어게 가산점을 부여하기도 하고, 학점 이수로 인정도 해줌",
     "A.P. history",
@@ -282,6 +289,7 @@
     "regulatory 규제력을 지닌"
   ],
   "accustomed to": [
+    "~에 익숙한",
     "accustomed to 익숙한 = get used to",
     "I've grown accustomed to a certain lifestyle",
     "이런 생활에 익숙해져서 자라왔어요"
@@ -366,8 +374,8 @@
     "타입의 엔진이다"
   ],
   "afraid so": [
+    "유감이지만 그렇다",
     "afraid so = unfortunately yes 유감이지만, 안타깝지만 그렇다",
-    "afraid so",
     "안타깝지만 그렇구나",
     "afraid so = unfortunately yes",
     "유감이지만, 안타깝지만 그렇다"
@@ -454,9 +462,10 @@
     "여름학교에서, 예비 대수학에서 떨어졌어요"
   ],
   "all for": [
+    "전적으로 찬성하는",
     "all for = competely in agreement with",
     "전적으로 찬성하다",
-    "you're all for this? ",
+    "you're all for this?",
     "당신도 찬성하는거야?"
   ],
   "all for it": [
@@ -511,8 +520,9 @@
   ],
   "allow me": ["제가 해드릴게요, 제가 도와드릴게요"],
   "allow me to introduce myself": [
+    "제 소개를 하겠습니다",
     "let me introduce myself 로 많이 외우고 계신데,",
-    "그것보다는 ",
+    "그것보다는",
     "allow me to introduce myself 가 좀 더 자연스러운 문장"
   ],
   "alma mater": [
@@ -570,6 +580,7 @@
     "중요한건 우리가 국제적인 이타심을 배운다는거죠"
   ],
   "amenity": [
+    "숙박 비품; 편의시설",
     "amenity 호텔등에 숙박할때 제공되는 서비스용품 (샴푸, 린스, 로션 등)",
     "a lot of amenities disappear when an 'H' becomes an 'M'",
     "'H' 에서 'M' 이되면 많은 어매니티가 사라진다고요",
@@ -687,14 +698,15 @@
     "scenery 경치, 풍경, ",
     "무대장치"
   ],
-  "apropos of nothing 뜬금없이, 난데없이": [
+  "apropos of nothing": [
+    "뜬금없이, 난데없이",
     "apropos of nothing 뜬금없이, 난데없이",
     "apropos of ~에 관하여 의미",
     "무엇무엇에 관하여(apropos of) 얘기하고 있는데, 아무런 관련이 없는(nothing) 말을 하면 뜬금없이 느껴지겠죠, 거기에서 비롯된 표현",
     "I have been perusing your transcript, and, uh, apropos of nothing",
     "난 너의 성적표를 정독하고 있었단다, 그리고, 어, 좀 뜬금없지만",
     "peruse 정독하다",
-    "apropos of ~에 관하여 ",
+    "apropos of ~에 관하여",
     "우디앨런의 책 이름이 apropos of nothing 으로 유명해요"
   ],
   "arc": [
@@ -922,6 +934,7 @@
     "매우 저렴한 가격으로"
   ],
   "at a moment's notice": [
+    "촉박한 통보에도, 즉시",
     "at a moment's notice = at short notice",
     "촉박한 연락에도",
     "you have to be ready at a moment's notice",
@@ -961,6 +974,7 @@
     "이 속도라면, 나의 판매기록을 깰수 있을거 같아"
   ],
   "at your service": [
+    "분부만 하세요",
     "at your service (아부성으로) 말만하세요, 시켜만 주세요, 마음껏 부려먹으세요",
     "[British accent] at your service, Lady Clutterworth, kiss on both cheeks",
     "[영국 억양] 마음껏 부려 먹으세요, 잡동사니 여인이여, 두뺨에 키스를"
@@ -1050,6 +1064,7 @@
     "심슨 애니매이션에서 바트 심슨이 영어식 발음으로 자주 쓰는 표현"
   ],
   "B.F.F.": [
+    "영원한 단짝 친구",
     "B.F.F. = best friends forever",
     "or doing a little social networking with by B.F.F. s?",
     "베프들과 함께 하는 SNS 이지?",
@@ -1065,6 +1080,7 @@
     "대표적으로 코로나로 인해 밖으로 나가지 못하고 집안 생활만 해야 해서 생겼던 우울증도 covid-blue 라고 불러요"
   ],
   "baby boomer": [
+    "베이비붐 세대",
     "baby boomer : 2차대전이 끝난후 46년부터 65년사이에 태어난 세대, 미국의 30%가까운 인구비율을 차지",
     "I'm a baby boomer, for god's sake",
     "난 베이비부머 세대라고, 이런 제기랄"
@@ -1112,22 +1128,23 @@
     "bachelorette party 처녀파티 형태로 외국에서는 많이 사용(한국에선 bride party로 많이 사용)"
   ],
   "back against the wall": [
+    "궁지에 몰린",
     "dictionary.cambridge.org 에서의 설명",
-    "to have very ",
+    "to have very",
     "serious",
     "problems",
-    " that ",
+    "that",
     "limit",
-    " the ",
+    "the",
     "ways",
-    " in which you can ",
+    "in which you can",
     "act",
-    "He ",
+    "He",
     "owes",
     "money",
-    " to everyone - he really has his back to the ",
+    "to everyone - he really has his back to the",
     "wall",
-    " now",
+    "now",
     "당신이 행동 할수 있는 매우 제한된 상황에서 심각한 문제를 가지고 있는 것",
     "그는 모두에게 돈을 빚졌다, 그는 지금 제대로 궁지에 몰려 있다",
     "idioms.thefreedictionary.com 에서의 설명",
@@ -1135,10 +1152,8 @@
     "She finds herself with her back to the wall now that creditors are coming after her for more money than she makes",
     "선택하거나 능력이 제한되는 상황에서 좋지 않거나 압박감을 느끼는 상황",
     "그녀는 채권자들이 그녀가 버는 돈보다 더 많은 돈을 위해서 그녀를 쫓고 있는 궁지에 몰린 상황을 알아챘다",
-    "back against the wall",
-    "궁지에 몰린",
     "미드 모던패밀리 시즌4 에피소드19",
-    "의미는 쉽게 유추 될수 있는 이디엄이었어요 ",
+    "의미는 쉽게 유추 될수 있는 이디엄이었어요",
     "문자 그대로 등이 벽에 맞닿아 있는 상황, 어디로 도망치거나 할수 없는 상황인, 궁지에 몰린 이라고 의미를 쉽게 알수 있는 이디엄이었네요 ㅎ"
   ],
   "back and forth": [
@@ -1271,6 +1286,7 @@
     "baptism 세례식"
   ],
   "bar mitzvah": [
+    "유대교의 성년 의례",
     "bar mitzvah 유대교인들이 남성 13세, 여성 12세에 치르는 성년의례",
     "can you believe this is my first bar mitzvah?",
     "나의 첫 성년식이 믿겨지니?",
@@ -1344,6 +1360,7 @@
     "이게 우리 마지막 반죽인거 아시죠?"
   ],
   "be (like) sheep": [
+    "무리를 따라 하다",
     "be (like) sheep 개성없이 획일적으로 똑같은 모습을 보이는 집단이나 무리들을 말할 때 사용",
     "just ignore them, they're being sheep",
     "그들을 무시해, 그들은 그냥 따라쟁이일 뿐이야"
@@ -1462,6 +1479,7 @@
     "눈에 불을 켜고 있어요"
   ],
   "be history": [
+    "끝장나다, 과거가 되다",
     "idioms.thefreedictionary.com 에서의 설명",
     "1. To be dead, destroyed, or in deep trouble after something negative happens. Almost always used in a figurative sense",
     "I just got bad news from the auto repair shop—my car is history",
@@ -1470,25 +1488,24 @@
     "난 정비소에서 좋지 않은 소식을 들었다, 내차가 끝났다는것을",
     "교장선생님이 니가 표절한 것을 알게 되면 넌 끝장이야",
     "macmillandictionary.com 에서의 설명",
-    "to no ",
+    "to no",
     "longer",
     "affect",
-    " you, or to no ",
+    "you, or to no",
     "exist",
-    "Our ",
+    "Our",
     "results",
-    " in the ",
+    "in the",
     "past",
-    " are ",
+    "are",
     "history",
-    ". What’s ",
+    ". What’s",
     "important",
-    " is the ",
+    "is the",
     "match",
     "tomorrow",
     "더 이상 당신에게 영향을 미치지 않거나, 존재하지 않는 것",
     "지나간 일어난 우리의 결과는 의미 없어, 내일의 결전이 가장 중요한 거야",
-    "be history",
     "끝장나다, 더 이상 중요하지 않다(의미가 없다)",
     "미드 모던패밀리 시즌4 에피소드20"
   ],
@@ -1502,6 +1519,7 @@
     "시험 때문에 너무 긴장돼, 하지만 니가 날 도와준게 너무 기뻐"
   ],
   "be in over someone's head": [
+    "능력 밖의 일에 얽히다",
     "be in over someone's head 감당할 수 있는 걸 넘어선, 자신의 능력을 넘어서는 것에 얽힌",
     "ou're in over your head",
     "넌 니가 감당할수 있는걸 넘어 선거라고"
@@ -1686,6 +1704,7 @@
     "꺼야"
   ],
   "be(run) on fumes": [
+    "기력이 거의 바닥나다",
     "be(run) on fumes (힘, 에너지, 열정 등이 거의 다 된 상태에서) 겨우 운영하거나 끌고 가는 것",
     "this tradition's on fumes",
     "이 전통은 거의 다 끝났네",
@@ -1700,6 +1719,7 @@
     "let's be honest 솔직해지자, 솔직히 말하면"
   ],
   "beard": [
+    "위장 연인",
     "동성애자가 이성애자인척 하려고 이성친구와 데이트하거나 결혼을 하는 것"
   ],
   "beat it": [
@@ -1770,6 +1790,7 @@
     "아빠날 얼마나 하찮게 본건지 믿을 수 없어"
   ],
   "bell bottom": [
+    "나팔바지",
     "bell bottom 무릎 밑으로 바지가 펄럭이는 스타일로, 한국말로 딱 나팔바지",
     "bell botoom jeans and bell",
     "종(bell)의 아랫부분(bottom)과 모양이 거의 비슷하죠 ㅎ",
@@ -2024,16 +2045,17 @@
     "피임약을 먹는게 나아 보이네요"
   ],
   "birthday suit": [
+    "알몸",
     "birthday suit 헐벗은 (=naked)",
-    "아기들은 태어날때 아무것도 입지 않고 태어나죠 ",
+    "아기들은 태어날때 아무것도 입지 않고 태어나죠",
     "그래서 유머러스하게 표현해서 birthday suit 라고 하면 헐벗은, 누드의 의미가 되요",
-    "this is my second favorite suit of yours / second? / right after your ",
-    "birthday suit",
-    "이건 내가 너의 정장 중 두번째로 좋아하는거야 / 두번째? / 바로 첫번째는 ",
+    "this is my second favorite suit of yours / second? / right after your",
+    "이건 내가 너의 정장 중 두번째로 좋아하는거야 / 두번째? / 바로 첫번째는",
     "헐벗은거야"
   ],
   "bitch at someone": [
-    "bitch at someone ~를 꾸짖다 (=bark at) ",
+    "~에게 잔소리하다, 욕하다",
+    "bitch at someone ~를 꾸짖다 (=bark at)",
     "bark at 의 상스러운 표현",
     "(Mitchell) and yet you somehow found time to bitch at me",
     "(미첼) 그런데도 어떻게든 시간을 내서 날 욕하고 있나보네"
@@ -2062,10 +2084,11 @@
     "가구사업에는 엄청 재밌는 일들이 많이 있어"
   ],
   "bizarre": [
+    "기이한, 특이한",
     "bizarre 기이한, 특이한 =weird",
     "she just did a couple of bizarre things towards the end",
     "돌아가시면서 기이한 것들을 해 놓으셨네",
-    "towards the end 마지막으로 향하면서 "
+    "towards the end 마지막으로 향하면서"
   ],
   "black out": [
     "black out 정전,",
@@ -2076,14 +2099,15 @@
     "faint, black out, pass out 쓰러지다는 표현"
   ],
   "blackball": [
+    "가입을 막다, 따돌리다",
     "blackball 클럽이나 회원자격이 필요로한 곳의 가입을 막다, 왕따시키다, 따돌리다",
     "she",
-    " blackballed",
-    " me from the cafeteria table, and then no one would sit with me",
-    "그녀는 식당 테이블에 날 못 앉게 하면서 ",
+    "blackballed",
+    "me from the cafeteria table, and then no one would sit with me",
+    "그녀는 식당 테이블에 날 못 앉게 하면서",
     "왕따시키니깐",
     ", 아무도 내 옆에 앉지를 않았어",
-    "17세기의 선거에서는 흰색 공이나 종이는 찬성의 의미, 검은색 공은 반대의 의미를 나타냈었는데, ",
+    "17세기의 선거에서는 흰색 공이나 종이는 찬성의 의미, 검은색 공은 반대의 의미를 나타냈었는데,",
     "17세기 이후의 사교 클럽이나, 회원자격이 필요로 한 모임에서 계속 사용되어져 왔다고 하네요",
     "그래서 검은색 공(blackball)은 어떤 모임의 가입을 반대한다는 뜻을 나타내게 되었다고 함",
     "현재는 왕따시키다, 따돌리다의 의미도 포함해서 사용"
@@ -2096,6 +2120,7 @@
     "특히 그의 방광한테 말이야"
   ],
   "bladdered": [
+    "술에 취한",
     "bladdered 술이 취한 (=drunk)",
     "the last time I was this bladdered, I parked my fist right in Salman Rushdie's smug gob",
     "저번에 이렇게 내가 취했을 때, 살먼 러시디의 거만한 주둥이에 주먹을 날려 버렸었죠",
@@ -2246,11 +2271,13 @@
     "허풍만 떠는 사람들을 blow-hard 라고 부르는데, 실속은 없고 바람만(blow) 세게 부는(hard)를 떠올리면 이미지가 쉽게 떠오를수 있는 이디엄 표현이에욤"
   ],
   "blowhole": [
+    "분수공, 송풍구",
     "blowhole 물기둥이 뿜어져 나오는 구멍, 송풍구, 고래 머리위의 분수공",
     "I probably should learn just to keep my big blowhole shut",
     "전 아마도 입 닫는 것 배워야 할거 같아요"
   ],
   "blown tire": [
+    "펑크난 타이어",
     "blown tire 펑크난 타이어 = flat tire",
     "I think it's a blown tire",
     "타이어가 터진거 같아"
@@ -2398,6 +2425,7 @@
     "bottle 은 영국에서 사람의 엉덩이를 의미하는 용어로 사용되었는데, 배변운동 등의 감정을 남에게 잘 표현 안하려고 했듯이 bottle it up 표현 또한 다른 이들에게 표현을 하지 않으려고 하는 것에 유래"
   ],
   "bottom feed": [
+    "바닥에서 먹이를 먹다; 밑바닥 인생",
     "bottom feed 밑바닥 인생, 강이나 바다의 바닥에서 먹이를 먹고 사는 물고기",
     "one's bottom-feeding mud-dweller",
     "밑바닥에 살면서, 진흙속에 살지",
@@ -2416,16 +2444,17 @@
     "그걸 떠올리시면 쉽게 외워질거 같아요"
   ],
   "bottom out": [
+    "바닥을 치다",
     "bottom out (안 좋은 상황 등이) 바닥을 치다, 최악의 지점에 도달하다",
-    "Economists think that the recession is ",
+    "Economists think that the recession is",
     "bottoming out",
-    "경제학자들은 불경기가 ",
+    "경제학자들은 불경기가",
     "바닥을 치고",
-    " 있다고 생각한다",
-    "Real estate prices seem to have ",
+    "있다고 생각한다",
+    "Real estate prices seem to have",
     "bottomed out",
     ", and sellers can expect to get higher prices in coming months",
-    "부동산 가격이 ",
+    "부동산 가격이",
     "바닥을 친거",
     "처럼 보인다, 판매자들은 몇달 안으로 높은 가격을 받을 수 있을 걸로 기대할수 있다"
   ],
@@ -2634,6 +2663,7 @@
     "좋아, 잘 들어, 젊은 친구, 넌 너의 팀을 다시 되찾을꺼야"
   ],
   "buck": [
+    "달러",
     "1 buck = 1 dollar",
     "that cost me 20,000 bucks",
     "그건 20000달러 지불하게 했어"
@@ -2643,8 +2673,9 @@
     "I'm gonna buckle down and get a lot more serious",
     "본격적으로 하고, 좀 더 진지할꺼에요"
   ],
-  "buckle up   ​": [
-    "buckle up 밸트를 매다 = fasten up ",
+  "buckle up": [
+    "안전벨트를 매다",
+    "buckle up 밸트를 매다 = fasten up",
     "we got a full tank of gas, and she's right down the block. buckle up",
     "우린 가득찬 기름이 있고, 그녀는 바로 저 밑 동네에 있어. 밸트 매"
   ],
@@ -2718,6 +2749,7 @@
     "그 코멘트는 날 불쾌하게했다"
   ],
   "bumming out": [
+    "우울해하다, 기분을 처지게 하다",
     "bumming out 슬퍼하다 = sad",
     "you're bumming everyone out",
     "넌 모두에게 슬퍼했잖아"
@@ -2759,14 +2791,15 @@
   ],
   "bunk beds": ["bunk beds", "2층 침대"],
   "bunk with": [
+    "~와 같은 방을 쓰다",
     "bunk with ~와 같은 방을 사용하다, 룸쉐어를 하다, 같은 공간에서 지내다",
-    "they became my best friends after I ",
+    "they became my best friends after I",
     "bunked with",
-    " them at camp",
+    "them at camp",
     "그들과 캠프에서 같이 지낸 후에, 가장 친한 친구가 되었다",
-    "we will need to ",
+    "we will need to",
     "bunk up",
-    " with your sister because we weren't able to reserve enough hotel rooms for everyone",
+    "with your sister because we weren't able to reserve enough hotel rooms for everyone",
     "모두를 위한 호텔방을 충분히 예약 할수가 없었기에, 너의 동생과 한방에서 자야 할 꺼야",
     "bunk(2층 침대) 의미를 생각하면 bunk with 의미도 쉽게 유추 될거 같아요",
     "bunk bed"
@@ -2782,11 +2815,6 @@
     "burglar 절도범, 빈집털이범",
     "the phone burglar, he's getting away",
     "폰 도둑이야, 그가 점점 멀어지고 있어"
-  ],
-  "burglar 빈집털이범": [
-    "burglar 빈집털이범",
-    "I'm not a burglar. I'm a realtor",
-    "전 좀도둑이 아니에요. 중개사죠"
   ],
   "burn down": [
     "burn down 홀랑 태워 버리다",
@@ -2882,6 +2910,7 @@
     "busted 딱 걸렸어, 잡혔어"
   ],
   "butch up": [
+    "사내답게 굴다",
     "butch up 남자답게 굴다, 사내답게 굴다 = man up",
     "you know, they're not butching it up",
     "알다시피, 더이상 사내같이 굴지 않아요"
@@ -2915,6 +2944,7 @@
     "버터핑거, 욕조에 와인을 쏟았어"
   ],
   "butterflies": [
+    "긴장돼서 속이 울렁거림",
     "butterflies 긴장하거나, 속이 미식미식 거린다란 느낌을 표현할때 원어민들은 butterflies 를 많이 사용",
     "that's probably just butterflies",
     "그건 단지 긴장해서 그럴거야",
@@ -2991,6 +3021,7 @@
     "get ahead 성공하다, 출세하다, 돈을 많이 벌다"
   ],
   "C-section": [
+    "제왕절개",
     "C-section 제왕절개 = cesarean section",
     "she passed out watching a C-section",
     "제왕절개를 보다가 기절했었어요",
@@ -3020,6 +3051,7 @@
     "엄마꺼에요, 엄마는 말을 안하고 있는 상태에요"
   ],
   "cakewalk": [
+    "식은 죽 먹기",
     "cakewalk 식은 죽 먹기, 아주 쉬운 일 (= a piece of cake)",
     "Hernandez has this fight in the bag / yeah, it's gonna be such a cakewalk",
     "이번 싸움에서 헤르난데스는 거의 승리지 / 맞아, 식은죽 먹기야",
@@ -3090,6 +3122,7 @@
     "때론, 필이 감정에 휘들리지 않고 평온한게 절 거슬리게 만들어요"
   ],
   "calming": [
+    "마음이 편안해지는",
     "calming 편안한 = relaxing",
     "wearing calming earth tones",
     "편안한 얼쓰 색깔을 입고서는",
@@ -3112,6 +3145,7 @@
     "인지 잘 모르겠지만, 하지만 오늘이 나의 날이란건 안다"
   ],
   "can't resist": [
+    "참을 수 없다, 못 견디다",
     "can't resist = can't bear = can't stand 버티지 못하다, 못 견디다",
     "i can't resist myself from falling in love with you 너한테 나 스스로 빠지지 않을수가 없었다 (널 사랑 할수 밖에 없었다)"
   ],
@@ -3158,6 +3192,7 @@
     "멀리의 모자, 장갑, 대부분의 망토들"
   ],
   "carb": [
+    "탄수화물",
     "carb 탄수화물 (=carbohydrate)",
     "he hates it when we eat carbs",
     "우리가 탄수화물을 먹을때 그는 그걸 굉장히 싫어해",
@@ -3279,8 +3314,9 @@
     "I love Frank, but he'll follow anything with a casserole",
     "난 프랭크를 사랑하지만, 그는 캐서롤이라면 어디든 따라갈꺼야"
   ],
-  "cast": ["cast 깁스, 정확하게는 plaster cast"],
+  "cast": ["깁스", "cast 깁스, 정확하게는 plaster cast"],
   "cast your spell": [
+    "주문을 걸다, 마법을 부리다",
     "cast your spell 마법을 부리거나 마술같은 일들이 일어나길 바랄때 거는 주문",
     "cast your spell, nature's kaleidoscope",
     "수리수리 마수리, 자연의 만화경이여",
@@ -3301,7 +3337,8 @@
     "조용히 걸었",
     "네요"
   ],
-  "cat's in the cradling": [
+  "cat's in the cradle": [
+    "함께하지 못한 자녀 시절의 아쉬움",
     "아들과의 어린 시절을 제대로 보내지 못한 것에 관한 아쉬움, 그리움",
     "꼭 아빠와 아들관계에서만 사용하는게 아니라, 남자친구와 여자친구와의 관계에서도 사용"
   ],
@@ -3378,6 +3415,7 @@
     "dig 파내다"
   ],
   "cause a scene": [
+    "소란을 피우다",
     "cause a scene 소란을 피우다 = cause a storm",
     "you just caused a scene in a restaurant",
     "넌 식당에서 소동을 피웠었어"
@@ -3395,13 +3433,13 @@
     "맞아, 내가 소년원에서 만난 그는 공동묘지에서 일하는 사람이야"
   ],
   "centerpiece": [
+    "식탁 중앙 장식, 중심물",
     "centerpiece 식탁 중앙부에 놔두고 장식하는 것들, 중심물, 주목할 존재",
-    "I left the ",
-    "centerpiece",
-    " in the trunk, it's gonna get all wilted",
+    "I left the",
+    "in the trunk, it's gonna get all wilted",
     "중앙부에 장식",
     "할걸 트렁크에 놔두고 왔어, 전부다 시들었을거야",
-    "wilt (화초 등이) 시들다, (사람이) 지치다 "
+    "wilt (화초 등이) 시들다, (사람이) 지치다"
   ],
   "certificate": [
     "certificate 증명, 자격증",
@@ -3461,6 +3499,7 @@
     "approve of ~을 승인하다"
   ],
   "charade": [
+    "몸짓으로 맞히는 게임",
     "charades 말을 하지 않고 몸동작으로 단어를 설명해서 맞추는 게임",
     "charades. me and Trish against dad and Jay",
     "말맞추기 게임이에요. 저랑 트리쉬가 아빠와 제이한테 도전하는거죠",
@@ -3480,11 +3519,6 @@
     "be filed 기소 당하다",
     "The paper charged her with using the company's money for her own purposes",
     "회사는 그녀가 개인목적으로 회사존을 사용한 것으로 그녀를 기소하였다"
-  ],
-  "charity truck": [
-    "runaway charity truck, charity truck 엄청 큰 트럭",
-    "또는 big rig 이라고도 부름",
-    "charity truck"
   ],
   "charm one's socks off": [
     "charm one's socks off ~에게 매력을 발산하다, 매료시키다",
@@ -3684,6 +3718,7 @@
     "chivalrous 예의 바른"
   ],
   "chock-full": [
+    "가득 찬",
     "chock-full = completely full 완전 가득찬",
     "I was a growing boy, they were chock-full of protein",
     "난 자라나는 아이였고, 그들은 단백질로 가득 차 있었단 말이야",
@@ -3742,10 +3777,11 @@
     "이 멍청이는 누구신가?"
   ],
   "chug": [
+    "꿀꺽꿀꺽 마시다",
     "samolian 어르신들(75세 이상의)이 쓰는 dollar 의 옛말",
     "I just beat your unbeatable deal by 500 samolians",
     "난 너의 깰수 없을거 같던 거래를 500냥 차이로 이겼어 (내가 500달러 더 싸게 샀어)",
-    "samolian 어르신들(75세 이상의)이 쓰는 dollar 의 옛말이에요  그래서 냥으로 의역"
+    "samolian 어르신들(75세 이상의)이 쓰는 dollar 의 옛말이에요 그래서 냥으로 의역"
   ],
   "chummy": [
     "chummy 아주 다정한",
@@ -3777,6 +3813,7 @@
     "그는 이렇게 크고, 진한 헤어에, 포경수술을 했죠?"
   ],
   "city slicker": [
+    "도시 촌놈, 도시내기",
     "city slicker (도시 생활에만 익숙하고 시골에 대한 경험이 전혀 없는) 도시인",
     "서울 촌놈이라는 표현이 딱 어울리겠네요",
     "okay, city slickers",
@@ -4020,6 +4057,7 @@
     "push for 조르다, 요구하다"
   ],
   "colony collapse disorder": [
+    "벌집 군집 붕괴 현상",
     "colony collapse disorder 벌집 군집 붕괴 현상 (일하러 갔던 벌이 죽어서 돌아 오지 않으면 벌집에 남아 있는 여왕벌과 애벌레들이 단체로 죽게 되는 현상)",
     "haven't you heard of colony collapse? bees are endangered",
     "벌집 군집 붕괴 현상 안들어봤어? 벌들은 멸종위기라고",
@@ -4027,6 +4065,7 @@
     "endangered 멸종 위기에 처한"
   ],
   "color me": [
+    "나를 ~한 걸로 쳐 줘",
     "color me (감정) : 감정이나 상태를 나타내기 위해 표현하는 느낌",
     "ex) color me wrong 내가 잘못했어",
     "ex) color me amazed 나 놀랐어",
@@ -4124,10 +4163,11 @@
     "난 재밌는 남자의 모습을 강하게 어필했었어"
   ],
   "come on to": [
+    "추파를 던지다, 수작 걸다",
     "come on to 추파를 던지다 = flirt with = hit on",
     "you cop a feel on a sad divorcee and pretended I'm the one coming on to you?",
     "외로운 이혼녀를 허락없이 만져 놓고선 내가 당신을 유혹한것 처럼 하는거에요?",
-    "cop a feel (허락없이 야하게) 만지다, 더듬다 ",
+    "cop a feel (허락없이 야하게) 만지다, 더듬다",
     "(참조)",
     "divorcee 이혼한 사람",
     "pretend ~인척 하다"
@@ -4180,6 +4220,7 @@
     "infraction 반칙"
   ],
   "common": [
+    "흔한, 일반적인; 천박한",
     "common 일반의, 보통의 이란 뜻도 있지만 천박한, 저속한 이란 뜻도 있음",
     "you thought you'd fix me by turning me into some common shopgirl?",
     "넌 나를 천박한 종업원으로 바꿔서 못박아 두려고 했던거야?",
@@ -4270,6 +4311,7 @@
     "kindess 친절함"
   ],
   "concession stand": [
+    "매점",
     "concession stand 매점 (놀이공원, 극장, 경기장 등에서 스낵, 음료 등을 구입 할 수 있는 곳)",
     "thought I'd see you down at the concession stand",
     "매점 아래에 있을거라 생각했는데요"
@@ -4354,6 +4396,7 @@
     "plastic surgery 성형 수술"
   ],
   "contact sports": [
+    "몸싸움이 있는 운동",
     "contact sports 농구, 유도, 축구처럼 상대방과 몸을 직접 맞부딪히면서 하는 스포츠",
     "you know, I'm off contact sports right now",
     "알지, 난 맞부딪히는 운동을 하지 않는 단다",
@@ -4555,53 +4598,13 @@
     "guess what, Gil. this was a courtesy call",
     "생각해봐, 길. 이건 예의바른 전화였어"
   ],
-  "cover one's track": [
-    "dictionary.cambridge.org 에서의 설명",
-    "to ",
-    "hide",
-    " or ",
-    "destroy",
-    " the things that show where you have been or what you have been doing",
-    "Roberts ",
-    "covered",
-    " his ",
-    "tracks",
-    " by ",
-    "throwing",
-    " the ",
-    "knife",
-    " in the ",
-    "river",
-    "당신이 어디에서 있었는지, 무엇을 했는지 보여주는 것을 숨기거나 없애 버리는 것",
-    "collinsdictionary.com 에서의 설명",
-    "If someone ",
-    "covers",
-    " their ",
-    ", they ",
-    "evidence",
-    " of their ",
-    "identity",
-    " or their ",
-    "actions",
-    ", because they ",
-    "want",
-    " to ",
-    "keep",
-    " them ",
-    "secret",
-    "The killer may have returned to the scene of the crime to cover his tracks.",
-    "그들의 신원이나 행동의 증거를 숨기거나 파괴하는 것",
-    ", 왜냐면 그것들을 비밀로 유지하고 싶어 해서",
-    "살인자는 범행현장의 흔적을 덮기 위해서 되돌아 왔을 것이다",
-    "cover one's track",
-    "행방을 감추다, 잘못을 감추다"
-  ],
   "cover one's tracks": [
     "cover one's tracks ~가 한짓을 감추다",
     "I had to cover my tracks",
     "제 실수를 감춰야 했죠"
   ],
   "cozy": [
+    "아늑한, 친밀한",
     "cozy = cosy 친밀한, 아늑한",
     "pretty cozy with the new housekeeper?",
     "새로운 가정부랑 되게 친하네요?"
@@ -4759,6 +4762,7 @@
     "cruel 잔혹한, 잔인한"
   ],
   "cruelty-free": [
+    "동물실험을 하지 않은",
     "cruelty-free 동물 실험 없이 만들어진 제품을 의미, 제품 테스트를 위해 동물들을 잔인하게 실험함으로써 동물들을 잔인하게 죽이거나 해치는 행위를 하지 말자고 주장하는 운동",
     "we would have them lined up clear down past the cruelty-free beaver-milk stand",
     "우리는 잔인함 없는 비버 우유 판매대를 지나서까지 그들을 줄세우게 될 거예요",
@@ -4788,6 +4792,7 @@
     "문자그대로 다쳤을 때 사용하는 목발을 의미하기도 하지만, 사람들이 지나치게 의존하는 것을 의미하는 용어로도 사용"
   ],
   "cry me a river": [
+    "그만 징징대, 불쌍한 척 마",
     "칭얼대거나 불평하는 사람에게 냉정하게 비꼬듯 말하는 것 '그만 좀 징징대, 칭얼대'"
   ],
   "cubbies": [
@@ -4851,6 +4856,7 @@
     "학교에서 필기체를 없앨 생각이라는거 들으셨어요?"
   ],
   "custodian": [
+    "시설 관리인",
     "custodian (학교에서 보통 청소를 하면서) 시설 관리인 역할을 사람",
     "he was late picking up Lily. she was in with the custodians",
     "릴리를 데리러 늦게 갔었고, 릴리는 관리인이랑 있었었어요"
@@ -4882,11 +4888,12 @@
     "좋아요, 토니. 본론으로 들어가죠"
   ],
   "cut up": [
+    "장난꾸러기; 까불어 웃기다",
     "cut up 사람들을 웃기기 위해서 멍청하거나 매우 활동적인 모습을 보이는 것",
     "(Phil) I am certain he is probably out with his usual crew of cut-ups",
     "(필) 루크는 아마도 그의 흔한 장난꾸러기 무리들과 나간게 틀림 없어",
     "usual 흔히 하는, 평상시의",
-    "crew 선원, ",
+    "crew 선원,",
     "무리, 일당"
   ],
   "cut(skip) a class": [
@@ -4928,6 +4935,7 @@
     "nip 꼬집다, 할퀴다"
   ],
   "dab": [
+    "살짝 바르다; 소량",
     "dab 살짝 닿일 정도로 스치는 것, 아주 소량을 펴 바르는 것",
     "put a dab on your finger, say you cut it",
     "조금만 손가락에 올려놔, 그리고 잘렸다고 소리쳐"
@@ -5061,6 +5069,7 @@
     "refreshment 다과"
   ],
   "deliberately": [
+    "고의로, 일부러",
     "deliberately 고의적으로 = intentionally = on purpose",
     "you two are deliberately not confirming me",
     "니들 둘이 고의적으로 날 허용해주지 않았지"
@@ -5224,13 +5233,13 @@
     "send off 송별하다, 배웅하다, 가벼운 느낌의 배웅이나 송별이 아니라 오랜 시간 함께한 사람이나, 오랜 시간 스포츠 경기에서 존중받으면서 뛴 선수들을 은퇴할때 자주 쓰는 단어에요)"
   ],
   "dime piece": [
+    "아주 매력적인 여자",
     "idioms.thefreedictionary.com 에서의 설명",
     "slang",
-    " A very attractive female",
+    "A very attractive female",
     "She's a real dime piece—there's no way she'll go out with a dork like you",
     "슬랭으로, 매우 매력적인 여자, 10점 만점에 10점인 여자",
     "그녀는 매우 매력적인 여자야, 너같은 멍청이랑 그녀가 데이트하는 일은 없을꺼야",
-    "dime piece ",
     "매력적이고 이쁜 여자"
   ],
   "dime store": [
@@ -5261,7 +5270,7 @@
     "그래서 골프공의 움푹 들어간 곳을 dimples 이라고 불러요~ (참조)"
   ],
   "dimpled chad": [
-    "dimpled chad ",
+    "덜 뚫린 투표용지 구멍",
     "미국은 투표 용지가 주마다 다르고 스탠다드화 되어있지 않아서, 바로 밑의 참조 그림처럼 구멍을 뚫어서 쓰는 투표방법이 많은데, 제대로 다 뚫리지 않고 dimple(옴폭 들어간 곳)만 생기게 찍는 경우가 있어요~ 투표했다고 인정하기도 애매하고 인정 안하기도 애매하죠"
   ],
   "dingbat": [
@@ -5283,6 +5292,7 @@
     "오일 계량봉 좀 줘"
   ],
   "disastrous": [
+    "형편없는, 참담한",
     "disastrous 형편없는, 처첨한 = devastating, catastrophic",
     "she's a disastrous human being?",
     "그녀는 형편없는 사람이란거죠?",
@@ -5457,6 +5467,7 @@
     "보통 DM을 대문자로 표시함"
   ],
   "DMV": [
+    "차량 면허 발급 기관",
     "DMV = department of motor vehicles. 면허를 발급 받는 곳",
     "he'll have to hit 'numero dos' when he calls the DMV",
     "쟤는 DMV에 전화를 걸때 '숫자 2'를 눌러야 할꺼야",
@@ -5502,17 +5513,11 @@
     "밥 삼촌. 내 귀에서 25센트 동전을 끄집어 내는 속임수를 부렸던 분이요",
     "quarter : 25센트 동전, 4분의 1"
   ],
-  "do what you love, you never work a day in life": [
+  "do what you love": [
+    "좋아하는 일을 하면 하루도 일하는 게 아니다",
     "do what you love, you never work a day in life 좋아하는 일을 하게되면, 하루도 일한게 아니다 (유명한 문장이에요)",
     "do what you love, you never work a day in your life, right?",
     "니가 좋아하는 일을 하면, 그건 인생에서 하루도 일을 한게 아니야, 그치?"
-  ],
-  "do what you love, you never work a day in your life": [
-    "구어체라 몇 단어들이 빠졌는데 정확하게는 <if you do what you love, you'll never work a day in your life> 에요~",
-    "니가 좋아하는 일을 한다면, 넌 인생에서 단 하루도 일을 하지 않은 것이다 라고 좀 딱딱하게 의미전달이 되지만, 자신이 진정으로 좋아하는 일을 한다면, 진정 즐기면서 할수 있게 되는 것이라 일을 단 하루도 하지 않는 것이다다 정도로 의역할수 있겠네요~",
-    "또는 원어민들이 ",
-    "<choose a job you love, you'll never have to work a day in your life",
-    "> 라고 표현하기도 해요, 니가 사랑하는 직업을 선택해라, 그러면 인생에 하루도 일하지 않을 것이다"
   ],
   "do wonder": [
     "do wonder 기적을 이루다",
@@ -5550,19 +5555,20 @@
     "난 실천하는 사람이고, 액션을 취하는 사람이지"
   ],
   "dog": [
-    "dog 동사로 ",
     "괴롭히다, 바싹 쫓아다니다",
+    "dog 동사로",
     "The reporters wouldn't stop hounding her",
     "기자들은 그녀를 쫓아다니는 것을 멈추지 않았다",
     "some meatball named 'ladykiller52' been dogging me for days",
     "'여자 사냥꾼52'라는 이름을 가진 멍청한 녀석이 며칠째 날 괴롭히고 있어"
   ],
   "dog eat dog world": [
+    "약육강식의 세상",
     "dog eat dog 서로가 물고 물어 뜯는, 치열하게 다투는",
-    "It's a ",
+    "It's a",
     "dog-eat-dog",
-    " world out there.",
-    "세상 밖은 ",
+    "world out there.",
+    "세상 밖은",
     "물고 뜯어 먹히는 곳",
     "이다"
   ],
@@ -5588,15 +5594,15 @@
     "bleacher 표백제, 야구장의 관람석"
   ],
   "doll up": [
+    "예쁘게 차려입다, 치장하다",
     "doll up (보통 여성들이 예뻐보이기 위해서) 차려 입다, 치장하다, 꾸미다, 빼입다",
-    "let's face it, you don't really ",
-    "doll up ",
+    "let's face it, you don't really",
     "for me, you do it for you",
-    "솔직해 지자, 당신은 날 위해서 ",
+    "솔직해 지자, 당신은 날 위해서",
     "차려 입는",
     "게 아냐, 당신을 위해서 그러는거지",
     "이쁜 인형(doll)처럼 꾸미는걸 생각하면 쉽게 의미가 떠오를거 같아요",
-    "doll up for ",
+    "doll up for",
     "을 사용해서 ~를 위해 꾸미다 라고 표현을 해요"
   ],
   "doll up for": [
@@ -5631,6 +5637,7 @@
     "걱정마, 넌 사법시험 통과를 할꺼야"
   ],
   "don't take it too personally": [
+    "너무 개인적으로 받아들이지 마",
     "take it personally 감정적으로 받아 들이다",
     "don't take it too personally (기분 나쁘게) 받아 들이지 마세요"
   ],
@@ -5639,7 +5646,8 @@
     "honey, don't take this the wrong way, but Reuben?",
     "얘야, 오해하지 말고 들어줘, 왜 루벤이야?"
   ],
-  "don't you dare + 동사원형": [
+  "don't you dare + verb": [
+    "감히 ~하지 마라",
     "don't you dare + 동사원형 : 감히 동사원형 하지마라",
     "so don't you dare ask what it is",
     "감히 그게 뭐냐고 묻지마"
@@ -5672,12 +5680,13 @@
     "란 뜻"
   ],
   "dorm": [
+    "기숙사",
     "dorm 기숙사 (= dormitory)",
     "look, there's a girl in my sister's dorm who's super into me",
     "봐, 누나 기숙사에 나한테 제대로 빠진 여자애가 있어"
   ],
   "dose of reality": [
-    "dose of reality ",
+    "현실을 깨우치는 쓴 경험",
     "중요한 일을 알기 위해서 먹어야 하는 약, 즉 어느 정도 중요한걸 알려면, 쓴 약을 먹어봐야 한다는 뜻, 세상 쓴맛 좀 봐야 한다는 의역",
     "he needs a little dose of reality",
     "걔도 세상 쓴맛을 좀 봐야 해요"
@@ -5689,6 +5698,7 @@
     "struggle 투쟁하다, 힙겹게 나아가다"
   ],
   "dotted line": [
+    "점선; 서명란",
     "dotted line 점선, 계약서에 보통 사인을 하기 위해서 점선을 긋고 사인을 함",
     "I didn't think that was dotted line yet, jazz hands",
     "아직 점선도 없잖아(계약서에 사인도 안했잖아) , 힘내자고"
@@ -5724,6 +5734,7 @@
     "19세기에 빵은 생필품 중에서 가장 중요한 것중 하나였고, 생계를 유지한다는 것은 바로 빵을 버는 것이었기 때문에 거기에서 비롯된 표현이라고 해욤"
   ],
   "down the road": [
+    "앞으로, 장래에",
     "down the road 미래에 (=in the future)",
     "I'm just saying look down the road a little, you're 21",
     "내 말은 니 미래를 좀 보란 말이야, 넌 21살이야",
@@ -5826,16 +5837,17 @@
     "난 8살 이후로부터 우주비행사가 되는걸 꿈꿔왔었다"
   ],
   "dream up": [
+    "생각해 내다, 지어내다",
     "dream up (매우 특이하고 이상한 것을) 생각해 내다, (특이한 상상력으로) 발명해 내다",
-    "This is the latest ploy ",
+    "This is the latest ploy",
     "dreamed up",
-    " by advertising companies to sell their new products",
-    "광고 회사들이 그들의 새 제품들을 판매하려고 ",
-    "만들어낸 ",
+    "by advertising companies to sell their new products",
+    "광고 회사들이 그들의 새 제품들을 판매하려고",
+    "만들어낸",
     "가장 최근의 계략이다",
-    "The Gerbils is an odd name for a baseball team, who ",
+    "The Gerbils is an odd name for a baseball team, who",
     "dreamed it up?",
-    "져빌스는 이상한 야구팀 이름이다, 누가 ",
+    "져빌스는 이상한 야구팀 이름이다, 누가",
     "생각해냈을까?",
     "특이한 것을 만들어 내거나 상상해 내는 표현을 dream up 이라고 표현을 해요"
   ],
@@ -5853,6 +5865,7 @@
     "모든 사건을 끌어 올리는거 대신에요"
   ],
   "drench": [
+    "흠뻑 적시다",
     "drench 흠뻑 젖다 = extremely wet",
     "I'm just a little wet / you're drenched",
     "조금 젖은건데요 / 당신 흠뻑 젖었어요",
@@ -5865,6 +5878,7 @@
     "드레스코드 잘 지키구요"
   ],
   "dribble glass": [
+    "마시면 흐르는 장난 컵",
     "dribble glass 장난 치기 위해서 만든 컵(물을 마시려고 기울이기만 해도 물이 옆으로 흐르게끔 된 컵)",
     "is that a dribble glass?",
     "이거 드리블 컵인가요?",
@@ -6021,13 +6035,14 @@
     "이때는 I'm drunk 로 표현해야 함"
   ],
   "dry as a bone": [
+    "바싹 마른",
     "(as) dry as a bone 바싹 마른, 메마른",
     "(비슷한 어감의 단어 thirsty, dry, baked)",
     "how's the weather, today?/ dry as a bone",
     "오늘 날씨 어때?/ 완전 건조해",
-    "원어민들은 또한 ",
+    "원어민들은 또한",
     "bone dry",
-    " 라고 표현하기도 함",
+    "라고 표현하기도 함",
     "bone dry, dry as a bone"
   ],
   "duck out": [
@@ -6141,31 +6156,34 @@
     "이중 문을 통해서 당신 아버지와 바지를 입지 않고 나눴던 그 대화가 내 인생의 가장 무서운 순간이었었어"
   ],
   "dweeb": [
+    "멍청이, 찌질이",
     "dweeb 멍청이 = a person who is physically and socially awkward and has a little confidence",
     "but the four dweebs on a bike act?",
     "멍청이 4명이서 바이크를 타는 짓?",
     "dweeb 멍청이"
   ],
-  "dying to 동사 원형": [
+  "dying to + verb": [
+    "~하고 싶어 죽겠다",
     "dying to 동사 원형 : (너무 하고 싶어서) 죽을뻔 하다",
     "I've been dying to tell you, but they wouldn't let me",
     "말하고 싶어서 죽을뻔 했어요, 하지만 그들이 날 그렇게 하지 못하게 했어요"
   ],
   "dynamite": [
+    "굉장한 것, 큰 충격을 주는 것",
     "dynamite 큰 충격을 주거나, 큰 유혹을 불러 일으키는 것, 큰 영향을 주는 것",
-    "you look ",
-    "dynamite",
+    "you look",
     ", honey",
-    "당신, ",
+    "당신,",
     "죽여주게",
-    " 이뻐 보이네",
-    "The issue of unemployment is political ",
-    "실업 문제는 정치적으로 ",
+    "이뻐 보이네",
+    "The issue of unemployment is political",
+    "실업 문제는 정치적으로",
     "큰 문제이다",
     "큰 충격을 줄 정도로 큰문제 또는 엄청난 유혹을 불러일으킬 정도로 매혹적이거나 유혹적인 것을 의미해요",
     "물론 기본적으로 다이너마이트를 의미하는 단어"
   ],
   "E.T.A.": [
+    "도착 예정 시간",
     "E.T.A. = estimated time of arrival (비행기 도착 예정 시간)",
     "Gloria. can I get an E.T.A.?",
     "글로리아, 끝나는 시간 알수 있을까?"
@@ -6248,11 +6266,12 @@
     "난 저 재치기들을 모두 잘라내야해"
   ],
   "egghead": [
+    "잘난 척하는 지식인",
     "egghead (못마땅한 말투로) 똑똑한척 하는 사람, 잘난척 하는 지식인",
-    "we have to eliminate it, and show those ",
+    "we have to eliminate it, and show those",
     "eggheads",
-    " that we're not sheep",
-    "우린 그것을 제거해야해, 그리고 ",
+    "that we're not sheep",
+    "우린 그것을 제거해야해, 그리고",
     "똑똑쟁이들",
     "한테 우리가 만만하지 않다는 걸 보여줘야해",
     "egghead 뜻이 지식인이나 인텔리를 뜻하기도 하지만, 보통은 비꼬거나 못마땅할 때 사용하는 단어에요"
@@ -6381,8 +6400,8 @@
     "저들은 이거 할 준비도 안되어 있어"
   ],
   "ER": [
-    "ER = emergency room",
     "응급실",
+    "ER = emergency room",
     "got to get you to an ER",
     "널 응급실로 데려가야 겠어"
   ],
@@ -6400,6 +6419,7 @@
     "by the end of the month 이번달 말까지"
   ],
   "estate sale": [
+    "유품 정리 판매",
     "estate sale 임종을 얼마 남겨 두지 않은 분들이 자신의 집에서 남겨질 물건을 파는 것",
     "I've take on some work helping people with estates and wills",
     "유산과 유언장에 대해 사람들을 도와주는 일을 맡았어요"
@@ -6416,6 +6436,7 @@
     "한국에서는 기타 등등 할때 많이 쓰는 ect 가 바로 이 et cetera 에요"
   ],
   "ETA": [
+    "도착 예정 시간",
     "ETA 도착 예정 시간 (Estimated Time of Arrival 의 약자)",
     "Gloria, can I get an E.T.A.?",
     "글로리아, 도착 예정 시간 알수 있을까?",
@@ -6426,6 +6447,7 @@
     "Estimated Time of Depature"
   ],
   "ETD": [
+    "출발 예정 시간",
     "ETD 출발 예정 시간 (Estimated Time of Depature의 약자)",
     "Gloria, can I get an E.T.D.?",
     "글로리아, 출발 예정 시간 알수 있을까?",
@@ -6433,7 +6455,7 @@
     "너의 출발 예정 시간이 어떻게 되니?",
     "E.T.D. 처럼 마침표를 적어서 쓰기도 하고 ETD 처럼 대문자로 사용하기도 해요~",
     "반대로 출발 예정시간은 ETA 로 나타낼 수 있어요",
-    "Estimated Time of Arrival "
+    "Estimated Time of Arrival"
   ],
   "ethnicity": [
     "ethnicity 민족성",
@@ -6441,6 +6463,7 @@
     "이 동네 주민들은 다른 문화와 민족성이 멋지게 섞여있어요"
   ],
   "Eugene Cernan": [
+    "마지막으로 달에 간 우주비행사",
     "Eugene Cernan 인류 마지막으로 달에 착륙한 사람. 달 표면에 딸의 이름 이니셜인 TCD를 적어놓고 온 우주비행사",
     "I wanna be Eugene Cernan",
     "난 유진 서난이 되고싶어"
@@ -6567,7 +6590,8 @@
     "파리 시민들도 너무 혐오해서 폭발을 시킬려고 했으나 주변 건물들의 위험이 있어서 포기를 했다고 함"
   ],
   "F.E.M.A.": [
-    "F.E.M.A = federal emergency management agency ",
+    "미국 연방재난관리청",
+    "F.E.M.A = federal emergency management agency",
     "mama did get a second ring out of it with the F.E.M.A money",
     "엄마는 연방 위기 관리 협회로 부터 받은 돈으로 두번째 링을 얻은거죠",
     "연방에 속해 있고 자연적 재해 등 급한 상황이 생겼을때 돈을 지원해주는 협회"
@@ -6599,6 +6623,7 @@
     "sarcastic 비꼬는"
   ],
   "facilitator": [
+    "조력자, 진행자",
     "facilitator 조력자, 협력자, 일이 용이 하게 될수 있게 도와주는 사람",
     "a fellow wedding facilitator has informed me",
     "동료 결혼 조력자가 정보를 줬어요",
@@ -6662,6 +6687,7 @@
     "매년, 루크의 생일이 추수감사절과 비슷하게 겹쳤어요, 그래서 주목을 받지 못 했구요"
   ],
   "fall behind": [
+    "뒤처지다",
     "fall behind 뒤쳐지다 = lag behind",
     "I might have fallen behind a bit with Alex",
     "전 아마 알렉스와 조금 뒤쳐졌다 (알렉스와의 관계가 조금 소홀했다)",
@@ -6673,6 +6699,7 @@
     "20년동안 우린 이걸 속아왔어"
   ],
   "fall head over heels in love": [
+    "홀딱 사랑에 빠지다",
     "fall head over heels in love = fall in love with 사랑에 빠지다",
     "and falls head over heels in love with this home",
     "이 집과 사랑에 빠지게 될거야"
@@ -6798,6 +6825,7 @@
     "spit-up 게우다, 토하다"
   ],
   "feeding frenzy": [
+    "한 대상에 떼지어 달려듦",
     "feeding frenzy 여러명 또는 그룹이 하나의 대상을 공격하거나 물어 뜯는 것",
     "it's a feeding frenzy. they're all over him",
     "먹이 물어뜯기인데요. 모두들 그에게 덮치고 있어요",
@@ -6848,6 +6876,7 @@
     "를 냈어, 난 확실한 증거도 가지고 있는데 / 그리고 엄마는 인정을 하지 않죠"
   ],
   "Ferberize": [
+    "아기를 울려서 재우다",
     "Ferber method : Richard Ferber 이 만들어낸 것으로, 아기가 밤에 잠을 자지 않고 울어도, 달래거나 하지 않거 울려서 지쳐 쓰러지게 해서 잠재우는 방법",
     "ferber method 를 동사화 시켜서 ferberize",
     "(모던패밀리 시즌1 에피소드11 에 나온 표현)"
@@ -6878,6 +6907,7 @@
     " 이라고 해석을 해야 해요"
   ],
   "fever dream": [
+    "악몽 같은 꿈, 열에 들뜬 꿈",
     "fever dream 깨어 났을때 바로 기억나는 좋지 않은 꿈, REM 수면과 관련이 많음",
     "who else would want a record of this fever dream?",
     "어떤이가 이 악몽같은 것을 남기고 싶어 하겠어?"
@@ -7072,7 +7102,7 @@
     "I don't want you to give me any flack",
     "저한테 다른 공격을 퍼붓지 말고요"
   ],
-  "flag on the play": ["flag on the play"],
+  "flag on the play": ["반칙 선언"],
   "flagpole": [
     "flagpole 국기게양대, 깃대",
     "I will string you up by the feet, run you up the flagpole and let the birds peck out your eyes",
@@ -7186,6 +7216,7 @@
     "for generations 여러 세대 동안"
   ],
   "flip house": [
+    "싸게 사서 고쳐 되파는 집",
     "flip house 싼 집을 사서 집을 이쁘게 꾸민 다음에 비싸게 파는 부동산 기술중에 하나",
     "if you were gonna live here yourself, I'd say go for it. but it's too expensive for a flip",
     "당신이 직접 산다고 하면, 난 그렇게 하라고 할꺼에요. 그치만 플립을 하기에는 너무 비싸요"
@@ -7225,6 +7256,7 @@
     "flip 휙 뒤집다, 휙 넘기다"
   ],
   "flipping houses": [
+    "집 사서 고쳐 되팔기",
     "flipping houses 오래된 집을 싸게 사서 꾸미거나 리모델링 해서 다시 비싸게 파는 부동산 기술, 방법",
     "you said Gil Thorpe makes a killing flipping houses",
     "당신이 말하길 길씨가 죽여주는 플리핑 하우스를 만들었었다면서"
@@ -7234,6 +7266,7 @@
     "유동 자산이라고 해석은 했는데, 사용하지 않는 부동산을 사서, 더 이쁘게 꾸미거나, 시세차익 등을 노려서 더 비싸게 파는 기법"
   ],
   "flirt with": [
+    "추파를 던지다, 유혹하다",
     "flirt with 유혹하다, 추파를 던지다 = hit on",
     "I'll go and I'll flirt a little bit with him",
     "내가 가서 그를 유혹해 버리지 뭥"
@@ -7299,11 +7332,12 @@
   ],
   "flyer": ["flyer 전단지", "in the supermarket flyer?", "슈퍼마켓 전단지에?"],
   "foam bumper": [
-    "foam bumper 아기들 모서리나 딱딱한 곳에 부딪혔을때 안전하라고 설치 해놓은 보호대 ",
+    "모서리 보호 쿠션",
+    "foam bumper 아기들 모서리나 딱딱한 곳에 부딪혔을때 안전하라고 설치 해놓은 보호대",
     "without these foam bumpers and gates everywhere",
     "이런 폼 안전망이나 문은 어디에도 없었다고",
     "foam bumper 아기들 모서리나 딱딱한 곳에 부딪혔을때 안전하라고 설치 해놓은 보호대 (첨부)",
-    "아기 키우는 집에서는 한번씩 다 보셨을 듯 "
+    "아기 키우는 집에서는 한번씩 다 보셨을 듯"
   ],
   "foamy": [
     "foamy 거품이 껴있는",
@@ -7406,18 +7440,19 @@
     "for adults only 성인들만 사용가능한"
   ],
   "for God's sake": [
+    "제발, 맙소사",
     "for God's sake 제발, 이런, 제기랄, 맙소사 (분노, 짜증, 좌절, 분노를 나타내는 표현)",
     "for God's sake, fine, you win",
-    "제발, 알았어, 니가 이겼어 ",
+    "제발, 알았어, 니가 이겼어",
     "(짜증, 분노)",
     "Would you let me finish my story, for God's sake?",
-    "내 얘기 좀 끝내게 해줄래, 제발? ",
+    "내 얘기 좀 끝내게 해줄래, 제발?",
     "For God's sake! I haven't seen you in years!",
-    "이런, 몇년 동안 너를 못 봤었어 ",
+    "이런, 몇년 동안 너를 못 봤었어",
     "(놀람)",
     "Oh for God's sake, I just had the car fixed and now you've put a dent in it!",
     "제기랄, 차를 수리했는데, 니가 거기를 (다시) 찌그러뜨렸구나",
-    " (짜증, 분노)",
+    "(짜증, 분노)",
     "예시문에서도 보통 짜증, 분노를 표현할 때 많이 사용하지만, 놀랍거나 좌절감 등을 나타낼 때에도 사용",
     "그래서 상황에 맞게 사용을 해야 해요"
   ],
@@ -7444,6 +7479,7 @@
     "하지만 우린 확실히 잘 몰라"
   ],
   "for what it's worth": [
+    "도움이 될진 모르지만",
     "for what it's worth 내생각 뿐일지도 모르지만, 얼마나 도움이 될지 모르겠지만",
     "for whatever it's worth",
     "얼마나 제대로 들을지 모르겠지만요"
@@ -7461,25 +7497,25 @@
   ],
   "forbidden fruit": ["forbidden fruit 금단의 열매, 부도덕한 타락"],
   "force-feed": [
+    "강제로 먹이다, 강요하다",
     "force-feed 강제로 먹이다, 억지로 먹이다, (생각, 이념 등을) 강요하다",
     "1.",
-    "Eventually, the hunger strikers were ",
+    "Eventually, the hunger strikers were",
     "force-fed",
-    "결국, 단식 투쟁자들은 ",
+    "결국, 단식 투쟁자들은",
     "강제로 먹여졌다",
     "2.",
     "The whole nation was",
-    " force-fed ",
+    "force-fed",
     "government propaganda about how well the country was doing",
-    "나라 전체는 정부가 그들이 얼마나 일을 잘하고 있는지에 대한 허위선전에 ",
+    "나라 전체는 정부가 그들이 얼마나 일을 잘하고 있는지에 대한 허위선전에",
     "강요당했다",
     "3.",
-    "no group has the right to ",
-    "force-feed ",
+    "no group has the right to",
     "its beliefs on her",
-    "어떤 그룹도 그녀 본인의 믿음을 ",
+    "어떤 그룹도 그녀 본인의 믿음을",
     "강요할",
-    " 권리는 없다",
+    "권리는 없다",
     "1번 예문은 먹는 것을 강제로 먹이다의 의미로 force-feed 사용",
     "2번, 3번 예문은 생각이나 이념등을 강요하다의 의미료 force-feed 를 사용"
   ],
@@ -7535,6 +7571,7 @@
     "4인게임 하면 될거 같네요"
   ],
   "foxhole": [
+    "참호, 은신처",
     "foxhole 여우굴, 전쟁시 군인들이 총알을 피하기 위해 만들어 놓은 작은 구덩이",
     "ocupado, big guy. find another foxhole",
     "점령했어요, 빅가이, 다른 여우굴을 찾으세요",
@@ -7622,6 +7659,7 @@
     "freshen up the asmosphere 분위기를 쇄신하다"
   ],
   "Frisco": [
+    "샌프란시스코의 별칭",
     "Frisco 샌프란시스코 다르게 부르는 방법, 이 지역 사람들은 싫어하는 경우도 있다고 하니 사용하지 마세요",
     "dad, how's Frisco?",
     "아빠, 샌프란시스코는 어때요?"
@@ -7649,6 +7687,7 @@
     "만약 그녀가 카푸치노 거품 내는걸 배운다면, 난 진짜 역사가 되는거죵(과거가 되다)"
   ],
   "full disclosure": [
+    "전면 공개, 솔직히 말해서",
     "full disclosure 완전 공개, 제대로 공개, 모든걸 털어 놓을게, 솔직히 말해서",
     "Our clients expect full disclosure.",
     "우리 고객들은 모두 공개하길 기대한다",
@@ -7741,6 +7780,7 @@
     "니들 아냐? 릴리는 3살짜리 치고 꽤 이쁜 다리를 가지고 있어"
   ],
   "game changer": [
+    "판도를 바꾸는 것",
     "game changer 상황이나 시장 등을 완전히 뒤 엎어 버릴만한 사건이나 아이디어 또는 사람",
     "As a player he can be a game changer",
     "선수로서, 그는 상황을 뒤엎을 수 있다",
@@ -7765,6 +7805,7 @@
     "중세시대의 건틀렛과 어벤져스에 나왔던 건틀렛"
   ],
   "gaydar": [
+    "동성애자를 알아보는 직감",
     "gaydar = gay + radar (게이와 레이더의 합친말)",
     "my gaydar is never wrong and it is pinging like we're at a bathhouse",
     "제 게이다는 틀릭적이 없어요, 그리고 그건 마치 우리가 대중목욕탕에 있을때처럼 핑이 잘 터지죠"
@@ -7870,6 +7911,7 @@
     "bail on 약속을 어기다, 바람 맞히다"
   ],
   "get back to": [
+    "~로 돌아가다, 다시 연락하다",
     "get back to (원래의 주제로) 돌아가다, (집으로) 돌아가다, 되찾다",
     "and get back to the issues that the voters really care about",
     "투표자들이 진정으로 원하는 문제로 돌아 가야 한다고 봅니다",
@@ -7966,10 +8008,10 @@
     "변호사한테 전화해서, 내 이름을 고정시켜버려야 겠어 (특허 신청을 하겠다는 뜻)"
   ],
   "get on with it": [
+    "본론으로 들어가다, 서둘러 계속하다",
     "get on with it (쓸데 없는거 집어치우고) 얼른 다시 시작하다, 본론으로 돌아가다, 빨리 시작하다",
-    "this is what I've been talking about , too many useless details, ",
-    "get on with it",
-    "이게 내가 말해 왔던 거야, 쓸데없이 구체적인거 말이야, ",
+    "this is what I've been talking about , too many useless details,",
+    "이게 내가 말해 왔던 거야, 쓸데없이 구체적인거 말이야,",
     "본론이나 말해"
   ],
   "get one's act together": [
@@ -8001,15 +8043,16 @@
     "중요하지 않거나, 하찮은 것에 대해서 매우 화를 내거나 감정적인 상태가 되는 것을 의미"
   ],
   "get out of control": [
+    "통제 불능이 되다",
     "get out of control 제어 및 통제를 할수 없게 되다, 수습할 수 없게 되다, 겉잡을 수가 없게 되다",
-    "this thing between us is ",
+    "this thing between us is",
     "getting out of control",
-    "이 문제는 우리 둘사이에서 ",
+    "이 문제는 우리 둘사이에서",
     "수습할수 없는",
-    " 게 되어버렸네",
-    "I'm sorry for the way I acted last night. I had too much to drink and ",
+    "게 되어버렸네",
+    "I'm sorry for the way I acted last night. I had too much to drink and",
     "got out of control",
-    "어젯밤에 내가 했던 행동은 미안해, 너무 많이 취해서 ",
+    "어젯밤에 내가 했던 행동은 미안해, 너무 많이 취해서",
     "겉잡을 수가 없었나봐",
     "out of hand 도 비슷한 뜻"
   ],
@@ -8301,6 +8344,7 @@
     "좋아, 사실을 얼버무리려고 하네"
   ],
   "glow": [
+    "빛나다, 환하다",
     "glow (외모나 외형에서) 빛이 난다 = stun",
     "I finally undetstand why people say pregnant women glow",
     "임신한 여성이 빛이 난다는 말을 이제 알거 같아"
@@ -8340,11 +8384,12 @@
     "제 말은, 행운을 빌게, 하지만, 알다시피, 많은 새로운 회사들이 줄도산을 하고 있죠"
   ],
   "go cold turkey": [
+    "단번에 끊다",
     "go cold turkey(마약, 담배, 술 등 좋지 않은 것을) 끊다, 그만두다",
-    "I was eating way too much junk food and was gaining a lot of weight as a result. Finally, I just ",
+    "I was eating way too much junk food and was gaining a lot of weight as a result. Finally, I just",
     "went cold turkey",
-    " and stopped buying anything but healthy food",
-    "난 너무 많은 정크푸드를 먹었었고, 그 결과 살이 많이 쪘었다, 결국 그것들을 ",
+    "and stopped buying anything but healthy food",
+    "난 너무 많은 정크푸드를 먹었었고, 그 결과 살이 많이 쪘었다, 결국 그것들을",
     "끊었고",
     ", 건강에 좋은 음식이 아니고선 사지를 않았다",
     "기원",
@@ -8391,12 +8436,14 @@
     "하는 것, 말하는 것 등이 매우 짜증나는 상황이라서 저리 꺼져 또는 혼자 놔두라고 말하는 것. 명령형으로 사용"
   ],
   "go number one": [
-    "go number one 소변을 보다 = urinate ",
+    "소변을 보다",
+    "go number one 소변을 보다 = urinate",
     "to have some fun and go number one",
     "재미있게 쉬를 해보자",
     "go number two 대변을 보다 = defecate"
   ],
   "go number two": [
+    "대변을 보다",
     "go number two 대변을 보다 = defecate",
     "to have some fun and go number one",
     "재미있게 쉬를 해보자",
@@ -8579,7 +8626,12 @@
     "you graduated from clown college",
     "삐에로대학을 졸업했잖아"
   ],
-  "grand": ["1G(grand) = 1000달러", "make it 5 grand ", "5000달러로 하자"],
+  "grand": [
+    "천 달러",
+    "1G(grand) = 1000달러",
+    "make it 5 grand",
+    "5000달러로 하자"
+  ],
   "grant": [
     "grant 승인하다",
     "secondly, I have granted full set access to Maureen Schick",
@@ -8759,6 +8811,7 @@
     "그건, 시장님, 당장의 당신 잘못이죠"
   ],
   "gum up": [
+    "엉겨 붙어 막히게 하다",
     "gum up (끈적이게 해서 일이나 상황 등이) 제대로 되지 못하게 하다",
     "The volcanic ash can gum up a car's air filter",
     "화산재는 자동차 공기필터를 모두 못 쓰게 만들었다",
@@ -8810,19 +8863,13 @@
     "promposal : prom(고등학교 무도회) + proposal (프러포즈), 고등학교 무도회 파트너로 함께 가자고 프로포즈 및 제안 하는 것"
   ],
   "guncle": [
+    "게이 삼촌",
     "guncle = gay + uncle",
     "Sammy, tell your guncles hello like I taught you",
     "새미, 내가 너한테 가르쳐준대로 게이 삼촌들한테 안녕이라고 말해봐"
   ],
-  "guncle = gay + uncle": [
-    "guncle = gay + uncle",
-    "there's a lot of pressure when one is a gay uncle or guncle, giving a gift to a niece as hip and chic as Haley",
-    "한쪽이 게이 삼촌이라면 많은 압박을 받아요, 헤일리같은 잘나가고 시크한 조카한테 선물을 줄때도 말이죠",
-    "niece 여자 조카",
-    "nephew 남자 조카",
-    "한국에선 보기 힘들지만, 외국, 특히 미국에서는 보기 흔한 존재"
-  ],
   "guns": [
+    "알통, 팔 근육",
     "guns 근육(특히나 이두박근, 삼두박근), 한국에서 흔히 말하는 '알통",
     "'",
     "I'm talking about my guns",
@@ -8856,6 +8903,7 @@
     "길가에 있는 배수구 밑쪽에 있었었어요"
   ],
   "gym rats": [
+    "운동광",
     "gym rats 운동광 (rat은 쥐, 체육관에 사는 쥐만큼 체육관에서 운동하면서 산다)",
     "Jay and I are both gym rats",
     "제이랑 전 운동광이에요"
@@ -8867,6 +8915,7 @@
     "gymnastics 체조"
   ],
   "habitat for humanity": [
+    "무주택자 집짓기 봉사단체",
     "habitat for humanity 무주택자들을 위한 집 지어주는 비영리 국제적, 비정부 기구",
     "and Alex is doing habitat for humanity",
     "알렉스는 무주택 운동을 할꺼고",
@@ -8906,6 +8955,7 @@
     "fracture 이 골절을 의미하니깐 hairline fracture 는 의미가 금방 떠오를거 같아요"
   ],
   "half-bath": [
+    "변기와 세면대만 있는 화장실",
     "half-bath 반쪽짜리 bathroom. 즉 화장실 변기와 샤워실은 있는데, 욕조가 없는 곳",
     "more of a half-bath",
     "반쪽 화장실보단 낫죠"
@@ -8933,13 +8983,15 @@
     "당신 옷이 반값짜리처럼 보인다고 농담을 했었었지"
   ],
   "halftime": [
+    "경기 중간 휴식 시간",
     "halftime 농구나 축구 등 스포츠 경기에서 전반전이 끝난 후 잠시 쉬는 시간",
     "how about we head up to the bedroom for some halftime festivities?",
     "하프타임 축제를 위해서 침실로 올라가는건 어때요?",
     "head = go 가다",
     "festivities 축제"
   ],
-  "hali mary": [
+  "Hail Mary": [
+    "막판 롱패스; 성공 어려운 도박",
     "hali mary 미식축구에서 롱패스로 점수를 얻어야 하는 상황, 성공확률은 매우 낮음",
     "all right, Manny. this is a real Hali Mary",
     "좋아, 매니 이건 진짜 할리 매리야"
@@ -9018,6 +9070,7 @@
     "자, 여기 마실거, 니 숙취를 위한거야"
   ],
   "hangry": [
+    "배고파서 짜증 난",
     "hangry = hungry(배고픈) + angry(화가난) 의 합성어",
     "새롭게 탄생한 단어이지만 사전에도 등록될 정도로 많은 원어민들이 사용하고 있는 단어"
   ],
@@ -9085,12 +9138,13 @@
     "하프 악기가 단조로운 현을 계속해서 뽑아내는 데서 유래된 표현"
   ],
   "harpy": [
+    "하피; 사나운 여자",
     "harpy 여자 마녀, 여자의 얼굴에 독수리 날개 손발톱을 가진 괴물",
     "but single men are in short supply here, and a lot of scheming harpies will swoop in before your father knows what hit him",
     "여긴 싱글 남자가 부족하고, 너희 아빠가 알아차리기도 전에 계략적인 여자마녀들이 그를 덮쳐 버릴꺼야",
     "in short supply 공급 부족인",
     "scheming 계략적인, 책략적인",
-    "harpy 여자 마녀, 여자의 얼굴에 독수리 날개 손발톱을 가진 괴물 ",
+    "harpy 여자 마녀, 여자의 얼굴에 독수리 날개 손발톱을 가진 괴물",
     "(참조)",
     "swoop in 급강하 해서 덮치다"
   ],
@@ -9101,12 +9155,14 @@
     "harsh environment"
   ],
   "hatchet man": [
+    "궂은일 맡는 해결사",
     "hatchet man 악역, 궂은일을 하도록 고용된 사람(기업에서는 보통 해고통보를 하는 사람)",
     "this isn't the face of a cold-blooded hatchet man",
     "이건 차가운 피를 가진 악역의 얼굴이 아니라고",
     "cold-blooded 차가운 피를 가진, 냉혈한의"
   ],
   "hate crime": [
+    "혐오 범죄",
     "hate crime 소수 인종, 소수 민족, 노인, 장애인 등 사회적 약자에게 아무런 이유 없이 무차별적으로 가해지는 폭력이나 범죄를 의미함",
     "it's a hate crime",
     "이건 혐오 범죄야",
@@ -9147,9 +9203,9 @@
     "나는 학교의 축구주장에게 반했었다"
   ],
   "have a good one": [
-    "have a good one",
-    " = have a good day(night)",
-    "아침, 낮, 밤 구분없이 다 사용할수 있는 표현이에요~ ",
+    "좋은 하루 보내",
+    "= have a good day(night)",
+    "아침, 낮, 밤 구분없이 다 사용할수 있는 표현이에요~",
     "원어민들이 캐쥬얼하게 정말 많이 사용하는 표현",
     "좋은 하루 보내요"
   ],
@@ -9253,6 +9309,7 @@
     "만약에 바람을 피고 있는거라면 당장 말해줘용"
   ],
   "have an axe to grind": [
+    "속셈이 있다, 불만이 있다",
     "상대방과의 불평 불만으로 인한 문제가 있다, 다른 속셈이 있다",
     "갈아야 할 도끼고 있다, 즉 상대를 해할만한 문제가 있어서 도끼를 사용해야 할 정도다 라고 의역하면 쉽게 의미가 유추 될거 같아요"
   ],
@@ -9308,6 +9365,7 @@
     "아빠가 그걸 컨트롤 하실거야"
   ],
   "have no idea": [
+    "전혀 모르다",
     "have no idea = don't know",
     "you have no idea what I do around this house every day, I shop for food",
     "넌 모를꺼야, 내가 이집에서 매일 무얼 하는질, 음식을 사러 가고"
@@ -9460,6 +9518,7 @@
     "이 말이 우승 후보야"
   ],
   "heavy-duty": [
+    "튼튼한, 강력한",
     "heavy-duty (가혹한,힘든 조건에서) 일반적인 옷, 장비, 기계보다 더 강하게 사용하기 위해서 튼튼하게 만든 것",
     "and inside I found latex gloves, a bottle of bleach, heavy-duty tarp",
     "그리고 안에서 전 고무 장갑, 표백제 한병, 매우질긴 방수포를 발견했었죠",
@@ -9507,7 +9566,8 @@
     "그래서 전 커피숖에서 구인광고를 봤어요"
   ],
   "Helvetica": [
-    "Helvetica 폰트의 일종, 한국인의 가장 사랑하는 영어 폰트 1위에 뽑히기도 했다고 하네요 ",
+    "헬베티카 글꼴",
+    "Helvetica 폰트의 일종, 한국인의 가장 사랑하는 영어 폰트 1위에 뽑히기도 했다고 하네요",
     "I should have used Helvetica",
     "Helvetica체를 사용했었어야 해"
   ],
@@ -9606,6 +9666,7 @@
     "recuperate 회복하다, 되찾다"
   ],
   "hipster": [
+    "대중을 따르지 않는 젊은이",
     "hipster 대중을 따르지 않고 자신들만의 고유 문화를 따르는 젊은이들",
     "Phil, don't give in to his hipster cynicism",
     "필, 그의 힙스터적인 냉소주의에 굴복하지 마세요",
@@ -9632,6 +9693,7 @@
   ],
   "hit the road": ["hit the road 떠나다, 길을 떠나다"],
   "hit the sack": [
+    "잠자리에 들다",
     "hit the sack 잠자리에 들다 = go to the bed",
     "I'm gonna hit the sack",
     "자러가야 겠네요"
@@ -9643,12 +9705,13 @@
     "ripped 근육질의"
   ],
   "hitch one's wagon to": [
-    "hitch one's wagon to someone ",
+    "남의 능력에 편승하다",
+    "hitch one's wagon to someone",
     "~의 잠재력이나 능력으로부터 이득을 얻으려고 하는 것",
-    "Be careful about ",
+    "Be careful about",
     "hitching your wagon to",
-    " the senator, some say his seat is in jeopardy",
-    "상원의원과 ",
+    "the senator, some say his seat is in jeopardy",
+    "상원의원과",
     "연관되려는 것",
     "을 조심해라, 그의 자리가 위태롭다는 말이 있어",
     "그 일이나 그들과 밀접하게 연관되어서 그들의 잠재력이나 능력으로부터 이득을 취하려고 하는 것",
@@ -9657,6 +9720,7 @@
     "hitch one's wagon to a star 이미 성공한 사람(star)에게 편승, 관계를 맺음(hitch)으로써 성공하려고 노력한다 의 이디엄도 있어요"
   ],
   "hocus-pocus": [
+    "속임수, 주문",
     "hocus-pocus 라틴어에서 온 마술 주문, 마술 주문을 외워서 상대를 헷갈리게 함",
     "this is a lot of hocus-pocus",
     "여기에 속임수가 넘쳐나 (헷갈려 죽겠어)",
@@ -9681,6 +9745,7 @@
     "내 다리 사이에 있는 녀석보다 더 큰 돼지도 먹어봤는 걸"
   ],
   "hogwash": [
+    "헛소리, 말도 안 되는 소리",
     "hogwash 별거 아닌 것, 시시한 것, 말도 안되는 것 = nonsense",
     "that's hogwash",
     "말도 안되는 것들이지 (별거 아닌거지, 시시한거지)",
@@ -9813,6 +9878,7 @@
     "복면을 씌우면 그가 조용해 질꺼라고 말한거 같은데요"
   ],
   "hood rat": [
+    "무례하고 천한 동네 사람",
     "hood rat 빈곤한 지역에서 사는 문란한 여성을 의미, 또는 매너없고 제대로 교육받지 못한 낮은 계급의 행동을 의미",
     "right on schedule, keep it down, ya hood rats",
     "때마침이네요, 소리 좀 줄여, 무식한 것들아",
@@ -9832,7 +9898,8 @@
     "ditch (원하지 않는 물건을) 버리다, (교제하는 사람을) 차버리다",
     "zip hoodie 지퍼가 있는 후드티"
   ],
-  "hooey 터무니 없는 소리": [
+  "hooey": [
+    "터무니없는 소리",
     "hooey 터무니 없는 소리",
     "okay, that's a bunch of hooey",
     "좋아, 그건 터무니 없는 소리들이야"
@@ -9866,6 +9933,7 @@
     "좋지 않은 표현이지만, 단어 뜻은 알고 있어야겠죠;;;"
   ],
   "hop in": [
+    "올라타다",
     "hop in = get in ~에 타다",
     "hop in. I'll give you a walk-through",
     "타세요. 제가 설명해 드릴게요",
@@ -9912,8 +9980,8 @@
     "지마, 니 화장은 이미 지워지고 있어"
   ],
   "hot and heavy": [
-    "hot and heavy",
-    " (= full of strong emotions or sexual feelings)",
+    "열정적인, 뜨거운 사이의",
+    "(= full of strong emotions or sexual feelings)",
     "강한 감정이나 성적인 느낌이 가득한",
     "Andy and I started out pretty hot and heavy",
     "앤디와 전 아주 찐하게 시작했었죠",
@@ -9936,16 +10004,17 @@
     "gem 보석"
   ],
   "hot-to-trot": [
+    "열정이 넘치는, 몹시 의욕적인",
     "hot-to-trot 어떤 일을 성공하고 싶어하거나, 열정으로 가득찬, 성적으로 흥분한",
     "I'm sorry, but I can't risk being upstaged by a",
-    " hot-to-trot ",
     "30-year-old",
-    "미안해, 30살짜리 ",
+    "미안해, 30살짜리",
     "욕망이 가득한",
-    " 사람한테 관심을 뺏기는 위험을 감수하고 싶지 않아"
+    "사람한테 관심을 뺏기는 위험을 감수하고 싶지 않아"
   ],
   "hotbed": [
-    "hotbed 온상, 주변보다 따뜻한곳 이라서 유기물이 잘 자라나는 곳  ​",
+    "온상",
+    "hotbed 온상, 주변보다 따뜻한곳 이라서 유기물이 잘 자라나는 곳 ​",
     "I am aware that hospitals are a hotbed of infection",
     "병원은 감염의 온상이라는거 알고 있어",
     "hotbed 온상, 주변보다 따듯한곳 이라서 유기물이 잘 자라나는 곳"
@@ -10193,10 +10262,12 @@
     "어떤 일이나 임무를 맡아서 제가 시작할게요 어감으로 사용할 수 있는게 I'm on it 이에욤"
   ],
   "I'm seeing": [
+    "만나는 사람이 있다",
     "(깊은 사이가 아닌 알아가는 단계의) 만나는, 교류하는 사람이 있다"
   ],
   "I'm torn": [
-    "I'm torn 고민중이다 = I can't decide between A and B ",
+    "고민 중이다",
+    "I'm torn 고민중이다 = I can't decide between A and B",
     "I'm torn. on one hand, I'm like",
     "난 고민중이에요, 한편으로 좋기도 하구요",
     "on one hand 다른 한편으론"
@@ -10210,12 +10281,11 @@
   "I've got it covered": ["I've got it covered", "내가 다 처리할게"],
   "ibex": ["ibex 산염소"],
   "IBS": [
-    "IBS 과민성 대장 증후군 (=irritable bowel syndrome)",
-    "I got ",
-    "IBS ",
-    "when she refused to admit",
-    "엄마가 인정하는걸 거절했을 때 ",
     "과민성 대장 증후군",
+    "IBS 과민성 대장 증후군 (=irritable bowel syndrome)",
+    "I got",
+    "when she refused to admit",
+    "엄마가 인정하는걸 거절했을 때",
     "에 걸렸었죠"
   ],
   "ice out": [
@@ -10408,13 +10478,13 @@
     "applause 박수",
     "applaud 박수를 치다"
   ],
-  "in exchange for ~을 받는 대가로": [
+  "in exchange for": [
+    "~의 대가로",
     "in exchange for ~을 받는 대가로",
     "she wants my hot-sauce business",
-    " in exchange for ",
     "Manny",
-    "동생은 매니를 돌려주는 ",
-    "댓가로 ",
+    "동생은 매니를 돌려주는",
+    "댓가로",
     "핫소스 비지니스를 원하는거에요"
   ],
   "in good hands": [
@@ -10599,7 +10669,10 @@
     "aren't you 400 bucks in the hole on that thing?",
     "그거에 대해서 400불쯤 빚을 지고 있는거 아냐?"
   ],
-  "in the hood": ["in the hood 주변에 들렸다가 (in the neighborhood)"],
+  "in the hood": [
+    "근처에 들렀다가",
+    "in the hood 주변에 들렸다가 (in the neighborhood)"
+  ],
   "in the middle of nowhere": [
     "in the middle of nowhere 외딴 곳, 외진 곳, 아무도 없는 곳",
     "you're ",
@@ -10668,6 +10741,7 @@
     "영화 '데드캠프'에 나왔던 괴물들도 동족 교배에 의해 태어난 사람들이었어요"
   ],
   "inch": [
+    "약간, 조금; 인치",
     "inch 길이를 나타내는 단위이기도 하지만, 약간, 조금이라는 뜻",
     "guy was an inch out of bounds",
     "저녀석은 약간 벗어났었다구",
@@ -10675,6 +10749,7 @@
     "out of bounds 경기장을 벗어난"
   ],
   "indeed": [
+    "정말, 실로",
     "indeed 정말, 앞에 말한 상황에서 흥미로움을 느낄때, indeed 를 붙여서 강조를 하는 의미",
     "who, indeed?",
     "정말, 누구야?",
@@ -10907,9 +10982,9 @@
     "~에 연관되다, 관련되다를 표현"
   ],
   "IRL": [
+    "현실에서",
     "IRL (가상이 아닌)실생활에서, 현실세계에서 (= in real life)",
-    "it's been years since I LOL'd ",
-    "IRL",
+    "it's been years since I LOL'd",
     "진짜 세계",
     "에서 크게 웃어본게 몇년 만이에요",
     "LOL 크게 웃다 (laugh out loud)",
@@ -11182,6 +11257,7 @@
     "junk 쓰레기, 쓸모없는 것들"
   ],
   "jury duty": [
+    "배심원 의무",
     "jury duty 배심원 의무, 미국은 법원 판결을 내릴때 일반시민들이 배심원으로 참여를 하죠, 배심원으로 참여하는것을 의미",
     "here's dad's jury duty thing for the way we went to Disneyland, I didn't want you to cancel the trip",
     "우리가 디즈니랜드로 가던날 아빠는 배심원 의무가 있었어요, 전 아빠가 가족 여행을 취소하는걸 원하지 않았어요",
@@ -11260,6 +11336,7 @@
     "알아둬야해"
   ],
   "keep in touch with": [
+    "~와 연락하고 지내다",
     "keep in touch with ~접촉을 가지다, 연락을 취하다 = be in touch with",
     "I really think that keeping in touch with your heritage only enriches our culture",
     "당신 유산과 접촉을 하는 것이 우리들 문화를 풍족하게 해주는 거 같다고 생각해요",
@@ -11271,14 +11348,15 @@
     "케니, 분위기 밝게해줘서 고마워요"
   ],
   "keep on one's toes": [
+    "긴장을 늦추지 않다",
     "keep one on one's toes 긴장을 늦추지 않다",
-    "I got to trick my arteries every once in a while, ",
+    "I got to trick my arteries every once in a while,",
     "keep them on their toes",
-    "내 동맥들에게 가끔씩 속여주기도 해야해, ",
+    "내 동맥들에게 가끔씩 속여주기도 해야해,",
     "긴장을 늦추지 않게 말이야",
-    "Having two kids under age five sure ",
+    "Having two kids under age five sure",
     "keeps me on my toes",
-    "다섯살 미만의 아이 둘을 가지고 있는건 저를 ",
+    "다섯살 미만의 아이 둘을 가지고 있는건 저를",
     "긴장시켜요",
     "적에게 잡아먹히지 않기 위해서 발끝을 들고 긴장하고 있는 미어캣을 떠올리면 이미지가 쉽게 떠오를거 같은 이디엄 표현이에욤"
   ],
@@ -11387,7 +11465,7 @@
     "에어컨이 켜졌던지요",
     "A.C. = air conditioner"
   ],
-  "kick it": ["= hang out 어울려 놀다"],
+  "kick it": ["어울려 놀다", "= hang out 어울려 놀다"],
   "kick oneself": [
     "kick oneself 자신에게 화가나다, 자책하다",
     "I'm kicking myself, Andy is great",
@@ -11444,7 +11522,8 @@
   ],
   "knee deep in": ["~에 빠진, ~에 휩싸인, 매우 몰두하는"],
   "knee jerk": [
-    "knee jerk 반사적으로 나오는, 무조건 반사적, (아무 생각없이) 나오는 ",
+    "반사적인, 무심코 나오는",
+    "knee jerk 반사적으로 나오는, 무조건 반사적, (아무 생각없이) 나오는",
     "I'm sorry, it was a knee-jerk reaction",
     "미안해 별 의미 없이 한 행동이었어",
     "knee jerk reaction 무릎 반사 운동",
@@ -11564,13 +11643,15 @@
     "sign up for 신청하다"
   ],
   "late bloomer": [
+    "대기만성형 사람",
     "l",
     "ate bloomer 대기만성형인 사람",
-    "(보통  또래에 비해서 언어적, 읽기, 상호작용 등의 분야에서 늦게 개발되어지는 어린 아이들을 의미)",
+    "(보통 또래에 비해서 언어적, 읽기, 상호작용 등의 분야에서 늦게 개발되어지는 어린 아이들을 의미)",
     "he's a great kid, he's just a late bloomer",
     "그는 대단한 녀석이야, 조금 대기만성형일 뿐인거야"
   ],
-  "latke 유대인들이 즐겨 먹는 감자 팬케이크": [
+  "latke": [
+    "유대식 감자 팬케이크",
     "latke 유대인들이 즐겨 먹는 감자 팬케이크",
     "I picked up some expressions at the latke station",
     "락케 코스에서 몇 표현을 주워들었어"
@@ -11637,18 +11718,19 @@
   ],
   "lead a double life": ["이중생활을 하다"],
   "lead on": [
+    "헛된 기대를 갖게 하다",
     "lead someone on ~(좋아하지 않으면서 거짓으로)를 유혹하다, 어장관리 하다",
     "I just meant don't",
-    " lead him on",
-    " unless you really like him",
-    "그를 진짜로 좋아할때까지 그를 ",
+    "lead him on",
+    "unless you really like him",
+    "그를 진짜로 좋아할때까지 그를",
     "유혹하",
     "지 말라는 그런 뜻이었었어",
     "He thought she loved him, but in fact she was just",
-    " leading him on",
+    "leading him on",
     "그는 그녀가 자신을 사랑한다 생각하지만, 사실 그녀는",
-    " 어장관리 하는",
-    " 중이었다",
+    "어장관리 하는",
+    "중이었다",
     "lead someone on ~를 좋아하지 않으면서 거짓으로 유혹하는 걸 의미해요",
     "요즘 쓰는 말 중에 어장관리 하다라는 말이 딱 들어 맞는 표현인거 같아요"
   ],
@@ -11674,11 +11756,12 @@
     "개줄이야? / 아뇨, 아이들 안전 줄이에요",
     "tether 묶다, 사슬"
   ],
-  "leave good for": [
+  "leave for good": [
+    "영영 떠나다",
     "leave good for 영영 떠나다 = leave forever",
     "we would make up before you leave for good",
     "니가 영영 떠나기 전에 우린 화해를 하겠지",
-    "make up 구성하다, 만들다, 보상하다, ",
+    "make up 구성하다, 만들다, 보상하다,",
     "화해하다"
   ],
   "leave me alone": [
@@ -11807,7 +11890,8 @@
     "let's face it, we've kind of grown apart in the past few years",
     "솔직해지자, 우린 지난 몇년동안 조금 떨어져 지냈잖아"
   ],
-  "let's not 동사원형": [
+  "let's not + verb": [
+    "~하지 말자",
     "let's not 동사원형 : ~을 하지말자",
     "let's not lock into our first idea",
     "첫번째 생각에 갇혀있지 말자구요",
@@ -11962,10 +12046,11 @@
     "며칠이 지나도 화재로 인한 냄새는 여전히 남아있었다"
   ],
   "linoleum": [
+    "리놀륨 바닥재",
     "linoleum 리롤늄, 서양식 바닥에 많이 깔아 놓는 내구성 강한 재질",
     "once, I helped a sow give birth to nine baby piglets on our living room floor, didn't get a drop of nothing' on the linoleum",
     "한번은 우리집 거실 바닥에서 암퇘지가 9마리 새끼돼지 낳는걸 도와줬어, 리놀륨바닥에 아무것도 흘리지 않고 말이야",
-    "sow 씨를 뿌리다, ",
+    "sow 씨를 뿌리다,",
     "암퇘지",
     "give birth to ~를 낳다",
     "piglet 새끼돼지",
@@ -12045,12 +12130,13 @@
     "perseverance 인내"
   ],
   "lizard brain": [
+    "본능만 따르는 원초적 사고",
     "lizard brain 이성적인 생각보다는 원초적인, 본능적인 생각만을 하는 사람을 일컫는 말",
     "if it weren't for these two",
-    " lizard brains",
-    "이 ",
+    "lizard brains",
+    "이",
     "멍청한",
-    " 두 ",
+    "두",
     "녀석들",
     "이 아니었다면",
     "도마뱀의 뇌가 아주 작아서 비롯된 이디엄 표현"
@@ -12075,7 +12161,8 @@
     "hauling 운반",
     "haul 끌다, 움직이다"
   ],
-  "lock": [
+  "locked and loaded": [
+    "장전 완료, 준비 끝",
     "lock 는 안전장치를 풀고, load 는 실탄을 장전 하라는 뜻",
     "lock and loaded",
     "장전 후 발사"
@@ -12155,6 +12242,7 @@
     "논리가 숨어 있는걸 제대로 알지 못하고 있는거야"
   ],
   "long con": [
+    "오래 공들인 사기",
     "long con 계획적인 사기, 시간을 길게 잡고 신뢰를 쌓아서 크게 치는 사기",
     "a classic tale about a long con",
     "사기꾼에 관한 고전이야기에요",
@@ -12163,6 +12251,7 @@
     "사기를 칠려면 사람들의 신뢰, 믿음을 얻어야 해서 오랫동안 관계를 쌓고 준비를 해야 하는게 많죠. 그래서 long con 이라고 부르는 경우"
   ],
   "long overdue": [
+    "진작 했어야 할, 한참 늦은",
     "long overdue 오래전에 시행되었어야 되는, 오래전에 했어야 되는데 기한이 지난",
     "I am long overdue for a boys' night",
     "소년들의 밤을 기다려 왔다구요"
@@ -12230,21 +12319,21 @@
     "루프 그리는거 할 수 있어요? / 내가 원한다면 / 말도 안돼요"
   ],
   "loose cannon": [
+    "제어 안 되는 돌발 행동자",
     "loose cannon 고삐풀린 망아지, 어디로 튈지 모르는 사람, 돌출 행동을 하는 제어가 안 되는 사람",
     "she's been",
-    " a loose cannon ",
+    "a loose cannon",
     "since she got wasted",
-    "그녀는 술에 찌든 이후로 ",
+    "그녀는 술에 찌든 이후로",
     "제어가 안 되는 사람",
     "이다",
-    "a politician who is regarded as ",
+    "a politician who is regarded as",
     "a loose cannon",
-    " by her colleagues",
-    "그녀의 동료들에게 ",
+    "by her colleagues",
+    "그녀의 동료들에게",
     "고삐풀린 망아지",
     "로 간주되는 정치인",
-    "묶어 놓은 줄이 느슨해져서(loose), 제어가 되지 않는 대포(cannon)을 생각하면 쉽게 의미가 유추",
-    "loose cannon"
+    "묶어 놓은 줄이 느슨해져서(loose), 제어가 되지 않는 대포(cannon)을 생각하면 쉽게 의미가 유추"
   ],
   "loose end": [
     "loose end 미진한 부분, 완전히 끝나지 않은 부분",
@@ -12328,6 +12417,7 @@
     "low blood sugar 저혈당"
   ],
   "low blow": [
+    "비열한 짓",
     "low blow 비열한 짓, 복싱에서 상대평 상부만 공격하게 되어 있어서 상부를 가드하면서 플레이 하는데, 무방비상태인 하부를 공격하는 건 야비하고, 비열한 짓",
     "low blow getting Claire's hopes up",
     "비열한 짓은 클레어의 관심을 불러일으킬 뿐이라고",
@@ -12365,6 +12455,7 @@
     "rebel 반역자, 반대자, 저항하다, 반항하다"
   ],
   "Luddite": [
+    "기술 변화를 거부하는 사람",
     "Luddite 영국의 산업혁명 시절의 사회운동, 급진한 사회 변화 등을 받아 들이지 못하고, 섬유 기계 등을 파괴하였던 급진파들의 운동, 현시대에 이르러서는 컴퓨터, 자동화 등을 받아 들이지 못하는 사람을 의미함",
     "oh, you'll have to forgive Jay, he's a bit of Luddite",
     "오, 제이를 용서해주세요, 그는 좀 흥선대원군이거든요(신문물을 받아 들이지 못해요)"
@@ -12675,15 +12766,15 @@
     "할말이 있어요, 남자 대 남자로, 제 생각엔 미첼이 바람을 피는거 같아요"
   ],
   "man up": [
+    "사내답게 용기를 내다",
     "man up (어렵거나 불편한 상황에서) 남자답게 용감하거나 강인해 지다",
-    "You need to ",
-    "man up",
-    " and admit you were wrong",
+    "You need to",
+    "and admit you were wrong",
     "남자다워질",
-    " 필요가 있고 니가 틀렸다는 걸 인정해",
-    "it's time to stop whining like a little girl and ",
-    "여자애처럼 징징대는거 그만하고 ",
-    " 시간이야",
+    "필요가 있고 니가 틀렸다는 걸 인정해",
+    "it's time to stop whining like a little girl and",
+    "여자애처럼 징징대는거 그만하고",
+    "시간이야",
     "힘든 상황에서도 강인하고 용감해져서 남자답게 행동하다의 의미를 가진 man up",
     "반대의 의미로 woman up 은 잘 사용하지 않는 표현"
   ],
@@ -12727,6 +12818,7 @@
   ],
   "manny": ["manny 남자 보모", "남자(man)과 보모(nanny)를 합친 말"],
   "mar": [
+    "망치다, 손상시키다",
     "mar =ruin 망치다",
     "because you marred a very special father-son experience",
     "넌 아빠와 아들의 특별한 관계를 망쳐 버렸기 때문이지"
@@ -12858,6 +12950,7 @@
     "cook up 날조하다, (계획, 이야기, 변명)등을 꾸며내다"
   ],
   "mediocre": [
+    "평범한, 그저 그런",
     "mediocre 보통밖에 안되는 (normal 평범, 보통의 뜻이지만, mediocre 은 보통밖에 안되는 못마땅한 뜻을 가지고 있어요)",
     "it's sad, really, to see a once-mediocre realtor reduced to this",
     "슬프네, 정말, 보통밖에 안되는 중개업자가 이것을 깍아내리고 있는걸 봐야 하니 말이야",
@@ -12968,9 +13061,10 @@
     "그녀도 알고 있어. 그만 좀 해"
   ],
   "mid six figures": [
+    "40만~70만 달러 사이",
     "먼저 six figures 는 $100,000 ~ $999,999 를 의미",
-    "흔히들 말하는 억단위 연봉을 의미하는 단어가 six figures ",
-    "mid six figures 대략 $400,000 ~ ",
+    "흔히들 말하는 억단위 연봉을 의미하는 단어가 six figures",
+    "mid six figures 대략 $400,000 ~",
     "$699",
     ",999 정도를 의미",
     "low 6 figures, mid 6 figures, high 6 figures"
@@ -12984,11 +13078,12 @@
     "thigh 넓적다리"
   ],
   "midlife crisis": [
+    "중년의 위기",
     "midlife crisis 중년의 위기 (나이가 들어감에 따라 내가 언제 죽을지도 모르고, 무기력함을 느끼게 되는 단계)",
     "and tell him his pathetic little midlife crisis is making it impossible for you to do your job",
     "그의 무기력한 중년의 위기가 니가 니일을 하는게 불가능하게 만든다고 그에게 말을 해",
     "pathetic 한심한, 무기력한, 불쌍한",
-    "midlife crisis 중년의 위기 "
+    "midlife crisis 중년의 위기"
   ],
   "midslide": [
     "midslide 진흙등이 떠 밀려 오는 산사태 ",
@@ -13014,6 +13109,7 @@
     "whiff 역한 냄새"
   ],
   "milky": [
+    "희뿌연, 뿌옇게 흐린",
     "milky 희뿌연, 여기에선 사람이 나이를 먹으면 눈동자가 옅어지는, 노안이 오는 눈을 의미",
     "though his skin may be loose, his hair but a wisp and his eyes milky with age",
     "그의 피부는 쳐질거고, 그의 머리는 가늘어질거고, 그의 눈은 희뿌연해질거야",
@@ -13105,6 +13201,7 @@
     " 그 기회를 놓치다의 의미가 있어요"
   ],
   "missus": [
+    "아내, 부인",
     "missus 부인 (=missis)",
     "do you and the missus have other kids?",
     "당신, 부인이 아이를 가지고 있나요?"
@@ -13126,10 +13223,11 @@
     "full mobility 크게 움직임, 전체적으로 움직임"
   ],
   "mock": [
+    "조롱하다; 가짜의, 모의의",
     "mock 보통 동사로 조롱하다, 모욕하다란 뜻도있지만 형용사로 가짜의, 거짓된 이란 뜻",
     "I'm Iceland in the mock U.N.",
-    "난 모의 UN 회의에서 아이슬란드 역할이야 ",
-    "mock 보통 동사로 조롱하다, 모욕하다란 뜻도있지만 형용사로 가짜의, 거짓된 이란 뜻도 있어요 ",
+    "난 모의 UN 회의에서 아이슬란드 역할이야",
+    "mock 보통 동사로 조롱하다, 모욕하다란 뜻도있지만 형용사로 가짜의, 거짓된 이란 뜻도 있어요",
     "mock U.N. : 모의 UN 회의, 학생들이 각국 대표로 참가해서 자신의 의견을 피력하는 회의"
   ],
   "mock debate": [
@@ -13263,6 +13361,7 @@
   ],
   "move the needle": ["눈에 띌 정도로 영향을 미치다"],
   "MRS degree": [
+    "결혼 상대를 찾는 대학 진학",
     "(",
     "공부가 목적이 아닌) 결혼, 약혼을 위해 따는 졸업장",
     "결혼이나 약혼을 위한 고등교육을 대학에서 받는 걸 의미",
@@ -13304,16 +13403,17 @@
     "mull over 으로 많이 사용해요~"
   ],
   "mull over": [
+    "곰곰이 생각하다",
     "mull over 곰곰이 생각하다 = consider",
     "I've been mulling over your Sacramento decision",
     "니가 새크라멘토 가는거 곰곰이 생각해 봤는데"
   ],
   "mulligan": [
+    "봐주는 재시도, 다시 치기",
     "mulligan 실력차가 많이 나는 골퍼들간의 경기에서 처음의 티샷이 실패했을 경우 벌타 없이 다시 티샷을 할수 있게끔 하는 데서 유래된 표현, 멀리간이라는 사람이 처음 요청한데서 비롯된 표현",
-    "I'm the one who can't mess up another marriage, I mean you mess up the first one, fine. it's a ",
-    "mulligan",
+    "I'm the one who can't mess up another marriage, I mean you mess up the first one, fine. it's a",
     ", but the second one fails, and suddenly I'm the problem",
-    "난 또 다른 결혼을 망칠 수 없는 사람이야, 내 말은 니가 첫 결혼을 망치는게 된다면 괜찮아, ",
+    "난 또 다른 결혼을 망칠 수 없는 사람이야, 내 말은 니가 첫 결혼을 망치는게 된다면 괜찮아,",
     "멀리건",
     "이니깐, 하지만 두번째도 실패한다면 그건 내 문제가 되는거잖아",
     "골프용어에서만 쓰는 표현은 아니에요, 멀리건과 비슷한 상황이 생기면 실제 생활에 비교해서 쓸 수도 있는 표현",
@@ -13919,6 +14019,7 @@
     "그일의 잘못된점이 무얼까요?"
   ],
   "off the dome": [
+    "즉흥적으로, 생각나는 대로",
     "즉흥적으로, 즉 머리속에서 바로 떠오른 생각을 말할때 표현하는 단어",
     "well, this is just off the dome, but, uh, maybe send her a fun video?",
     "글쎄, 갑자기 떠오른 생각인데요, 그녀에게 재밌는 비디오를 보내는건 어때요?"
@@ -14044,22 +14145,20 @@
     "미국 기상국에 의해서 정해진 구름의 단계중에 9에 속하는 푹신해보이는 적란운이 가장 매력적으로 보여서 그렇다는 설과 cloud nine이 부처가 되는 깨우침의 단계중에 하나라서 그렇다는 설"
   ],
   "on earth": [
+    "도대체, 세상에",
     "on earth 명사 뒤에 써서, 어떻게, 세상에, 도대체 같은 의미를 강조하는 말로 사용",
-    "How ",
-    "on earth ",
-    "did this happen?",
-    "아니 세상에 ",
-    "어떻게 이런일이 일어났지?",
-    "What ",
-    "on earth",
-    " is that awful noise?",
-    "도대체",
-    " 끔찍한 저 소음은 뭐야?",
     "How",
-    " on earth",
-    " am I supposed to read this entire book in one week?",
+    "did this happen?",
+    "아니 세상에",
+    "어떻게 이런일이 일어났지?",
+    "What",
+    "is that awful noise?",
+    "도대체",
+    "끔찍한 저 소음은 뭐야?",
+    "How",
+    "am I supposed to read this entire book in one week?",
     "도대체 어떻게",
-    " 내가 이 모든 책을 일주일안에 읽어야 하는거지?",
+    "내가 이 모든 책을 일주일안에 읽어야 하는거지?",
     "so, very 처럼 말뜻을 강화해서 나타내기 위해 사용하는 부사",
     "놀라움, 충격, 분노, 혐오 등을 강조하기 위해 사용되는 표현",
     "이에요"
@@ -14095,6 +14194,7 @@
     "on two hour' notice 두시간 공지로"
   ],
   "on the D.L.": [
+    "은밀하게, 비밀로",
     "on the D.L. = on the down low 분위기가 쳐져 있는",
     "hate to see the whole team on the D.L.",
     "팀 분위기가 쳐져 있는거 보기 싫어"
@@ -14381,11 +14481,6 @@
     "it's the first one of our things that she's outgrown",
     "릴리가 너무 커져버린 첫번째 모습이야",
     "보통 아이들이 자라나서 어른이 된 듯한 느낌이 들때 쓰는 단어가 outgrown"
-  ],
-  "outgrow​": [
-    "outgrow (신체가 너무 자라서) 맞지 않다, ~보다 더 커지다",
-    "she's outgrown it, but Joe loves that thing, don't make that face",
-    "릴리는 그것보다 많이 자랐어용, 하지만 조는 그걸 좋아라 해용, 그런 표정 하지마용"
   ],
   "outlaw": [
     "outlaw 범죄를 저지른 도망자, 범법자",
@@ -14702,6 +14797,7 @@
     "https://drawingsof.com/pair-vs-pear-or-pare/"
   ],
   "pariah": [
+    "따돌림당하는 사람",
     "pariah 왕따, 따돌림 당하는 사람 (=outcast)",
     "why is almost everyone here treating us like pariahs?",
     "왜 여기 있는 모든 사람들이 우리를 왕따처럼 취급하는거지?"
@@ -14791,6 +14887,7 @@
     "inflict 가하다"
   ],
   "patter": [
+    "재빠른 입담",
     "patter 빠르게 내뱉는 말 (엔터네이너적인 상황에서 필요한 재치 있는 말 표현이나 구사 능력)",
     "he has everything, the hands, the patter, the outfits",
     "루크는 모던걸 가졌어, 손이랑 빠른 말소리랑, 외모까지",
@@ -14857,7 +14954,8 @@
     "나의 작은 일부분이 그 인생이 어떻게 흘러갔을지 창문을 통해서 엿보고 싶어 한다고",
     "peek 재빨리 훔쳐보다, 엿보다"
   ],
-  "peek-a-boo'": [
+  "peek-a-boo": [
+    "까꿍",
     "peek-a-boo 한국말로 '까꿍'",
     "when babies are fussy / you should see him play peek-a-boo. he's amazing",
     "애들이 까탈스러울때 / 딜런이 까꿍할때 봤어야 해요. 굉장해요",
@@ -14946,6 +15044,7 @@
     "프리쳇 옷장 회사의 CEO로써 처음으로 특전을 받앗어요"
   ],
   "permission slip": [
+    "보호자 동의서",
     "permission slip 학교 또는 허가된 조직에서 학생편을 통해서 부모님에게 보내는 허가증, 여행이나 현장학습 등을 보낼수 있는 권리"
   ],
   "permission to": [
@@ -14956,7 +15055,8 @@
     "deny 부정하다",
     "BTS의 노래 permission to dance 때문에 많이들 익숙할 구문"
   ],
-  "permission to 동사원형": [
+  "permission to + verb": [
+    "~해도 될까요?",
     "ㅠpermission to 동사원형 : 해도 될까요?",
     "permission to come aboard and check her out?",
     "승선해서 그녀를 체크해도 될까요?",
@@ -14988,6 +15088,7 @@
     "삐에로 대학에서는 매우 명성이 있는 타이틀이야"
   ],
   "perv": [
+    "변태",
     "perv = pervert 변태",
     "If you're not in perv jail",
     "아빠가 변태감옥에 가있지 않다면요"
@@ -15012,6 +15113,7 @@
     "롤스로이스의 명차 팬텀이 바로 유령처럼 차량이 조용하게 운전된다고 해서 붙여진 이름이라고 해요"
   ],
   "phantom limb": [
+    "환각지",
     "phantom limb 환각지(사지가 절단된 사람이 아직 팔다리가 남아있다고 느끼는 통증)",
     "damn it, it's like a phantom limb",
     "제기랄, 이건 마치 환각지같네요",
@@ -15020,6 +15122,7 @@
     "phantom limb 환각지"
   ],
   "PhD": [
+    "박사 학위",
     "PhD 박사 학위 = doctor of philosophy",
     "I'm just a PhD",
     "박사 학위자에요",
@@ -15056,6 +15159,7 @@
     "in charge of ~을 책임지다"
   ],
   "phone privilege": [
+    "휴대폰 사용 권한",
     "phone privilege 미성년자들이 부모로 부터 폰을 사용할수 있는 권리를 얻는 것",
     "he lost his phone privileges until he gets his Spanish grade back up",
     "루벤은 폰 (부모님으로부터) 사용정지를 당했어, 스페인어 점수를 되찾을 때까지"
@@ -15095,12 +15199,12 @@
     "왜냐면 거기에 매니를 괴롭히는 아이가 있어용"
   ],
   "pick one's brain": [
-    "pick one's brain ",
+    "지식을 묻다, 조언을 구하다",
     "(어떤 분야에 대해 자신보다 많은 것을 알고 있는 이에게) 묻다, 질문하다, 조언을 얻다",
-    "hey, while you're here, I wouldn't mind ",
+    "hey, while you're here, I wouldn't mind",
     "picking your brain",
-    " about a little problem I'm having",
-    "어, 여기 왔으니깐 말인데요, 제가 가지고 있는 작은 문제에 대해서 ",
+    "about a little problem I'm having",
+    "어, 여기 왔으니깐 말인데요, 제가 가지고 있는 작은 문제에 대해서",
     "조언을 얻어",
     "도 될까요"
   ],
@@ -15152,11 +15256,13 @@
     "영화에서 많이 봤던 전선으로 시동을 거는 것을 떠올리면 쉽게 연상"
   ],
   "pickle": [
+    "피클로 담그다",
     "pickle 피클이라는 명사로 많이 알고 있지만, '피클을 만들다' 라는 동사의 뜻",
     "I'm even thinking about pickling my own cucumbers",
     "내 오이로 피클을 만들까 생각중이었어"
   ],
   "pickup": [
+    "이성에게 작업 걸기",
     "pickup 클럽, 길거리 등 이성에게 다가가서 이성을 유혹하는 행위",
     "and the school library is a pickup scene",
     "학교 도서관은 연애현장이에요"
@@ -15168,6 +15274,7 @@
     "fair enough 알겠다, 어쩔수 없지"
   ],
   "pictionary": [
+    "그림 맞히기 게임",
     "pictionary 2인 1팀이 되서, 한사람은 그림을 그리고, 한사람은 그것이 무슨 그림인지 맞추는 게임",
     "pictionary. they had game night?",
     "그림 맞추기 게임, 밤에 게임을 했나봐용?"
@@ -15182,12 +15289,13 @@
     "미국이나 한국이나 어질러져 있는 방을 돼지우리라고 표현하는건 똑같은건가봐욤"
   ],
   "pig-tail": [
+    "땋은 머리",
     "pig-tail 머리를 땋다 (=braid)",
     "and suddenly I'm this",
-    " pig-tailed",
-    " little girl in mary jeans looking to daddy to tell me I'm smart",
+    "pig-tailed",
+    "little girl in mary jeans looking to daddy to tell me I'm smart",
     "그리고 갑자기 전 메리제인 신발을 신은",
-    " 머리를 땋은 ",
+    "머리를 땋은",
     "소녀가 되서 아빠한테 난 똑똑해요라고 말을 하는거죠",
     "돼지 꼬리가 돌돌 말리듯이 되어 있다고 해서 pig tail 이 머리를 땋다 라는 표현으로 쓰인다고 해욤",
     "pig tail"
@@ -15253,6 +15361,7 @@
     "weigh 무게를 재다"
   ],
   "pinky finger": [
+    "새끼손가락",
     "pinky finger = little finger 새끼 손가락",
     "are my pinikes up again?",
     "내 새끼 손가락이 또 서있나요?"
@@ -15263,12 +15372,14 @@
     "이걸 너희들 실수 교정하는데 사용할꺼야"
   ],
   "pinup": [
+    "벽에 붙이는 인물 사진",
     "pinup 벽에 걸어 놓고 볼수 있게끔 해 놓은 연예인, 모델 등의 사진",
-    "pretty as a pinup ",
+    "pretty as a pinup",
     "핀업 모델만큼이나 이쁘시네요"
   ],
   "pioneer": ["pioneer 선구자", "we're pioneers", "우린 선구자라고"],
   "pipe down": [
+    "조용히 해",
     "pipe down = stop talking = be quiet",
     "조용히 해, 입 닫아",
     "pipe down, will you? i'm on the phone",
@@ -15445,6 +15556,7 @@
     "good-looking 잘생긴"
   ],
   "plot turn": [
+    "이야기의 반전",
     "plot turn 반전 = plot twist",
     "my guess is a bunch of ridiculous plot turns done by overwrought actors who are impossibly good-looking",
     "내 생각은 잔뜩 긴장한 어처구니없는 잘생긴 배우들이 반전을 펼치는 것들이겠지",
@@ -15585,6 +15697,7 @@
     "pony 조랑말"
   ],
   "poop": [
+    "똥; 똥을 싸다",
     "poop 똥을 싸다 (=poo)",
     "and Conchetta can handle the poopy stuff",
     "그리고 콘체타는 똥 치우는 일을 할수가 있어"
@@ -15689,7 +15802,8 @@
     "towards ~쪽으로, 향하여"
   ],
   "pot sticker": [
-    "pot sticker 원래 뜻은 군만두, 하지만 슬랭으로 귀여운 아시안 아기를 의미 ",
+    "군만두",
+    "pot sticker 원래 뜻은 군만두, 하지만 슬랭으로 귀여운 아시안 아기를 의미",
     "she's one of us now. let me see the little pot sticker",
     "쟤도 이제 우린 가족이야, 귀여운 니 얼굴 좀 보자"
   ],
@@ -15738,6 +15852,7 @@
     "porta potty 이동식 화장실"
   ],
   "pound": [
+    "파운드, 약 453g",
     "pound 무게 단위, 1파운드 = 453.6 g",
     "I got 60 pounds on the kid",
     "저녀석보다 60 파운드가 더 나간다고"
@@ -15754,6 +15869,7 @@
     "pour A into B : B에 A를 불어넣다"
   ],
   "pout": [
+    "입술을 삐죽 내밀다",
     "pout 입술을 (섹시하게) 내밀다, 입술을 (불만 가득하게) 삐쭉 내밀다",
     "stop pouting",
     "그만 좀 뾰루퉁 하고 있어용",
@@ -15772,10 +15888,10 @@
     "전 전문직 여성 정장을 입고, 멋진 사무실도 가졌어요"
   ],
   "power through": [
+    "끝까지 버텨내다",
     "power through (힘들거나 어려운 상황에서 강하게) 버텨 라고 말할때 사용하는 표현",
-    "you're a man now, ",
-    "power through",
-    "넌 이제 남자야, ",
+    "you're a man now,",
+    "넌 이제 남자야,",
     "견뎌내",
     "어렵거나 힘든 일을 끝까지 버텨내고 해내다 라는 동사의 의미로도 사용"
   ],
@@ -15800,13 +15916,14 @@
   ],
   "precious cargo": ["precious cargo", "뒤에 탈게요"],
   "preggo": [
+    "임신한",
     "preggo = pregnant 임신한",
     "you don't know what you're up against. we don't let preggos or people with heart trouble past our front gate",
     "뭐랑 맞서싸우고 있는지 잘 모르시나 본데요. 우린 임신한 사람이나 심장문제가 있는 사람들은 집앞으로 못 지나가게 해요",
     "up against 부딪혀, 직면하여"
   ],
   "pregnancy brain": [
-    "pregnancy brain ",
+    "임신 중 건망증",
     "임신했을때 걸리는 건망증, 두뇌로 가야할 산소가 태아로 많이 가다보니 생기는 증상이라고 하네요",
     "she's got a serious case of pregnancy brain",
     "글로리아는 심각한 임신 기억 건망증에 걸렸어요",
@@ -15826,6 +15943,7 @@
     "natal 출생의"
   ],
   "prep school": [
+    "사립 예비학교",
     "prep school 사립학교 (=private school)",
     "it's only the most prestigious prep school around",
     "주변에서 가장 명망높은 사립학교에요",
@@ -15886,6 +16004,7 @@
     "water quality 수질 관리"
   ],
   "pristine": [
+    "새것 같은, 깨끗한",
     "pristine 완전 새것 같은, 완전 깨끗한 (=mint condition)",
     "because of its size and pristine condition",
     "왜냐면 그것의 사이즈와 상태가 너무 좋기 때문이죠",
@@ -15921,6 +16040,7 @@
     "죽음은 어떤 나이에 상관없이 심오하게 다뤄질 문제야"
   ],
   "prognosis": [
+    "예후, 예상",
     "prognosis 예상, 예후, 보통 의사들이 진찰하고 질병이나 병이 어떤식으로 진행될지 물어 볼때 사용",
     "what's the prognosis?",
     "예상은 어떻게 하시죠?",
@@ -15955,6 +16075,7 @@
     "kick in 효과가 있다"
   ],
   "propose a toast": [
+    "건배를 제안하다",
     "propose a toast 건배를 제안하다 =make a toast",
     "I would like the propose a toast",
     "건배를 제안하고 싶네요",
@@ -16001,7 +16122,8 @@
     "pucker up",
     "입술을 내미세요"
   ],
-  "puddle 물웅덩이": [
+  "puddle": [
+    "물웅덩이",
     "puddle 물웅덩이",
     "when she grabs them with her grubby hands, off goes the trap. boom. big puddle of milk",
     "그녀의 징그러운 손으로 이것들을 잡으면, 트랩으로 떨어지고, 붐, 우유 웅덩이가 생기는거지",
@@ -16065,12 +16187,13 @@
     "그런 의미를 떠올린다면 쉽게 기억 할 수 있는 이디엄 표현"
   ],
   "pump the brakes": [
+    "진정해, 속도를 늦추다",
     "pump the brakes 브레이크를 눌러대다, 밟아대다란 뜻이니깐 진정해, 그만해란 뜻",
-    "pump the brakes here ",
+    "pump the brakes here",
     "진정해"
   ],
   "punch a hole": [
-    "punch a hole ",
+    "구멍을 뚫어 투표하다",
     "미국에서는 구멍을 뚫어서 투표를 하는 곳도 아직 많다고 해요, 그래서 구멍을 뚫으러 가자는 말이 투표를 해서 찍어주잔 뜻으로 해석",
     "and punch a hole for the woman who drags your garbage can up your driveway every Tuesday",
     "매주 화요일마다 당신의 쓰레기통을 당신의 차도로 끌어놓는 여성을 위해 구멍을 뚫어주세요 (투표를 해주세요)"
@@ -16107,17 +16230,18 @@
     "넌 이녀석이 널 괴롭히게끔 놔두면 안돼"
   ],
   "push one's button": [
+    "약 올리다, 화나게 하다",
     "push(press) one's button 화나게 하다, 자극하다",
-    "My brother knows exactly how to ",
+    "My brother knows exactly how to",
     "push my buttons",
-    " (= annoy me)",
-    "내 동생은 어떻게 날 ",
+    "(= annoy me)",
+    "내 동생은 어떻게 날",
     "화내게 하는",
     "지 정확히 알고 있다",
     "No one will be able to",
-    " push your buttons",
-    " like your children, but it's all a part of the adventure of parenthood",
-    "누구도 당신 아이들처럼 당신을 ",
+    "push your buttons",
+    "like your children, but it's all a part of the adventure of parenthood",
+    "누구도 당신 아이들처럼 당신을",
     "화나게 할",
     "수 없을거다, 하지만 이것도 부모가 되는 일부의 과정이다",
     "push one's button 또는 press one's button 으로 표현"
@@ -16132,6 +16256,7 @@
     "이라고 생각하지도 않았었고, 그는 그렇지도 않았었다"
   ],
   "put a gun to my head": [
+    "협박해서 억지로 시키다",
     "idioms.thefreedictionary.com 에서의 설명",
     "To force someone to do something they do not want to do, especially by the use of threats or intimidation (not necessarily with an actual gun)",
     "Look, no one is putting a gun to your head. If you don't want to come, then just stay here",
@@ -16139,12 +16264,11 @@
     "위협이나 협박을 하며(실제로 총이 필요한건 아님) 그들이 원하지 않는 것을 억지로 하게끔 하는 것",
     "봐, 누구도 너한테 억지로 강요하지 않아, 그러니 오고 싶지 않다면, 그냥 여기서 머물러 있어",
     "시의회는 어디든 예산을 삭감하라고 우리에게 강요를 했었다",
-    "put a gun to my head",
     "하기 싫은 일을 억지로 시키게 한다면",
     "미드 모던패밀리 시즌4 에피소드19",
-    "보통 ",
+    "보통",
     "<put a gun to my head>, <hold a gun to my head>",
-    " 로 표현을 많이 하는 이디엄이었어요 ㅎ"
+    "로 표현을 많이 하는 이디엄이었어요 ㅎ"
   ],
   "put a spin on": [
     "put a spin on ~에 대해 생각하다, 해석하다",
@@ -16216,7 +16340,8 @@
     "you got a name for it now? great, all right, cards on the table? this is not your best work",
     "그거에 대해서 이름도 지었냐? 좋아, 알았어, 솔직하게 말할까? 이건 너의 최고의 작품이 아니야"
   ],
-  "put one's food down": [
+  "put one's foot down": [
+    "단호하게 나서다",
     "put one's foot down 단호한 태도를 취하다",
     "sometimes a man's gotta put his foot down and do what a man's gotta do",
     "때때로 남자들은 단호한 자세를 취해야만 해요 그리고 남자가 해야할 일을 해야만 해요"
@@ -16296,10 +16421,11 @@
     "좀 볼쾌하게 느끼는거에요, 제이?"
   ],
   "q-tip": [
+    "면봉",
     "q-tip 면봉, 면봉 만드는 회사 이름이 q tip 인데, 워낙 유명해서 명사형으로 굳어진 케이스",
     "not q-tipping your ear, that's for sure",
     "니 귀를 얼마나 안판거야, 그게 확실해",
-    "q-tip 면봉, 면봉 만드는 회사 이름이 q tip 인데, 워낙 유명해서 명사형으로 굳어진 케이스에요 ",
+    "q-tip 면봉, 면봉 만드는 회사 이름이 q tip 인데, 워낙 유명해서 명사형으로 굳어진 케이스에요",
     "호치키스, 포크레인 이랑 똑같은거라 보면 되요",
     "스테이플러를 만드는 회사중에 가장 유명한 호치키스, 굴삭기를 만든 회사중에 가장 유명한 포클렝의 이름이 일반 명사화"
   ],
@@ -16346,12 +16472,14 @@
     "goblet 포도잔"
   ],
   "Quidditch": [
+    "해리포터 속 빗자루 경기",
     "Quidditch 해리포터 시리즈에 나오는 빗자루 타고 다니면서 하는 게임 종류",
     "Luke hit you with a broomstick when you guys were playing Quidditch",
     "당신이랑 루크가 퀴디치 게임을 할때 루크가 빗자루로 당신 때린거야",
     "broomstick (막대가 긴) 빗자루"
   ],
   "quinceanera": [
+    "라틴계 15세 소녀의 성인식 파티",
     "quinceanera 라틴 문화권에 있는 15세 소녀를 위한 성대한 생일 파티(성인식 개념)",
     "my toes have been numb since my quinceanera",
     "15살 생일파티 이후로 제 발가락은 감각이 없어용",
@@ -16396,6 +16524,7 @@
     "yellow fever 황열병"
   ],
   "racing form": [
+    "경마 정보지",
     "racing form 경마 자료를 데이터화 해서 신문처럼 만들어 내 놓는 것 (참고)",
     "this is why everybody with a racing form is rich",
     "이것이 경마 데이터를 만드는 사람들이 부자인 이유인거야"
@@ -16457,6 +16586,7 @@
     "rafting 레프팅"
   ],
   "rag": [
+    "놀리다, 괴롭히다",
     "rag 놀리다 =tease",
     "명사로는 누더기나 천을 의미하고",
     "동사로는 사람을 놀리다 라는 의미",
@@ -16469,7 +16599,7 @@
     "저기 사업전문가 오시네"
   ],
   "raise the roof": [
-    "raise the roof ",
+    "떠들썩하게 놀다",
     "파티, 축제를 하는 동안 시끄럽고, 절제 되지 않고, 떠들썩하게 행동 하는 것"
   ],
   "ram into": [
@@ -16527,7 +16657,8 @@
     "creepy 소름끼치게, 으스스하게",
     "rattly 달가락 거리는"
   ],
-  "rattle off 줄줄 말하다": [
+  "rattle off": [
+    "줄줄 말하다",
     "rattle off 줄줄 말하다",
     "you rattled that off pretty goodly",
     "그것 참 줄줄 잘 말하네"
@@ -16589,6 +16720,7 @@
     "rabies 광견병"
   ],
   "readout": [
+    "화면 표시, 판독값",
     "readout 전화기에 전화번호나 상태등을 나타내는 것, 정보 데이터를 송출하다",
     "the readout said 'Ira Burnbaum'",
     "전화기 표시에는 'Ira Burnbaum' 이라고 뜨던데요"
@@ -16648,6 +16780,7 @@
     "wedding reception 결혼 피로연"
   ],
   "recline": [
+    "뒤로 젖히다, 비스듬히 기대다",
     "recline 비스듬히 기대다, (편하게 갈수 있게) 의자 등받이를 뒤로 젖히다",
     "(Jay) and remember you can recline, it's still America up there",
     "(제이) 넌 (비행기 좌석을) 뒤로 젖힐수 있는거 기억해, 여전히 미국 상공 위이거든",
@@ -16662,13 +16795,13 @@
     "recall, remember, recollect, remind 다들 기억하다란 뜻"
   ],
   "recon": [
+    "정찰",
     "recon 정찰 (=reconnassance)",
     "군대 용어에서 비롯된 표현, reconnassance 의 줄임말 표현",
     "Pooster and I were out on a night patrol doing a recon when we detected someone on our trail.",
     "푸스터와 난 밤중에 순찰을 하는 도중에, 누군가를 발견했다",
     "no, you've already done a recon of the room, you need to do this",
-    "아냐, 넌 이미 그 방을 정찰했잖아, 니가 이거 할 필요가 있어",
-    "recon"
+    "아냐, 넌 이미 그 방을 정찰했잖아, 니가 이거 할 필요가 있어"
   ],
   "recovery room": [
     "recovery room 회복실",
@@ -16756,6 +16889,7 @@
     "근데, 향토 음식 말이 나와서 말인데요"
   ],
   "rehab": [
+    "재활, 중독 치료",
     "rehab 약물이나 마약 등의 중독치료 (rehabilitationd 의 줄임말)",
     "원어민들은 거의 rehab 으로 줄여서 사용해요",
     "After his arrest in 2011, he checked himself into rehab to get over his heroin addiction",
@@ -16990,12 +17124,6 @@
     "rigged it, because you think I'm a loser who could never win his own award?",
     "조작하신건가요, 왜냐면 전 제 스스로 상을 받을수 없는 패배자라고 생각해서 인가요?"
   ],
-  "rig (부정한 방법으로) 조작하다": [
-    "rig (부정한 방법으로) 조작하다",
-    "but the game of life is rigged",
-    "하지만 삶의 게임은 조작된거라구요",
-    "바다에서 유전을 캐내는 것도 rig 이라 불러요"
-  ],
   "right around the corner": [
     "right around the corner 바로 목전에, 바로 앞에, 코너 돌아서",
     "a great college is right around the corner",
@@ -17092,6 +17220,7 @@
     "당신은 정말 안좋은 꿈을 꿨나봐요, 그리고 당신은 불편한 소파로 굴러 떨어졌어요​"
   ],
   "roll the dice": [
+    "모험을 걸다",
     "roll the dice 주사위를 굴리다 (모험을 하다) = take the chance",
     "you're just gonna have to roll the dice on this one",
     "여기에 모험을 걸어야만 해",
@@ -17120,7 +17249,12 @@
     "여기서 room 은 방이 아니라 공간, 여지 의미로 해석하면 쉽게 해석이 될거 같아요~",
     "= a possibility or hope that someone or something will improve"
   ],
-  "roomy": ["roomy = roommate", "hey, roomies", "안녕, 룸메이트들"],
+  "roomie": [
+    "룸메이트",
+    "roomy = roommate",
+    "hey, roomies",
+    "안녕, 룸메이트들"
+  ],
   "root for": [
     "root for ~을 응원하다",
     "your 115 cousins are rooting for you",
@@ -17237,6 +17371,7 @@
     "run in with someone ~와 언쟁을 벌이다, 문제를 일으키다"
   ],
   "run into": [
+    "우연히 만나다",
     "run into 우연히 만나다 (=bump into)",
     "guess what, I ran into your dad and some of his friends",
     "맞춰봐, 난 너희 아빠랑 친구들을 우연히 만났어"
@@ -17248,9 +17383,9 @@
     "난 그냥 아무 생각없이 바보같은 소리 지껄이는 여성이야"
   ],
   "run out the clock": [
-    "run out the clock ",
-    " 1. (의미 있거나 남아 있는) 시간을 쓰다, 시간을 끌다, 시간을 떼우다",
-    " 2. 스포츠에서 이기고 있는 팀이 공을 끈다던지, 일부러 아웃 등을 시켜서 시간이 흐르게끔 하는 행위",
+    "시간을 끌다",
+    "1. (의미 있거나 남아 있는) 시간을 쓰다, 시간을 끌다, 시간을 떼우다",
+    "2. 스포츠에서 이기고 있는 팀이 공을 끈다던지, 일부러 아웃 등을 시켜서 시간이 흐르게끔 하는 행위",
     "we had 48 years, good years, I guess we're just gonna run out the clock",
     "우린 48년을 지냈어요, 좋았어요, (지금은) 그냥 우린 시간만 떼우면서 지내는거 같아요",
     "With just a narrow two-point lead, the home team has started to run out the clock to hold on for a win",
@@ -17262,6 +17397,7 @@
     "한번은 그의 차로 내 발을 치고 달아 난적이 있어요"
   ],
   "run something by someone": [
+    "~에게 보여 주고 의견을 묻다",
     "run something by someone (상대방의 뜻이나 의도 등을) ~에게 보여주다, 상의하다, 의견을 묻다",
     "Would you run your idea by me one more time?",
     "당신의 의견을 저한테 보여주시겠어요?",
@@ -17318,7 +17454,8 @@
     "히틀러 같은 악인을 표현하는데 ruthless 만한 표현이 없겠네요"
   ],
   "RV": [
-    "RV 캠핑용 자동차 = recreational vehicle ",
+    "캠핑용 차량",
+    "RV 캠핑용 자동차 = recreational vehicle",
     "I'm also gonna have to write up these RVs",
     "여기 RV차량들도 (진술서를) 작성해야 합니다",
     "write up (진술서 등을) 작성하다",
@@ -17449,7 +17586,8 @@
     "그것이 sawbuck 와 비슷하게 생긴데서 유래한 슬랭 표현",
     "sawbuck(왼쪽)와 초기 10달러 지폐(오른쪽)"
   ],
-  "scam 사기": [
+  "scam": [
+    "사기, 사기 치다",
     "scam 사기, 사기치다",
     "that guy just scammed you",
     "그 사람한테 아빠는 사기 당한거라구요",
@@ -17532,7 +17670,8 @@
     "Pepper, silly, it's gonna be a scorcher in the desert today, so dress accordingly",
     "페퍼에요, 어리석긴, 오늘은 사막에 있는 더워죽는날이 될거에요, 그러니 맞춰 입으세요"
   ],
-  "score 행운을 얻다": [
+  "score": [
+    "행운으로 얻다; 득점하다",
     "score 행운을 얻다, 성공하다",
     "but I scored this amazing villa in Cabo for the weekend",
     "주말에 카보에 있는 죽여주는 빌라를 잡았어요",
@@ -17674,6 +17813,7 @@
     "no-frills 꼭 필요한것만 있는"
   ],
   "secret admirer": [
+    "남몰래 짝사랑하는 사람",
     "secret admirer 비밀의 구애자라고 네이버에도 의역이 되어 있던데, 누군가를 남몰래 짝사랑하는 사람이라고 생각하면 될거 같아요 ㅎ",
     "I just got invited to a Valentine's party by a secret admirer",
     "절 짝사랑하는 누군가로부터 발렌타인데이 파티에 초대를 받았어요"
@@ -17776,19 +17916,19 @@
     "이 우유 유통기한이 언제까지죠? how long is this milk good for?"
   ],
   "selling point": [
+    "구매를 끄는 장점",
     "selling point 누군가 또는 무언가를 매력적, 주목할만하게끔, 시장성 있게 만드는 특징, 특성",
     "(마케팅에서 물건을 팔수 있는 장점의 의미로 많이 사용)",
-    "The legislation will need a couple of powerful ",
+    "The legislation will need a couple of powerful",
     "selling points",
-    " if it's going to make it through both chambers of Congress",
-    "법안이 상하 의원을 통과하게끔 하려면 강력한 ",
+    "if it's going to make it through both chambers of Congress",
+    "법안이 상하 의원을 통과하게끔 하려면 강력한",
     "장점",
-    " 몇개가 필요로 할 것이다",
-    "Its best ",
-    "selling point",
-    " is the price - it's the cheapest on the market",
+    "몇개가 필요로 할 것이다",
+    "Its best",
+    "is the price - it's the cheapest on the market",
     "그것의 가장 큰",
-    " 장점",
+    "장점",
     "은 가격이다 - 시장에서 가장 싼 것이다",
     "key selling point, the best selling point, unique selling point 등으로 많이 사용"
   ],
@@ -17959,16 +18099,17 @@
     "그녀는 무대 순서를 기다리면서 나뭇가지 떨듯이 떨고 있었다"
   ],
   "shape up": [
+    "잘 되어 가다",
     "shape up 모양이 잡혀가다, ~방향으로 되어가다, 되어 가다, 전개 되다",
     "shaping up",
-    " like a pretty good year",
+    "like a pretty good year",
     "좋은 한해가 되는 쪽으로",
-    " 되어가네",
-    "I wanted to see how things had been ",
-    "shaping up ",
+    "되어가네",
+    "I wanted to see how things had been",
+    "shaping up",
     "in my absence",
     "제가 없는 동안에도 어떤식으로",
-    " 되어가는지 ",
+    "되어가는지",
     "알고 싶었어요"
   ],
   "shapely": [
@@ -18087,6 +18228,7 @@
     "shoplift 가게 물근을 슬쩍 훔치다"
   ],
   "shopping cart": [
+    "장바구니",
     "shopping cart 온라인 쇼핑 할때 임시로 담아 두는 곳, (온라인 쇼핑몰의)장바구니",
     "it's still in my shopping cart",
     "아직 제 장바구니에 있어요"
@@ -18130,6 +18272,7 @@
     "내 스스로 발등 찍은거야"
   ],
   "shoulder roll": [
+    "어깨를 굴려 피하는 복싱 기술",
     "shoulder roll 어깨를 왔다갔다 rolling 하면서 상대의 공격을 피하는 복싱 기술",
     "how to shoulder roll out of a human pyramid",
     "인간 피라미드에서 어깨를 움직여서 빼는 방법"
@@ -18213,11 +18356,11 @@
     "'shun 피하다' 의 수동태 표현이므로 피하게 되는걸 당하다 즉 따돌림 당하는, 무시당하는 의미가 되요"
   ],
   "shut your traps": [
+    "입 닥쳐",
     "shut your traps : shut your mouth 보다 좀더 강하고, 무례하게 말할때 사용",
     "that's how she lost her license / you shut your traps",
     "그녀가 면허를 잃어버린 방법이지 / 너 주둥이 좀 닫고 있어",
-    "shut your traps",
-    " : shut your mouth 보다 좀더 강하고, 무례하게 말할때 사용"
+    ": shut your mouth 보다 좀더 강하고, 무례하게 말할때 사용"
   ],
   "shy away from": [
     "shy away from ~이 (무서워서) 피하다",
@@ -18239,6 +18382,7 @@
     "나란히 커플 마사지"
   ],
   "sidebar": [
+    "곁가지 이야기, 옆 공간",
     "sidebar 페이지의 옆에 쳐져 있는 별도의 공간, 중요치 않은 얘기",
     "okay, this seems like a whole sidebar",
     "좋아요, 이건 얘기가 좀 옆으로 새는거 같아 보이네요",
@@ -18357,9 +18501,10 @@
     "사라 그 기분 나쁜 애가 너한테 뭐라고 한거야?"
   ],
   "sketchy": [
-    "sketchy 간단히, 대충의, 개략적인 보통 이런 뜻으로 사용되지만, 속어의 의미로는 ",
+    "수상한, 위험한; 대략적인",
+    "sketchy 간단히, 대충의, 개략적인 보통 이런 뜻으로 사용되지만, 속어의 의미로는",
     "위험한, 안전하지 않은, 정직하지 않은",
-    " 이런 의미로도 쓰여요",
+    "이런 의미로도 쓰여요",
     "ten minues is a long time in a sketchy neighborhood",
     "위험한 동네에서는 10분은 매우 긴 시간이라고요"
   ],
@@ -18445,6 +18590,7 @@
     "그 비열한 인간은 당신 아버지가 모든 커리어 내내 싸워온걸 의미해요"
   ],
   "sleep funny": [
+    "잠을 잘못 자서 결리다",
     "sleep (on it) funny 잠을 잘 못잤다, 잠을 잘 못자서 (목이나 팔 등이) 아프다",
     "참조 : tumblr",
     "does this look like I slept on it funny? 내가 잠을 잘 못 잔것 처럼 보여?",
@@ -18452,7 +18598,7 @@
     "알지, 나 어젯밤에 잠을 잘 못 잔거 같아 / 걱정마용, 당신 도움을 청하지는 않을거에용"
   ],
   "sleep on it funny": [
-    "sleep on it funny",
+    "잠을 잘못 자서 아프다",
     "당신이 팔을 잘못 하고 자거나, 목을 불편하게 잘못 구부리고 자서, 깨어났을 때 느껴지는 감정, 아프거나, 아니면 불편한 것",
     "잠을 잘 못자서 팔이 아프다거나 목이 아플때 그런 상황에서 쓰는 것"
   ],
@@ -18503,6 +18649,7 @@
     "잘 모르지만, 당신은 그걸 꽤나 잘 씻겨내릴거 같네"
   ],
   "slumber party": [
+    "파자마 파티",
     "slumber party = sleepover 파자마 파티",
     "it was a slumber party, not a gang fight",
     "파자마 파티지, 갱 싸움하는 게 아니야"
@@ -18513,11 +18660,6 @@
     "오, 세상에, 너 완전 난잡한 년이야",
     "아주 상스러운 표현이에요",
     "왠만하면 사용 하지 않으시는게 좋아요~"
-  ],
-  "slut 난잡하게 노는 계집": [
-    "slut 난잡하게 노는 계집",
-    "and Tina's turnes into a bit of a slut",
-    "그리고 티나는 난잡하게 노는 여자애로 바꼈어요"
   ],
   "smallpox": [
     "smallpox 천연두",
@@ -18734,6 +18876,7 @@
     "1930년대 미국에서 드라마를 방영하는데, 주 시청자층에 주부인 것을 포착하여, 주부들이 가장 많이 쓰는 비누를 광고로 하여 제작했던 것이 히트를 치면서, 이것이 대명사화 되버림"
   ],
   "soccer mom": [
+    "자녀 뒷바라지에 극성인 중산층 엄마",
     "soccer mom 중산층 기혼 이며 극성적인 여성을 일컫는 말 (부정적인 어감)",
     "미국에서 축구는 농구, 미식축구 같이 저변이 확대되어 있는 스포츠가 아님",
     "아이들 축구를 시키려면 차를 태워서 왕래도 해야 하고 시간, 돈이 많이 들어감",
@@ -18781,6 +18924,7 @@
     "sombrero 멕시코 스타일 모자"
   ],
   "some things are better left unsaid": [
+    "말하지 않는 게 나은 일도 있다",
     "some things are better left unsaid 어떤 것들은 말하지 않은게 더 낫다 (침묵이 더 나을때도 있다)",
     "I get it, some things are better left unsaid",
     "알겠어요, 어떤 것들은 말하지 않은채로 남겨두는게 더 낫기도 해요"
@@ -18815,6 +18959,7 @@
     "yell at ~에게 호통치다"
   ],
   "sore loser": [
+    "패배를 인정 못 하는 사람",
     "(화를 내거나 짜증내며) 패배를 받아들이거나 인정하지 못하는 사람"
   ],
   "soul patch": [
@@ -18845,11 +18990,12 @@
     "linoleum 리롤늄, 서양식 바닥에 많이 깔아 놓는 내구성 강한 재질(서양은 신발을 신고 생활을 하죠)"
   ],
   "spangle": [
-    "spangle 스팽글(옷의 장식을 위해 붙이는 반짝이는 얇은 조각)로 장식하다 ",
+    "반짝이로 장식하다",
+    "spangle 스팽글(옷의 장식을 위해 붙이는 반짝이는 얇은 조각)로 장식하다",
     "he even bought star-spangled sombreros for everybody",
     "그는 심지어 모두를 위해서 별모양 보석이 박힌 멕시코 모자를 샀었엉",
     "(참조)",
-    "sombrero 멕시코 스타일 모자 ",
+    "sombrero 멕시코 스타일 모자",
     "spangle 스팽글"
   ],
   "spanking": [
@@ -19014,6 +19160,7 @@
     "크고, 눈에 확 띄는 청혼으로 그를 놀래키는거지"
   ],
   "split-level": [
+    "반층씩 어긋난 구조의 집",
     "split-level 보통 거실과 다이닝룸을 계단으로 이뤄지게 만든 것 (부자집에서 많이 보이는 건축 형태)",
     "if I had a nickel for everytime someone came to me with 'the next great closet', I'd have a Pegasus series split-level walk-in full of nickels",
     "내가 만약 '다음 세대의 멋진 옷장'을 가지고 나한테 오는 녀석들한테 돈을 받았더라면, 페가수스 시리즈의 부자집에 5센트로 가득 채웠을거야 (부자가 됐을 거야)"
@@ -19025,17 +19172,16 @@
     "spare the rod, spoil the child 매를 아끼면, 아기를 망친다"
   ],
   "spoiler alert": [
-    "spoiler alert 스포일러, 영화의 주요내용이나 반전 등이 있음을 미리 알리는 경고",
-    "I loved Titanic, the best part was the special effects during the ship sinking... oh sorry, ",
-    "spoiler alert",
-    "난 타이타닉이 좋아, 제일 좋았던 장면은 배가 가라앉는 동안의 특수효과였어, 오 이런, ",
     "스포일러 주의",
+    "spoiler alert 스포일러, 영화의 주요내용이나 반전 등이 있음을 미리 알리는 경고",
+    "I loved Titanic, the best part was the special effects during the ship sinking... oh sorry,",
+    "난 타이타닉이 좋아, 제일 좋았던 장면은 배가 가라앉는 동안의 특수효과였어, 오 이런,",
     "였는데",
     "At the end of the movie",
-    " (spoiler alert!)",
-    " Brittany Murphy gets to meet Carly, in person",
-    "영화의 마지막 부분에서 ",
-    "(스포일러 주의) ",
+    "(spoiler alert!)",
+    "Brittany Murphy gets to meet Carly, in person",
+    "영화의 마지막 부분에서",
+    "(스포일러 주의)",
     "브리티니 머피는 캘리를 만나게 돼, 개인적으로"
   ],
   "spokesmodel": [
@@ -19063,6 +19209,7 @@
     "그건 소름끼치는 우연이었었다"
   ],
   "spoon-feed": [
+    "떠먹이듯 일일이 가르쳐 주다",
     "spoon-feed 숟가락으로 일일이 떠먹여 주다, 하나하나 다 가르쳐 주다",
     "I didn't spoon-feed them the answers",
     "난 그들에게 해답을 떠먹여 주지 않을 거야",
@@ -19071,8 +19218,12 @@
     "문자그대로 아이들에게 스푼으로 음식을 떠먹여주는 뜻도 있고,",
     "큰 아이들에게 스푼으로 일일이 떠먹여 주듯이, 일일이 하나하나 다 가르쳐주고, 과잉보호 한다는 의미도 가지고 있음"
   ],
-  "spot me": ["도와주다, 돈을 빌려주다, 헬스장 등에서 보조역할을 해주다"],
+  "spot me": [
+    "돈을 빌려주다, 운동 보조해 주다",
+    "도와주다, 돈을 빌려주다, 헬스장 등에서 보조역할을 해주다"
+  ],
   "spot the wall": [
+    "벽의 한 점을 보며 돌다",
     "spot the wall 벽에 점을 찍다, 즉 회전하면서 한곳에 점을 찍어놓고 돌다",
     "if you spot the wall, then you won't get dizzy",
     "벽을 고정해서 본다면, 넌 어지럽지 않을꺼야",
@@ -19224,6 +19375,7 @@
     "fright 공포"
   ],
   "staging": [
+    "집을 돋보이게 꾸미기",
     "staging 구매자들에게 집을 더 돋보이게 하기 위해서 가구를 대여해서 꾸미는 것",
     "what did you spend on staging?",
     "꾸미는데 쓴 돈이 얼마나 되지?"
@@ -19235,6 +19387,7 @@
     "stained glass 교회 등에서 자주 볼수 있는 화려한 문양의 거울이나 창문"
   ],
   "stakes": [
+    "판돈, 내기 돈",
     "stakes (내기 도박에 건) 돈, 상금 = bet",
     "he got lucky in the football pool once, now he wants to double the stakes",
     "풋볼 토토에서 한번 재미를 봤지, 지금은 두배를 걸려고 해",
@@ -19311,15 +19464,14 @@
     "stand up for 지원하다"
   ],
   "stand-off": [
+    "교착 상태",
     "stand-off (회의 등의) 교착 상태, 대립으로 인해 동의가 이뤄지지 않는 상태",
-    "looks like we're at a ",
-    "stand-off",
-    "우린 ",
+    "looks like we're at a",
+    "우린",
     "교착상태",
     "에 있는거 같아요",
     "The battle of wills between teacher and student was a",
-    " stand-off",
-    "학생들과 선생님간의 의지 투쟁은 ",
+    "학생들과 선생님간의 의지 투쟁은",
     "에 있었다",
     "stand off 떨어져 있다, 동의하지 않다의 기본 뜻을 헤아려 보면 교착상태의 의미가 쉽게 떠오를거 같아요",
     "at a stand-off (교착 상태에 있는) 표현으로 많이 사용"
@@ -19395,6 +19547,7 @@
     "주연 역할을 해보는게 어때"
   ],
   "starstruck": [
+    "스타를 보고 넋이 나간",
     "starstruck (좋아하던 스타를 만나서) 흥분되거나 감정이 주체가 안되는",
     "I'm so starstruck right now",
     "(스타를 영접해서) 완전히 황홀해 지금"
@@ -19470,6 +19623,7 @@
     "그는 공부하느라 밤샘을 했다"
   ],
   "staycation": [
+    "집 근처에서 보내는 휴가",
     "staycation = stay + vacation 의 합성어",
     "번잡한 휴가철에 멀리 떠나서 고생하기 보다는 집근처나 집에서 조용하게 보내는 휴가 방법"
   ],
@@ -19575,14 +19729,15 @@
     "거북이나 기린 등은 목을 내놓고 있으면 상위포식자에게 물려서 죽을 가능성이 매우 높아진다고 하는데, 거기서 비롯된 이디엄 표현이라고 해욤",
     "위험을 무릅쓰고 행동할때 사용하는 stick one's neck out 표현이었어욤 "
   ],
-  "stick one's nose in​": [
-    "stick one's nose in 쓸데 없는 일에 참견하다  ​",
+  "stick one's nose in": [
+    "쓸데없이 참견하다",
+    "stick one's nose in 쓸데 없는 일에 참견하다 ​",
     "sounds personal, I don't wanna stick my nose into your",
     "개인적인 일처럼 들리네, 난 쓸데 없는 일에 참견하고 싶지 않아"
   ],
   "stick the landing": [
-    "stick the landing 체조에서 몸이 흔들리지 않고 꽂꽂하게 착지를 하는 것, 몸이 많이 흔들리면 감정 요인이 되죠",
-    "stick the landing"
+    "착지를 완벽히 해내다",
+    "stick the landing 체조에서 몸이 흔들리지 않고 꽂꽂하게 착지를 하는 것, 몸이 많이 흔들리면 감정 요인이 되죠"
   ],
   "stick to": [
     "stick to ~을 (바꾸지 않고) 방침을 고수하다",
@@ -19635,6 +19790,7 @@
     "stir 휘젓다"
   ],
   "stir-crazy": [
+    "갇혀 있어 미칠 것 같은",
     "오래 갇혀 있거나해서 화가나고 미쳐 버릴거 같은 상황을 표현 할때 쓰는 말"
   ],
   "stodgy": [
@@ -19673,6 +19829,7 @@
     "stork 황새"
   ],
   "storm chaser": [
+    "폭풍 추적자",
     "storm chaser 폭풍을 추척하는 사람들, 보통 기상학 연구나 흥미 때문에 폭풍을 추적함",
     "you're not one of those storm chasers, are you?",
     "당신은 폭풍우 추적자가 아니잖아요, 그죠?",
@@ -19815,6 +19972,7 @@
   ],
   "stubble": ["stubble 까끌까끌한 수염", "his stubble", "그의 까칠한 수염"],
   "stuffed animal": [
+    "봉제 인형",
     "stuffed animal 겉은 천으로 되어있고 안은 솜 등으로 채워진 인형, 한국에선 보통 봉제 인형",
     "missing, stuffed bunny",
     "찾습니다, 봉제인형 버니",
@@ -19916,6 +20074,7 @@
     "한글표현에 사탕발림이란 말에 딱 맞는 표현이네욤"
   ],
   "suicide hotline": [
+    "자살 예방 상담전화",
     "suicide hotline 자살방지를 위한 네트워크, 연중 무휴로 무상으로 서비스를 제공함",
     "I was volunteering at a suicide hotline",
     "자살방지 직통전화에 자원봉사를 했었어"
@@ -19979,6 +20138,7 @@
     "animal husbandry club 축산물 클럽"
   ],
   "supreme court": [
+    "대법원",
     "supreme court 대법원 = high court",
     "the supreme court ruling. gay marriage is legal",
     "대법원 판결이야. 게이 결혼도 합법이라고",
@@ -20080,15 +20240,16 @@
   ],
   "sweep one's off one's feet": ["마음을 사로잡다"],
   "sweep the leg": [
+    "가차 없이 본때를 보이다",
     "sweep the leg : 80년대 영화 '가라테 키드' 에서 나온 문구, 자비 없이 본때를 보여줘야 한다는 의미",
     "it was time to",
-    " sweep the leg",
     "본때를 보여",
     "줘야 할 시간이었어요",
     "문자 그대로 해석하면 다리를 걸어 넘어뜨려 이지만, 그렇게 해서라도 본때를 보여줘라라는 의미도 담고 있는 문장이에욤",
     "영화 '가라테 키드'에서 나온 sweep the leg 대사의 장면"
   ],
   "sweep under the rug": [
+    "덮어서 감추다",
     "sweep something under the rug(mat,carpet) ~을 숨기다, 감추다",
     "until you sweep too mich under the rug, you got a lumpy rug",
     "계속 매트 밑에 숨기기만 한다면, 덩어리(문제 있는) 많은 매트를 갖게 될꺼에요"
@@ -20141,6 +20302,7 @@
   ],
   "swivel chair": ["swivel chair 회전이 가능한 의자", "swivel chair"],
   "swoon": [
+    "황홀해서 기절하다",
     "swoon (성적 매력에 빠져서 기절할 정도로) 황홀하다, 기절하다, 졸도하다",
     "oh, stop. I'm swooning",
     "오 그만. 졸도하겠네"
@@ -20182,6 +20344,7 @@
     "사과칵테일 또는 얼음조각 또는 합성 종이 또는 마일라"
   ],
   "T.A.": [
+    "조교",
     "T.A. = teaching assistant",
     "she's kidding / I don't know what the policy is on dating T.A.s",
     "쟤 장난치는거에요 / 조교들과 데이트 하는것이 어떤 규정인지는 모르겠어요 (어떤 규정에 위반되는지 모르겠다)",
@@ -20217,6 +20380,7 @@
     "그 상점은 싸구려 기념품과 장식품을 팔았다"
   ],
   "tadpole": [
+    "올챙이",
     "tadpole 올챙이 (=polliwog)",
     "you just put eggs and tadpoles in a glass and the woman has to drink it",
     "그냥 알과 올챙이를 유리안에 넣어 놓고서는 그리고 여자가 그걸 마시는거야"
@@ -20228,6 +20392,7 @@
     "cart girl 골프장에서 카트를 타고 다니면서 음료를 파는 사람 (보통 젊고 이쁜 여자들이 주로함)"
   ],
   "tag out": [
+    "선수를 교체하다",
     "tag out 레슬링이나 tag 매치에서 손뼉을 치면서 플레이하는 선수를 바꿀때 하는 말",
     "Gloria, tag out. let me give it a shot",
     "글로리아, 선수교체, 내가 한번 해볼게",
@@ -20312,6 +20477,7 @@
     "니가 그거 가지러 가는 동안 난 쉬 좀 할게"
   ],
   "take a stab at": [
+    "시도해 보다",
     "take a stab at ~을 시도하다 (=attempt, try)",
     "I'd never tried snorkelling before but I had a stab at it while I was in Greece",
     "난 한번도 스노클링을 해본적 없지만, 그리스에 있는동안 시도를 해봤었다",
@@ -20399,6 +20565,7 @@
     "넌 이러한 스트레스가 너의 몸과 얼굴에 영향을 끼치지 않는다고 생각하게 될거야"
   ],
   "take on": [
+    "떠맡다; 상대하다; 고용하다",
     "eat it up (어떤 이야기에 대해서 의심없이) 믿다, 곧이 곧대로 받아 들이다",
     "문자그대로 다 먹어치우다란 뜻도 있어요",
     "it was a nightmare, tumbling stories, bad jokes, and they ate it up",
@@ -20451,6 +20618,7 @@
     "하기로 했어요"
   ],
   "take pride in": [
+    "~을 자랑스러워하다",
     "take pride in ~자랑스러워 하다 ( = be proud of = pride oneself on)",
     "in my culture, men take pride in doing physical labor / that's why I hired people from your cultule",
     "우리 나라에선, 남자들은 육체 노동을 하면서 자랑스러워 해용/ 그게 내가 당신 나라 사람들을 고용한 이유지"
@@ -20493,13 +20661,13 @@
     "put the top up 지붕을 올리다"
   ],
   "take the high road": [
+    "정도를 걷다, 옳은 길을 택하다",
     "take the high road 제대로 된걸 행동해라, 정도를 걷다, 옳바른 길을 선택하다",
-    "there's a little thing called 'taking the high road' ",
+    "there's a little thing called 'taking the high road'",
     "'정도를 걸으라' 라고 불리는게 있어요",
     "Strive to always",
-    " take the high road",
-    " when dealing with others, even if they've treated you unfairly in the past. ",
-    "다른 사람들이 당신을 불합리하게 대했더라도, 다른 사람을 대할때 ",
+    "when dealing with others, even if they've treated you unfairly in the past.",
+    "다른 사람들이 당신을 불합리하게 대했더라도, 다른 사람을 대할때",
     "옳바르게 행동하세요"
   ],
   "take the lead": [
@@ -20610,20 +20778,21 @@
     "내 생각엔 둘 모두 제대로 대화가 필요 한거 같아"
   ],
   "talk out of": [
+    "설득해서 그만두게 하다",
     "talk someone out of something ~를 설득해서 ~을 그만두게 하다",
-    "don't worry, I ",
+    "don't worry, I",
     "talked",
-    " him ",
-    "out of ",
+    "him",
+    "out of",
     "it",
-    "걱정마, 내가 그를 ",
+    "걱정마, 내가 그를",
     "설득해서 그만두게 했어",
-    "Her parents tried to ",
+    "Her parents tried to",
     "talk",
-    " her",
-    " out of ",
+    "her",
+    "out of",
     "getting engaged.",
-    "그녀의 부모님은 그녀가 약혼하지 ",
+    "그녀의 부모님은 그녀가 약혼하지",
     "않도록 설득했었다",
     "문장 구조는 talk (someone) out of (something)으로 표현해요",
     "~을 하지 않도록 ~를 설득하다의 의미",
@@ -20676,6 +20845,7 @@
     "'댈러스' 에피소드 위에 풋볼게임을 녹화했다는 거에요"
   ],
   "tarp": [
+    "방수포",
     "tarp = tarpaulin 방수천",
     "she needs to throw a tarp over those bounce houses",
     "그녀는 풍만한 곳을 타프로 덮을 필요가 있어",
@@ -20683,6 +20853,7 @@
     "요즘은 캠핑에서 타프를 많이 사용하셔서 쉽게 이해하실수 있는 단어"
   ],
   "tase": [
+    "테이저건으로 쏘다",
     "tase 전기 충격기 같은 장치를 이용해서 상대를 쏘다, 제압하다",
     "I heard they let you tase someone",
     "그들은 당신한테 테이저를 쏠수 있게 해준다고 들었었어"
@@ -20746,6 +20917,7 @@
     "challenged 장애가 있는"
   ],
   "tee up": [
+    "공을 티 위에 놓다",
     "tee up 골프에서 공을 치기 위에 tee 위에 공을 올려 놓는 것",
     "tee up the football all you want, Lucy",
     "니가 원하는대로 축구공을 올려놔, 루시"
@@ -20782,6 +20954,7 @@
     "티비로 방송되는 토론/인터뷰/연설"
   ],
   "tell by": [
+    "보고 알다",
     "tell by (이런 저런 상황이나 특성 등을 고려해서 보니) 이 상황이 어떤건지 알겠다, 감이 온다",
     "I could tell by the style of film that you would really like it",
     "영화 스타일을 보니깐 니가 그것을 진짜 좋아한다는걸 알수 있겠어"
@@ -20820,13 +20993,13 @@
     "를 했었어요"
   ],
   "text blast": [
-    "text blast ",
+    "단체 문자 일괄 발송",
     "(명사) 하나의 문자를 다발적으로 여러곳에 한번에 보내기 위해서 사용하는 행위를 의미",
     "(동사) 다량의 문자를 보내다",
     "(SMS blast 라고도 표현함)",
     "Ronaldo is gonna text-blast the guest list, tell them the wedding is being moved from 5:00 to 1:00",
     "로날도가 게스트들에게 대량 문자를 보낼꺼야, 그들에게 웨딩 시간이 5시에서 1시로 바꼈다고 말해주려고",
-    "관공서, 기업, 등에서 마케팅, 공익을 위해서 사용하는 방법, 그렇다고 ",
+    "관공서, 기업, 등에서 마케팅, 공익을 위해서 사용하는 방법, 그렇다고",
     "스팸 문자를 의미하는게 아니에요",
     "예를 들면 정부에서 태풍이 발생했을 때 주의를 주기 위해서 보내는 재난문자, 그 재난문자를 보내는 방법이 바로 text blast 에요",
     "기업이나 사업체에서 보내는 스팸문자도, 그 스팸문자를 다수의 사람들에게 보내는 방법을 text blast 라고 할수 있겠네요",
@@ -20945,7 +21118,8 @@
     "끼인 좌석에 앉을래?"
   ],
   "the more the merrier": [
-    "the  more, the merrier 많으면 많을수록 좋지 (다다익선)"
+    "많을수록 좋다",
+    "the more, the merrier 많으면 많을수록 좋지 (다다익선)"
   ],
   "the olden days": [
     "the olden days 옛날처럼, 옛날 방식",
@@ -21038,10 +21212,11 @@
     "evolved 진화된"
   ],
   "think out loud": [
+    "생각을 소리 내어 말하다",
     "think out loud 생각하자 말자 그것을 어떤 필터링이나 생각없이 바로 크게 내뱉는 것",
-    "I'm just ",
+    "I'm just",
     "thinking out loud",
-    " here, what if I get a chaperone that my parents approve of?",
+    "here, what if I get a chaperone that my parents approve of?",
     "갑자기 든 생각인데요",
     ", 저희 부모님이 승인해준 보호자를 제가 데리고 온다면요?"
   ],
@@ -21098,16 +21273,16 @@
     "manhood 남자다움"
   ],
   "throw a fit": [
+    "발끈하다, 신경질 부리다",
     "throw a fit 화를 내다, 신경질 내다, 발작을 일으키다, 깜짝 놀라다",
-    "She'll ",
-    "throw a fit",
-    " when she sees the mess you've made",
-    "니가 엉망으로 만든걸 그녀가 본다면 그녀는 ",
+    "She'll",
+    "when she sees the mess you've made",
+    "니가 엉망으로 만든걸 그녀가 본다면 그녀는",
     "화를 낼꺼야",
-    "I was so embarrassed when Danny started ",
+    "I was so embarrassed when Danny started",
     "throwing a fit",
-    " in the grocery store.",
-    "난 대니가 식료품점에서 ",
+    "in the grocery store.",
+    "난 대니가 식료품점에서",
     "화를 내",
     "기 시작하는걸 보고 당황했었어",
     "thorw a fit 말고 have a fit 으로 표현 할수도 있어요"
@@ -21172,7 +21347,7 @@
     "남편과 아내는 서로 도와줘야 한다구용, 서로를 배신하는게 아니라구용",
     "throw someone under the bus ~를 배신하다"
   ],
-  "thrown": ["I'm a little thrown 난 좀 당황스럽구나"],
+  "thrown": ["당황한", "I'm a little thrown 난 좀 당황스럽구나"],
   "thumb": [
     "thumb 엄지손가락",
     "make a fist with your thumb on the side",
@@ -21223,6 +21398,7 @@
   ],
   "ticky": ["ticky 조잡한, 싸구려의", "it's tacky", "그건 싸구려에요"],
   "ticky ticky": [
+    "시간은 계속 흘러간다",
     "ticky ticky = the clock continued regardless of whether anyone listened",
     "누군가 말하는걸 듣지 않고 시간이 흘러간다, 이래나 저래나 시간은 흘러간다",
     "ticky ticky, I made a big profit",
@@ -21266,6 +21442,7 @@
     "buzz 부저 누르는 소리"
   ],
   "tinfoil": [
+    "알루미늄 호일",
     "tinfoil 쿠킹호일, 고구마 같은거 불에 구워먹을때 사용하는 은색 호일",
     "her skin looks like crumpled tinfoil you try to smooth out and use again",
     "그녀의 피부는 얼굴 주름 펼려고 시도했던 너의 찌그러진 쿠킹호일 같네",
@@ -21477,11 +21654,13 @@
     " 주제"
   ],
   "tough break": [
+    "운이 나빴네, 안됐네",
     "tough break = luck break 힘든 시간이겠군요",
     "touch break, Jay",
     "힘든 시간이네요, 제이"
   ],
   "tourniquet": [
+    "지혈대",
     "tourniquet 압박대, 지혈대, 피가 날때 해당 부위를 압박해서 피가 더이상 안나게끔 만드는 기구",
     "he needs a tourniquet, where do I put it?",
     "압박대가 필요해요, 어디를 눌러줄까?"
@@ -21553,6 +21732,7 @@
     "trapper 덫을 놓는 사람"
   ],
   "trash talk": [
+    "상대를 도발하는 욕설",
     "trash talk 상대하고 있는 자에게 심리적으로 흔들리게 하기 위해서 욕설 및 헐뜯기를 하는 것",
     "okay, stop trash-talking and start trash picking up",
     "좋아, 서로 헐뜯는거 그만하도, 쓰레기를 줍도록 하자"
@@ -21618,9 +21798,9 @@
     "총에서 방아쇠를 의미하는 단어가 trigger, 방아쇠를 당기다, 어떤일을 유발하다, 촉발하다의 의미를 담고 있어욤"
   ],
   "trimester": [
-    "trimester ",
-    " 1. 임신의 3개월 단위",
-    " 2. 미국 대학의 3학기 제도",
+    "임신 3개월 단위; 3학기",
+    "1. 임신의 3개월 단위",
+    "2. 미국 대학의 3학기 제도",
     "you have to be careful durin the first trimester",
     "임신 첫 3달은 조심해야만 한다",
     "1st trimester : 임신 첫주 ~ 13주차",
@@ -21654,10 +21834,10 @@
     "accuse A of B : A를 B라는 이유로 고소, 기소하다"
   ],
   "trophy wife": [
+    "과시용 젊은 아내",
     "trophy wife 돈이나 재력으로 얻은 이쁘거나 섹시한 아내, 트로피처럼 전시하듯이 자랑하기 위해 데리고 다닌다는 의미에서 비롯",
-    "he treats you like the actual boss, me like I'm some, you know, ditzy ",
-    "trophy wife",
-    "그는 너를 진짜 보스처럼 대하고, 난 좀, 멍청한 ",
+    "he treats you like the actual boss, me like I'm some, you know, ditzy",
+    "그는 너를 진짜 보스처럼 대하고, 난 좀, 멍청한",
     "전시용 아내",
     "처럼 대한다는거야"
   ],
@@ -21738,12 +21918,12 @@
     "frown face 찡그린 얼굴",
     "upside down 거꾸로"
   ],
-  "turn on each other​": [
+  "turn on each other": [
+    "서로 헐뜯다, 서로 공격하다",
     "turn on each other 서로 공격하다, 비난하다, 힐뜯다",
-    "the only way I'm gonna find out what really happened here is to get those two clowns to ",
-    "turn on each other",
+    "the only way I'm gonna find out what really happened here is to get those two clowns to",
     "여기서 진짜 무슨일이 일어났는지 내가 알아낼수 있는 유일한 방법은 저 두 광대녀석들을",
-    " 서로 공격하",
+    "서로 공격하",
     "게 만드는 거에요",
     "the only way I'm gonna find out what really happened here 자체가 하나의 긴 주어 문장"
   ],
@@ -21777,12 +21957,14 @@
     "ex) what a coincidence 이런 우연이"
   ],
   "tux": [
+    "턱시도",
     "tux 턱시도 = tuxedo",
     "it's the tux I got married in",
     "결혼 할때 입었던 턱시도야",
     "get married in 결혼식을 하다"
   ],
   "tweener": [
+    "어중간한 사람이나 상황",
     "tweener 애매하게 껴 있는 상황이나 사람을 의미 (between 에서 유래가 된 말)",
     "kind of a tweener on sizes",
     "사이즈가 애매하더라구",
@@ -21890,6 +22072,7 @@
     "uncanny valley 불편한 골짜기, 로봇이나 인형등이 사람이랑 엇비슷하게 닮아서 불쾌한 감정을 불러 온다는 이론"
   ],
   "uncanny valley": [
+    "불쾌한 골짜기",
     "uncanny valley 불편한 골짜기, 로봇이나 인형등이 사람이랑 엇비슷하게 닮아서 불쾌한 감정을 불러 온다는 이론"
   ],
   "uncorrected": [
@@ -21905,6 +22088,7 @@
     "under circustances 이런 정황들로 볼 때"
   ],
   "under sheets": [
+    "덧깔개 시트",
     "under sheets 침대 메인 시트를 더럽히지 않게 하기 위해, 한장 더 깔아 놓는 얇은 시트",
     "that women are kinda unclean lepers that should be hidden away under sheets for a week?",
     "여자들은 깨끗하지 않은 문둥변 환자니깐, 시트에서 일주일동안 떨어져 있어야겠지?",
@@ -22099,6 +22283,7 @@
     "거기에서 유래된 이디엄"
   ],
   "unwed": [
+    "미혼의",
     "unwed 결혼하지 않은, 미혼의, 독신의 (=unwedded)",
     "my unwed sister is seven months pregnant",
     "결혼하지 않는 제 누이는 임신한지 7개월이에요"
@@ -22137,19 +22322,18 @@
   ],
   "up to eleven": ["최대치로, 강렬하게"],
   "up to speed": [
+    "최신 상황을 파악한",
     "up to speed 최신 정보를 갖춘, (지금까지의 몰랐던 정보를) 전달해 주는",
-    "We arranged for some home tutoring to get him ",
-    "up to speed ",
+    "We arranged for some home tutoring to get him",
     "with the other children in his class",
-    "우린 그가 학급의 다른 아이들과 ",
+    "우린 그가 학급의 다른 아이들과",
     "비슷한 정보를 알 수 있도록",
-    " 과외를 준비했었다",
-    "Before we start the meeting I'm going to bring you ",
-    "up to speed",
-    " with the latest developments",
-    "발표를 시작하기에 앞서, 최근 ",
+    "과외를 준비했었다",
+    "Before we start the meeting I'm going to bring you",
+    "with the latest developments",
+    "발표를 시작하기에 앞서, 최근",
     "발전 경향에 대해서 정보를",
-    " 드리도록 하겠습니다"
+    "드리도록 하겠습니다"
   ],
   "up to the standard": [
     "up to the standard 기준에 달하는, 합격하는",
@@ -22158,6 +22342,7 @@
   ],
   "up top": ["up top 하이파이브 하자", "up top, dad", "하이파이브 해요, 아빠"],
   "up until": [
+    "~에 이르기까지, ~전까지",
     "up until ~에 이르기 까지 (until 보다는 조금 더 강조를 하는 의미)",
     "because up until the birth of this child",
     "이 녀석이 태어나기 전까진 말이죠"
@@ -22332,6 +22517,7 @@
     "오, 저리 가요, 비열한 인간아"
   ],
   "wack": [
+    "별로인, 이상한",
     "wack 비호감인, 별로인(=whack)",
     "but Haley's new job seems wack",
     "하지만 헤일리의 새로운 직장은 별로인거 같아"
@@ -22400,18 +22586,19 @@
     "난 뒹굴꺼야 그치만 귀엽지 않겠지"
   ],
   "wallow in": [
+    "뒹굴다; ~에 빠져 지내다",
     "wallow in ~속에서 뒹굴다 (동물들이 진흙속에서 뒹굴고 있을때 사용)",
     "watering places where buffalo liked to",
-    " wallow",
-    "버팔로가 ",
+    "wallow",
+    "버팔로가",
     "뒹굴기",
-    " 좋아하던 수로 장소",
-    "Haley's ",
+    "좋아하던 수로 장소",
+    "Haley's",
     "wallowing in",
-    " self-pity and you're feeding off of it",
-    "헤일리는 자기 연민속에 ",
+    "self-pity and you're feeding off of it",
+    "헤일리는 자기 연민속에",
     "빠져 있고",
-    " 당신은 그걸 이용해 먹고 있는거야",
+    "당신은 그걸 이용해 먹고 있는거야",
     "self-pity 자기 연민",
     "feed off ~을 먹고 살다"
   ],
@@ -22468,6 +22655,7 @@
     "outstanding 뛰어난, 걸출한, 미해결된"
   ],
   "waste one's breath": [
+    "헛수고하다, 헛된 말을 하다",
     "waste one's breath (상대가 무시하거나 듣지 않는데) 충고를 하거나 시간을 낭비하다",
     "stop me if I'm wasting my breath",
     "내가 힘을 낭비하고 있다면 날 멈춰줘"
@@ -22640,6 +22828,7 @@
     "by choice 자진해서, 원해서"
   ],
   "well put": [
+    "말 잘했다",
     "well put 요점, 주장 등을 능숙하게 잘 표현할때 사용 또는 상대방이 얘기한 것에 대한 칭찬의 의미로 사용"
   ],
   "well-behaved": [
@@ -22728,11 +22917,13 @@
     "지금은 당신이 그렇게 말하겠지, 하지만 누구도 미래에 어떤일이 일어날지 모르는거야"
   ],
   "what's cooking?": [
+    "무슨 일이야?",
     "what's shaking 이랑 what's cooking 모두 what's happening 이랑 같은 뜻",
     "Hi there! What's cooking? Are we going out?",
     "안녕, 무슨 일이야? 우리 나갈꺼야?"
   ],
   "what's shaking": [
+    "무슨 일이야? 별일 없어?",
     "what's shaking? = what's up? = what's happening?",
     "무슨 일이야?"
   ],
@@ -22803,6 +22994,7 @@
     "this morning 오늘 아침"
   ],
   "whipper-snapper": [
+    "애송이",
     "whipper-snapper 애송이, 흔히 나이 많은 사람들이 젊은 사람들을 낮춰 부를때 사용",
     "young man? why don't you just call him whipper-snapper?",
     "젊은 남자? 그냥 그를 애송이라 부르지?"
@@ -22854,19 +23046,19 @@
     "knife-wielding 마구 휘두르는 칼"
   ],
   "wig out": [
+    "길길이 날뛰다, 흥분하다",
     "wig out 길길이 날뛰다, 거칠게 반응하다, (비이성적으로) 흥분하다",
     "Sometimes he'd",
-    " wig out",
-    " in the studio and break stuff and just split",
-    "가끔 그는 스튜디오 안에서 ",
-    "화가 나서 ",
+    "in the studio and break stuff and just split",
+    "가끔 그는 스튜디오 안에서",
+    "화가 나서",
     "불건을 부서고 찢어버렸다",
-    "Everyone started ",
+    "Everyone started",
     "wigging out",
-    " when the government announced food and water shortages",
-    "정부가 음식과 물 부족을 알렸을 때 모두들 ",
+    "when the government announced food and water shortages",
+    "정부가 음식과 물 부족을 알렸을 때 모두들",
     "흥분하기",
-    " 시작했다",
+    "시작했다",
     "(비이성적으로) 화가 나거나 흥분하면서 길길이 날뛰어서, 가발(wig)이 벗겨지는(out)걸 떠올리면 쉽게 이해 할수 있는 이디엄 표현이에요",
     "한국말로 '뚜껑 열린다' 와 딱 어울리는 이디엄 표현이네요"
   ],
@@ -22894,11 +23086,13 @@
     "떠올릴 수 있을거 같아요"
   ],
   "wild card": [
+    "특별 출전자; 예측 불가한 변수",
     "wild card 출전 자격에서 벗어나서 특별한 상황에서 출전할수 있는 선수",
     "this match is too important and you're a wild card",
     "이건 중요한 시합이야, 그리고 넌 와일드 카드야"
   ],
   "will-they won't-they": [
+    "사귈 듯 말 듯한 썸",
     "will-they, won't-they",
     "연인이나 사랑하는 사이에서 사랑이 진행 잘 될 수도 안 될 수도 있는 그런 애매한 감정을 표현하는 단어",
     "(한국말로 썸 이라고 하는 단어에 딱 들어 맞는 표현이네요)",
@@ -22906,27 +23100,28 @@
     "우리가 케미가 잘 맞는다는걸 부정 안 할게요, 확실히 잘 될까 안 될까 하는 낌새는 있어요"
   ],
   "will-they, won't they": [
-    "will-they, won't they ",
+    "사귈 듯 말 듯한 애매한 관계",
     "연인이나 사랑하는 사이에서 사랑이 진행 잘 될 수도 안 될 수도 있는 그런 애매한 감정을 표현하는 단어",
     "한국말로 사귀는 것도 아니고 안사귀는 것도 아닌, 썸에 가까운 표현이라 할수 있어욤",
     "I won't deny we have chemistry, a certain will-they, won't they kind of vibe",
     "우리가 케미가 잘 맞는다는걸 부정 안 할게요, 확실히 잘될까 안될까 하는 낌새는 있어요"
   ],
-  "willful  ​": [
+  "willful": [
+    "제멋대로인, 고의적인",
     "willful 자기 마음대로인, 일부러인, 고의적인",
-    "I think he showed a ",
-    "willful",
-    " disregard for safety",
+    "I think he showed a",
+    "disregard for safety",
     "나는 그가",
-    " 고의적으로",
-    " 안전을 무시했다고 생각했다",
-    "she is gonna turn into a ",
+    "고의적으로",
+    "안전을 무시했다고 생각했다",
+    "she is gonna turn into a",
     ", fat little girl",
-    "릴리는 ",
-    "자기 마음대로 ",
+    "릴리는",
+    "자기 마음대로",
     "할꺼고, 뚱뚱한 여자아이로 바뀔거야"
   ],
   "wimpy": [
+    "나약한, 겁 많은",
     "wimpy = wimpish 나약한, 겁쟁이의",
     "she just made a disapproving noise, and I rolled over, pretty wimpy, uh?",
     "클레어는 못마땅해 하는 소리를 질렀어요, 그리고 전 나가 떨어졌죠, 좀 비겁하죠, 어?",
@@ -23053,6 +23248,7 @@
     "물론, 말하지 않아도 니가 일한 추가시간에 대해 돈을 지불 받을꺼야"
   ],
   "witness": [
+    "목격자; 목격하다",
     "witness 목격자, 동사로 사용할때는 앞에 말한 내용을 좀 봐줄래? 알아줄래? 란 뜻으로 사용",
     "could you just witness my pain instead of criticizing?",
     "비판 대신에 내 아픔을 좀 봐줄래?",
@@ -23178,6 +23374,7 @@
     "내가 그냥 수표를 쓰는게(끊어주는게) 어때?"
   ],
   "writer's block": [
+    "글이 막혀 안 써지는 상태",
     "writer's block 창작자의 글 막힘 (쓸 내용이나 줄거리가 떠오르지 않은 창작의 벽을 느끼는 것)",
     "after 10 years of paralyzing writer's block, I last felt that I was drinking directly from the teat of the muse",
     "10년간의 글 길이 막히는 마비 후에, 뮤지의 젖꼭지로부터 직접적으로 술을 마시는 느낌을 받았어요",
@@ -23317,56 +23514,51 @@
     "제가 얼마나 많은 바를 가졌는지 아세요? 죽여줬죠"
   ],
   "zoo": [
-    "zoo = a situation characterized by confusion and disorder",
     "난장판",
+    "zoo = a situation characterized by confusion and disorder",
     "it's a zoo around here",
     "여기 지금 난장판이야"
   ],
-  "​commentary": [
+  "commentary": [
+    "논평, 해설",
     "commentary 논평, 언급, 지적",
     "it is a commentary on the class system in society",
     "사회의 계급제도에 대한 불평이라고"
   ],
-  "​endangered": [
+  "endangered": [
+    "멸종 위기에 처한",
     "endangered 멸종 위기에 처한",
     "so you tell me who's endangered",
     "누가 멸종위기인지 말해 주세요"
   ],
-  "​friction": [
+  "friction": [
+    "마찰",
     "friction 마찰",
     "a completely frictionless",
     "완전히 마찰이 없는",
     "frictionless 마찰이 없는"
   ],
-  "​fuss": [
+  "fuss": [
+    "호들갑, 야단법석",
     "fuss 호들갑, 야단, 법석",
     "I'm happy to avoid the fuss",
     "난 호들갑 떠는걸 피해서 기뻐"
   ],
-  "​gala": [
+  "gala": [
+    "축하 행사, 갈라쇼",
     "gala 경축행사",
     "the gala celebration is only minutes away",
     "갈라쇼가 몇분 밖에 남지 않았어요",
     "김연아 전 피겨스케이팅 선수가 한국에서 자주 했었던 갈라쇼 할때 그 갈라"
   ],
-  "​hangover": [
-    "hangover 숙취",
-    "I was on day two of a St. Patrick's hangover ",
-    "생 패트릭 데이의 숙취로 이틀동안 고생중이었어",
-    "Saint Patrick's day 생 패트릭 데이, 매년 3월 17일",
-    "얼마전에 티비 프로그램 '지구마불 세계여행' 에서 생 패트릭 데이를 즐기는 모습이 나왔었어욤"
-  ],
-  "​shame on you": [
+  "shame on you": [
+    "부끄러운 줄 알아라",
     "shame on you 부끄러운줄 알아라, 창피 한줄 알아라",
     "shame on you and your narrow, big-city attitude",
     "너의 좁고, 큰 도시 태도가 부끄러운줄 알아"
   ],
-  "​splashy": [
-    "splashy 눈에 확 띄는",
-    "and surprise him with a big, splashy proposal",
-    "크고, 눈에 확 띄는 청혼으로 그를 놀래키는거지"
-  ],
-  "​take a trip(road)": [
+  "take a trip(road)": [
+    "딴 길로 새다",
     "take a trip(road) 딴길로 새다",
     "daddies took a little side trip",
     "아빠들이 딴 길로 샜었네 (삼천포로 빠졌다)"

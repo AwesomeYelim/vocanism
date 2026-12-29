@@ -180,11 +180,17 @@ export default function Home() {
   const [target, setTarget] = useState<{ key: string } | null>(null);
   const [today, setToday] = useState({ streak: 0, xp: 0 });
   const list = useRef<FlatList<Row>>(null);
+  // 방금 연 섬의 단어장. 레슨 목록을 그냥 닫아도 아래 단추가 그 단어장을 시작합니다
+  const picked = useRef<string | null>(null);
 
   // 계정을 바꾸는 순간 앞 계정 저장소가 닫히면 그 조회는 실패하는데, 새 저장소로 화면이 다시 그려지므로 버립니다
   const reload = useCallback(
     () =>
-      Promise.all([loadJourney(db), studyStreak(db), todayStats(db)]).then(
+      Promise.all([
+        loadJourney(db, picked.current),
+        studyStreak(db),
+        todayStats(db),
+      ]).then(
         ([next, { streak }, { correct }]) => {
           setJourney(next);
           setToday({ streak, xp: correct * XP_PER_CORRECT });
@@ -196,6 +202,14 @@ export default function Home() {
   );
   // 다른 탭에서 복습·가져오기를 했으면 이 탭으로 돌아올 때 다시 읽습니다
   useOtherTabWrites(reload);
+  const openIsland = useCallback(
+    (island: Island) => {
+      picked.current = island.deckId;
+      setOpenKey(island.key);
+      reload();
+    },
+    [reload],
+  );
 
   const { account, lost } = useAccount();
   const { receiving, notes, sync } = useSync(reload);
@@ -240,12 +254,12 @@ export default function Home() {
         if (!island)
           return router.push({ pathname: "/deck/[id]", params: { id: deck } });
         setTarget({ key: island.key });
-        setOpenKey(island.key);
+        openIsland(island);
       });
       return () => {
         left = true;
       };
-    }, [reload, deck]),
+    }, [reload, openIsland, deck]),
   );
   // 다른 화면으로 가면 레슨 목록을 닫습니다
   useFocusEffect(useCallback(() => () => setOpenKey(null), []));
@@ -310,7 +324,8 @@ export default function Home() {
               offset: tops[index],
               index,
             })}
-            initialScrollIndex={topOf(here)}
+            // 목록이 처음 자리를 잡을 때 이 줄로 한 번 더 옮기므로, 고른 섬이 있으면 그 섬이어야 합니다
+            initialScrollIndex={topOf(target?.key ?? here)}
             renderItem={({ item }) => (
               <View style={[styles.row, { height: item.height }]}>
                 <View style={[styles.lane, { height: item.height }]}>
@@ -321,7 +336,7 @@ export default function Home() {
                     <DeckIsland
                       {...item}
                       here={item.id === here}
-                      onPress={() => setOpenKey(item.id)}
+                      onPress={() => openIsland(item.island)}
                     />
                   )}
                   {item.kind === "goal" && (

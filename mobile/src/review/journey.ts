@@ -97,7 +97,7 @@ function toIslands(cards: JourneyCard[]) {
   return islands;
 }
 
-export async function loadJourney(db: SQLiteDatabase) {
+export async function loadJourney(db: SQLiteDatabase, picked?: string | null) {
   const cards = await journeyCards(db);
   const decks = new Map<string, JourneyCard[]>();
   for (const card of cards) {
@@ -120,7 +120,8 @@ export async function loadJourney(db: SQLiteDatabase) {
     section.missing = Math.max(0, SECTION_LESSONS - section.total);
   }
 
-  // 지금 할 섬: 마지막으로 새 단어를 배운 섬. 그 섬을 끝냈으면 길에서 그다음 덜 끝낸 섬. 다 끝냈으면 null
+  // 지금 할 섬: 방금 고른 단어장(picked)의 덜 끝낸 섬. 고르지 않았으면 마지막으로 새 단어를 배운 섬이고,
+  // 그 섬을 끝냈으면 길에서 그다음 덜 끝낸 섬. 다 끝냈으면 null
   const learned = await lastLearnedCard(db);
   const card = cards.find((c) => c.id === learned);
   const at = card ? decks.get(card.deck_id)!.indexOf(card) : 0;
@@ -129,7 +130,11 @@ export async function loadJourney(db: SQLiteDatabase) {
     ? islands.findIndex((i) => i.key === `${card.deck_id}:${part}`)
     : 0;
   const open = (i: Island) => !i.locked && !i.finished;
-  const current = islands.slice(from).find(open) ?? islands.find(open) ?? null;
+  const current =
+    islands.find((i) => i.deckId === picked && open(i)) ??
+    islands.slice(from).find(open) ??
+    islands.find(open) ??
+    null;
   return { sections, current, step: await nextStep(db, current) };
 }
 

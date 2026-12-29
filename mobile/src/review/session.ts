@@ -17,6 +17,11 @@ export type ExerciseType =
 
 // 기억 안정도가 이 일수 이상인 카드는 직접 쓰게 합니다
 const TYPE_FROM_STABILITY = 7;
+// 이보다 긴 표현(문장)은 폰에서 다 쓰기 어려워 고르기로만 냅니다
+const TYPE_MAX_LENGTH = 30;
+// 영어가 한 글자도 없는 단어는 무엇을 써도 틀려서 판이 끝나지 않으므로 쓰게 하지 않습니다
+const canType = ({ term }: CardRow) =>
+  term.length <= TYPE_MAX_LENGTH && normalize(term) !== "";
 
 export type Question = {
   card: CardRow;
@@ -45,6 +50,9 @@ const shuffle = <T>(items: T[]) => {
 const pickOne = <T>(items: T[]) =>
   items[Math.floor(Math.random() * items.length)];
 
+// 이보다 긴 예문은 문제 카드에 다 들어가지 않습니다
+const CLOZE_MAX_LENGTH = 120;
+
 // 예문 중 그 단어가 들어간 문장에서 단어를 빈칸으로 바꿉니다. 없으면 null
 export function clozeOf(card: CardRow) {
   const term = card.term.replace(/\([^)]*\)|~/g, " ").trim();
@@ -52,9 +60,18 @@ export function clozeOf(card: CardRow) {
   const lower = term.toLowerCase();
   for (const line of card.note.split("\n")) {
     const at = line.toLowerCase().indexOf(lower);
-    // 영어 낱말이 셋 이상 있는 줄만 문장으로 봅니다(한글 설명 줄 제외)
-    if (at < 0 || (line.match(/[a-z]{2,}/gi) ?? []).length < 3) continue;
-    return `${line.slice(0, at)}____${line.slice(at + term.length)}`.trim();
+    if (at < 0) continue;
+    const rest = line.slice(at + term.length);
+    const blanked = `${line.slice(0, at)}____${rest}`.trim();
+    // 빈칸 말고도 영어 낱말이 셋 이상이고 한글이 더 많지 않은 줄만 예문으로 봅니다(한글 설명 줄 제외)
+    const english = blanked.match(/[a-z]{2,}/gi) ?? [];
+    const korean = blanked.match(/[가-힣]/g) ?? [];
+    if (
+      english.length >= 3 &&
+      english.join("").length > korean.length &&
+      blanked.length <= CLOZE_MAX_LENGTH
+    )
+      return blanked;
   }
   return null;
 }
@@ -64,7 +81,7 @@ function exerciseFor(card: CardRow): ExerciseType {
     return card.reps > 0 && Math.random() < 0.5
       ? "listen_meaning"
       : "choose_meaning";
-  if (card.stability >= TYPE_FROM_STABILITY)
+  if (card.stability >= TYPE_FROM_STABILITY && canType(card))
     return Math.random() < 0.5 ? "type_term" : "listen_type";
   return pickOne<ExerciseType>(
     clozeOf(card)
@@ -84,6 +101,7 @@ const LADDER: ExerciseType[][] = [
   ["listen_type"],
 ];
 const CHOICE_MAX_STEP = 1;
+const TYPE_STEP = 3;
 const stepOf = (type: ExerciseType) =>
   LADDER.findIndex((types) => types.includes(type));
 
@@ -96,7 +114,12 @@ export function harderType(
 ): ExerciseType | null {
   const from = stepOf(type);
   if (from < 0 || steps <= 0) return null;
-  const max = card.state === State.Review ? LADDER.length - 1 : CHOICE_MAX_STEP;
+  const max =
+    card.state !== State.Review
+      ? CHOICE_MAX_STEP
+      : canType(card)
+      ? LADDER.length - 1
+      : TYPE_STEP - 1;
   for (let step = Math.min(from + steps, max); step > from; step--) {
     const types = LADDER[step].filter(
       (t) =>
@@ -158,17 +181,23 @@ const matchQuestion = (cards: CardRow[]): Question => ({
   cards: shuffle(cards),
 });
 
-// 직접 쓴 답 비교: 대소문자·띄어쓰기·문장부호, 괄호 속 설명(sb, sth 등)과 ~ 는 무시합니다
+// 직접 쓴 답 비교: 대소문자·띄어쓰기·문장부호, 괄호 속 설명(sb, sth 등)과 ~ 는 무시합니다.
+// iPhone 자판은 ' 대신 ’ 를 넣으므로 같은 것으로 봅니다
 const normalize = (text: string) =>
   text
     .toLowerCase()
+    .replace(/’/g, "'")
     .replace(/\([^)]*\)|~/g, " ")
     .replace(/[^a-z0-9' -]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 
+// "(bargaining) chip" 은 chip 과 bargaining chip 둘 다 맞습니다
 export const isTypedCorrect = (typed: string, answer: string) =>
-  normalize(typed) !== "" && normalize(typed) === normalize(answer);
+  normalize(typed) !== "" &&
+  [answer, answer.replace(/[()]/g, "")].some(
+    (right) => normalize(right) === normalize(typed),
+  );
 
 // 복습(lesson 없음) 또는 단어장의 레슨 하나에서 볼 카드
 export const sessionCards = (

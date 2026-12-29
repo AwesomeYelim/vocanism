@@ -194,9 +194,9 @@ export default function Words() {
               />
               {/* ETS 가 상표를 쓸 때 넣으라고 하는 문구(www.ets.org/legal/trademarks.html) */}
               <Text style={styles.notice}>
-                TOEIC·TOEFL·TEPS·SAT 는 각 시험 기관의 상표이고, 이 앱은 그
-                기관과 관계가 없습니다. This product is not endorsed or approved
-                by ETS.
+                TOEIC·TOEFL·OPIc·TEPS·SAT 는 각 시험 기관의 상표이고, 이 앱은
+                그 기관과 관계가 없습니다. This product is not endorsed or
+                approved by ETS.
               </Text>
             </View>
           }

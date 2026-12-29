@@ -6,7 +6,10 @@
   "on the ball": ["유능하여, 빈틈없는"],
   "put through": ["전화 연결하다, 대학을 졸업시키다"],
   "safe and sound": ["무사히"],
-  "have in mind": ["~을 염두 해두다, ~을 계획하다, ~을 의도하고 결정하다"],
+  "have in mind": [
+    "염두에 두다, 계획하다",
+    "~을 염두 해두다, ~을 계획하다, ~을 의도하고 결정하다"
+  ],
   "bear the brunt of": ["~의 정면에 맞서다"],
   "get off one's back": ["트집잡기를 그만 두다"],
   "spill the beans": ["실토하다"],
@@ -17,7 +20,10 @@
   "at stake": ["위태로운, ~이 걸린"],
   "let off": ["가벼운 형을 선고하다, 가벼운 벌만으로 용서해 주다"],
   "shoot down": ["거절하다, 거부하다"],
-  "wipe someone out": ["~를 녹초로 만들다, ~를 기진맥진하게 만들다, ~을 뿌리채 뽑다"],
+  "wipe someone out": [
+    "녹초로 만들다; 전멸시키다",
+    "~를 녹초로 만들다, ~를 기진맥진하게 만들다, ~을 뿌리채 뽑다"
+  ],
   "drown out": ["시끄러운 소리가 다른 소리를 들리지 않게 하다"],
   "move up": ["승진하다"],
   "put something behind": ["~을 잊다"],
@@ -44,7 +50,10 @@
   "come down with": ["병에 걸리다"],
   "mood swing": ["감정의 기복"],
   "act out": ["표시하다, 이야기하다"],
-  "reach out to": ["~에게 손을 뻗어 다가가다, ~에게 접근하다, ~에 관심을 가지고 다가가다"],
+  "reach out to": [
+    "~에게 손을 내밀다, 접근하다",
+    "~에게 손을 뻗어 다가가다, ~에게 접근하다, ~에 관심을 가지고 다가가다"
+  ],
   "face the music": ["응분의 벌을 달게 받다, 난국에 과감히 맞서다"],
   "let up": ["(비.눈 따위가) 멎다"],
   "come down on": ["~을 호되게 꾸짖다"],
@@ -65,7 +74,10 @@
   "be hard on": ["~을 심하게 대하다, ~을 가혹하게 대하다"],
   "not have a snowball's chance": ["가능성이 매우 희박한, 가능성이 거의 없는"],
   "have a crack at": ["시도해 보다"],
-  "count one's blessings": ["다행으로 생각하다, 고맙게 생각하다, 좋지 않은 일을 보고 좋은 것을 회상하다"],
+  "count one's blessings": [
+    "가진 것에 감사하다",
+    "다행으로 생각하다, 고맙게 생각하다, 좋지 않은 일을 보고 좋은 것을 회상하다"
+  ],
   "come out with": ["~을 내보여 주다, ~을 사람들에게 선보이다"],
   "throw a fit": ["노발대발하다"],
   "head and shoulders above": ["더 나은"],
@@ -86,7 +98,10 @@
   "eat up": ["다 먹어 치우다, 좋아서 아주 열심히 하다, 열중하다"],
   "on the blink": ["상태가 나빠서, 못쓰게 되어"],
   "less fortunate": ["가난한 사람"],
-  "stave off": ["~을 쫒아내다, ~을 피하다, ~을 막다, ~을 방지하다"],
+  "stave off": [
+    "막다, 피하다",
+    "~을 쫒아내다, ~을 피하다, ~을 막다, ~을 방지하다"
+  ],
   "can't make head nor tail of": ["이해하지 못하다"],
   "edge out": ["~을 적은 차이로 이기다"],
   "read the riot act": ["엄하게 경고하다, 정지 명령을 내리다"],
@@ -95,10 +110,16 @@
   "pain in the neck": ["목에 가시"],
   "pay off": ["성과를 올리다"],
   "get a lump in one's throat": ["가슴이 벅차다,  숨이 막히다, 목이 메다"],
-  "speak the same language": ["의견이 잘 맞다, 서로 말이 잘 통하다, 남과 말이 통하다, 호흡이 맞다, 남과 생각이 같다"],
+  "speak the same language": [
+    "말이 잘 통하다, 생각이 같다",
+    "의견이 잘 맞다, 서로 말이 잘 통하다, 남과 말이 통하다, 호흡이 맞다, 남과 생각이 같다"
+  ],
   "take the bull by the horns": ["용감하게 난국을 맞서다"],
   "stick around": ["머무르다"],
-  "be on one's toes for": ["~할 준비가 돼 있다, 빈 틈이 없다, ~할 대비를 하고 있다,"],
+  "be on one's toes for": [
+    "~에 빈틈없이 대비하다",
+    "~할 준비가 돼 있다, 빈 틈이 없다, ~할 대비를 하고 있다,"
+  ],
   "practical joke": ["짖궂은 장난"],
   "pull one's own weight": ["덩치값하다"],
   "on the house": ["무료인"],
@@ -110,7 +131,10 @@
   "hit the nail on the head": ["핵심을 찌르다, 적절한 말을 하다"],
   "have mixed feeling": ["~ 생각에 마음이 착잡하다"],
   "pop the question": ["청혼하다"],
-  "not lift a finger": ["손가락 하나 까딱 않다 내 남편은 바닥 청소를 할 때 손가락 하나 까딱 하지 않는다."],
+  "not lift a finger": [
+    "손 하나 까딱 안 하다",
+    "손가락 하나 까딱 않다 내 남편은 바닥 청소를 할 때 손가락 하나 까딱 하지 않는다."
+  ],
   "few and far between": ["아주 드문, 흔하지 않은, 어쩌다 있는"],
   "get the picture": ["이해하다"],
   "iron out": ["타협하다, 해소하다"],
@@ -123,7 +147,10 @@
   "up in the air": ["미정의, 미해결의"],
   "have butterflies in one's stomach": ["마음이 두근거리다"],
   "look over": ["~을 대충 훑어보다"],
-  "just what the doctor orderd": ["바로 필요한 것,  건강이나 쾌적함을 위해 필요한 것, 원했던 바로 그 것"],
+  "just what the doctor ordered": [
+    "꼭 필요했던 바로 그것",
+    "바로 필요한 것, 건강이나 쾌적함을 위해 필요한 것, 원했던 바로 그 것"
+  ],
   "go by the book": ["원칙대로 하다, 규칙대로 하다"],
   "have the nerve to": ["~할 용기가 있다"],
   "make it up to": ["보상하다, 변상하다"],
@@ -156,15 +183,23 @@
   "shop around": ["여기저기 둘러보다"],
   "unlimited mileage": ["무제한 마일리지"],
   "jump down one's throat": ["~을 막 꾸짖다, ~을 심하게 뭐라고 하다"],
-  "see which way the wind blows": ["추이를 지켜보다, 귀추를 지켜보다, 형편을 지켜보다"],
+  "see which way the wind blows": [
+    "추이를 지켜보다, 귀추를 지켜보다, 형편을 지켜보다"
+  ],
   "take the cake": ["상을 타다"],
   "hereditary disease": ["유전병"],
   "principal objective": ["주요 목적, 주요 목표"],
   "have an eye for": ["안목이 있는"],
-  "be sitting pretty": ["유복하게 지내다, 유리한 입장에 있다, 유리한 입장에 있다"],
+  "be sitting pretty": [
+    "유리한 처지에 있다, 유복하다",
+    "유복하게 지내다, 유리한 입장에 있다, 유리한 입장에 있다"
+  ],
   "one for the road": ["마지막 한 잔"],
   "walk in the shoes": ["따라 하다, 흉내내다"],
-  "haul someone over the coals": ["~를 나무라다, ~를 몹시 꾸짖다, ~를 호되게 야단치다"],
+  "haul someone over the coals": [
+    "호되게 꾸짖다",
+    "~를 나무라다, ~를 몹시 꾸짖다, ~를 호되게 야단치다"
+  ],
   "go down the drain": ["수포로 돌아가다"],
   "turn one's back on": ["~에게 등을 돌리다, 무시하다, 외면하다, 저버리다"],
   "see right through": ["~을 꿰뚫어보다"],
@@ -179,15 +214,19 @@
   "spill one's guts about": ["~에 대해 ~의 마음을 다 털어놓다, 실토하다"],
   "lie through one's teeth": ["새빨간 거짓말을 하다"],
   "make heads nor tails of": ["이해하다"],
-
   "bend the truth": ["진실을 왜곡하다"],
   "have a personal touch": ["정성이 담긴"],
   "botch up": ["망치다"],
   "keep a straight face": ["정색을 하다, 웃음을 참고 무표정한 얼굴을 하다"],
-  "have a score to settle with": ["~에게 보복할 것이 남아 있다, ~에게 앙갚음할 것이 있다"],
+  "have a score to settle with": [
+    "갚아 줄 원한이 있다",
+    "~에게 보복할 것이 남아 있다, ~에게 앙갚음할 것이 있다"
+  ],
   "go overboard": ["열중하다"],
   "make it snappy": ["빨리 하다"],
-  "be tied to one's wife's apron strings": ["엄처시하이다, 마누라 치마폭에 매달려 살다"],
+  "be tied to one's wife's apron strings": [
+    "엄처시하이다, 마누라 치마폭에 매달려 살다"
+  ],
   "have a heart": ["마음을 쓰다, 자상해지다"],
   "black sheep": ["말썽꾸러기, 문제아"],
   "give one moral support": ["마음으로 성원하다"],

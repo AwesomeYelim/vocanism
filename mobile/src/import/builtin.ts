@@ -6,6 +6,7 @@ const NAMES: Record<string, string> = {
   "high-school": "고등 필수",
   csat: "수능 심화",
   TOEIC_TOFLE: "토익·토플",
+  opic: "오픽",
   TEPS: "텝스",
   SAT: "SAT",
   native: "원어민 표현",
