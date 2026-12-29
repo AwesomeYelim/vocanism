@@ -23,6 +23,7 @@ import { colors, column, GAP, radius } from "@/components/theme";
 import { WordRow } from "@/components/word-row";
 import { createDeck, findDeckBySource, saveCard } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
+import { messageOf } from "@/error-message";
 import { entryToLine, nameOf, sortDirectories } from "@/import/builtin";
 import type { ParsedLine } from "@/import/parse-lines";
 import { fetchDirectories, fetchEntries, indexOfToday } from "@/web-api";
@@ -35,8 +36,6 @@ const pickWords = (lines: ParsedLine[], start: number) =>
     { length: Math.min(SAMPLE_COUNT, lines.length) },
     (_, i) => lines[(start + i) % lines.length],
   );
-
-const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 // 준비된 단어장. 목록에서 하나를 누르면(주소에 dir) 그 단어장을 미리 보고 바로 외우기 시작합니다
 export default function Words() {

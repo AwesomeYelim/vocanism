@@ -12,6 +12,7 @@ import { Button } from "@/components/button";
 import { confirm } from "@/components/confirm";
 import { Footer } from "@/components/footer";
 import { Pressable } from "@/components/pressable";
+import { SpeakButton } from "@/components/speak-button";
 import { colors, column, GAP, radius } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import { lookupMeaning } from "@/web-api";
@@ -30,7 +31,7 @@ import {
 import { useDb } from "@/db/shared-db";
 import { type Lesson, loadJourney } from "@/review/journey";
 
-// 단어장 하나: 단어 목록과, 다음 레슨을 바로 시작하는 단추. "확인 필요" 카드는 위에 모아 두고 눌러서 고칩니다
+// 단어장 하나: 단어 목록과, 다음 레슨을 바로 시작하는 단추. 단어를 누르면 고칩니다("확인 필요" 카드는 위에 모아 둠)
 export default function DeckScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const db = useDb();
@@ -69,7 +70,7 @@ export default function DeckScreen() {
   };
 
   const saveEdit = async () => {
-    if (!editing || !draft.term.trim() || !draft.meaning.trim()) return;
+    if (!editing) return;
     await updateCard(db, editing, draft);
     setEditing(null);
     load();
@@ -103,7 +104,7 @@ export default function DeckScreen() {
   const confirmDelete = () =>
     confirm(
       "단어장 삭제",
-      `"${title}"을(를) 지울까요? 안의 단어도 함께 지워집니다.`,
+      `"${title}" 단어장과 그 안의 단어 ${cards.length}개를 지울까요? 되돌릴 수 없습니다.`,
       "삭제",
       remove,
     );
@@ -123,7 +124,7 @@ export default function DeckScreen() {
               <MaterialCommunityIcons
                 name="trash-can-outline"
                 size={22}
-                color={colors.wrong}
+                color={colors.text}
               />
             </Pressable>
           ),
@@ -175,6 +176,7 @@ export default function DeckScreen() {
                   title="저장"
                   sfx="save"
                   onPress={saveEdit}
+                  disabled={!draft.term.trim() || !draft.meaning.trim()}
                   style={styles.flex}
                 />
               </View>
@@ -182,17 +184,32 @@ export default function DeckScreen() {
           ) : (
             <Pressable
               onPress={() => startEdit(item)}
-              style={[styles.card, item.needs_check === 1 && styles.unsure]}
+              style={[
+                styles.card,
+                styles.word,
+                item.needs_check === 1 && styles.unsure,
+              ]}
             >
-              {/* 길게 눌러 고르면 뜻과 발음이 나옵니다(components/selection-translate.tsx) */}
-              <Text selectable style={styles.term}>
-                {item.term}
-              </Text>
-              <Text style={styles.meaning}>{item.meaning || "(뜻 없음)"}</Text>
-              {item.note && <WordText text={item.note} style={styles.note} />}
-              {item.needs_check === 1 && (
-                <Text style={styles.note}>확인 필요 · 눌러서 고치기</Text>
-              )}
+              <SpeakButton text={item.term} />
+              <View style={styles.text}>
+                {/* 길게 눌러 고르면 뜻과 발음이 나옵니다(components/selection-translate.tsx) */}
+                <Text selectable style={styles.term}>
+                  {item.term}
+                </Text>
+                <Text style={styles.meaning}>
+                  {item.meaning || "(뜻 없음)"}
+                </Text>
+                {item.note && <WordText text={item.note} style={styles.note} />}
+                {item.needs_check === 1 && (
+                  <Text style={styles.note}>확인 필요 · 눌러서 고치기</Text>
+                )}
+              </View>
+              <MaterialCommunityIcons
+                name="pencil-outline"
+                size={18}
+                color={colors.idle}
+                style={styles.pencil}
+              />
             </Pressable>
           )
         }
@@ -234,6 +251,10 @@ const styles = StyleSheet.create({
     padding: GAP,
     gap: 4,
   },
+  word: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
+  text: { flex: 1, gap: 4 },
+  // 왼쪽 스피커 단추(40)의 가운데 높이에 맞춥니다
+  pencil: { marginTop: 11 },
   unsure: { backgroundColor: colors.warnSoft },
   term: { fontSize: 17, fontWeight: "700", color: colors.text },
   meaning: { fontSize: 15, color: colors.text },

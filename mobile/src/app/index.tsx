@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Animated,
-  AppState,
   FlatList,
   Image,
   type ImageSourcePropType,
@@ -33,6 +32,7 @@ import {
   XP_PER_CORRECT,
 } from "@/db/repo";
 import { useDb, useOtherTabWrites } from "@/db/shared-db";
+import { messageOf } from "@/error-message";
 import { sound } from "@/game/sound";
 import { preload } from "@/game/speech";
 import { type Island, type Journey, loadJourney } from "@/review/journey";
@@ -212,17 +212,6 @@ export default function Home() {
 
   const { account, lost } = useAccount();
   const { receiving, notes, sync } = useSync(reload);
-  // 다른 앱에 갔다 오거나 알림을 눌러 돌아왔을 때도 맞춥니다(어제 열어 둔 화면이 그대로 남지 않게)
-  useFocusEffect(
-    useCallback(() => {
-      sync(false);
-      const back = AppState.addEventListener(
-        "change",
-        (state) => state === "active" && sync(false),
-      );
-      return () => back.remove();
-    }, [sync]),
-  );
   // 카카오·Google 화면에서 돌아왔으면 로그인을 마무리하고 맞춥니다. 실패하면 이유를 보여 줍니다
   const [loginNote, setLoginNote] = useState("");
   useEffect(() => {
@@ -232,7 +221,7 @@ export default function Home() {
         setLoginNote(note);
         return sync(false);
       })
-      .catch((e) => setLoginNote(e instanceof Error ? e.message : String(e)));
+      .catch((e) => setLoginNote(messageOf(e)));
   }, [sync]);
 
   // 단추를 눌러 시작할 판의 발음을 미리 받아 둡니다(듣기 문제가 나오자마자 소리가 나게)

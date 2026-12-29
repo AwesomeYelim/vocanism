@@ -10,7 +10,8 @@ import { getSetting, removeSetting, setSetting } from "@/settings";
 // 2) 올리기: 마지막으로 올린 뒤 이 기기에서 바뀐 줄(updated_at)을 올림(서버도 더 나중 것만 반영)
 // 같은 Notion 토글·같은 단어를 두 기기가 따로 가져와 id 가 다르면, 받을 때 이 기기의 id 를 서버 id 로 바꿔 하나로 합칩니다
 
-type Table = "decks" | "cards" | "review_logs";
+const TABLES = ["decks", "cards", "review_logs"] as const;
+type Table = (typeof TABLES)[number];
 export type Row = Record<string, unknown>;
 
 const COLUMNS: Record<Table, string[]> = {
@@ -40,6 +41,7 @@ const CHANGED_AT: Record<Table, string> = {
   cards: "updated_at",
   review_logs: "reviewed_at",
 };
+const LAST_AT = "sync:lastAt";
 const PAGE = 1000;
 const BATCH = 500;
 // 서버가 받는 글의 길이(supabase/migrations/005_tenant.sql). 넘는 줄이 하나라도 있으면 묶음이 통째로 거절돼
@@ -60,6 +62,10 @@ const fit = (row: Row): Row =>
   );
 
 const key = (userId: string, name: string) => `sync:${userId}:${name}`;
+// 서버에서 여기까지 받았다는 표시. 예전 이름(pulled)의 표시는 버립니다: 저장소가 비워졌는데 표시만 남아
+// 단어가 빠진 채 쓰던 기기가 있어서(2026-12-29), 모든 기기가 한 번은 처음부터 다시 받게 합니다
+const receivedKey = (userId: string, table: Table) =>
+  key(userId, `received:${table}`);
 
 const toLocal = (table: Table, row: Row) =>
   COLUMNS[table].map((col) => {
@@ -91,7 +97,10 @@ async function replaceRow(db: SQLiteDatabase, table: Table, row: Row) {
 // 단어장 id 와 그 카드의 deck_id 를 차례로 바꾸는 사이 참조가 잠시 어긋나므로, 참조 검사를 이 거래 끝으로 미룹니다
 async function adoptServerId(db: SQLiteDatabase, table: Table, row: Row) {
   await db.execAsync("PRAGMA defer_foreign_keys = ON");
-  if (table === "decks" && row.source_id) {
+  // 서버에서 지운 단어장이면 합치지 않습니다: 로그인 전에 다시 담은 준비된 단어장이 함께 지워집니다.
+  // Notion 은 지운 토글을 다시 만들지 않기로 했으므로 합쳐서 지웁니다
+  const gone = !!row.deleted_at && row.source_type !== "notion";
+  if (table === "decks" && row.source_id && !gone) {
     // 지운 단어장과는 합치지 않습니다(지운 뒤 다시 담은 단어장이 옛 단어장에 합쳐져 지워진 카드 쪽이 이기지 않게)
     const mine = await db.getFirstAsync<{ id: string }>(
       "SELECT id FROM decks WHERE source_type = ? AND source_id = ? AND id != ? AND deleted_at IS NULL",
@@ -155,24 +164,37 @@ async function applyPulled(db: SQLiteDatabase, table: Table, row: Row) {
     return;
   }
 
-  let local = await db.getFirstAsync<{ updated_at: string }>(
-    `SELECT updated_at FROM ${table} WHERE id = ?`,
-    row.id as string,
-  );
-  if (!local && (await adoptServerId(db, table, row))) {
-    if (table === "cards") return keepMoreReviewed(db, row);
-    local = await db.getFirstAsync<{ updated_at: string }>(
-      `SELECT updated_at FROM ${table} WHERE id = ?`,
+  const find = () =>
+    db.getFirstAsync<{ updated_at: string; deleted_at: string | null }>(
+      `SELECT updated_at, deleted_at FROM ${table} WHERE id = ?`,
       row.id as string,
     );
+  let local = await find();
+  if (!local && (await adoptServerId(db, table, row))) {
+    if (table === "cards") return keepMoreReviewed(db, row);
+    local = await find();
   }
-  const pulledAt = new Date(row.updated_at as string).toISOString();
+  const newer =
+    !!local &&
+    new Date(row.updated_at as string).toISOString() > local.updated_at;
   if (!local) await insertRow(db, table, row);
-  else if (pulledAt > local.updated_at) await replaceRow(db, table, row);
+  // 한쪽만 지웠으면 고친 시각과 상관없이 지운 쪽이 이깁니다. Notion 가져오기가 단어장마다 고친 시각을 올려서,
+  // 시각으로 고르면 다른 기기에서 지운 단어장이 되살아납니다(지운 것을 되돌리는 기능은 없음)
+  else if (row.deleted_at && !local.deleted_at)
+    await replaceRow(db, table, row);
+  else if (!row.deleted_at && local.deleted_at) {
+    // 서버에서 되살아났으면 고친 시각을 지금으로 올려 지운 것이 다시 올라가게 합니다
+    if (newer)
+      await db.runAsync(
+        `UPDATE ${table} SET updated_at = ? WHERE id = ?`,
+        new Date().toISOString(),
+        row.id as string,
+      );
+  } else if (newer) await replaceRow(db, table, row);
 }
 
 async function pull(db: SQLiteDatabase, userId: string, table: Table) {
-  let since = getSetting(key(userId, `pulled:${table}`)) ?? "1970-01-01T00:00:00Z";
+  let since = getSetting(receivedKey(userId, table)) ?? "1970-01-01T00:00:00Z";
   let count = 0;
   for (;;) {
     const { data, error } = await supabase
@@ -190,13 +212,13 @@ async function pull(db: SQLiteDatabase, userId: string, table: Table) {
     });
     count += data.length;
     since = data[data.length - 1].server_updated_at;
-    setSetting(key(userId, `pulled:${table}`), since);
+    setSetting(receivedKey(userId, table), since);
     if (data.length < PAGE) break;
   }
   return count;
 }
 
-async function push(db: SQLiteDatabase, userId: string, table: Table, since: string) {
+async function pushRows(db: SQLiteDatabase, userId: string, table: Table, since: string) {
   const rows = await db.getAllAsync<Row>(
     `SELECT ${COLUMNS[table].join(", ")} FROM ${table} WHERE ${CHANGED_AT[table]} > ?`,
     since,
@@ -223,48 +245,64 @@ export type SyncSummary = { pulled: number; pushed: number; at: string };
 // 그 줄이 기준보다 이른 시각으로 남아 영영 안 올라가기 때문입니다. 이미 올린 줄은 서버가 같은 시각이면 무시합니다
 const PUSH_OVERLAP_MS = 10 * 60_000;
 
-let running: {
+type Run = {
   db: SQLiteDatabase;
   userId: string;
+  push: boolean;
   done: Promise<SyncSummary | null>;
-} | null = null;
+};
+// 차례를 기다리는 맞추기와, 마지막으로 줄을 선 맞추기가 끝나는 때
+let waiting: Run | null = null;
+let last: Promise<unknown> = Promise.resolve();
 
-// 로그인 안 했으면 null. 한 번에 하나만 돕니다(브라우저 탭 여러 개여도 차례로).
-// 계정을 바꿔 저장소가 달라졌으면 앞 계정 것을 기다리지 않고 따로 합니다
-export async function syncNow(db: SQLiteDatabase) {
+// 로그인 안 했으면 null. push 가 false 면 받기만 합니다. 한 번에 하나만 돕니다(브라우저 탭 여러 개여도 차례로).
+// 기다리는 것이 있으면 함께 쓰지만, 이미 도는 것에는 끼지 않습니다: 도는 사이에 지운 단어장이 안 올라갔는데 끝난 줄 알게 됩니다
+export async function syncNow(db: SQLiteDatabase, push = true) {
   // 로그인부터 확인합니다. 로그인하기 전에 시작한 맞추기(할 일이 없음)를 로그인한 뒤의 맞추기가
   // 같은 것으로 알고 함께 끝내면, 새 기기에서 이력을 받지 않습니다
   const { data } = await supabase.auth.getSession();
   const userId = data.session?.user.id;
   // 이 저장소가 지금 계정 것일 때만(계정을 바꾸는 사이 다른 사람 단어를 올리지 않게)
   if (!userId || dbOwner(db) !== userId) return null;
-  if (running?.db === db && running.userId === userId) return running.done;
-  const done = oneTabAtATime("sync", async () => {
-    try {
-      // 차례를 기다리는 사이 계정이 바뀌었을 수 있습니다
-      if (dbOwner(db) !== userId) return null;
-      const startedAt = new Date().toISOString();
-      const since = getSetting(key(userId, "pushed")) ?? "";
-      let pulled = 0;
-      let pushed = 0;
-      // 받기를 먼저 해야 같은 단어의 id 가 서버 것으로 맞춰진 뒤 올라갑니다.
-      // 표 순서도 단어장 → 카드 → 복습 기록(서버의 참조 순서)
-      for (const table of ["decks", "cards", "review_logs"] as const)
-        pulled += await pull(db, userId, table);
-      for (const table of ["decks", "cards", "review_logs"] as const)
-        pushed += await push(db, userId, table, since);
+  if (waiting?.db === db && waiting.userId === userId) {
+    waiting.push ||= push;
+    return waiting.done;
+  }
+  const run = { db, userId, push } as Run;
+  const work = async () => {
+    if (waiting === run) waiting = null;
+    // 차례를 기다리는 사이 계정이 바뀌었을 수 있습니다
+    if (dbOwner(db) !== userId) return null;
+    const startedAt = new Date().toISOString();
+    const since = getSetting(key(userId, "pushed")) ?? "";
+    let pulled = 0;
+    let pushed = 0;
+    // 받기를 먼저 해야 같은 단어의 id 가 서버 것으로 맞춰진 뒤 올라갑니다.
+    // 표 순서도 단어장 → 카드 → 복습 기록(서버의 참조 순서)
+    for (const table of TABLES) pulled += await pull(db, userId, table);
+    if (run.push) {
+      for (const table of TABLES)
+        pushed += await pushRows(db, userId, table, since);
       setSetting(
         key(userId, "pushed"),
         new Date(Date.parse(startedAt) - PUSH_OVERLAP_MS).toISOString(),
       );
-      setSetting("sync:lastAt", startedAt);
-      return { pulled, pushed, at: startedAt };
-    } finally {
-      if (running?.db === db && running.userId === userId) running = null;
     }
-  });
-  running = { db, userId, done };
-  return done;
+    setSetting(LAST_AT, startedAt);
+    return { pulled, pushed, at: startedAt };
+  };
+  waiting = run;
+  run.done = last.then(() => oneTabAtATime("sync", work));
+  last = run.done.catch(() => undefined);
+  return run.done;
+}
+
+// 저장소 파일이 새로 만들어졌을 때 부릅니다(처음이거나, 브라우저가 파일만 지우고 설정은 남긴 경우).
+// 받았다는 표시가 남아 있으면 그 뒤에 바뀐 것만 받아 단어가 빠지고, Notion 가져오기가 빠진 단어를 새 단어로 또 올립니다
+export function receiveAgain(db: SQLiteDatabase) {
+  for (const table of TABLES)
+    removeSetting(receivedKey(dbOwner(db) ?? "", table));
+  removeSetting(LAST_AT);
 }
 
 // 다음 맞추기 때 이 저장소를 처음부터 다시 올립니다(이미 있는 줄은 서버가 무시함).
@@ -272,4 +310,4 @@ export async function syncNow(db: SQLiteDatabase) {
 export const uploadAgain = (db: SQLiteDatabase) =>
   removeSetting(key(dbOwner(db) ?? "", "pushed"));
 
-export const lastSyncAt = () => getSetting("sync:lastAt");
+export const lastSyncAt = () => getSetting(LAST_AT);

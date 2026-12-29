@@ -23,6 +23,7 @@ import { sound } from "@/game/sound";
 import { startupDatabase, switchAccount } from "@/sync/account-db";
 import { addWaitingGuestWords } from "@/sync/guest-words";
 import { supabase } from "@/sync/supabase";
+import { receiveAgain } from "@/sync/sync";
 
 // 주인이 이 시간 안에 안 보이면(잠든 창 등) 기다리는 이유를 보여 줍니다
 const STUCK_MS = 5000;
@@ -170,7 +171,7 @@ export default function RootLayout() {
         opened = db;
         if (gone) return;
         trace.step = "migrate";
-        await migrateDbIfNeeded(db);
+        if (await migrateDbIfNeeded(db)) receiveAgain(db);
         trace.step = "guest";
         // 못 더해도 계정 저장소는 엽니다
         await addWaitingGuestWords(db, ownFile, (guest) =>

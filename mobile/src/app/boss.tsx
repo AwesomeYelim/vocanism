@@ -212,7 +212,7 @@ export default function Boss() {
             autoCapitalize="none"
             autoCorrect={false}
             autoFocus
-            placeholder="영어로 쓰고 Enter"
+            placeholder="영어로 쓰세요"
             placeholderTextColor={colors.muted}
           />
           <Button

@@ -50,6 +50,13 @@ export const fetchEtymology = async (letter: string) =>
     }),
   );
 
+export const LETTERS = Array.from({ length: 26 }, (_, i) =>
+  String.fromCharCode(65 + i),
+);
+// 26글자 전부
+export const fetchAllRoots = async () =>
+  (await Promise.all(LETTERS.map(fetchEtymology))).flat();
+
 export const fetchDirectories = () => getJson<string[]>("/directories");
 
 export const fetchEntries = async (dir: string) =>

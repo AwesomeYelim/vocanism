@@ -95,8 +95,8 @@ export default function Record() {
       <View style={styles.box}>
         <Text style={styles.section}>하루 목표</Text>
         <Text style={styles.muted}>
-          맞힌 문제마다 {XP_PER_CORRECT} XP. 공부한 날 7일마다 연속 보호권이 1개
-          생겨요(최대 2개)
+          하루에 맞힐 문제 수예요. 하나 맞힐 때마다 {XP_PER_CORRECT} XP 를 받고,
+          공부한 날 7일마다 연속 보호권이 1개 생겨요(최대 2개).
         </Text>
         <View style={styles.chips}>
           {DAILY_GOALS.map((value) => (
@@ -111,7 +111,7 @@ export default function Record() {
               <Text
                 style={[styles.chipText, value === goal && styles.chipTextOn]}
               >
-                {value} XP
+                {value / XP_PER_CORRECT}문제
               </Text>
             </Pressable>
           ))}

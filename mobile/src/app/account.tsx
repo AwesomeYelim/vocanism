@@ -8,6 +8,7 @@ import { confirm } from "@/components/confirm";
 import { MethodLogo } from "@/components/login-button";
 import { useScreenFit } from "@/components/screen-fit";
 import { colors, column, GAP, radius } from "@/components/theme";
+import { messageOf } from "@/error-message";
 import {
   type Account as SignedIn,
   currentAccount,
@@ -20,7 +21,7 @@ import {
   unlinkMethod,
 } from "@/sync/login";
 
-// 계정: 로그인 방법을 더 잇거나 빼고, 로그아웃합니다
+// 계정: 로그인 방법을 더 연결하거나 해제하고, 로그아웃합니다
 export default function Account() {
   const { bottom } = useScreenFit();
   const [account, setAccount] = useState<SignedIn | null>(null);
@@ -29,8 +30,7 @@ export default function Account() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
-  const say = (e: unknown) =>
-    setMessage(e instanceof Error ? e.message : String(e));
+  const say = (e: unknown) => setMessage(messageOf(e));
   const load = useCallback(async () => {
     const signedIn = await currentAccount();
     // 주소로 바로 열었거나 그사이 로그인이 풀렸으면 로그인 화면으로
@@ -74,7 +74,7 @@ export default function Account() {
       <View style={styles.box}>
         <Text style={styles.section}>로그인 방법</Text>
         <Text style={styles.muted}>
-          여러 방법을 이어 두면 어느 것으로 로그인해도 같은 단어가 나와요.
+          여러 방법을 연결해 두면 어느 것으로 로그인해도 같은 단어가 나와요.
         </Text>
         {linked?.map((identity) => {
           const name = METHOD_NAMES[identity.provider] ?? identity.provider;
@@ -89,17 +89,17 @@ export default function Account() {
                   </Text>
                 )}
               </View>
-              {/* 이메일은 여기서 빼도 비밀번호가 남아 로그인이 되므로 빼기를 보여 주지 않습니다 */}
+              {/* 이메일은 여기서 해제해도 비밀번호가 남아 로그인이 되므로 단추를 보여 주지 않습니다 */}
               {linked.length > 1 && identity.provider !== "email" && (
                 <Button
-                  title="빼기"
+                  title="연결 해제"
                   variant="danger"
                   disabled={busy}
                   onPress={() =>
                     confirm(
-                      "로그인 방법 빼기",
-                      `앞으로 ${name}로는 이 계정에 로그인할 수 없어요. 뺄까요?`,
-                      "빼기",
+                      "연결 해제",
+                      `앞으로 ${name}로는 이 계정에 로그인할 수 없어요. 연결을 해제할까요?`,
+                      "해제",
                       () => run(() => unlinkMethod(identity)),
                     )
                   }
@@ -114,7 +114,7 @@ export default function Account() {
             .map((social) => (
               <Button
                 key={social}
-                title={`${METHOD_NAMES[social]} 이어 두기`}
+                title={`${METHOD_NAMES[social]} 연결하기`}
                 icon="plus"
                 variant="plain"
                 disabled={busy}

@@ -11,44 +11,55 @@ import {
 import { ChipBar } from "@/components/chip-bar";
 import { Pressable } from "@/components/pressable";
 import { colors, column, GAP, radius } from "@/components/theme";
-import { fetchEtymology, type RootWord } from "@/web-api";
+import { messageOf } from "@/error-message";
+import { rootName } from "@/review/roots";
+import {
+  fetchAllRoots,
+  fetchEtymology,
+  LETTERS,
+  type RootWord,
+} from "@/web-api";
 
-const LETTERS = Array.from({ length: 26 }, (_, i) =>
-  String.fromCharCode(65 + i),
-);
-
-// 어근 사전: 글자 고르기 → 어근 목록(검색) → 눌러서 뜻·유래·예시 단어 보기
+// 어근 사전: 글자를 고르거나 검색(모든 글자에서 찾음) → 어근 목록 → 눌러서 뜻·유래·예시 단어 보기
 export default function Roots() {
   const [letter, setLetter] = useState("A");
   const [words, setWords] = useState<RootWord[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<RootWord | null>(null);
+  const searching = !!query.trim();
 
   useEffect(() => {
     let alive = true;
     setLoading(true);
     setError(null);
     setOpen(null);
-    fetchEtymology(letter)
+    (searching ? fetchAllRoots() : fetchEtymology(letter))
       .then((res) => alive && setWords(res))
-      .catch((e) => alive && setError(String(e.message ?? e)))
+      .catch((e) => alive && setError(messageOf(e)))
       .finally(() => alive && setLoading(false));
     return () => {
       alive = false;
     };
-  }, [letter]);
+  }, [letter, searching]);
 
-  // 웹과 같게 어근이나 예시 단어에 검색어가 들어 있으면 보여 줍니다 (대소문자 무시)
+  // 어근이나 예시 단어에 검색어가 들어 있으면 보여 줍니다(대소문자 무시). 어근 이름이 맞는 것이 먼저입니다
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return words;
-    return words.filter(
+    const named = words.filter((w) => w.root?.toLowerCase().includes(q));
+    const inExamples = words.filter(
       (w) =>
-        w.root?.toLowerCase().includes(q) ||
+        !named.includes(w) &&
         Object.keys(w.ex).some((ex) => ex.toLowerCase().includes(q)),
     );
+    return [
+      ...named.sort(
+        (a, b) => Number(rootName(b) === q) - Number(rootName(a) === q),
+      ),
+      ...inExamples,
+    ];
   }, [words, query]);
 
   return (
@@ -65,9 +76,17 @@ export default function Roots() {
               setLetter(l);
               setQuery("");
             }}
-            style={[styles.letter, l === letter && styles.letterOn]}
+            style={[
+              styles.letter,
+              l === letter && !searching && styles.letterOn,
+            ]}
           >
-            <Text style={[styles.letterText, l === letter && styles.letterTextOn]}>
+            <Text
+              style={[
+                styles.letterText,
+                l === letter && !searching && styles.letterTextOn,
+              ]}
+            >
               {l}
             </Text>
           </Pressable>
@@ -78,7 +97,7 @@ export default function Roots() {
           style={styles.search}
           value={query}
           onChangeText={setQuery}
-          placeholder="어근·단어 검색"
+          placeholder="어근이나 단어로 찾기"
           placeholderTextColor={colors.muted}
           autoCapitalize="none"
           autoCorrect={false}
@@ -91,15 +110,15 @@ export default function Roots() {
       ) : (
         <FlatList
           data={list}
-          keyExtractor={(w) => String(w.rank)}
+          keyExtractor={(w, i) => `${i}-${w.root}`}
           contentContainerStyle={styles.list}
           keyboardShouldPersistTaps="handled"
           ListEmptyComponent={<Text style={styles.status}>찾는 어근이 없어요</Text>}
           renderItem={({ item }) => (
             <RootRow
               word={item}
-              open={open === item.rank}
-              onPress={() => setOpen(open === item.rank ? null : item.rank)}
+              open={open === item}
+              onPress={() => setOpen(open === item ? null : item)}
             />
           )}
         />

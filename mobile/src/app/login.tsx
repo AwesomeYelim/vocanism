@@ -17,6 +17,7 @@ import { useScreenFit } from "@/components/screen-fit";
 import { colors, column, GAP, radius } from "@/components/theme";
 import { countWords } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
+import { messageOf } from "@/error-message";
 import { chooseGuestWords, dbOwner } from "@/sync/account-db";
 import {
   fetchSocials,
@@ -61,7 +62,7 @@ export default function Login() {
     try {
       if ((await login()) !== false) router.back();
     } catch (e) {
-      setMessage(e instanceof Error ? e.message : String(e));
+      setMessage(messageOf(e));
     } finally {
       setBusy(false);
     }

@@ -15,16 +15,23 @@ import { useDb } from "@/db/shared-db";
 import { useSync } from "@/sync/use-sync";
 
 // 내 단어장 목록(최근에 넣거나 공부한 것부터). 누르면 그 단어장의 단어와 시작 단추가 나옵니다.
-// 당기면 다른 기기, Notion 과 바로 맞춥니다. 오른쪽 위 "삭제"를 누르면 여러 개를 골라 한 번에 지웁니다
+// 당기면 다른 기기, Notion 과 바로 맞춥니다. 오른쪽 위 "선택"을 누르면 여러 개를 골라 한 번에 지웁니다
 export default function Decks() {
   const db = useDb();
   const { bottom } = useScreenFit();
   const [decks, setDecks] = useState<Deck[]>([]);
+  const [loaded, setLoaded] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  // 지우려고 고른 단어장(고르는 중이 아니면 null)
+  // 선택한 단어장(고르는 중이 아니면 null)
   const [picked, setPicked] = useState<Set<string> | null>(null);
   const reload = useCallback(() => {
-    listDecks(db).then(setDecks, () => undefined);
+    listDecks(db).then(
+      (found) => {
+        setDecks(found);
+        setLoaded(true);
+      },
+      () => undefined,
+    );
   }, [db]);
   useFocusEffect(reload);
   const { notes, sync } = useSync(reload);
@@ -63,7 +70,7 @@ export default function Decks() {
     <>
       <Stack.Screen
         options={{
-          title: picked ? "지울 단어장 고르기" : "내 단어장",
+          title: picked ? "단어장 선택" : "내 단어장",
           headerRight: () =>
             decks.length > 0 && (
               <Pressable
@@ -71,9 +78,7 @@ export default function Decks() {
                 hitSlop={4}
                 style={styles.edit}
               >
-                <Text style={[styles.editText, !picked && styles.danger]}>
-                  {picked ? "취소" : "삭제"}
-                </Text>
+                <Text style={styles.editText}>{picked ? "취소" : "선택"}</Text>
               </Pressable>
             ),
         }}
@@ -92,9 +97,7 @@ export default function Decks() {
           <View style={styles.header}>
             {picked ? (
               <Button
-                title={
-                  chosen.length < decks.length ? "모두 고르기" : "모두 빼기"
-                }
+                title={chosen.length < decks.length ? "모두 선택" : "모두 해제"}
                 variant="plain"
                 onPress={() =>
                   setPicked(
@@ -124,6 +127,11 @@ export default function Decks() {
             )}
           </View>
         }
+        ListEmptyComponent={
+          loaded ? (
+            <Text style={styles.empty}>아직 단어장이 없어요</Text>
+          ) : undefined
+        }
         renderItem={({ item }) => (
           <Pressable
             sfx={picked ? "tap" : "open"}
@@ -145,7 +153,7 @@ export default function Decks() {
               <MaterialCommunityIcons
                 name={picked.has(item.id) ? "check-circle" : "circle-outline"}
                 size={32}
-                color={picked.has(item.id) ? colors.wrong : colors.idle}
+                color={picked.has(item.id) ? colors.primary : colors.idle}
                 style={styles.check}
               />
             ) : (
@@ -165,11 +173,7 @@ export default function Decks() {
       {picked && (
         <Footer>
           <Button
-            title={
-              chosen.length
-                ? `${chosen.length}개 삭제`
-                : "지울 단어장을 누르세요"
-            }
+            title={chosen.length ? `${chosen.length}개 삭제` : "삭제"}
             variant="danger"
             disabled={!chosen.length}
             onPress={confirmDelete}
@@ -187,7 +191,6 @@ const learned = (deck: Deck) =>
 const styles = StyleSheet.create({
   edit: { minHeight: 44, justifyContent: "center", paddingHorizontal: GAP },
   editText: { fontSize: 16, fontWeight: "700", color: colors.text },
-  danger: { color: colors.wrong },
   page: { ...column, padding: GAP, gap: 10 },
   header: { gap: 6, marginBottom: 4 },
   // 누를 수 있는 칸은 아래 테두리를 두껍게 해 도톰하게 보이고, 누르면 그만큼 내려앉습니다
@@ -208,12 +211,13 @@ const styles = StyleSheet.create({
     transform: [{ translateY: 3 }],
   },
   deckPicked: {
-    backgroundColor: colors.dangerSoft,
-    borderColor: colors.dangerEdge,
+    backgroundColor: colors.primarySoft,
+    borderColor: colors.primary,
   },
   // 숙련도 링과 같은 폭이라 고르는 중에도 제목이 움직이지 않습니다
   check: { width: 48, height: 48, lineHeight: 48, textAlign: "center" },
   deckText: { flex: 1, gap: 2 },
+  empty: { marginTop: 24, textAlign: "center", color: colors.muted },
   deckTitle: { fontSize: 16, fontWeight: "700", color: colors.text },
   muted: { color: colors.muted, fontSize: 14, lineHeight: 20 },
 });

@@ -15,6 +15,7 @@ import { useScreenFit } from "@/components/screen-fit";
 import { colors, column, GAP, radius } from "@/components/theme";
 import { createDeck } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
+import { messageOf } from "@/error-message";
 import { parseNotionUrl } from "@/import/notion";
 import { syncNotionPage } from "@/import/notion-sync";
 import { parseLines } from "@/import/parse-lines";
@@ -23,7 +24,7 @@ const EXAMPLE = "ambitious 야심있는\ncontrary ~와 반대되는\nstart out\t
 
 type Mode = "paste" | "notion";
 
-// 단어장 추가: 붙여넣기(한 줄 = 단어 뜻) 또는 웹에 게시한 Notion 페이지 링크
+// 단어장 추가: 직접 쓰거나 붙여넣기(한 줄 = 단어 뜻) 또는 웹에 게시한 Notion 페이지 링크
 export default function Import() {
   const { bottom } = useScreenFit();
   const [mode, setMode] = useState<Mode>("paste");
@@ -37,7 +38,7 @@ export default function Import() {
         <View style={styles.segment}>
           {(
             [
-              ["paste", "붙여넣기"],
+              ["paste", "직접 쓰기"],
               ["notion", "Notion 링크"],
             ] as const
           ).map(([value, label]) => (
@@ -83,7 +84,7 @@ function PasteForm() {
 
   return (
     <>
-      <Text style={styles.label}>이름</Text>
+      <Text style={styles.label}>단어장 이름</Text>
       <TextInput
         style={styles.input}
         value={title}
@@ -91,7 +92,7 @@ function PasteForm() {
         placeholder="예) 뉴욕 로펌 변호사 인터뷰"
         placeholderTextColor={colors.muted}
       />
-      <Text style={styles.label}>단어 (한 줄에 하나: 단어 뜻)</Text>
+      <Text style={styles.label}>단어와 뜻 (한 줄에 하나씩, 붙여넣어도 돼요)</Text>
       <TextInput
         style={[styles.input, styles.area]}
         value={text}
@@ -103,13 +104,13 @@ function PasteForm() {
         autoCorrect={false}
         textAlignVertical="top"
       />
-      <Text style={styles.summary}>
-        {lines.length}단어
-        {unsure > 0 &&
-          ` · 확인 필요 ${unsure}개 (저장 후 단어장에서 고칠 수 있어요)`}
-      </Text>
+      {unsure > 0 && (
+        <Text style={styles.summary}>
+          뜻을 못 찾은 단어가 {unsure}개 있어요. 저장한 뒤 고칠 수 있어요.
+        </Text>
+      )}
       <Button
-        title="저장"
+        title={lines.length ? `단어 ${lines.length}개 저장` : "저장"}
         sfx="save"
         onPress={save}
         disabled={!lines.length || saving}
@@ -139,7 +140,7 @@ function NotionForm() {
         `단어장 ${r.decks}개 · 새 단어 ${r.added}개 · 바뀐 단어 ${r.updated}개`,
       );
     } catch (e) {
-      setMessage(e instanceof Error ? e.message : String(e));
+      setMessage(messageOf(e));
     } finally {
       setBusy(false);
     }
@@ -151,7 +152,10 @@ function NotionForm() {
       <TextInput
         style={styles.input}
         value={url}
-        onChangeText={setUrl}
+        onChangeText={(next) => {
+          setUrl(next);
+          setMessage(null);
+        }}
         placeholder="https://….notion.site/…"
         placeholderTextColor={colors.muted}
         autoCapitalize="none"
@@ -163,14 +167,15 @@ function NotionForm() {
         토글 안 코드블록 줄(단어 뜻)과 표(단어 | 뜻 | 예문)를 가져와요. 이후 앱을
         열 때 새로 적은 단어를 자동으로 가져와요.
       </Text>
-      <Button
-        title={busy ? "가져오는 중…" : "가져오기"}
-        onPress={run}
-        disabled={!valid || busy}
-      />
       {message && <Text style={styles.result}>{message}</Text>}
-      {message?.startsWith("단어장") && (
-        <Button title="처음으로" variant="plain" onPress={() => router.dismissTo("/")} />
+      {message?.startsWith("단어장") ? (
+        <Button title="외우러 가기" onPress={() => router.dismissTo("/")} />
+      ) : (
+        <Button
+          title={busy ? "가져오는 중…" : "가져오기"}
+          onPress={run}
+          disabled={!valid || busy}
+        />
       )}
     </>
   );

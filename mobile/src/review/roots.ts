@@ -1,13 +1,10 @@
-import { fetchEtymology, type RootWord } from "@/web-api";
+import { fetchAllRoots, type RootWord } from "@/web-api";
 
 // 내 단어와 어근 사전을 잇습니다.
 // 사전의 예시 단어 목록(ex)에 그대로 있거나 -s·-ed·-ing·-ly 를 뗀 형태로 있을 때만 잇습니다.
 // 글자가 들어 있는지만 보면 heart→hear, least→east 처럼 틀린 어근이 붙어서 쓰지 않습니다
 // (Notion 단어 2,437개 중 838개에 붙음, 2026-12 확인)
 
-const LETTERS = Array.from({ length: 26 }, (_, i) =>
-  String.fromCharCode(65 + i),
-);
 const SUFFIXES: [string, string][] = [
   ["ies", "y"],
   ["es", ""],
@@ -35,10 +32,10 @@ let index: Promise<Map<string, RootWord[]>> | null = null;
 
 // 예시 단어 → 어근들. 26글자를 한 번 받아 앱이 켜져 있는 동안 씁니다
 export const loadRootIndex = () =>
-  (index ??= Promise.all(LETTERS.map((l) => fetchEtymology(l)))
-    .then((letters) => {
+  (index ??= fetchAllRoots()
+    .then((roots) => {
       const map = new Map<string, RootWord[]>();
-      for (const root of letters.flat()) {
+      for (const root of roots) {
         // 이름이 너무 짧은 어근(be, ac 등)은 거의 모든 단어에 걸려서 뺍니다.
         // 예시가 적은 어근은 까닭(why)이 적힌 단어만 잇습니다
         if (rootName(root).length < 3) continue;

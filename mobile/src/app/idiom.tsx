@@ -13,6 +13,7 @@ import { colors, column, GAP, radius } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import { saveCard } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
+import { messageOf } from "@/error-message";
 import { entryToLine } from "@/import/builtin";
 import { getMySetting, setMySetting } from "@/sync/account-db";
 import { type Entry, fetchEntries, indexOfToday } from "@/web-api";
@@ -31,7 +32,8 @@ const readPinned = (): Entry | null => {
 // 오늘의 숙어: 날마다 하나, 다른 것 보기, 마음에 들면 고정
 export default function Idiom() {
   const db = useDb();
-  const [savedNote, setSavedNote] = useState<string | null>(null);
+  // 지금 보이는 숙어를 담았는지
+  const [saved, setSaved] = useState(false);
   const [list, setList] = useState<Entry[]>([]);
   const [current, setCurrent] = useState<Entry | null>(null);
   const [pinned, setPinned] = useState<Entry | null>(readPinned);
@@ -43,7 +45,7 @@ export default function Idiom() {
         setList(entries);
         setCurrent(readPinned() ?? entries[indexOfToday(entries.length)]);
       })
-      .catch((e) => setError(String(e.message ?? e)));
+      .catch((e) => setError(messageOf(e)));
   }, []);
 
   const isPinned = !!current && current[0] === pinned?.[0];
@@ -60,14 +62,14 @@ export default function Idiom() {
   };
 
   const showAnother = () => {
-    setSavedNote(null);
+    setSaved(false);
     setCurrent(list[Math.floor(Math.random() * list.length)]);
   };
 
   const save = async () => {
     if (!current) return;
-    const added = await saveCard(db, entryToLine(current));
-    setSavedNote(added ? "\"담은 단어\" 단어장에 담았어요" : "이미 담은 숙어예요");
+    await saveCard(db, entryToLine(current));
+    setSaved(true);
   };
 
   if (error) return <Text style={styles.status}>{error}</Text>;
@@ -87,14 +89,14 @@ export default function Idiom() {
       </View>
       <Button title="다른 숙어 보기" sfx="flip" onPress={showAnother} />
       <Button
-        title="내 단어장에 담기"
+        title={saved ? "내 단어장에 담았어요" : "내 단어장에 담기"}
         variant="plain"
         sfx="save"
         onPress={save}
+        disabled={saved}
       />
-      {savedNote && <Text style={styles.note}>{savedNote}</Text>}
       <Button
-        title={isPinned ? "고정 풀기" : "이 숙어 고정"}
+        title={isPinned ? "고정 해제" : "이 숙어 고정"}
         variant="plain"
         onPress={togglePin}
       />
@@ -120,5 +122,4 @@ const styles = StyleSheet.create({
   },
   title: { flexShrink: 1, fontSize: 22, fontWeight: "700", color: colors.text },
   line: { fontSize: 16, lineHeight: 24, color: colors.text },
-  note: { textAlign: "center", color: colors.muted },
 });

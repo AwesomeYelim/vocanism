@@ -401,7 +401,7 @@ export default function Review() {
         autoCapitalize="none"
         autoCorrect={false}
         autoFocus
-        placeholder="영어로 쓰고 Enter"
+        placeholder="영어로 쓰세요"
         placeholderTextColor={colors.muted}
       />
       {chosen === null && (
@@ -584,7 +584,7 @@ function NewWords({ cards, onDone }: { cards: CardRow[]; onDone: () => void }) {
   );
 }
 
-// 짝 맞추기: 왼쪽 영어 하나를 고른 뒤 오른쪽 뜻을 누릅니다.
+// 짝 맞추기: 영어와 뜻을 하나씩 누릅니다(어느 쪽을 먼저 눌러도 됨).
 // 복습 일정에는 카드마다 첫 답만 들어가므로, 틀린 짝을 먼저 고른 영어는 나중에 맞혀도 틀린 것으로 남습니다
 function MatchBoard({
   question,
@@ -598,28 +598,32 @@ function MatchBoard({
   onDone: () => void;
 }) {
   const cards = question.cards ?? [];
-  const [picked, setPicked] = useState<CardRow | null>(null);
+  const [term, setTerm] = useState<CardRow | null>(null);
+  const [meaning, setMeaning] = useState<string | null>(null);
   const [matched, setMatched] = useState<string[]>([]);
   const [flash, setFlash] = useState<string | null>(null);
 
-  const chooseMeaning = (meaning: string) => {
-    if (!picked) return;
-    if (picked.meaning !== meaning) {
-      setFlash(meaning);
+  const choose = (card: CardRow | null, given: string | null) => {
+    setTerm(card);
+    setMeaning(given);
+    if (!card || given === null) return;
+    setMeaning(null);
+    if (card.meaning !== given) {
+      setFlash(given);
       setTimeout(() => setFlash(null), 400);
-      onMiss(picked);
+      onMiss(card);
       return;
     }
-    say(picked.term);
-    onHit(picked);
-    const next = [...matched, picked.id];
+    say(card.term);
+    onHit(card);
+    const next = [...matched, card.id];
     setMatched(next);
-    setPicked(null);
+    setTerm(null);
     if (next.length === cards.length) onDone();
   };
 
-  const isDone = (meaning: string) =>
-    cards.some((c) => c.meaning === meaning && matched.includes(c.id));
+  const isDone = (option: string) =>
+    cards.some((c) => c.meaning === option && matched.includes(c.id));
 
   return (
     <View style={styles.options}>
@@ -629,12 +633,14 @@ function MatchBoard({
           {cards.map((card) => (
             <Pressable
               key={card.id}
+              // 짝이 지어지면 맞고 틀린 소리가 납니다
+              sfx={meaning === null ? "tap" : null}
               disabled={matched.includes(card.id)}
-              onPress={() => setPicked(card)}
+              onPress={() => choose(card, meaning)}
               style={({ pressed }) => [
                 styles.option,
                 pressed && styles.pressed,
-                picked?.id === card.id && styles.picked,
+                term?.id === card.id && styles.picked,
                 matched.includes(card.id) && styles.correct,
               ]}
             >
@@ -643,21 +649,22 @@ function MatchBoard({
           ))}
         </View>
         <View style={styles.matchColumn}>
-          {question.options.map((meaning) => (
+          {question.options.map((option) => (
             <Pressable
-              key={meaning}
-              sfx={null}
-              disabled={isDone(meaning)}
-              onPress={() => chooseMeaning(meaning)}
+              key={option}
+              sfx={term ? null : "tap"}
+              disabled={isDone(option)}
+              onPress={() => choose(term, option)}
               style={({ pressed }) => [
                 styles.option,
                 pressed && styles.pressed,
-                isDone(meaning) && styles.correct,
-                flash === meaning && styles.wrong,
+                meaning === option && styles.picked,
+                isDone(option) && styles.correct,
+                flash === option && styles.wrong,
               ]}
             >
               <Text style={styles.optionText} numberOfLines={OPTION_LINES}>
-                {meaning}
+                {option}
               </Text>
             </Pressable>
           ))}

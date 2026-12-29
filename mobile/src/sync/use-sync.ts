@@ -1,13 +1,17 @@
+import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
+import { AppState } from "react-native";
 
 import { useDb } from "@/db/shared-db";
+import { messageOf } from "@/error-message";
 import { syncAllNotion } from "@/import/notion-sync";
 import { scheduleReminders } from "@/review/reminder";
 import { dbOwner } from "@/sync/account-db";
 import { type Account, currentAccount, watchAccount } from "@/sync/login";
 import { lastSyncAt, syncNow } from "@/sync/sync";
 
-const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
+// 화면을 보고 있는 동안 이 간격으로 서버를 다시 봅니다(다른 기기에서 지우거나 외운 것이 새로고침 없이 보이게)
+const WATCH_MS = 20_000;
 
 // 지금 계정. lost: 로그아웃하지 않았는데 로그인이 풀렸음(오래 안 열었거나 비밀번호를 바꿈). 단어는 이 기기에 그대로 있습니다
 export function useAccount() {
@@ -18,6 +22,7 @@ export function useAccount() {
 }
 
 // 다른 기기와 맞추고 Notion 에서 새로 적은 단어를 가져옵니다. 단어나 기록이 바뀌었으면 onChange 를 부릅니다.
+// 화면을 열 때, 다른 앱에 갔다 오거나 알림을 눌러 돌아왔을 때, 그리고 보고 있는 동안 저절로 맞춥니다.
 // receiving: 새 기기에서 로그인한 뒤 서버의 단어와 기록을 처음 받는 중. notes: 맞춘 결과나 실패한 까닭
 export function useSync(onChange: () => void) {
   const db = useDb();
@@ -33,11 +38,10 @@ export function useSync(onChange: () => void) {
         await db.getFirstAsync("SELECT 1");
         setReceiving(!!(await currentAccount()) && !lastSyncAt());
         const r = await syncNow(db);
-        if (r && (r.pulled || force))
-          setNotes((n) => ({
-            ...n,
-            cloud: `맞췄어요 · 받음 ${r.pulled} · 올림 ${r.pushed}`,
-          }));
+        setNotes((n) => ({
+          ...n,
+          cloud: r && force ? "다른 기기와 똑같이 맞췄어요" : undefined,
+        }));
         // 받은 단어를 바로 보여 줍니다
         if (r?.pulled) onChange();
       } catch (e) {
@@ -74,6 +78,28 @@ export function useSync(onChange: () => void) {
       scheduleReminders(db).catch(() => undefined);
     },
     [db, onChange, cloud],
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      sync(false);
+      const back = AppState.addEventListener(
+        "change",
+        (state) => state === "active" && sync(false),
+      );
+      // 받기만 합니다(이 기기에서 바뀐 것은 바꾼 자리에서 올립니다). 잠깐 실패해도 다음 차례에 다시 봅니다
+      const watch = setInterval(() => {
+        if (AppState.currentState !== "active") return;
+        syncNow(db, false).then(
+          (r) => r?.pulled && onChange(),
+          () => undefined,
+        );
+      }, WATCH_MS);
+      return () => {
+        back.remove();
+        clearInterval(watch);
+      };
+    }, [db, onChange, sync]),
   );
 
   return { receiving, notes, sync };

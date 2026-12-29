@@ -53,8 +53,8 @@ const ERRORS: Record<string, string> = {
   invalid_credentials: "이메일이나 비밀번호가 맞지 않아요",
   access_denied: "로그인을 취소했어요",
   identity_already_exists:
-    "이미 다른 vocanism 계정에 이어진 로그인이에요. 그 방법으로 로그인하면 그 계정이 열려요",
-  manual_linking_disabled: "로그인 방법 잇기가 아직 켜져 있지 않아요",
+    "이미 다른 vocanism 계정에 연결된 로그인이에요. 그 방법으로 로그인하면 그 계정이 열려요",
+  manual_linking_disabled: "로그인 방법 연결이 아직 켜져 있지 않아요",
 };
 const failure = (code?: string | null, message?: string | null) =>
   new Error(ERRORS[code ?? ""] ?? message ?? "로그인 서버가 답하지 않아요");

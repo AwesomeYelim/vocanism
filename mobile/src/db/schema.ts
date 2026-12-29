@@ -4,12 +4,14 @@ import type { SQLiteDatabase } from "expo-sqlite";
 // 복습 일정 컬럼은 ts-fsrs Card 필드와 같은 이름입니다.
 const DATABASE_VERSION = 1;
 
+// 저장소를 방금 새로 만들었으면 true
 export async function migrateDbIfNeeded(db: SQLiteDatabase) {
   const result = await db.getFirstAsync<{ user_version: number }>(
     "PRAGMA user_version",
   );
   let currentDbVersion = result?.user_version ?? 0;
-  if (currentDbVersion >= DATABASE_VERSION) return;
+  if (currentDbVersion >= DATABASE_VERSION) return false;
+  const created = currentDbVersion === 0;
 
   if (currentDbVersion === 0) {
     await db.execAsync(`
@@ -67,4 +69,5 @@ CREATE INDEX review_logs_reviewed_at ON review_logs (reviewed_at);
   }
 
   await db.execAsync(`PRAGMA user_version = ${DATABASE_VERSION}`);
+  return created;
 }
