@@ -27,7 +27,7 @@
 
 ### 🌟 별 켜기: 레슨과 복습
 
-- 단어 하나가 별 하나, 레슨 하나(10단어)가 별자리 하나입니다. 문제가 나오면 달토끼가 그 단어의 별 앞으로 날아가고, 맞히면 별이 켜집니다. 잊어 갈 때가 된 단어는 별이 흐려져서, 복습하면 다시 밝아집니다. 배운 별자리는 먼 하늘에 쌓입니다.
+- 단어 하나가 별 하나, 레슨 하나(10단어)가 별자리 하나입니다. 문제가 나오면 달토끼가 그 단어의 별 앞으로 날아가고, 맞히면 별이 켜집니다. 다음 문제로 넘어갈 때는 떠난 별과 갈 별이 다 보이게 물러나고, 달토끼가 두 별 사이에 선을 그으며 건너갑니다. 잊어 갈 때가 된 단어는 별이 흐려져서, 복습하면 다시 밝아집니다. 배운 별자리는 먼 하늘에 쌓입니다.
 - 새 단어는 레슨에서 배웁니다. 처음 보는 단어는 다섯 개씩 영어와 뜻을 먼저 보여 준 뒤 문제로 냅니다. 복습할 때가 된 단어는 복습(15개까지)으로 나옵니다. 둘 다 있으면 번갈아 권합니다. 다음 복습일은 FSRS 로 정합니다.
 - 카드가 익을수록 뜻 고르기 → 영어 고르기 → 예문 빈칸·듣기 → 직접 쓰기로 어려워집니다. 3번 연달아 맞히면 다음 문제가 한 칸 어려워집니다.
 - 판이 끝나면 다 켜진 별자리가 이어지고, "계속"을 누르면 틀린 단어와 방금 푼 단어의 어근을 묶어 보여 줍니다.
@@ -105,7 +105,7 @@ iPhone 용 Expo(React Native) 앱입니다. 웹으로도 <https://vocanism.verce
 - **문제 화면**: 맨 위에는 나가기와 남은 양, 그 아래 문제, 가운데는 우주, 보기는 아래에 있습니다(쓰기 문제의 입력 칸은 키보드에 가리지 않게 문제 바로 아래). 보기가 모두 짧으면 두 줄로, 하나라도 길면 한 줄에 하나씩 놓습니다. 맞히면 "다음" 없이 별이 켜지고 바로 다음 별로 날아갑니다. 틀리면 달토끼의 귀가 처지고 정답·메모·어근 칩과 "다음"이 나옵니다. 효과음은 실제 녹음입니다: 맞히면 핸드벨(연달아 맞힐수록 한 음씩 높게), 틀리면 낮은 쿵, 판 끝은 풍경 소리(`mobile/src/game/sound.web.ts`, 녹음은 `mobile/public/sfx`. 공용 효과음 라이브러리 `~/.claude/gtools/sfx` 의 복사본이라 고칠 때는 라이브러리를 고치고 다시 복사). 출처: 핸드벨 InspectorJ(freesound.org) CC BY 4.0, 그 밖은 Kenney·ezwa 등 CC0(메뉴 맨 아래에 표기).
 - **습관**: 발음 듣기, 연속 일수(복습 기록에서 계산해 기기 간에도 같음), 간격별 기억률, 매일 복습 알림(오전 9시·저녁 7시 두 번. 그때 복습할 개수를 문구에 넣고, 복습할 것도 오늘 더 볼 새 단어도 없으면 보내지 않음. 시각과 문구는 `mobile/src/review/reminder-text.ts`). 켜고 끄거나 시각을 고르는 화면은 없습니다. 폰 앱은 앱을 열 때 권한을 묻고 기기 안에 7일 치를 예약합니다. 웹은 웹 푸시로 보냅니다: 로그인한 기기는 알림을 이미 허용했으면 앱을 열 때, 아직 묻지 않았으면 화면을 처음 누를 때 권한을 묻고 구독해서, 이 기기 구독과 앞으로 7일 치 문구(알림 시각마다 하나)를 Supabase 에 올리고(앱을 열 때마다 새로 올림), 서버가 매일 그 시각(한국 시간, 그 1시간 안)에 보냅니다. 구독을 서버에 처음 올린 직후 서버에서 시험 알림 하나를 바로 보내고(구독마다 한 번), 로그아웃하면 그 기기 웹 알림은 꺼졌다가 다시 로그인하면 켜집니다. iPhone 은 홈 화면 아이콘으로 연 앱만 받습니다(`mobile/src/review/reminder.web.ts`·`mobile/public/sw.js`·`app/api/push/`). 서버는 기기가 올린 구독 주소가 브라우저 회사의 푸시 서비스(Chrome 계열·Firefox·Safari·Edge)일 때만 보냅니다(`libs/push.ts`).
 - **앱 같은 조작(웹)**: 두 번 탭·두 손가락·글자 칸을 누를 때의 확대, 단추·그림을 길게 누를 때의 선택과 미리보기, 화면 전체가 딸려 움직이는 것을 막습니다(`mobile/public/index.html`). 단추 안에서도 `<Text selectable>` 로 만든 글은 길게 눌러 뜻을 볼 수 있습니다.
-- **디자인**: 앱의 이야기는 "달토끼가 꺼진 별을 하나씩 다시 켠다"이고, 화면의 색(남색 우주, 별빛 노랑, 크림색 글)은 `mobile/src/components/theme.ts` 에서만 고릅니다. 3D 모양은 `mobile/src/game/models.js` 하나를 우주 장면과 그림 뽑기(`mobile/art/index.html`)가 같이 써서 아이콘과 앱 안의 달토끼가 같은 모습입니다. 글꼴은 웹이 나눔스퀘어라운드(글자가 줄 가운데에 오게 줄 높이 값만 고친 것, `mobile/public/fonts`)이고, 폰 앱은 아직 기기 글꼴입니다. 앱을 받는 동안에는 빈 화면 대신 별 하나가 반짝입니다.
+- **디자인**: 앱의 이야기는 "달토끼가 꺼진 별을 하나씩 다시 켠다"이고, 화면의 색(남색 우주, 별빛 노랑, 크림색 글)은 `mobile/src/components/theme.ts` 에서만 고릅니다. 3D 모양은 `mobile/src/game/models.js` 하나를 우주 장면과 그림 뽑기(`mobile/art/index.html`)가 같이 써서 아이콘과 앱 안의 달토끼가 같은 모습입니다. 글꼴은 웹이 나눔스퀘어라운드(글자가 줄 가운데에 오게 줄 높이 값만 고친 것, `mobile/public/fonts`)이고, 폰 앱은 아직 기기 글꼴입니다. 앱을 받는 동안에는 3D 우주와 같은 하늘 그림(`mobile/public/space/sky.webp`) 위에 별 하나가 반짝입니다. 단추의 작은 그림은 쓰는 것만 도형으로 넣었습니다(`mobile/src/components/icon.tsx`).
 - **누르는 소리(웹)**: 누를 수 있는 것은 모두 소리가 납니다. 보통 단추는 스위치 달칵, 복습·레슨 시작은 벨 한 번, 펼치기와 단어장 들어가기는 책 펼치는 소리, 탭·글자·다른 단어 보기는 책장 넘기는 소리, 담기·저장은 동전 소리입니다. 새 단추도 `react-native` 의 Pressable 대신 `mobile/src/components/pressable.tsx` 로 만듭니다. iPhone 은 화면 잠금·앱 전환·전화 뒤에 소리 장치를 멈추므로, 멈춘 장치는 버리고 다음에 누르는 순간 새로 만듭니다(`mobile/src/game/sound.web.ts`).
 - **화면 이동**: 아래 탭 없이 첫 화면 하나에서 시작합니다. 오른쪽 위 메뉴(`mobile/src/app/menu.tsx`)의 한 줄이 화면 하나입니다: 내 단어장 · 내 단어 넣기 · 준비된 단어장 / 어근 사전 · 오늘의 숙어 / 공부 기록 · 계정. 없는 주소로 열면 첫 화면으로 갑니다. iPhone 에서는 맨 아래 홈 막대에 닿지 않을 만큼만 비우고(`mobile/src/components/screen-fit.ts`), Safari 의 "페이지 확대/축소"를 줄여 둔 기기에서도 홈 화면 앱은 원래 크기로 보이게, 줄어든 만큼 화면을 CSS `zoom` 으로 키웁니다(`mobile/public/index.html`). 어근·숙어·준비된 단어장 데이터는 배포된 웹 API 에서 받습니다. 알파벳 칩 줄은 폰은 밀어서, PC 웹은 마우스로 끌거나 휠로 옆으로 옮깁니다(스크롤 막대는 숨김).
 - **발음(웹)**: 단어는 서버(`/api/speech`)가 만든 소리 파일로 읽습니다. iPhone 은 iOS 27 부터 무음 모드에서 기기의 음성 합성이 들리지 않아서(WebKit 버그 333519), 무음 모드에서도 나는 `<audio>` 로 틉니다. 소리는 무료 음성 모델 Kokoro-82M 이 서버에서 만들고(유료 API 없음), 같은 단어는 CDN 과 기기에 남겨 다시 만들지 않습니다. 시작할 판의 발음은 미리 받아 두고, 6초 안에 못 받으면 기기의 음성 합성으로 읽습니다(`mobile/src/game/speech.web.ts`·`libs/voice.ts`). 효과음은 무음 모드를 따릅니다. 폰 앱은 기기의 음성 합성(expo-speech)을 씁니다.
@@ -131,7 +131,7 @@ npx expo start --tunnel   # iPhone Expo Go 로 QR/주소 열기
                           # PC 브라우저: http://localhost:8081/app
 ```
 
-웹 배포: Vercel 이 `npm run build:app`(앱 타입 검사 `tsc --noEmit` 뒤 앱을 `public/app` 으로 내보냄, 타입 오류가 있으면 배포가 멈춤) 뒤 `next build` 를 합니다(`vercel.json`). 앱은 웹과 같은 사이트라 `/api` 를 바로 부르고, 브라우저가 직접 못 부르는 Notion 은 `/api/notion` 이 대신 부릅니다. 개발 서버에서는 `mobile/metro.config.js` 가 같은 일을 합니다. 화면 주소(`/app/review` 등)는 `index.html` 로 열고, 점이 든 주소(스크립트·모델·소리 파일)는 없으면 404 입니다(`next.config.mjs`). 배포 전에 열어 둔 앱이 지워진 옛 화면 스크립트를 못 받으면 한 번 새로고침해 새 판을 받습니다(`mobile/src/app/_layout.tsx`). 로그인하지 않으면 브라우저에 저장되는 단어는 폰과 따로입니다. 웹 매일 알림은 Vercel 예약 작업(`vercel.json` 의 crons, 한국 9시·19시)이 `/api/push/tick` 을 부르면 보냅니다(무료 요금제라 그 시각 1시간 안 아무 때나 불림). `npm run build` 는 먼저 음성 모델(약 92MB)을 `voice/` 에 받습니다(`libs/fetch-voice.mjs`, 이미 있으면 건너뜀. 못 받으면 빌드가 멈춤). 함수 크기 한도(250MB) 때문에 `onnxruntime-node` 의 서버용이 아닌 파일은 빼고 올립니다(`.npmrc`·`next.config.mjs`). 발음을 만드는 데 CPU 가 필요해 `vercel.json` 에서 Fluid Compute(CPU 1개·2GB)를 켭니다. 알림 시각을 바꾸려면 `vercel.json` 의 crons 와 `mobile/src/review/reminder-text.ts` 의 `REMINDER_HOURS`, 시험 알림 문구(`app/api/push/hello/route.ts`)를 같이 고칩니다.
+웹 배포: Vercel 이 `npm run build:app`(앱 타입 검사 `tsc --noEmit` 뒤 앱을 `public/app` 으로 내보냄, 타입 오류가 있으면 배포가 멈춤. 이어서 `libs/preload-app.mjs` 가 여는 데 꼭 쓰는 파일을 첫 페이지에 미리 받으라고 적음) 뒤 `next build` 를 합니다(`vercel.json`). 앱은 웹과 같은 사이트라 `/api` 를 바로 부르고, 브라우저가 직접 못 부르는 Notion 은 `/api/notion` 이 대신 부릅니다. 개발 서버에서는 `mobile/metro.config.js` 가 같은 일을 합니다. 화면 주소(`/app/review` 등)는 `index.html` 로 열고, 점이 든 주소(스크립트·모델·소리 파일)는 없으면 404 입니다(`next.config.mjs`). 배포 전에 열어 둔 앱이 지워진 옛 화면 스크립트를 못 받으면 한 번 새로고침해 새 판을 받습니다(`mobile/src/app/_layout.tsx`). 로그인하지 않으면 브라우저에 저장되는 단어는 폰과 따로입니다. 웹 매일 알림은 Vercel 예약 작업(`vercel.json` 의 crons, 한국 9시·19시)이 `/api/push/tick` 을 부르면 보냅니다(무료 요금제라 그 시각 1시간 안 아무 때나 불림). `npm run build` 는 먼저 음성 모델(약 92MB)을 `voice/` 에 받습니다(`libs/fetch-voice.mjs`, 이미 있으면 건너뜀. 못 받으면 빌드가 멈춤). 함수 크기 한도(250MB) 때문에 `onnxruntime-node` 의 서버용이 아닌 파일은 빼고 올립니다(`.npmrc`·`next.config.mjs`). 발음을 만드는 데 CPU 가 필요해 `vercel.json` 에서 Fluid Compute(CPU 1개·2GB)를 켭니다. 알림 시각을 바꾸려면 `vercel.json` 의 crons 와 `mobile/src/review/reminder-text.ts` 의 `REMINDER_HOURS`, 시험 알림 문구(`app/api/push/hello/route.ts`)를 같이 고칩니다.
 
 ### 기술 스택
 
@@ -170,11 +170,12 @@ app/
   api/push/tick/              웹 매일 알림 보내기 — Vercel 예약 작업이 CRON_SECRET 을 붙여 부름
   api/push/hello/             웹 알림 구독을 서버에 처음 올린 직후 시험 알림 한 번 (로그인 토큰으로 내 기기 줄만 읽음)
   api/speech/                 단어를 읽은 소리 파일 (?text=, 80자까지) — 웹 앱이 무음 모드에서도 들리게 읽을 때 사용
-  api/diag/                   웹 앱이 발음을 파일로 읽었는지 음성 합성으로 넘어갔는지와 화면 폭을 서버 기록에 남김 (앱을 열 때마다 방법별로 한 번)
+  api/diag/                   웹 앱이 발음을 파일로 읽었는지 음성 합성으로 넘어갔는지와 화면 폭(앱을 열 때마다 방법별로 한 번), 여는 데 걸린 시간(앱을 열 때 한 번)을 서버 기록에 남김
 data/
   etymology/A.json ~ Z.json   알파벳별 어근 데이터 (why: 단어가 왜 이 어근인지, far: 어원은 맞지만 뜻이 멀어진 단어)
   <단어장>/data.json          목표 단어·숙어 데이터 (high-school·csat 은 교육부 기본 어휘, 화면 이름은 mobile/src/import/builtin.ts)
 libs/site-config.ts           사이트 주소 (robots·canonical)
+libs/preload-app.mjs          앱의 첫 페이지에 미리 받을 파일을 적음 (빌드할 때)
 libs/push.ts                  웹 푸시 보내기(web-push, 브라우저 회사의 푸시 서비스 주소로만)와 Supabase 부르기 (공개 키)
 libs/voice.ts                 글자 → 발음 기호(espeak) → 소리(Kokoro). 모델 파일은 libs/fetch-voice.mjs 가 voice/ 에 받음
 service/words.ts              data/ JSON 읽기, 어근 타입(T_Word)
@@ -208,6 +209,7 @@ Vercel: <https://vocanism.vercel.app/>
 
 - 고등 필수·수능 심화 단어 목록: 교육부 고시 제2022-33호 별책 14 영어과 교육과정의 기본 어휘 목록 (뜻·예문·어근 풀이는 직접 씀)
 - 달토끼·별·행성·성운·로고·아이콘: 직접 만든 모양 (`mobile/src/game/models.js`, `mobile/art`, `mobile/src/components/logo.tsx`)
+- 단추의 작은 그림: Material Design Icons (Pictogrammers, Apache 2.0)
 - 글꼴: 나눔스퀘어라운드(네이버), 로고 글자는 Fredoka. 둘 다 SIL OFL 1.1 (`mobile/public/fonts/OFL.txt`)
 - 효과음: 핸드벨 InspectorJ (freesound.org) CC BY 4.0, 그 밖은 Kenney · ezwa 등 CC0
 - 단어 발음: Kokoro-82M 음성 모델 (hexgrad, Apache 2.0), 발음 기호는 espeak-ng (phonemizer, GPL-3.0 이라 서버에서만 쓰고 앱에는 넣지 않음)

@@ -1,7 +1,7 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { StyleSheet } from "react-native";
 
+import { Icon } from "@/components/icon";
 import { Pressable } from "@/components/pressable";
 import { colors } from "@/components/theme";
 
@@ -13,7 +13,7 @@ export function BackButton() {
       onPress={() => router.back()}
       style={styles.button}
     >
-      <MaterialCommunityIcons name="arrow-left" size={24} color={colors.text} />
+      <Icon name="arrow-left" size={24} color={colors.text} />
     </Pressable>
   );
 }

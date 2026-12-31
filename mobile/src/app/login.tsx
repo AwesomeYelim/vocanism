@@ -1,4 +1,3 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import {
@@ -11,6 +10,7 @@ import {
 } from "react-native";
 
 import { Button } from "@/components/button";
+import { Icon } from "@/components/icon";
 import { LoginButton } from "@/components/login-button";
 import { Pressable } from "@/components/pressable";
 import { useScreenFit } from "@/components/screen-fit";
@@ -86,7 +86,7 @@ export default function Login() {
             onPress={() => setTake(!take)}
             style={styles.guest}
           >
-            <MaterialCommunityIcons
+            <Icon
               name={take ? "checkbox-marked" : "checkbox-blank-outline"}
               size={24}
               color={take ? colors.primary : colors.muted}

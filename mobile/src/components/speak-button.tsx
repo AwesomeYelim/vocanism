@@ -1,6 +1,6 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { StyleSheet } from "react-native";
 
+import { Icon } from "@/components/icon";
 import { Pressable } from "@/components/pressable";
 import { colors } from "@/components/theme";
 import { say } from "@/game/speech";
@@ -26,11 +26,7 @@ export function SpeakButton({
         size > 20 && { width: size * 2, height: size * 2, borderRadius: size },
       ]}
     >
-      <MaterialCommunityIcons
-        name="volume-high"
-        size={size}
-        color={colors.primary}
-      />
+      <Icon name="volume-high" size={size} color={colors.primary} />
     </Pressable>
   );
 }

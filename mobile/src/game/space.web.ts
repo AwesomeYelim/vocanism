@@ -17,10 +17,34 @@ let fails = 0;
 let madeAt = 0;
 let last: SpaceView | null = null;
 const listeners = new Set<() => void>();
+let arrive = () => {};
+let starsAt = 0;
 
 function fail() {
   failed = true;
+  arrive();
   listeners.forEach((changed) => changed());
+}
+
+// 실제 iPhone 에서 여는 데 얼마나 걸리는지 보려고, 열 때 한 번 서버 기록에 남깁니다(app/api/diag).
+// 누구인지, 무슨 단어인지는 보내지 않습니다
+function report(drawnAt: number, from: number, making: number) {
+  const code = performance
+    .getEntriesByType("resource")
+    .find((e) => e.name.includes("/entry-")) as
+    | PerformanceResourceTiming
+    | undefined;
+  const parts = [
+    `여는 시간: 우주 ${Math.round(drawnAt)}`,
+    `우주 코드 ${Math.round(from)}`,
+    `장면 만들기 ${Math.round(making)}`,
+    `단어 ${Math.round(starsAt)}`,
+    `코드 ${Math.round(code?.responseEnd ?? 0)}`,
+    code?.transferSize ? "새로 받음" : "저장본",
+  ];
+  fetch("/api/diag", { method: "POST", body: parts.join(" · ") }).catch(
+    () => undefined,
+  );
 }
 
 function reopen() {
@@ -36,13 +60,23 @@ async function open() {
   loading = true;
   try {
     const { createWorld } = await import("@/game/space-world");
+    const from = performance.now();
     world = createWorld({
+      onDrawn: arrive,
       onLost: () => {
         world?.dispose();
         world = null;
         reopen();
       },
     });
+    if (!madeAt) {
+      const making = performance.now() - from;
+      space.drawn.then(() => {
+        const drawnAt = performance.now();
+        // 단어를 다 읽은 때까지 알 수 있게 조금 뒤에 보냅니다
+        setTimeout(() => report(drawnAt, from, making), 5000);
+      });
+    }
     madeAt = Date.now();
     if (last) world.show(last);
   } catch {
@@ -55,6 +89,8 @@ async function open() {
 }
 
 export const space = {
+  // 첫 장면을 그렸을 때(그릴 수 없으면 그것을 알았을 때). 급하지 않은 것은 이 뒤에 받습니다
+  drawn: new Promise<void>((done) => (arrive = done)),
   failed: () => failed,
   subscribe(changed: () => void) {
     listeners.add(changed);
@@ -64,6 +100,7 @@ export const space = {
   },
   show(view: SpaceView) {
     last = view;
+    if (!starsAt && view.stars?.length) starsAt = performance.now();
     if (world) world.show(view);
     else open();
   },

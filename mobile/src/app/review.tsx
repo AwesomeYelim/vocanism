@@ -1,4 +1,3 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -14,6 +13,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button } from "@/components/button";
 import { FadeIn } from "@/components/fade-in";
+import { Icon } from "@/components/icon";
 import { Pressable } from "@/components/pressable";
 import { ProgressBar } from "@/components/progress-bar";
 import { RootChips } from "@/components/root-chip";
@@ -434,7 +434,7 @@ function LessonBar({ ratio }: { ratio: number }) {
         onPress={() => router.back()}
         style={styles.close}
       >
-        <MaterialCommunityIcons name="close" size={28} color={colors.muted} />
+        <Icon name="close" size={28} color={colors.muted} />
       </Pressable>
       <ProgressBar ratio={ratio} color={colors.primary} style={styles.flex} />
     </View>

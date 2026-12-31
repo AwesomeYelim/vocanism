@@ -1,7 +1,7 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { StyleSheet, Text } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
+import { Icon } from "@/components/icon";
 import { Pressable } from "@/components/pressable";
 import { colors } from "@/components/theme";
 import type { Social } from "@/sync/login";
@@ -99,7 +99,7 @@ export function MethodLogo({
       </Svg>
     );
   return (
-    <MaterialCommunityIcons
+    <Icon
       name={method === "apple" ? "apple" : "email-outline"}
       size={22}
       color={method === "apple" ? appleColor : colors.muted}

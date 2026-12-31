@@ -1,12 +1,12 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { type Href, router } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 
+import { Icon, type IconName } from "@/components/icon";
 import { Pressable } from "@/components/pressable";
 import { colors, GAP, radius } from "@/components/theme";
 
 export type LinkItem = {
-  icon: keyof typeof MaterialCommunityIcons.glyphMap;
+  icon: IconName;
   title: string;
   // 화살표 앞에 붙는 짧은 말
   note?: string;
@@ -28,14 +28,10 @@ export function LinkList({ items }: { items: LinkItem[] }) {
             pressed && styles.pressed,
           ]}
         >
-          <MaterialCommunityIcons
-            name={icon}
-            size={24}
-            color={colors.primary}
-          />
+          <Icon name={icon} size={24} color={colors.primary} />
           <Text style={styles.title}>{title}</Text>
           {!!note && <Text style={styles.note}>{note}</Text>}
-          <MaterialCommunityIcons
+          <Icon
             name="chevron-right"
             size={22}
             color={colors.idle}

@@ -217,8 +217,11 @@ export default function RootLayout() {
       document.getElementById("splash")?.remove();
   }, [opening]);
 
-  // 효과음 녹음을 미리 받아 두고, 쌓인 화면이 줄면(뒤로 가기) 소리를 냅니다
-  useEffect(() => sound.load(), []);
+  // 효과음 녹음은 첫 장면이 뜬 뒤에 미리 받아 둡니다(그 전에 누르면 그때 받음)
+  useEffect(() => {
+    space.drawn.then(sound.load);
+  }, []);
+  // 쌓인 화면이 줄면(뒤로 가기) 소리를 냅니다
   const depth = useRef(1);
 
   if (dbError)

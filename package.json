@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "node libs/fetch-voice.mjs && next build",
-    "build:app": "cd mobile && npm ci --include=dev && npx tsc --noEmit && npx expo export -p web --output-dir ../public/app",
+    "build:app": "cd mobile && npm ci --include=dev && npx tsc --noEmit && npx expo export -p web --output-dir ../public/app && node ../libs/preload-app.mjs",
     "start": "next start",
     "lint": "next lint",
     "prettier": "prettier --write '**/*.{mjs,cjs,js,ts,tsx,css}' "

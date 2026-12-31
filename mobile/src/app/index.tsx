@@ -1,4 +1,3 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
@@ -6,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button } from "@/components/button";
 import { FadeIn } from "@/components/fade-in";
+import { Icon } from "@/components/icon";
 import { Logo } from "@/components/logo";
 import { Pressable } from "@/components/pressable";
 import { useScreenFit } from "@/components/screen-fit";
@@ -14,6 +14,7 @@ import { colors, column, GAP, onSky } from "@/components/theme";
 import type { CardRow } from "@/db/repo";
 import { useDb, useOtherTabWrites } from "@/db/shared-db";
 import { messageOf } from "@/error-message";
+import { space } from "@/game/space";
 import { preload } from "@/game/speech";
 import type { SpaceView } from "@/game/space-view";
 import { lightOf, loadSky, type Sky, starOf, type Step } from "@/review/sky";
@@ -80,7 +81,7 @@ export default function Home() {
   // 단추를 눌러 시작할 판의 발음을 미리 받아 둡니다(듣기 문제가 나오자마자 소리가 나게)
   const terms = cards?.map((c) => c.term).join("\n");
   useEffect(() => {
-    if (terms) preload(terms.split("\n"));
+    if (terms) space.drawn.then(() => preload(terms.split("\n")));
   }, [terms]);
 
   const view = useMemo<SpaceView>(
@@ -129,6 +130,7 @@ export default function Home() {
           onRetry={() => sync(true)}
         />
       )}
+      {!sky && <DockRoom />}
       {!!sky && !empty && <Dock step={step ?? null} onStart={start} />}
     </View>
   );
@@ -144,10 +146,16 @@ function TopBar() {
         onPress={() => router.push("/menu")}
         style={styles.menu}
       >
-        <MaterialCommunityIcons name="menu" size={28} color={colors.text} />
+        <Icon name="menu" size={28} color={colors.text} />
       </Pressable>
     </View>
   );
+}
+
+// 단어를 읽는 동안 아래 Dock 이 들어올 자리(글 한 줄과 단추). 달토끼가 처음부터 제자리에 뜨게 비워 둡니다
+function DockRoom() {
+  const { bottom } = useScreenFit();
+  return <View style={{ height: 24 + 12 + 56 + GAP + bottom }} />;
 }
 
 // 지금 할 것 한 줄과 단추 하나

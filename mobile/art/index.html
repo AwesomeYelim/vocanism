@@ -208,6 +208,15 @@
         return camera;
       };
 
+      // ---- 우주 장면이 뜨기 전에 깔아 둘 하늘(public/index.html). 첫 화면에서 보이는 성운과 같은 자리입니다
+      const cloud = nebula();
+      cloud.rotation.x = -0.023;
+      show(
+        "public/space/sky.webp",
+        shoot([cloud], new THREE.PerspectiveCamera(40, 1, 0.1, 400), 1000),
+        0.7,
+      );
+
       // ---- 보기의 행성 넷. 색으로만 구별되지 않게 무늬도 다릅니다
       const OPTIONS = [
         [["#b5553f", "#e08a60", "#f4bd8c"], { craters: 8 }],

@@ -1,7 +1,7 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useEffect, useRef, useState } from "react";
 import { Animated, Platform, StyleSheet, Text, View } from "react-native";
 
+import { Icon } from "@/components/icon";
 import { Pressable } from "@/components/pressable";
 import { SpeakButton } from "@/components/speak-button";
 import { colors, GAP, radius } from "@/components/theme";
@@ -59,7 +59,7 @@ export function RootChips({
             onPress={() => setOpen(open === root.root ? null : root.root)}
             style={[styles.chip, open === root.root && styles.chipOn]}
           >
-            <MaterialCommunityIcons
+            <Icon
               name="sprout"
               size={18}
               color={open === root.root ? colors.onPrimary : colors.primary}

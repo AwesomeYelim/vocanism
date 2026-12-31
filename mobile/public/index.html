@@ -62,7 +62,7 @@
         inset: 0;
         overflow: hidden;
         opacity: 0;
-        transition: opacity 0.8s;
+        transition: opacity 0.4s;
       }
       #space[data-ready] {
         opacity: 1;
@@ -115,6 +115,12 @@
       type="font/woff2"
       crossorigin
     />
+    <!-- 우주 장면이 입힐 행성 표면. 코드 파일은 빌드할 때 libs/preload-app.mjs 가 적습니다 -->
+    <link rel="preload" href="/app/space/sky.webp" as="image" />
+    <link rel="preload" href="/app/space/moon.webp" as="image" fetchpriority="low" crossorigin />
+    <link rel="preload" href="/app/space/moon-bump.webp" as="image" fetchpriority="low" crossorigin />
+    <link rel="preload" href="/app/space/amber.webp" as="image" fetchpriority="low" crossorigin />
+    <link rel="preload" href="/app/space/mint.webp" as="image" fetchpriority="low" crossorigin />
     <style id="font">
       /* 획이 가는 편이라 한 단계씩 굵은 것을 씁니다(600 은 Bold, 700 부터는 ExtraBold) */
       @font-face {
@@ -135,10 +141,10 @@
         font-display: swap;
         src: url("/app/fonts/VocanismRound-ExtraBold.woff2") format("woff2");
       }
-      /* react-native-web 과 화면 이동기가 글마다 기본 글꼴을 적어 넣어 !important 로 덮습니다. 아이콘은 글꼴로 그리므로 뺍니다.
+      /* react-native-web 과 화면 이동기가 글마다 기본 글꼴을 적어 넣어 !important 로 덮습니다.
          발음 기호처럼 이 글꼴에 없는 글자는 기기 글꼴로 보입니다 */
       body,
-      #root *:not([style*="material-community"]) {
+      #root * {
         font-family:
           "Vocanism Round",
           -apple-system,
@@ -181,9 +187,12 @@
       }
     </style>
     <style>
+      /* 우주 장면이 뜨기 전에도 같은 하늘이 보이게 그림으로 깔아 둡니다(art/index.html 에서 뽑음) */
       body,
       #splash {
-        background: #070a1c;
+        background:
+          linear-gradient(#070a1c 12px, transparent 110px),
+          #070a1c url("/app/space/sky.webp") center / cover;
       }
       /* 맨 위 띠(#top-edge)보다 앞에 그려 띠를 가립니다. 화면에 고정(fixed)하지 않는 것은,
          고정해 두면 iPhone 이 시계 줄을 이 화면의 색으로 먼저 칠하기 때문입니다 */

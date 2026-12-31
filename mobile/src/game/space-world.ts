@@ -74,6 +74,13 @@ const NEAR = { size: 0.27, offset: new Vector3(0.48, -0.6, 0.5) };
 // 문제를 낼 때 화면의 빈자리에 담을 높이와 폭
 const NEAR_BOX = { height: 1.5, width: 1.42 };
 
+// 다음 별로 건너가기(초): 두 별이 다 보이게 물러나고, FLY 동안 달토끼가 선을 그으며 건너고, CLOSE 부터 다가갑니다
+const FLY = [0.3, 1.15];
+const CLOSE = 1.05;
+const TRIP = 1.9;
+// 두 별 밖으로 더 보일 폭(왼쪽, 오른쪽의 달토끼, 위, 아래의 달토끼)과 가장 멀리 물러나는 거리
+const TRIP_ROOM = { left: 0.4, right: 1, up: 0.45, down: 0.8, far: 16 };
+
 // 별의 겉과 스스로 내는 빛: 꺼짐, 흐려짐, 켜짐
 const OFF = [new Color("#6f7cb4"), new Color("#0d1230")];
 const FAINT = [new Color("#c79a5c"), new Color("#4a2f10")];
@@ -106,6 +113,8 @@ type Node = {
   goal: number;
   // 막 켜졌을 때 번쩍임(1 → 0)
   flash: number;
+  // 지금 크기(묻는 별은 크고 나머지는 작음)
+  size: number;
 };
 type Link = {
   mesh: Mesh<BufferGeometry, MeshBasicMaterial>;
@@ -128,7 +137,13 @@ function makeLayer() {
   return { host, canvas, labels };
 }
 
-export function createWorld({ onLost }: { onLost: () => void }) {
+export function createWorld({
+  onDrawn,
+  onLost,
+}: {
+  onDrawn: () => void;
+  onLost: () => void;
+}) {
   const { host, canvas, labels } = makeLayer();
   let renderer: WebGLRenderer;
   try {
@@ -244,6 +259,19 @@ export function createWorld({ onLost }: { onLost: () => void }) {
   // ---- 가까운 별자리
   const body = starShape();
   const thread = new CylinderGeometry(0.012, 0.012, 1, 8);
+  // 두 자리를 잇게 놓습니다. 별에 닿지 않을 만큼(gap) 짧게
+  const stretch = (mesh: Mesh, a: Vector3, b: Vector3, gap: number) => {
+    mesh.position.copy(a).lerp(b, 0.5);
+    mesh.quaternion.setFromUnitVectors(UP, v.copy(b).sub(a).normalize());
+    mesh.scale.y = Math.max(0.01, a.distanceTo(b) - gap);
+  };
+  // 달토끼가 건너온 길
+  const trail = new Mesh(
+    thread,
+    new MeshBasicMaterial({ color: "#ffd48a", transparent: true }),
+  );
+  trail.visible = false;
+  scene.add(trail);
   let nodes: Node[] = [];
   let links: Link[] = [];
   let shape = "";
@@ -322,6 +350,7 @@ export function createWorld({ onLost }: { onLost: () => void }) {
           light,
           goal: light,
           flash: 0,
+          size: 1,
         };
       });
       framed = false;
@@ -413,6 +442,15 @@ export function createWorld({ onLost }: { onLost: () => void }) {
     turn: -0.28,
   };
   const spot = new Vector3();
+  // 앞 문제의 별에서 지금 묻는 별로 건너가는 중(time 은 떠난 뒤로 지난 시간)
+  type Trip = {
+    from: Node;
+    to: Node;
+    eye: Vector3;
+    start: Vector3;
+    time: number;
+  };
+  let trip: Trip | null = null;
   let width = 1;
   let height = 1;
 
@@ -472,6 +510,28 @@ export function createWorld({ onLost }: { onLost: () => void }) {
         ((top + bottom) / 2 - 0.5) * 2 * far * tan(),
       SKY.z + far,
     );
+    if (trip) aimTrip(trip, bottom - top, (top + bottom) / 2 - 0.5);
+  }
+
+  // 떠난 별과 갈 별, 그 옆의 달토끼가 빈자리에 다 들어오는 카메라 자리
+  function aimTrip({ from, to, eye }: Trip, share: number, shift: number) {
+    const [a, b] = [from.place, to.place];
+    const left = Math.min(a.x, b.x) - TRIP_ROOM.left;
+    const right = Math.max(a.x, b.x) + TRIP_ROOM.right;
+    const low = Math.min(a.y, b.y) - TRIP_ROOM.down;
+    const high = Math.max(a.y, b.y) + TRIP_ROOM.up;
+    const far = Math.min(
+      TRIP_ROOM.far,
+      Math.max(
+        (high - low) / (share * 2 * tan()),
+        (right - left) / (2 * tan() * camera.aspect),
+      ),
+    );
+    eye.set(
+      (left + right) / 2,
+      (low + high) / 2 + shift * 2 * far * tan(),
+      SKY.z + far,
+    );
   }
 
   function resize() {
@@ -506,8 +566,16 @@ export function createWorld({ onLost }: { onLost: () => void }) {
     const flying = stage === "ask";
     const sad = mood === "wrong";
     const glad = mood === "right" || stage === "finish";
+    // 기울기를 정할 빠르기. 건너갈 때는 출발과 도착에서 0 이고 가운데에서 가장 큽니다
     speed.copy(goal.hero).sub(now.hero);
-    now.hero.lerp(goal.hero, toward(dt, 3.2));
+    if (trip && trip.time < TRIP) {
+      const gone = MathUtils.smoothstep(trip.time, FLY[0], FLY[1]);
+      now.hero.lerpVectors(trip.start, goal.hero, gone);
+      speed
+        .copy(goal.hero)
+        .sub(trip.start)
+        .multiplyScalar(2 * gone * (1 - gone));
+    } else now.hero.lerp(goal.hero, toward(dt, 3.2));
     now.size += (goal.size - now.size) * toward(dt, 3.2);
     const turn = stage === "home" ? -0.28 : stage === "finish" ? 0 : -0.42;
     now.turn += (turn - now.turn) * toward(dt, 3);
@@ -559,7 +627,21 @@ export function createWorld({ onLost }: { onLost: () => void }) {
   function lightStars(dt: number) {
     const asking = view.stage === "ask";
     const away = view.stage === "away";
+    const moving = !!trip && trip.time < TRIP;
+    const back = !!trip && trip.time < CLOSE;
     ripple.visible = false;
+    trail.visible = asking && !!trip;
+    if (trip) {
+      const { from, to, time } = trip;
+      const gone = MathUtils.smoothstep(time, FLY[0], FLY[1]);
+      spot.copy(from.place).lerp(to.place, gone);
+      stretch(trail, from.place, spot, STAR);
+      // 가까이서도 멀리서도 같은 굵기로 보이게
+      trail.scale.x = trail.scale.z = (now.eye.z - SKY.z) * 0.2;
+      // 다 건너면 어디서 왔는지 보일 만큼만 남깁니다
+      trail.material.opacity =
+        1 - 0.7 * MathUtils.smoothstep(time, CLOSE, TRIP);
+    }
     for (const node of nodes) {
       node.light += (node.goal - node.light) * toward(dt, 6);
       node.flash = Math.max(0, node.flash - dt * 1.3);
@@ -579,11 +661,19 @@ export function createWorld({ onLost }: { onLost: () => void }) {
         1,
         0.16 + 0.5 * light + 0.35 * beckon + 0.4 * flash,
       );
-      star.scale.setScalar(
-        STAR *
-          (asking ? (asked ? 1.3 : 0.45) : 1) *
-          (1 + 0.1 * beckon + 0.5 * flash),
-      );
+      // 문제를 낼 때 다른 별은 글을 가리지 않게 작게, 건너가는 동안은 어디인지 보이게 조금 크게
+      const end = asked || (back && node === trip?.from);
+      const size = !asking
+        ? 1
+        : end
+        ? moving
+          ? 1.7
+          : 1.3
+        : moving
+        ? 0.8
+        : 0.45;
+      node.size += (size - node.size) * toward(dt, 5);
+      star.scale.setScalar(STAR * node.size * (1 + 0.1 * beckon + 0.5 * flash));
       star.rotation.set(
         0.18 * Math.sin(phase * 0.8),
         0.5 * Math.sin(phase) + Math.PI * 2 * flash ** 2,
@@ -606,11 +696,9 @@ export function createWorld({ onLost }: { onLost: () => void }) {
       const { mesh } = link;
       const [a, b] = [link.a.group.position, link.b.group.position];
       mesh.material.opacity = away ? 0 : link.shown;
-      mesh.position.copy(a).lerp(b, 0.5);
-      mesh.quaternion.setFromUnitVectors(UP, v.copy(b).sub(a).normalize());
-      // 별에 닿지 않을 만큼 짧게, 가까이서는 가늘게
-      const thin = asking ? 0.5 : 1;
-      mesh.scale.set(thin, Math.max(0.01, a.distanceTo(b) - STAR * 3), thin);
+      stretch(mesh, a, b, STAR * 3);
+      // 가까이서는 가늘게
+      mesh.scale.x = mesh.scale.z = asking && !moving ? 0.5 : 1;
     }
   }
 
@@ -639,7 +727,9 @@ export function createWorld({ onLost }: { onLost: () => void }) {
     clock += dt;
     judge(passed);
 
-    now.eye.lerp(goal.eye, toward(dt, 3));
+    if (trip) trip.time += dt;
+    const back = !!trip && trip.time < CLOSE;
+    now.eye.lerp(back ? trip!.eye : goal.eye, toward(dt, back ? 5 : 3.5));
     camera.position.copy(now.eye);
     moveHero(dt);
     lightStars(dt);
@@ -661,6 +751,7 @@ export function createWorld({ onLost }: { onLost: () => void }) {
     renderer.render(scene, camera);
     placeLabels();
     host.dataset.ready = "true";
+    onDrawn();
 
     restless = Math.max(
       now.eye.distanceTo(goal.eye),
@@ -686,8 +777,10 @@ export function createWorld({ onLost }: { onLost: () => void }) {
     } else renderer.shadowMap.enabled = sun.castShadow = false;
   }
 
+  // 무엇을 보여 줄지 듣기 전에는 그리지 않습니다
+  let first = true;
   function wake() {
-    if (request || document.hidden) return;
+    if (first || request || document.hidden) return;
     last = performance.now();
     restless = 1;
     request = requestAnimationFrame(frame);
@@ -707,14 +800,34 @@ export function createWorld({ onLost }: { onLost: () => void }) {
   canvas.addEventListener("webglcontextlost", lost);
   watch.observe(host);
   resize();
-  let first = true;
+  // 셰이더도 미리 만들어 둡니다
+  renderer.compile(scene, camera);
+
+  // 별 하나를 묻다가 다른 별 하나로 넘어가면 건너가는 모습을 보여 줍니다
+  const askedOne = ({ stage, focus }: SpaceView) =>
+    stage === "ask" && focus?.length === 1 ? focus[0] : null;
 
   return {
     show(next: SpaceView) {
       if (next.kin !== view.kin) framed = false;
+      const [left, asked] = [askedOne(view), askedOne(next)];
       view = next;
       if (next.stars) setStars(next.stars);
       if (next.past) setPast(next.past);
+      if (left !== asked) {
+        const from = nodes.find((n) => n.id === left);
+        const to = nodes.find((n) => n.id === asked);
+        trip =
+          from && to
+            ? {
+                from,
+                to,
+                eye: new Vector3(),
+                start: now.hero.clone(),
+                time: 0,
+              }
+            : null;
+      }
       aim();
       // 처음에는 날아오지 않고 그 자리에서 시작합니다
       if (first) {

@@ -1,4 +1,3 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, Stack, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
@@ -6,6 +5,7 @@ import { FlatList, StyleSheet, Text, View } from "react-native";
 import { Button } from "@/components/button";
 import { confirm } from "@/components/confirm";
 import { Footer } from "@/components/footer";
+import { Icon } from "@/components/icon";
 import { MasteryRing } from "@/components/mastery-ring";
 import { Pressable } from "@/components/pressable";
 import { useScreenFit } from "@/components/screen-fit";
@@ -150,7 +150,7 @@ export default function Decks() {
             }
           >
             {picked ? (
-              <MaterialCommunityIcons
+              <Icon
                 name={picked.has(item.id) ? "check-circle" : "circle-outline"}
                 size={32}
                 color={picked.has(item.id) ? colors.primary : colors.idle}

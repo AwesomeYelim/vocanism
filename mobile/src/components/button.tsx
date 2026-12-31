@@ -1,13 +1,13 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { StyleSheet, Text, type ViewStyle } from "react-native";
 
+import { Icon, type IconName } from "@/components/icon";
 import { Pressable } from "@/components/pressable";
 import { colors } from "@/components/theme";
 import type { UiSound } from "@/game/sound";
 
 type Props = {
   title: string;
-  icon?: keyof typeof MaterialCommunityIcons.glyphMap;
+  icon?: IconName;
   onPress: () => void;
   // primary 는 한 화면에 하나뿐인 큰 단추
   variant?: "primary" | "plain" | "danger";
@@ -45,7 +45,7 @@ export function Button({
         style,
       ]}
     >
-      {icon && <MaterialCommunityIcons name={icon} size={20} color={color} />}
+      {icon && <Icon name={icon} size={20} color={color} />}
       <Text
         style={[styles.text, variant === "primary" && styles.big, { color }]}
       >

@@ -1,4 +1,3 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
   router,
   Stack,
@@ -12,6 +11,7 @@ import { Button } from "@/components/button";
 import { ChipBar } from "@/components/chip-bar";
 import { confirm } from "@/components/confirm";
 import { Footer } from "@/components/footer";
+import { Icon } from "@/components/icon";
 import { Pressable } from "@/components/pressable";
 import { SpeakButton } from "@/components/speak-button";
 import { colors, column, GAP, radius } from "@/components/theme";
@@ -132,11 +132,7 @@ export default function DeckScreen() {
               hitSlop={10}
               style={styles.trash}
             >
-              <MaterialCommunityIcons
-                name="trash-can-outline"
-                size={22}
-                color={colors.text}
-              />
+              <Icon name="trash-can-outline" size={22} color={colors.text} />
             </Pressable>
           ),
         }}
@@ -159,7 +155,7 @@ export default function DeckScreen() {
                       accessibilityLabel={`${l.index + 1}번째 별자리`}
                       style={styles.chip}
                     >
-                      <MaterialCommunityIcons
+                      <Icon
                         name="star-four-points"
                         size={18}
                         color={
@@ -240,7 +236,7 @@ export default function DeckScreen() {
                   <Text style={styles.note}>확인 필요 · 눌러서 고치기</Text>
                 )}
               </View>
-              <MaterialCommunityIcons
+              <Icon
                 name="pencil-outline"
                 size={18}
                 color={colors.idle}

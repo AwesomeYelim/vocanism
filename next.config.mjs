@@ -38,6 +38,14 @@ const nextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
       },
+      // 앱의 코드와 딸린 파일은 내용이 바뀌면 이름도 바뀌므로 역시 다시 묻지 않습니다(파일마다 새것인지 묻느라 다시 열 때도 늦었음).
+      // 이름이 그대로인 그림(space/)과 효과음(sfx/)은 넣지 않습니다
+      ...['/app/_expo/static/:path*', '/app/assets/:path*'].map((source) => ({
+        source,
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      })),
     ];
   },
   // 화면은 앱(/app) 하나로 통일합니다. 예전 웹 화면 주소는 같은 내용이 있는 앱 화면으로 보냅니다
