@@ -1,35 +1,38 @@
 import {
   ACESFilmicToneMapping,
-  AdditiveBlending,
-  BufferAttribute,
   BufferGeometry,
+  CatmullRomCurve3,
   Color,
   CubeCamera,
-  CylinderGeometry,
   DirectionalLight,
+  Fog,
   Group,
   HalfFloatType,
-  LineBasicMaterial,
-  LineSegments,
+  IcosahedronGeometry,
+  InstancedMesh,
+  type Material,
   MathUtils,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
+  MeshPhysicalMaterial,
   MeshStandardMaterial,
   PCFShadowMap,
   PerspectiveCamera,
   PMREMGenerator,
+  PointLight,
+  Quaternion,
   RepeatWrapping,
-  RingGeometry,
   Scene,
-  type Sprite,
   SRGBColorSpace,
   TextureLoader,
+  TubeGeometry,
   Vector3,
   WebGLCubeRenderTarget,
   WebGLRenderer,
 } from "three";
 
-import { joints, layout } from "@/game/constellation";
+import { type Creature, creature, kindOf } from "@/game/creatures";
 import {
   glow,
   hash,
@@ -41,52 +44,64 @@ import {
   starPoints,
   starShape,
 } from "@/game/models";
-import { DIM, type SpaceStar, type SpaceView } from "@/game/space-view";
+import { cloudSea, type Sea } from "@/game/sea";
+import type { SpaceView, SpaceWord } from "@/game/space-view";
 
-// 우주 장면 하나. 단어의 별자리(가까이), 배운 별자리들(먼 하늘), 작은 달과 달토끼가 한 공간에 있고
-// 화면이 바뀌면 카메라와 달토끼가 그 자리로 날아갑니다
+// 우주 장면 하나. 작은 달에 앉은 달토끼가 구름 바다에서 단어를 낚고, 낚은 것들은 하늘에서 헤엄칩니다.
+// 화면이 바뀌면 카메라가 글과 단추 사이의 빈자리에 달토끼와 찌가 다 들어오게 움직입니다
 
 const BASE = `${process.env.EXPO_BASE_URL ?? ""}/space/`;
 const FOV = 40;
 // 이보다 좁은 화면에서는 좌우가 잘리지 않게 더 넓게 봅니다
 const NARROW = 0.462;
 const HALF = Math.tan(MathUtils.degToRad(FOV / 2));
+// 바다를 내려다보는 각도
+const PITCH = 0.18;
 
-// 별자리가 뜨는 깊이와, 폭의 절반
-const SKY = { z: -6, w: 2.1 };
-// 별이 적으면 이 간격보다 벌어지지 않게 줄입니다
-const GAP_Y = 0.8;
-const STAR = 0.17;
-// 먼 하늘
-const FAR_Z = -42;
-const FAR_SIZE = 1.5;
-
-// 집에 있을 때: 카메라까지의 거리, 달의 맨 위, 달토끼의 크기.
-// 달토끼는 빈자리 높이의 share 를 넘지 않게 작아집니다
-const HOME = { far: 13, ground: -1.5, size: 0.84, share: 0.45 };
-// 크기 1 인 달토끼의 키(발끝에서 귀 끝)와, 발끝에서 가운데까지
-const TALL = 3.65;
-const FEET = 0.335;
+// 달토끼, 낚싯대, 찌가 다 들어오는 칸: 가운데, 높이, 폭
+const BOX = { middle: new Vector3(0.1, 0.95, 0), tall: 2.75, wide: 3.2 };
+// 칸을 보는 거리. 빈자리가 아주 작을 때는 다 담지 않고 달토끼가 보이는 데서 멈춥니다
+const DISTANCE = { near: 8.2, far: 14, finish: 19 };
+// 판 끝에 달토끼가 빈자리 높이에서 차지하는 만큼(나머지는 낚은 것들)
+const FINISH_SHARE = 0.4;
 // 화면이 자리를 알려 주기 전(주소로 문제 화면을 바로 열 때)의 빈자리
 const ZONE: [number, number] = [0.08, 0.84];
-// 문제를 낼 때 달토끼의 크기와, 별에서 떨어진 자리
-const NEAR = { size: 0.27, offset: new Vector3(0.48, -0.6, 0.5) };
-// 문제를 낼 때 화면의 빈자리에 담을 높이와 폭
-const NEAR_BOX = { height: 1.5, width: 1.42 };
 
-// 다음 별로 건너가기(초): 두 별이 다 보이게 물러나고, FLY 동안 달토끼가 선을 그으며 건너고, CLOSE 부터 다가갑니다
-const FLY = [0.3, 1.15];
-const CLOSE = 1.05;
-const TRIP = 1.9;
-// 두 별 밖으로 더 보일 폭(왼쪽, 오른쪽의 달토끼, 위, 아래의 달토끼)과 가장 멀리 물러나는 거리
-const TRIP_ROOM = { left: 0.4, right: 1, up: 0.45, down: 0.8, far: 16 };
+// 찌가 뜨는 자리와, 달토끼가 앉은 자리
+const FLOAT = { x: 0.95, z: 0.9 };
+const SEAT = new Vector3(-0.86, 0.79, 0.12);
+const HERO_SIZE = 0.42;
+// 구름 밑의 것들이 기다리는 자리(묻는 단어가 여럿일 때 찌 둘레)
+const NEARBY = [
+  [0.95, 0.75],
+  [0.3, 1.25],
+  [1.55, 1.2],
+  [0.65, 1.95],
+  [1.35, 2],
+];
 
-// 별의 겉과 스스로 내는 빛: 꺼짐, 흐려짐, 켜짐
-const OFF = [new Color("#6f7cb4"), new Color("#0d1230")];
-const FAINT = [new Color("#c79a5c"), new Color("#4a2f10")];
-const LIT = [new Color("#ffd069"), new Color("#ffae2b")];
-const HALO_OFF = new Color("#6f86d6");
-const HALO_LIT = new Color("#ffc868");
+// 찌를 거두고(REEL 초) 다시 던집니다(CAST 초 뒤 물에 닿음)
+const REEL = 0.22;
+const CAST = 0.55;
+// 낚인 것이 튀어 올라 매달려 있다가(HANG 초까지) 하늘로 갑니다(FLY 초에 닿음)
+const RISE = 0.6;
+const HANG = 0.95;
+const FLY = 2.3;
+const PEAK = new Vector3(0.7, 1.25, 1.7);
+const PEAK_SIZE = 0.72;
+
+// 하늘에서 헤엄치는 깊이와 길이(화면의 점 수)
+const SKY = {
+  home: { z: -2, size: 46 },
+  ask: { z: -9, size: 26 },
+  finish: { z: -2, size: 42 },
+};
+// 이보다 많으면 첫 화면에는 다 띄우지 않습니다
+const HOME_MAX = 9;
+
+// 튀는 구름과 별 조각
+const PUFFS = 20;
+const STARS = 36;
 
 // 이 시간(ms)보다 오래 걸리는 화면이 이어지면 덜 촘촘하게 그립니다.
 // iPhone 의 절전 모드는 빠른 기기도 초당 30번(33ms)으로 묶으므로 그보다 길게 잡습니다
@@ -95,34 +110,21 @@ const FRAMES_TO_JUDGE = 45;
 // 움직임이 없을 때는 초당 30번만 그려 배터리를 아낍니다
 const REST_FRAME = 30;
 
-const UP = new Vector3(0, 1, 0);
-
 // 매 화면 값이 목표로 다가가는 정도(dt 가 달라도 빠르기가 같게)
 const toward = (dt: number, speed: number) => 1 - Math.exp(-dt * speed);
+const { clamp, lerp, smoothstep } = MathUtils;
 
-type Node = {
-  id: string;
-  group: Group;
-  star: Mesh<BufferGeometry, MeshStandardMaterial>;
-  halo: Sprite;
-  label: HTMLElement;
-  // 갈 자리
+type Swimmer = SpaceWord & {
+  body: Creature;
+  // 화면에서 헤엄칠 자리와 크기
   place: Vector3;
-  // 지금 밝기와 갈 밝기
-  light: number;
-  goal: number;
-  // 막 켜졌을 때 번쩍임(1 → 0)
-  flash: number;
-  // 지금 크기(묻는 별은 크고 나머지는 작음)
   size: number;
-};
-type Link = {
-  mesh: Mesh<BufferGeometry, MeshBasicMaterial>;
-  a: Node;
-  b: Node;
-  shown: number;
-  // 같은 어근의 별을 이은 선
-  kin: boolean;
+  // 낚인 뒤 지난 시간(하늘에 있던 것은 FLY)
+  time: number;
+  // 하늘로 떠나기 시작한 자리
+  from: Vector3;
+  seed: number;
+  name: HTMLElement;
 };
 
 function makeLayer() {
@@ -135,6 +137,48 @@ function makeLayer() {
   host.append(canvas, labels);
   document.body.prepend(host);
   return { host, canvas, labels };
+}
+
+// 점 여러 개를 지나는 가는 대롱. 모양이 바뀌면 이미 있는 점만 옮깁니다
+function pipe(radius: number, material: Material) {
+  const STEPS = 14;
+  const AROUND = 6;
+  const curve = new CatmullRomCurve3([
+    new Vector3(),
+    new Vector3(0, 1, 0),
+    new Vector3(0, 2, 0),
+  ]);
+  const mesh = new Mesh(
+    new TubeGeometry(curve, STEPS, radius, AROUND),
+    material,
+  );
+  mesh.frustumCulled = false;
+  const [center, out, side, up] = [0, 0, 0, 0].map(() => new Vector3());
+  return {
+    mesh,
+    bend(points: Vector3[]) {
+      curve.points = points;
+      const { position, normal } = mesh.geometry.attributes;
+      for (let i = 0; i <= STEPS; i++) {
+        curve.getPoint(i / STEPS, center);
+        curve.getTangent(i / STEPS, out);
+        side.set(0, 0, 1).cross(out).normalize();
+        up.copy(out).cross(side);
+        for (let j = 0; j <= AROUND; j++) {
+          const a = (j / AROUND) * Math.PI * 2;
+          const at = i * (AROUND + 1) + j;
+          out
+            .copy(side)
+            .multiplyScalar(Math.cos(a))
+            .addScaledVector(up, Math.sin(a));
+          normal.setXYZ(at, out.x, out.y, out.z);
+          out.multiplyScalar(radius).add(center);
+          position.setXYZ(at, out.x, out.y, out.z);
+        }
+      }
+      position.needsUpdate = normal.needsUpdate = true;
+    },
+  };
 }
 
 export function createWorld({
@@ -162,7 +206,8 @@ export function createWorld({
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 400);
   const pmrem = new PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(lampRoom(), 0.03).texture;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.5;
+  scene.fog = new Fog("#0b1230");
   pmrem.dispose();
 
   // ---- 하늘. 성운은 한 번만 그려 두고 입힙니다
@@ -174,15 +219,15 @@ export function createWorld({
   cloud.geometry.dispose();
   cloud.material.dispose();
   const sky = new Group();
-  const STARS = 3200;
+  const SPECKS = 3200;
   const speck = {
-    positions: new Float32Array(STARS * 3),
-    size: new Float32Array(STARS),
-    warm: new Float32Array(STARS),
-    light: new Float32Array(STARS),
+    positions: new Float32Array(SPECKS * 3),
+    size: new Float32Array(SPECKS),
+    warm: new Float32Array(SPECKS),
+    light: new Float32Array(SPECKS),
   };
   const v = new Vector3();
-  for (let i = 0; i < STARS; i++) {
+  for (let i = 0; i < SPECKS; i++) {
     v.set(hash(i, 1, 5) - 0.5, hash(i, 2, 5) - 0.5, hash(i, 3, 5) - 0.5)
       .normalize()
       .multiplyScalar(150)
@@ -195,25 +240,26 @@ export function createWorld({
   sky.add(skyDome(cube.texture), specks);
   scene.add(sky);
 
-  const sun = new DirectionalLight("#fff0d8", 2.6);
+  const sun = new DirectionalLight("#fff0d8", 2.5);
+  sun.position.set(-5, 8, 7);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
   Object.assign(sun.shadow.camera, {
-    left: -3,
-    right: 3,
-    top: 3,
+    left: -4,
+    right: 4,
+    top: 4,
     bottom: -3,
     near: 1,
-    far: 30,
+    far: 26,
   });
   sun.shadow.radius = 4;
   sun.shadow.bias = -0.0008;
   sun.shadow.normalBias = 0.02;
-  const back = new DirectionalLight("#7fa2ff", 1.5);
+  const back = new DirectionalLight("#7fa2ff", 1.6);
   back.position.set(6, 3, -8);
-  scene.add(sun, sun.target, back);
+  scene.add(sun, back);
 
-  // ---- 행성: 달토끼가 사는 달과 멀리 보이는 둘
+  // ---- 달토끼가 앉은 작은 달과, 멀리 보이는 고리 행성
   const loader = new TextureLoader();
   const surface = (name: string, color = true) => {
     const texture = loader.load(`${BASE}${name}.webp`);
@@ -223,315 +269,355 @@ export function createWorld({
     return texture;
   };
   const moon = planet({
-    radius: 3,
+    radius: 1.05,
     map: surface("moon"),
     bump: surface("moon-bump", false),
-    bumpScale: 7,
+    bumpScale: 4,
     rim: "#9db8ff",
   });
-  moon.position.set(0, -4.5, 0);
+  // 무늬가 한 점으로 모이는 양 극이 안 보이게 축을 눕힙니다
+  moon.ball.rotation.set(0, 1.3, Math.PI / 2);
+  moon.position.set(-1, -0.42, 0);
   const amber = planet({
-    radius: 1.3,
+    radius: 1.5,
     map: surface("amber"),
     rim: "#ffcf96",
     ring: "#e9cfa4",
   });
-  amber.position.set(-4.6, -1.2, -16);
-  const mint = planet({ radius: 0.5, map: surface("mint"), rim: "#8ff0e0" });
-  mint.position.set(4.2, -2.1, -13);
-  scene.add(moon, amber, mint);
+  amber.position.set(0, 2.3, -19);
+  amber.traverse((part) => {
+    if (part instanceof Mesh) part.material.fog = false;
+  });
+  scene.add(moon, amber);
 
-  // ---- 달토끼와, 별이 켜질 때 퍼지는 고리
+  // ---- 구름 바다. 넓은 화면으로 바뀌면 옆으로 더 넓게 다시 깝니다
+  let sea: Sea | null = null;
+  let seaAspect = 0;
+  // 구름 밑을 지나는 것이 비추는 빛
+  const below = new PointLight("#ffc868", 0, 3.4, 1.4);
+  scene.add(below);
+  function spreadSea(aspect: number) {
+    if (aspect <= seaAspect) return;
+    if (sea) {
+      scene.remove(sea.mesh);
+      sea.dispose();
+    }
+    seaAspect = aspect;
+    sea = cloudSea(aspect);
+    scene.add(sea.mesh);
+  }
+
+  // ---- 달토끼: 달 끝에 앉아 두 손으로 낚싯대를 듭니다. 등은 옆에 내려놓습니다
   const hero = rabbit();
+  hero.scale.setScalar(HERO_SIZE);
+  hero.legs.forEach((leg, i) => leg.rotation.set(-1.25, i ? 0.22 : -0.22, 0));
   scene.add(hero);
-  const ripple = new Mesh(
-    new RingGeometry(0.975, 1, 96),
+  scene.attach(hero.lamp);
+  hero.lamp.scale.setScalar(0.34);
+  hero.lamp.rotation.set(0, 0, 0);
+  hero.lamp.position.set(-1.62, 0.67, 0.42);
+  const shiny = (color: string, emissive: string, power: number) =>
+    new MeshPhysicalMaterial({
+      color,
+      emissive,
+      emissiveIntensity: power,
+      roughness: 0.42,
+      clearcoat: 0.6,
+      fog: false,
+    });
+  const rod = pipe(0.021, shiny("#d9a441", "#d9a441", 0.1));
+  rod.mesh.castShadow = true;
+  const line = pipe(
+    0.0055,
     new MeshBasicMaterial({
-      color: "#ffe2a0",
-      blending: AdditiveBlending,
+      color: "#fff0c8",
       transparent: true,
-      depthWrite: false,
+      opacity: 0.8,
+      fog: false,
     }),
   );
-  ripple.visible = false;
-  scene.add(ripple);
+  // 별 모양의 찌
+  const star = starShape();
+  const float = new Mesh(star, shiny("#ffd069", "#ffae2b", 0.55));
+  float.scale.setScalar(0.1);
+  const floatGlow = glow("#ffc868", 0.6, 0.6);
+  scene.add(rod.mesh, line.mesh, float, floatGlow);
 
-  // ---- 가까운 별자리
-  const body = starShape();
-  const thread = new CylinderGeometry(0.012, 0.012, 1, 8);
-  // 두 자리를 잇게 놓습니다. 별에 닿지 않을 만큼(gap) 짧게
-  const stretch = (mesh: Mesh, a: Vector3, b: Vector3, gap: number) => {
-    mesh.position.copy(a).lerp(b, 0.5);
-    mesh.quaternion.setFromUnitVectors(UP, v.copy(b).sub(a).normalize());
-    mesh.scale.y = Math.max(0.01, a.distanceTo(b) - gap);
+  // ---- 튀는 구름과 별 조각
+  const bit = () => ({
+    at: new Vector3(),
+    speed: new Vector3(),
+    life: 0,
+    size: 0,
+  });
+  const puffs = {
+    mesh: new InstancedMesh(
+      new IcosahedronGeometry(1, 2),
+      new MeshStandardMaterial({ color: "#8d9bc8", roughness: 1 }),
+      PUFFS,
+    ),
+    bits: Array.from({ length: PUFFS }, bit),
   };
-  // 달토끼가 건너온 길
-  const trail = new Mesh(
-    thread,
-    new MeshBasicMaterial({ color: "#ffd48a", transparent: true }),
+  const sparks = {
+    mesh: new InstancedMesh(star, new MeshBasicMaterial({ fog: false }), STARS),
+    bits: Array.from({ length: STARS }, bit),
+  };
+  const [gold, cream] = ["#ffd069", "#fff3d0"].map((color) =>
+    new Color(color).multiplyScalar(1.3),
   );
-  trail.visible = false;
-  scene.add(trail);
-  let nodes: Node[] = [];
-  let links: Link[] = [];
-  let shape = "";
-  // 지금 별들의 자리를 이 화면에 맞춰 정했는지
-  let framed = false;
-
-  // 별자리를 화면 높이의 top~bottom 에 놓습니다(eyeY 는 첫 화면 카메라의 높이)
-  function placeStars(eyeY: number, top: number, bottom: number) {
-    const tall = 2 * (HOME.far - SKY.z) * tan();
-    const half = Math.min(
-      ((bottom - top) * tall) / 2,
-      ((nodes.length - 1) * GAP_Y) / 2,
-    );
-    const middle = eyeY - ((top + bottom) / 2 - 0.5) * tall;
-    // 넓은 화면에서는 옆으로 더 펼칩니다
-    const wide = SKY.w * MathUtils.clamp(camera.aspect / 0.5, 1, 1.7);
-    layout(nodes.map((n) => n.id)).forEach((spot, i) =>
-      nodes[i].place.set(spot.x * wide, middle + spot.y * half, SKY.z),
-    );
+  sparks.bits.forEach((_, i) =>
+    sparks.mesh.setColorAt(i, i % 3 ? gold : cream),
+  );
+  for (const { mesh } of [puffs, sparks]) {
+    mesh.frustumCulled = false;
+    mesh.visible = false;
+    scene.add(mesh);
   }
-
-  // 자리를 정한 별들을 가까운 것끼리 잇습니다
-  function joinStars() {
-    for (const { mesh } of links) {
-      scene.remove(mesh);
-      mesh.material.dispose();
-    }
-    const join = (a: Node, b: Node, kin: boolean) => {
-      const mesh = new Mesh(
-        thread,
-        new MeshBasicMaterial({
-          color: kin ? "#7ff0da" : "#ffd48a",
-          transparent: true,
-        }),
-      );
-      scene.add(mesh);
-      return { mesh, a, b, shown: 0, kin };
-    };
-    const same = nodes.filter((n) => view.kin?.includes(n.id));
-    links = [
-      ...joints(nodes.map((n) => n.place)).map(([a, b]) =>
-        join(nodes[a], nodes[b], false),
-      ),
-      ...same.slice(1).map((n, i) => join(same[i], n, true)),
-    ];
-  }
-
-  function setStars(stars: SpaceStar[]) {
-    const next = stars.map((s) => s.id).join();
-    if (next !== shape) {
-      shape = next;
-      for (const node of nodes) {
-        scene.remove(node.group);
-        node.label.remove();
-        node.star.material.dispose();
-        node.halo.material.dispose();
-      }
-      nodes = stars.map(({ id, light }) => {
-        const group = new Group();
-        const star = new Mesh(
-          body,
-          new MeshStandardMaterial({ roughness: 0.4 }),
+  function splash({ x, z }: { x: number; z: number }, big: number) {
+    for (const [group, lift, least, more] of [
+      [puffs, 1.4, 0.035, 0.06],
+      [sparks, 2.1, 0.035, 0.05],
+    ] as const) {
+      group.mesh.visible = true;
+      for (const one of group.bits) {
+        const a = Math.random() * Math.PI * 2;
+        const out = (0.4 + Math.random() * 0.9) * big;
+        one.at.set(x, 0.1, z);
+        one.speed.set(
+          Math.cos(a) * out,
+          lift * (0.6 + Math.random() * 0.8) * Math.sqrt(big),
+          Math.sin(a) * out * 0.7,
         );
-        const halo = glow("#ffffff", 1.1);
-        group.add(star, halo);
-        scene.add(group);
-        const label = document.createElement("span");
-        labels.append(label);
-        return {
-          id,
-          group,
-          star,
-          halo,
-          label,
-          place: new Vector3(),
-          light,
-          goal: light,
-          flash: 0,
-          size: 1,
-        };
-      });
-      framed = false;
+        one.life = 1;
+        one.size = (least + Math.random() * more) * Math.sqrt(big);
+      }
     }
-    stars.forEach(({ light, label }, i) => {
-      const node = nodes[i];
-      if (light === 1 && node.goal < 1) node.flash = 1;
-      node.goal = light;
-      node.label.textContent = label ?? "";
-    });
+  }
+  const matrix = new Matrix4();
+  const spin = new Quaternion();
+  const axis = new Vector3(0.5, 0.8, 0.33).normalize();
+  const scale = new Vector3();
+  function moveBits(dt: number) {
+    for (const { mesh, bits } of [puffs, sparks]) {
+      if (!mesh.visible) continue;
+      bits.forEach((one, i) => {
+        one.life = Math.max(0, one.life - dt / 1.15);
+        one.speed.y -= 4.4 * dt;
+        one.at.addScaledVector(one.speed, dt);
+        spin.setFromAxisAngle(axis, clock * 6 + i);
+        scale.setScalar(one.size * smoothstep(one.life, 0, 0.5));
+        mesh.setMatrixAt(i, matrix.compose(one.at, spin, scale));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.visible = bits.some((one) => one.life > 0);
+    }
   }
 
-  // ---- 먼 하늘의 별자리들. 가운데에서 바깥으로 돌아 나가며 하나씩 놓습니다
-  const past = new Group();
-  scene.add(past);
-  let pastShape: SpaceStar[][] | undefined;
-  let pastPoints: ReturnType<typeof starPoints> | null = null;
-
-  function setPast(groups: SpaceStar[][]) {
-    if (groups === pastShape) return;
-    pastShape = groups;
-    for (const old of past.children as LineSegments[]) {
-      old.geometry.dispose();
-      (old.material as LineBasicMaterial).dispose();
+  // ---- 낚은 것들
+  let swimmers: Swimmer[] = [];
+  function setWords(words: SpaceWord[], stage: SpaceView["stage"]) {
+    // 첫 화면에는 빛을 잃은 것까지, 문제를 풀 때는 이번 판에 낚은 것만 하늘에 있습니다
+    const shown = words
+      .filter((w) => (stage === "home" ? w.light > 0 : w.light === 1))
+      .slice(0, stage === "home" ? HOME_MAX : undefined);
+    const kept: Swimmer[] = [];
+    for (const old of swimmers) {
+      if (shown.some((w) => w.id === old.id)) {
+        kept.push(old);
+        continue;
+      }
+      scene.remove(old.body.group);
+      old.body.dispose();
+      old.name.remove();
     }
-    past.clear();
-    pastPoints = null;
-    const count = groups.reduce((n, g) => n + g.length, 0);
-    if (!count) return;
+    swimmers = shown.map((word) => {
+      const old = kept.find((s) => s.id === word.id);
+      if (old) return Object.assign(old, word);
+      const body = creature(kindOf(word.id));
+      const name = document.createElement("span");
+      labels.append(name);
+      body.group.visible = false;
+      scene.add(body.group);
+      // 문제를 풀다 새로 생긴 것은 방금 낚인 것입니다
+      const caught = stage === "ask" && view.stage === "ask";
+      if (caught) {
+        // 앞의 것이 아직 매달려 있으면 바로 하늘로 보냅니다
+        for (const s of kept) if (s.time < HANG) leave(s);
+        splash(FLOAT, body.span > 2 ? 2 : 1);
+        sea?.ring(FLOAT.x, FLOAT.z);
+      }
+      return {
+        ...word,
+        body,
+        name,
+        place: new Vector3(),
+        size: 1,
+        time: caught ? 0 : FLY,
+        from: new Vector3(),
+        seed:
+          6 *
+          hash(
+            word.id.charCodeAt(0),
+            word.id.charCodeAt(word.id.length - 1),
+            3,
+          ),
+      };
+    });
+    for (const s of swimmers) s.name.textContent = s.label ?? "";
+  }
+  function leave(s: Swimmer) {
+    s.time = HANG;
+    s.from.copy(s.body.group.position);
+  }
+
+  // ---- 그동안 배운 단어들: 해바라기 씨처럼 고르게 퍼지는 먼 별빛
+  let past: SpaceWord[] | undefined;
+  let pastPoints: ReturnType<typeof starPoints> | null = null;
+  function setPast(words: SpaceWord[]) {
+    if (words === past) return;
+    past = words;
+    if (pastPoints) {
+      sky.remove(pastPoints);
+      pastPoints.geometry.dispose();
+      pastPoints.material.dispose();
+      pastPoints = null;
+    }
+    if (!words.length) return;
+    const count = words.length;
     const dots = {
       positions: new Float32Array(count * 3),
       size: new Float32Array(count),
       warm: new Float32Array(count).fill(0.8),
       light: new Float32Array(count),
     };
-    const lines: number[] = [];
-    let n = 0;
-    groups.forEach((group, i) => {
-      // 해바라기 씨처럼 고르게 퍼지는 자리
+    words.forEach(({ light }, i) => {
       const turn = i * 2.39996 + 0.9;
-      const far = 3.4 * Math.sqrt(i + 1.6);
-      const cx = Math.cos(turn) * far * 1.15;
-      const cy = Math.sin(turn) * far + 9;
-      const spots = layout(group.map((s) => s.id)).map((s) => ({
-        x: cx + s.x * FAR_SIZE,
-        y: cy + s.y * FAR_SIZE,
-      }));
-      group.forEach(({ light }, k) => {
-        dots.positions.set([spots[k].x, spots[k].y, FAR_Z], n * 3);
-        dots.size[n] = light === 1 ? 5 : 4;
-        dots.light[n++] = light === 1 ? 0.8 : 0.3;
-      });
-      for (const [a, b] of joints(spots))
-        lines.push(
-          spots[a].x,
-          spots[a].y,
-          FAR_Z,
-          spots[b].x,
-          spots[b].y,
-          FAR_Z,
-        );
+      const far = 2.2 * Math.sqrt(i + 1.6);
+      dots.positions.set(
+        [Math.cos(turn) * far * 1.15, Math.sin(turn) * far + 9, -70],
+        i * 3,
+      );
+      dots.size[i] = light === 1 ? 5 : 4;
+      dots.light[i] = light === 1 ? 0.8 : 0.3;
     });
     pastPoints = starPoints(dots);
-    const thread = new BufferGeometry();
-    thread.setAttribute(
-      "position",
-      new BufferAttribute(new Float32Array(lines), 3),
-    );
-    past.add(
-      pastPoints,
-      new LineSegments(
-        thread,
-        new LineBasicMaterial({
-          color: "#b9a477",
-          transparent: true,
-          opacity: 0.16,
-        }),
-      ),
-    );
+    sky.add(pastPoints);
   }
 
-  // ---- 카메라와 달토끼가 갈 곳
+  // ---- 카메라가 볼 곳. 보는 각도는 늘 같고, 빈자리의 높이에는 그림을 위아래로 밀어(shift) 맞춥니다
   let view: SpaceView = { stage: "away" };
-  const goal = { eye: new Vector3(), hero: new Vector3(), size: HOME.size };
-  const now = {
-    eye: new Vector3(),
-    hero: new Vector3(),
-    size: HOME.size,
-    turn: -0.28,
-  };
-  const spot = new Vector3();
-  // 앞 문제의 별에서 지금 묻는 별로 건너가는 중(time 은 떠난 뒤로 지난 시간)
-  type Trip = {
-    from: Node;
-    to: Node;
-    eye: Vector3;
-    start: Vector3;
-    time: number;
-  };
-  let trip: Trip | null = null;
+  type Aim = { look: Vector3; far: number; shift: number };
+  const goal: Aim = { look: BOX.middle.clone(), far: 10, shift: 0 };
+  const now: Aim = { look: BOX.middle.clone(), far: 10, shift: 0 };
   let width = 1;
   let height = 1;
 
-  const tan = () => Math.tan(MathUtils.degToRad(camera.fov / 2));
-
-  // 첫 화면: 달토끼는 빈자리 맨 아래에 서고, 별자리는 그 귀 위에서 빈자리 맨 위까지
-  function aimHome([top, bottom]: [number, number]) {
-    const tall = 2 * HOME.far * tan();
-    const floor = bottom - 0.03;
-    goal.size = Math.min(HOME.size, ((floor - top) * tall * HOME.share) / TALL);
-    goal.hero.set(0, HOME.ground + FEET * goal.size, 0);
-    goal.eye.set(0, HOME.ground + (floor - 0.5) * tall, HOME.far);
-    const ears = floor - (goal.size * TALL) / tall;
-    placeStars(goal.eye.y, top + 0.03, ears - 0.035);
-  }
+  const point = (eye: PerspectiveCamera, { look, far, shift }: Aim) => {
+    eye.position.set(
+      look.x,
+      look.y + far * Math.sin(PITCH),
+      look.z + far * Math.cos(PITCH),
+    );
+    eye.rotation.set(-PITCH, 0, 0);
+    eye.setViewOffset(width, height, 0, -shift * height, width, height);
+    eye.updateMatrixWorld();
+  };
 
   function aim() {
-    const { stage, zone } = view;
-    const home = stage === "home" || stage === "finish";
-    if (home || !framed) aimHome((home && zone) || ZONE);
-    if (!framed) {
-      framed = true;
-      joinStars();
-      for (const { group, place } of nodes) group.position.copy(place);
+    const { stage } = view;
+    if (stage === "away") {
+      // 고개를 들어 하늘만 봅니다
+      goal.look.set(0.1, 30, 0);
+      return;
     }
-    // 고개를 들어 별만 봅니다
-    if (stage === "away") goal.eye.set(0, 15, HOME.far);
-    const asked = nodes.filter((n) => view.focus?.includes(n.id));
-    if (stage !== "ask" || !asked.length) return;
-
-    const [low, high] = [asked[0].place.clone(), asked[0].place.clone()];
-    for (const { place } of asked) {
-      low.min(place);
-      high.max(place);
-    }
-    const [top, bottom] = zone ?? ZONE;
-    const middle = low.clone().lerp(high, 0.5);
-    // 별 여럿(새 단어, 짝 맞추기)은 한가운데에 달토끼를 두고 둘러싼 별들이 보이게,
-    // 별 하나는 그 오른쪽 아래의 달토끼까지 빈자리에 다 들어오게 물러납니다
-    const many = asked.length > 1;
-    const tall = many ? high.y - low.y + 0.6 : NEAR_BOX.height;
-    const wide = many ? high.x - low.x + 0.8 : NEAR_BOX.width;
-    const far = MathUtils.clamp(
+    const [top, bottom] = view.zone ?? ZONE;
+    // 빈자리 아래(글과 단추의 뒤)는 어둡게(public/index.html)
+    host.style.setProperty("--low", `${bottom * 100}%`);
+    const share = bottom - top;
+    const tan = Math.tan(MathUtils.degToRad(camera.fov / 2));
+    const fit = (part: number) =>
       Math.max(
-        tall / ((bottom - top) * 2 * tan()),
-        wide / (2 * tan() * camera.aspect),
-      ),
-      3,
-      11,
-    );
-    goal.size = NEAR.size;
-    goal.hero.copy(middle).add(many ? v.set(0, -FEET, 0.5) : NEAR.offset);
-    goal.eye.set(
-      middle.x + (many ? 0 : 0.31),
-      middle.y -
-        (many ? 0 : 0.22) +
-        ((top + bottom) / 2 - 0.5) * 2 * far * tan(),
-      SKY.z + far,
-    );
-    if (trip) aimTrip(trip, bottom - top, (top + bottom) / 2 - 0.5);
+        BOX.tall / (part * 2 * tan),
+        BOX.wide / (2 * tan * camera.aspect),
+      );
+    goal.look.copy(BOX.middle);
+    goal.far =
+      stage === "finish"
+        ? clamp(fit(share * FINISH_SHARE), DISTANCE.near, DISTANCE.finish)
+        : clamp(fit(share), DISTANCE.near, DISTANCE.far);
+    // 달토끼가 화면 높이에서 차지하는 만큼
+    const tall = BOX.tall / (goal.far * 2 * tan);
+    const low = bottom - tall / 2;
+    const middle = (top + bottom) / 2;
+    goal.shift =
+      (stage === "finish"
+        ? low
+        : stage === "home"
+        ? (low + middle) / 2
+        : middle) - 0.5;
+    const ears = 0.5 + goal.shift - tall / 2;
+    placeSwimmers(stage, top, Math.max(ears, top + share * 0.3), tan);
   }
 
-  // 떠난 별과 갈 별, 그 옆의 달토끼가 빈자리에 다 들어오는 카메라 자리
-  function aimTrip({ from, to, eye }: Trip, share: number, shift: number) {
-    const [a, b] = [from.place, to.place];
-    const left = Math.min(a.x, b.x) - TRIP_ROOM.left;
-    const right = Math.max(a.x, b.x) + TRIP_ROOM.right;
-    const low = Math.min(a.y, b.y) - TRIP_ROOM.down;
-    const high = Math.max(a.y, b.y) + TRIP_ROOM.up;
-    const far = Math.min(
-      TRIP_ROOM.far,
-      Math.max(
-        (high - low) / (share * 2 * tan()),
-        (right - left) / (2 * tan() * camera.aspect),
-      ),
-    );
-    eye.set(
-      (left + right) / 2,
-      (low + high) / 2 + shift * 2 * far * tan(),
-      SKY.z + far,
-    );
+  // 하늘의 자리를 화면 높이의 top~bottom 에 나눕니다
+  const aimed = new PerspectiveCamera();
+  function placeSwimmers(
+    stage: "home" | "ask" | "finish",
+    top: number,
+    ears: number,
+    tan: number,
+  ) {
+    const count = swimmers.length;
+    if (!count) return;
+    aimed.fov = camera.fov;
+    aimed.aspect = camera.aspect;
+    point(aimed, goal);
+    const { z, size } = SKY[stage];
+    const share = (view.zone ?? ZONE)[1] - top;
+    // 맨 위의 어두운 띠(public/index.html)를 피합니다
+    if (stage !== "ask") top += 0.03;
+    // 문제를 풀 때는 낚싯줄 오른쪽 위, 나머지는 달토끼 머리 위
+    const [left, right, low] =
+      stage === "ask"
+        ? [0.62, 0.97, top + share * 0.45]
+        : [
+            stage === "finish" ? 0.04 : 0.1,
+            stage === "finish" ? 0.98 : 0.9,
+            ears,
+          ];
+    const cols =
+      stage === "finish"
+        ? clamp(Math.floor(width / 185), 1, Math.ceil(count / 2))
+        : clamp(
+            Math.ceil(
+              Math.sqrt(
+                (count * (right - left) * width) / ((low - top) * height),
+              ),
+            ),
+            1,
+            count,
+          );
+    const rows = Math.ceil(count / cols);
+    const [cellW, cellH] = [(right - left) / cols, (low - top) / rows];
+    swimmers.forEach((s, i) => {
+      const [col, row] = [i % cols, Math.floor(i / cols)];
+      const pixels = Math.min(size, cellH * height * 0.95);
+      const x =
+        stage === "finish"
+          ? left + col * cellW + size / 2 / width
+          : left + (col + 0.5 + (hash(i, 1, 8) - 0.5) * 0.4) * cellW;
+      const y =
+        top +
+        (row + 0.5 + (stage === "finish" ? 0 : (hash(i, 2, 8) - 0.5) * 0.5)) *
+          cellH;
+      // 화면의 그 점에서 깊이 z 인 자리
+      s.place.set(x * 2 - 1, 1 - y * 2, 0.5).unproject(aimed);
+      s.place.sub(aimed.position);
+      s.place.multiplyScalar((z - aimed.position.z) / s.place.z);
+      const depth = s.place.length();
+      s.place.add(aimed.position);
+      s.size = (pixels * ((2 * depth * tan) / height)) / s.body.span;
+    });
   }
 
   function resize() {
@@ -540,14 +626,11 @@ export function createWorld({
     if (!width || !height) return;
     renderer.setPixelRatio(ratio);
     renderer.setSize(width, height, false);
-    specks.material.uniforms.r.value = ratio;
-    if (pastPoints) pastPoints.material.uniforms.r.value = ratio;
     camera.aspect = width / height;
     camera.fov = MathUtils.radToDeg(
       2 * Math.atan(HALF * Math.max(1, NARROW / camera.aspect)),
     );
-    camera.updateProjectionMatrix();
-    framed = false;
+    spreadSea(camera.aspect);
     aim();
     wake();
   }
@@ -558,163 +641,229 @@ export function createWorld({
   let drawn = 0;
   let request = 0;
   let restless = 1;
-  let hop = 0;
-  const speed = new Vector3();
+  // 낚싯대가 휜 정도, 기뻐하는 정도, 시무룩한 정도
+  const mood = { bend: 0, glad: 0, sad: 0 };
+  // 찌: reach 0 낚싯대 끝에 매달림 → 1 물 위. from 은 거두기 시작할 때의 reach, time 은 새로 던지기로 한 뒤 지난 시간
+  const cast = { reach: 1, from: 1, time: REEL + CAST, dip: 0 };
+  const hand = new Vector3();
+  const middle = new Vector3();
+  const tip = new Vector3();
+  const end = new Vector3();
+  const sag = new Vector3();
+  const grip = new Vector3();
+
+  const hanging = () => swimmers.find((s) => s.time < HANG);
 
   function moveHero(dt: number) {
-    const { stage, mood } = view;
-    const flying = stage === "ask";
-    const sad = mood === "wrong";
-    const glad = mood === "right" || stage === "finish";
-    // 기울기를 정할 빠르기. 건너갈 때는 출발과 도착에서 0 이고 가운데에서 가장 큽니다
-    speed.copy(goal.hero).sub(now.hero);
-    if (trip && trip.time < TRIP) {
-      const gone = MathUtils.smoothstep(trip.time, FLY[0], FLY[1]);
-      now.hero.lerpVectors(trip.start, goal.hero, gone);
-      speed
-        .copy(goal.hero)
-        .sub(trip.start)
-        .multiplyScalar(2 * gone * (1 - gone));
-    } else now.hero.lerp(goal.hero, toward(dt, 3.2));
-    now.size += (goal.size - now.size) * toward(dt, 3.2);
-    const turn = stage === "home" ? -0.28 : stage === "finish" ? 0 : -0.42;
-    now.turn += (turn - now.turn) * toward(dt, 3);
-    hop += ((glad ? 1 : 0) - hop) * toward(dt, 5);
-
+    const held = hanging();
+    const glad = !!held || view.mood === "right" || view.stage === "finish";
+    const sad = view.mood === "wrong";
+    const pull = toward(dt, 8);
+    mood.glad = lerp(mood.glad, glad ? 1 : 0, pull);
+    mood.sad = lerp(mood.sad, sad ? 1 : 0, pull);
+    mood.bend = lerp(
+      mood.bend,
+      held ? 1 - 0.8 * (held.time / HANG) : 0.45 * cast.dip,
+      toward(dt, 14),
+    );
     const t = clock;
-    const jump = Math.abs(Math.sin(t * 5)) * hop;
-    hero.position.copy(now.hero);
-    hero.position.y += flying
-      ? 0.03 * Math.sin(t * 1.7) + 0.05 * jump
-      : 0.35 * jump;
-    hero.scale.setScalar(now.size);
-    // 날아가는 쪽으로 몸을 기울입니다
-    const lean = MathUtils.clamp(speed.x * 0.5, -0.7, 0.7);
+    const jump = mood.glad * Math.abs(Math.sin(t * 8)) * 0.07;
+    hero.position.copy(SEAT);
+    hero.position.y += jump;
     hero.rotation.set(
-      flying ? 0.08 + MathUtils.clamp(speed.length() * 0.2, 0, 0.5) : 0,
-      now.turn + 0.08 * Math.sin(t * 0.7),
-      -lean + (flying ? 0.08 * Math.sin(t * 0.9) : 0),
+      -0.05 - mood.bend * 0.16 + 0.02 * Math.sin(t * 1.4),
+      0.86,
+      0,
     );
-    const pull = toward(dt, 7);
-    const ease = (from: number, to: number) => from + (to - from) * pull;
     hero.head.rotation.set(
-      ease(hero.head.rotation.x, sad ? 0.32 : flying ? -0.2 : -0.05),
-      0.1 * Math.sin(t * 0.6),
-      ease(hero.head.rotation.z, sad ? -0.14 : 0.05 * Math.sin(t * 0.8)),
+      0.06 - 0.3 * mood.glad + 0.24 * mood.sad,
+      -0.22 - 0.13 * mood.glad,
+      0.04 * Math.sin(t * 0.9),
     );
-    hero.ears.forEach((ear, i) => {
-      const side = i ? 1 : -1;
-      const droop = sad ? 1.15 : 0.16;
-      ear.rotation.z = ease(ear.rotation.z, -side * droop);
-    });
-    const [lamp, other] = hero.arms;
-    // 등을 든 손은 별 쪽으로 들고, 맞히면 번쩍 듭니다. 첫 화면에서는 다른 손을 흔듭니다
-    lamp.rotation.z = ease(
-      lamp.rotation.z,
-      -(sad ? 0.3 : glad ? 2.5 : flying ? 1.75 : 0.75) - 0.08 * Math.sin(t * 3),
+    hero.ears.forEach(
+      (ear, i) => (ear.rotation.z = (i ? -1 : 1) * (0.16 + 0.94 * mood.sad)),
     );
-    other.rotation.z = ease(
-      other.rotation.z,
-      sad ? 0.3 : glad ? 2.4 : flying ? 1.9 : 1.75 + 0.25 * Math.sin(t * 5),
+    hero.arms.forEach((arm, i) =>
+      arm.rotation.set(
+        -1.15 - mood.bend * 0.25 - mood.glad * 0.5,
+        0,
+        (i ? -1 : 1) * 0.42,
+      ),
     );
-    hero.lamp.rotation.z = -lamp.rotation.z - hero.rotation.z;
-    const blink = t % 3.7 < 0.13 ? 0.12 : sad ? 0.55 : 1;
+    const blink = t % 3.7 < 0.13 ? 0.12 : 1 - 0.45 * mood.sad;
     for (const eye of hero.eyes) eye.scale.y = blink;
-    sun.target.position.copy(hero.position);
-    sun.position.copy(hero.position).add(v.set(-5, 7.5, 7));
+    hero.updateMatrixWorld(true);
+
+    const bend = mood.bend + 0.03 * Math.sin(t * 2);
+    // 가까운 쪽 손(models.js 의 팔 끝)에 쥡니다
+    hand.set(0, -0.46, 0).applyMatrix4(hero.arms[0].matrixWorld);
+    tip.set(0.98 - bend * 0.12, 2.18 - bend * 0.62, 0.85);
+    middle.set(0.18, 1.76 - bend * 0.05, 0.72);
+    grip.copy(hand).add(end.set(-0.1, -0.08, -0.04));
+    rod.bend([grip, hand, middle, tip]);
   }
 
-  function lightStars(dt: number) {
-    const asking = view.stage === "ask";
-    const away = view.stage === "away";
-    const moving = !!trip && trip.time < TRIP;
-    const back = !!trip && trip.time < CLOSE;
-    ripple.visible = false;
-    trail.visible = asking && !!trip;
-    if (trip) {
-      const { from, to, time } = trip;
-      const gone = MathUtils.smoothstep(time, FLY[0], FLY[1]);
-      spot.copy(from.place).lerp(to.place, gone);
-      stretch(trail, from.place, spot, STAR);
-      // 가까이서도 멀리서도 같은 굵기로 보이게
-      trail.scale.x = trail.scale.z = (now.eye.z - SKY.z) * 0.2;
-      // 다 건너면 어디서 왔는지 보일 만큼만 남깁니다
-      trail.material.opacity =
-        1 - 0.7 * MathUtils.smoothstep(time, CLOSE, TRIP);
-    }
-    for (const node of nodes) {
-      node.light += (node.goal - node.light) * toward(dt, 6);
-      node.flash = Math.max(0, node.flash - dt * 1.3);
-      const { light, flash, star, halo, group } = node;
-      group.position.lerp(node.place, toward(dt, 4));
-      const asked = asking && view.focus?.includes(node.id);
-      const phase = clock * 1.4 + node.place.x * 5;
-      const faint = Math.min(1, light / DIM);
-      const lit = Math.max(0, (light - DIM) / (1 - DIM));
-      const { color, emissive } = star.material;
-      color.copy(OFF[0]).lerp(FAINT[0], faint).lerp(LIT[0], lit);
-      emissive.copy(OFF[1]).lerp(FAINT[1], faint).lerp(LIT[1], lit);
-      halo.material.color.copy(HALO_OFF).lerp(HALO_LIT, faint);
-      // 묻는 별은 켜질 때까지 숨을 쉬듯 커졌다 작아집니다
-      const beckon = asked && light < 1 ? 0.5 + 0.5 * Math.sin(clock * 4) : 0;
-      halo.material.opacity = Math.min(
-        1,
-        0.16 + 0.5 * light + 0.35 * beckon + 0.4 * flash,
-      );
-      // 문제를 낼 때 다른 별은 글을 가리지 않게 작게, 건너가는 동안은 어디인지 보이게 조금 크게
-      const end = asked || (back && node === trip?.from);
-      const size = !asking
-        ? 1
-        : end
-        ? moving
-          ? 1.7
-          : 1.3
-        : moving
-        ? 0.8
-        : 0.45;
-      node.size += (size - node.size) * toward(dt, 5);
-      star.scale.setScalar(STAR * node.size * (1 + 0.1 * beckon + 0.5 * flash));
-      star.rotation.set(
-        0.18 * Math.sin(phase * 0.8),
-        0.5 * Math.sin(phase) + Math.PI * 2 * flash ** 2,
-        0.1 * Math.sin(phase * 0.6),
-      );
-      halo.scale.setScalar(
-        STAR * (asking && !asked ? 4 : 7) * (1 + 1.4 * flash ** 2),
-      );
-      if (flash > 0 && asked) {
-        ripple.visible = true;
-        ripple.position.copy(group.position);
-        ripple.scale.setScalar(0.08 + 0.75 * (1 - flash ** 2));
-        ripple.material.opacity = 0.7 * flash;
+  function moveFloat(dt: number) {
+    const t = clock;
+    const held = hanging();
+    cast.time += dt;
+    cast.dip = Math.max(0, cast.dip - dt * 1.4);
+    const before = cast.reach;
+    if (held) cast.reach = cast.from = 0;
+    else {
+      cast.reach =
+        cast.time < REEL
+          ? cast.from * (1 - cast.time / REEL)
+          : clamp((cast.time - REEL) / CAST, 0, 1);
+      if (before < 1 && cast.reach === 1) {
+        sea!.ring(FLOAT.x, FLOAT.z);
+        splash(FLOAT, 0.3);
       }
     }
-    for (const link of links) {
-      const on = Math.min(link.a.light, link.b.light);
-      const show = link.kin ? 0.9 : on > 0.95 ? 0.75 : on > 0.2 ? 0.2 : 0.1;
-      link.shown += (show - link.shown) * toward(dt, 3);
-      const { mesh } = link;
-      const [a, b] = [link.a.group.position, link.b.group.position];
-      mesh.material.opacity = away ? 0 : link.shown;
-      stretch(mesh, a, b, STAR * 3);
-      // 가까이서는 가늘게
-      mesh.scale.x = mesh.scale.z = asking && !moving ? 0.5 : 1;
+    float.visible = floatGlow.visible = !held;
+    let slack = 0.03;
+    if (held)
+      end.copy(held.body.mouth).applyMatrix4(held.body.group.matrixWorld);
+    else {
+      const k = smoothstep(cast.reach, 0, 1);
+      const water =
+        sea!.heightAt(FLOAT.x, FLOAT.z) +
+        0.1 -
+        cast.dip * (0.09 + 0.05 * Math.sin(t * 17));
+      float.position
+        .set(
+          tip.x + 0.05 * Math.sin(t * 1.9),
+          tip.y - 0.4,
+          tip.z + 0.04 * Math.cos(t * 1.6),
+        )
+        .lerp(end.set(FLOAT.x, water, FLOAT.z), k);
+      const arc = 0.5 * Math.sin(Math.PI * k);
+      float.position.y += arc;
+      float.position.z += arc;
+      float.rotation.set(
+        0.1,
+        0.5 * Math.sin(t * 1.3),
+        0.14 * Math.sin(t * 2.1) + cast.dip * 0.3 * Math.sin(t * 15),
+      );
+      floatGlow.position.copy(float.position);
+      end.copy(float.position);
+      end.y += 0.1;
+      slack = 0.22 * k * (1 - clamp(mood.bend * 1.6, 0, 1));
+    }
+    sag.copy(tip).lerp(end, 0.5);
+    sag.x -= slack * 0.4;
+    sag.y -= slack;
+    line.bend([tip, sag, end]);
+  }
+
+  // 구름 밑의 빛. 첫 화면에서는 아직 안 배운 단어들이 지나다니고, 문제를 낼 때는 묻는 단어가 찌로 다가옵니다
+  let missed = 0;
+  function moveShades(dt: number) {
+    const { stage, words = [], focus = [], bites = [] } = view;
+    const hidden =
+      stage === "ask"
+        ? focus.filter((id) => words.find((w) => w.id === id)?.light !== 1)
+        : stage === "home"
+        ? words.filter((w) => !w.light).map((w) => w.id)
+        : [];
+    missed = Math.max(0, missed - dt / 1.2);
+    const single = stage === "ask" && focus.length === 1;
+    sea!.shades.forEach((shade, i) => {
+      const on = i < hidden.length;
+      const t = clock * 0.35 + i * 2.1;
+      const [x, z] = single
+        ? NEARBY[0]
+        : stage === "ask"
+        ? NEARBY[i]
+        : [1.1 + 1.1 * Math.sin(t), 0.4 + 1.5 * Math.cos(t * 0.8)];
+      // 틀리면 옆으로 달아났다가 돌아옵니다
+      const away = 1.3 * Math.sin(Math.PI * missed);
+      const drift = single ? 0.12 : 0.2;
+      const pull = toward(dt, 2.6);
+      shade.x = lerp(shade.x, x + away + drift * Math.sin(t * 2.2), pull);
+      shade.y = lerp(shade.y, z + drift * Math.cos(t * 1.7), pull);
+      const power = !on
+        ? 0
+        : single
+        ? 0.85
+        : bites.includes(hidden[i])
+        ? 0.9
+        : 0.5;
+      shade.z = lerp(
+        shade.z,
+        power * (1 - 0.6 * Math.sin(Math.PI * missed)),
+        pull,
+      );
+      shade.w = single ? 1 : 0.8;
+    });
+    const [near] = sea!.shades;
+    below.intensity = near.z * 5;
+    below.position.set(near.x, 0.35, near.y + 0.3);
+  }
+
+  const ease = (k: number) => k * k * (3 - 2 * k);
+  function moveSwimmers(dt: number) {
+    const t = clock;
+    const pull = toward(dt, 2.4);
+    for (const s of swimmers) {
+      const { group } = s.body;
+      s.body.swim(t + s.seed);
+      s.body.shine(s.light === 1 ? 1 : 0);
+      const before = s.time;
+      s.time = Math.min(FLY, s.time + dt);
+      const large = s.body.span > 2 ? 1.5 : 1;
+      const peak = (PEAK_SIZE * large) / s.body.span;
+      if (s.time < HANG) {
+        // 물 밖으로 튀어 올라 낚싯줄에 매달립니다
+        const k = clamp(s.time / RISE, 0, 1);
+        const e = 1 - (1 - k) ** 3;
+        group.position.set(
+          lerp(FLOAT.x, PEAK.x, e) + 0.2 * Math.sin(k * Math.PI),
+          lerp(-0.5, PEAK.y, e),
+          lerp(FLOAT.z, PEAK.z, e),
+        );
+        group.scale.setScalar(peak * smoothstep(k, 0, 0.35));
+        group.rotation.set(0, -0.7 + (1 - e) * 5, (1 - e) * 1.2);
+        group.visible = true;
+        continue;
+      }
+      if (before < HANG) leave(s);
+      const turn = s.seed > 3 && view.stage !== "finish" ? Math.PI + 0.5 : -0.5;
+      end.copy(s.place);
+      end.x += 0.06 * s.size * Math.sin(t * 0.5 + s.seed * 3);
+      end.y += 0.1 * s.size * Math.sin(t * 1.1 + s.seed);
+      if (s.time < FLY) {
+        // 둥글게 날아 하늘의 제자리로
+        const k = ease((s.time - HANG) / (FLY - HANG));
+        group.position.lerpVectors(s.from, end, k);
+        group.position.y += 0.9 * Math.sin(Math.PI * k);
+        group.scale.setScalar(lerp(peak, s.size, k));
+        group.rotation.set(0, lerp(-0.7, turn, k), 0);
+      } else if (!group.visible) {
+        // 하늘에 있던 것은 처음부터 제자리에
+        group.visible = true;
+        group.position.copy(end);
+        group.rotation.y = turn;
+        group.scale.setScalar(s.size);
+      } else {
+        group.position.lerp(end, pull);
+        group.rotation.y = lerp(group.rotation.y, turn, pull);
+        group.rotation.z = 0.08 * Math.sin(t * 1.3 + s.seed);
+        group.scale.setScalar(lerp(group.scale.x, s.size, pull));
+      }
     }
   }
 
-  // 별 이름은 첫 화면과 판 끝에서만, 별의 안쪽 옆에 보입니다
+  // 이름은 판 끝에서만, 동물의 오른쪽에 씁니다
   function placeLabels() {
-    const show = view.stage === "home" || view.stage === "finish";
+    const show = view.stage === "finish";
     labels.style.opacity = show ? "1" : "0";
     if (!show) return;
-    for (const { label, group, goal } of nodes) {
-      spot.copy(group.position).project(camera);
-      const x = ((spot.x + 1) / 2) * width;
-      const y = ((1 - spot.y) / 2) * height;
-      label.className = goal === 1 ? "on" : "";
-      label.style.transform = `translate(${x}px,${y}px) translate(${
-        group.position.x > 0 ? "calc(-100% - 1.1em)" : "1.1em"
-      },-50%)`;
+    for (const { name, place } of swimmers) {
+      end.copy(place).project(camera);
+      const x = ((end.x + 1) / 2) * width + SKY.finish.size / 2 + 14;
+      const y = ((1 - end.y) / 2) * height;
+      name.style.transform = `translate(${x}px,${y}px) translate(0,-50%)`;
     }
   }
 
@@ -727,36 +876,60 @@ export function createWorld({
     clock += dt;
     judge(passed);
 
-    if (trip) trip.time += dt;
-    const back = !!trip && trip.time < CLOSE;
-    now.eye.lerp(back ? trip!.eye : goal.eye, toward(dt, back ? 5 : 3.5));
-    camera.position.copy(now.eye);
-    moveHero(dt);
-    lightStars(dt);
-    // 무늬가 한 점으로 모이는 양 극이 화면 밖(달의 왼쪽·오른쪽 끝)에 오게 축을 눕힙니다
-    moon.ball.rotation.set(0, 0, Math.PI / 2);
-    moon.ball.rotateY(1.3 + clock * 0.02);
-    amber.ball.rotation.y = clock * 0.05;
-    const home = now.eye.z > 11;
-    amber.visible = mint.visible = home;
-    past.visible = view.stage !== "ask";
-    // 하늘은 아주 멀어서 카메라를 따라옵니다. 고개를 드는 만큼만 천천히 흐릅니다
-    sky.position.copy(camera.position);
-    sky.rotation.x = -now.eye.y * 0.02;
-    specks.material.uniforms.t.value = clock;
-    if (pastPoints) {
-      pastPoints.material.uniforms.t.value = clock;
-      pastPoints.material.uniforms.r.value = ratio;
+    const pull = toward(dt, 3.5);
+    now.look.lerp(goal.look, pull);
+    now.far = lerp(now.far, goal.far, pull);
+    now.shift = lerp(now.shift, goal.shift, pull);
+    point(camera, now);
+    const fog = scene.fog as Fog;
+    fog.near = now.far - 0.6;
+    fog.far = now.far + 17.4;
+
+    // 하늘만 보일 때는 바다를 그리지 않습니다
+    const down = now.look.y < 10;
+    for (const thing of [sea!.mesh, moon, amber, hero, hero.lamp])
+      thing.visible = down;
+    if (down) {
+      sea!.move(dt);
+      moveShades(dt);
+      moveHero(dt);
+      moveFloat(dt);
+      moveSwimmers(dt);
+      moveBits(dt);
+      amber.ball.rotation.y = clock * 0.05;
+      // 하늘이 빈 첫 화면에서만 왼쪽에 보이고, 글이나 동물이 놓이는 화면에서는 밖으로 비킵니다
+      const edge = -2.6 - 5 * Math.max(0, camera.aspect - NARROW);
+      amber.position.x = lerp(
+        amber.position.x,
+        view.stage === "home" && !swimmers.length ? edge - 1.1 : edge * 4,
+        toward(dt, 1.6),
+      );
     }
+    // 하늘은 아주 멀어서 카메라를 따라옵니다
+    sky.position.copy(camera.position);
+    for (const points of [specks, pastPoints])
+      if (points) {
+        points.material.uniforms.t.value = clock;
+        points.material.uniforms.r.value = ratio;
+      }
     renderer.render(scene, camera);
     placeLabels();
     host.dataset.ready = "true";
     onDrawn();
 
     restless = Math.max(
-      now.eye.distanceTo(goal.eye),
-      now.hero.distanceTo(goal.hero),
-      ...nodes.map((n) => n.flash),
+      now.look.distanceTo(goal.look),
+      Math.abs(now.far - goal.far),
+      Math.abs(now.shift - goal.shift),
+      // 하늘만 보일 때는 아래의 움직임이 멈춰 있어 세지 않습니다
+      ...(down
+        ? [
+            cast.dip,
+            missed,
+            cast.reach < 1 || sparks.mesh.visible ? 1 : 0,
+            ...swimmers.map((s) => FLY - s.time),
+          ]
+        : []),
     );
     // 다른 화면의 배경은 다 움직였으면 멈춰 둡니다
     if (view.stage === "away" && restless < 0.02) sleep();
@@ -803,38 +976,33 @@ export function createWorld({
   // 셰이더도 미리 만들어 둡니다
   renderer.compile(scene, camera);
 
-  // 별 하나를 묻다가 다른 별 하나로 넘어가면 건너가는 모습을 보여 줍니다
-  const askedOne = ({ stage, focus }: SpaceView) =>
-    stage === "ask" && focus?.length === 1 ? focus[0] : null;
-
   return {
     show(next: SpaceView) {
-      if (next.kin !== view.kin) framed = false;
-      const [left, asked] = [askedOne(view), askedOne(next)];
-      view = next;
-      if (next.stars) setStars(next.stars);
+      const before = view;
+      if (next.words) setWords(next.words, next.stage);
       if (next.past) setPast(next.past);
-      if (left !== asked) {
-        const from = nodes.find((n) => n.id === left);
-        const to = nodes.find((n) => n.id === asked);
-        trip =
-          from && to
-            ? {
-                from,
-                to,
-                eye: new Vector3(),
-                start: now.hero.clone(),
-                time: 0,
-              }
-            : null;
+      view = next;
+      for (const s of swimmers)
+        s.name.className = next.kin?.includes(s.id) ? "kin" : "";
+      if (next.stage === "ask") {
+        // 새 문제면 찌를 거뒀다가 다시 던집니다
+        if (next.focus?.join() !== before.focus?.join())
+          Object.assign(cast, { from: cast.reach, time: 0 });
+        if (next.mood === "wrong" && before.mood !== "wrong") missed = 1;
+        // 맞혔지만 아직 안 낚인 것은 찌를 물고 흔듭니다
+        if ((next.bites?.length ?? 0) > (before.bites?.length ?? 0)) {
+          cast.dip = 1;
+          splash(FLOAT, 0.5);
+          sea?.ring(FLOAT.x, FLOAT.z);
+        }
       }
       aim();
       // 처음에는 날아오지 않고 그 자리에서 시작합니다
       if (first) {
         first = false;
-        now.eye.copy(goal.eye);
-        now.hero.copy(goal.hero);
-        now.size = goal.size;
+        now.look.copy(goal.look);
+        now.far = goal.far;
+        now.shift = goal.shift;
       }
       wake();
     },

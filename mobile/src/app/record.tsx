@@ -16,8 +16,8 @@ export default function Record() {
   const db = useDb();
   const { bottom } = useScreenFit();
   const [streak, setStreak] = useState<number | null>(null);
-  // 지금까지 배운 단어(켠 별)의 수
-  const [lit, setLit] = useState<number | null>(null);
+  // 지금까지 배운 단어의 수
+  const [known, setKnown] = useState<number | null>(null);
   const [days, setDays] = useState<{ day: string; count: number }[]>([]);
   const [retention, setRetention] = useState<
     { label: string; total: number; rate: number }[]
@@ -27,7 +27,7 @@ export default function Record() {
     Promise.all([
       studyStreak(db).then(setStreak),
       loadLessons(db).then((lessons) =>
-        setLit(lessons.flatMap((l) => l.stars).filter((s) => s.light).length),
+        setKnown(lessons.flatMap((l) => l.words).filter((w) => w.light).length),
       ),
       dailyCounts(db, HEATMAP_DAYS).then(setDays),
       retentionByInterval(db).then(setRetention),
@@ -39,7 +39,7 @@ export default function Record() {
       contentContainerStyle={[styles.page, { paddingBottom: 16 + bottom }]}
     >
       <View style={styles.stats}>
-        <Stat value={lit} label="켠 별" />
+        <Stat value={known} label="배운 단어" />
         <Stat value={streak} label="일 연속" />
       </View>
       <View style={styles.box}>

@@ -74,7 +74,7 @@ function PasteForm() {
         sourceType: "paste",
         lines,
       });
-      // 넣자마자 외울 수 있게 첫 화면에 새 별자리로 띄웁니다. 고칠 단어가 있으면 단어 목록부터 보여 줍니다
+      // 넣자마자 외울 수 있게 첫 화면에 띄웁니다. 고칠 단어가 있으면 단어 목록부터 보여 줍니다
       if (unsure) router.replace({ pathname: "/deck/[id]", params: { id } });
       else router.dismissTo({ pathname: "/", params: { deck: id } });
     } finally {

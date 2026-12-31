@@ -7,25 +7,25 @@ import {
   reviewedLast,
   skyCards,
 } from "@/db/repo";
-import { DIM, type SpaceStar } from "@/game/space-view";
+import { DIM, type SpaceWord } from "@/game/space-view";
 import { State } from "@/review/scheduler";
 import { SESSION_SIZE } from "@/review/session";
 
-// 내 하늘. 단어 하나가 별 하나이고, 단어장을 넣은 순서대로 10단어씩 나눈 레슨 하나가 별자리 하나입니다.
+// 내 하늘. 단어 하나가 구름 바다에서 낚는 동물 하나이고, 레슨 하나는 단어장을 넣은 순서대로 나눈 10단어입니다.
 // 저장하는 것은 없고 단어장과 카드에서 그때그때 셉니다
 
-// 아직 안 배운 단어는 꺼진 별, 복습할 때가 된 단어는 흐려진 별, 나머지는 켜진 별
+// 아직 안 배운 단어는 구름 밑에, 복습할 때가 된 단어는 빛을 잃고, 나머지는 밝게 헤엄칩니다
 export const lightOf = (
   card: { state: number; due: string },
   now = new Date().toISOString(),
 ) => (card.state === State.New ? 0 : card.due <= now ? DIM : 1);
 
-// 이보다 긴 표현은 이름 없이 별만 띄웁니다(열다섯 줄이 겹쳐 하늘이 글로 덮임)
+// 이보다 긴 표현은 이름 없이 띄웁니다(판 끝의 두 줄에 다 들어가지 않음)
 const LABEL_MAX = 16;
-export const starOf = (
+export const wordOf = (
   { id, term }: { id: string; term: string },
   light: number,
-): SpaceStar => ({
+): SpaceWord => ({
   id,
   light,
   label: term.length <= LABEL_MAX ? term : undefined,
@@ -36,7 +36,7 @@ export type Lesson = {
   title: string;
   // 단어장 안에서의 순서(복습 화면이 이 번호로 단어를 꺼냄)
   index: number;
-  stars: SpaceStar[];
+  words: SpaceWord[];
   // 단어를 모두 한 번씩 배웠는지
   learned: boolean;
   // 같은 단어장의 앞 레슨을 다 배워야 열립니다
@@ -56,21 +56,21 @@ export async function loadLessons(db: SQLiteDatabase) {
     let lesson = lessons[lessons.length - 1];
     if (
       lesson?.deckId !== card.deck_id ||
-      lesson.stars.length === LESSON_SIZE
+      lesson.words.length === LESSON_SIZE
     ) {
       const before = lesson?.deckId === card.deck_id ? lesson : null;
       lesson = {
         deckId: card.deck_id,
         title: card.title,
         index: before ? before.index + 1 : 0,
-        stars: [],
+        words: [],
         learned: true,
         locked: !!before && !before.learned,
       };
       lessons.push(lesson);
     }
     const light = lightOf(card, now);
-    lesson.stars.push({ id: card.id, light });
+    lesson.words.push({ id: card.id, light });
     if (!light) lesson.learned = false;
   }
   return lessons;
@@ -94,7 +94,7 @@ async function nextStep(
   const chosen = lessons.find((l) => l.deckId === picked && isOpen(l));
   // 고르지 않았으면 마지막으로 새 단어를 배운 레슨부터 차례로 찾습니다
   const learned = await lastLearnedCard(db);
-  const from = lessons.findIndex((l) => l.stars.some((s) => s.id === learned));
+  const from = lessons.findIndex((l) => l.words.some((w) => w.id === learned));
   const lesson =
     chosen ??
     lessons.slice(Math.max(0, from)).find(isOpen) ??
@@ -103,7 +103,7 @@ async function nextStep(
   if (due && !chosen && !(lesson && (await reviewedLast(db))))
     return { lesson: null, words: Math.min(due, SESSION_SIZE) };
   return lesson
-    ? { lesson, fresh: lesson.stars.filter((s) => !s.light).length }
+    ? { lesson, fresh: lesson.words.filter((w) => !w.light).length }
     : null;
 }
 

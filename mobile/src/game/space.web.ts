@@ -18,7 +18,7 @@ let madeAt = 0;
 let last: SpaceView | null = null;
 const listeners = new Set<() => void>();
 let arrive = () => {};
-let starsAt = 0;
+let wordsAt = 0;
 
 function fail() {
   failed = true;
@@ -38,7 +38,7 @@ function report(drawnAt: number, from: number, making: number) {
     `여는 시간: 우주 ${Math.round(drawnAt)}`,
     `우주 코드 ${Math.round(from)}`,
     `장면 만들기 ${Math.round(making)}`,
-    `단어 ${Math.round(starsAt)}`,
+    `단어 ${Math.round(wordsAt)}`,
     `코드 ${Math.round(code?.responseEnd ?? 0)}`,
     code?.transferSize ? "새로 받음" : "저장본",
   ];
@@ -100,7 +100,7 @@ export const space = {
   },
   show(view: SpaceView) {
     last = view;
-    if (!starsAt && view.stars?.length) starsAt = performance.now();
+    if (!wordsAt && view.words?.length) wordsAt = performance.now();
     if (world) world.show(view);
     else open();
   },

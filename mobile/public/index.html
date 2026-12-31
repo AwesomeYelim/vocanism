@@ -56,7 +56,7 @@
         position: relative;
         z-index: 1;
       }
-      /* 우주 장면과 별 이름(game/space-world.ts). 첫 장면을 그리면 서서히 나타납니다 */
+      /* 우주 장면과 낚은 단어의 이름(game/space-world.ts). 첫 장면을 그리면 서서히 나타납니다 */
       #space {
         position: absolute;
         inset: 0;
@@ -75,6 +75,14 @@
         height: 110px;
         background: linear-gradient(#070a1c 12px, transparent);
       }
+      /* 아래쪽 글과 단추의 뒤도 어둡게. --low 는 빈자리의 아래 끝(game/space-world.ts) */
+      #space::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: calc(var(--low, 100%) - 70px) 0 0;
+        background: linear-gradient(transparent, #070a1cb0 100px);
+      }
       #space canvas {
         display: block;
         width: 100%;
@@ -88,14 +96,24 @@
         font-size: calc(14px * var(--fit, 1));
         font-weight: 600;
         line-height: 1.4;
-        color: #a7b0d3;
+        color: #f6f1e6;
         text-shadow: 0 0 6px #070a1c, 0 0 2px #070a1c;
       }
       #space .labels {
         transition: opacity 0.3s;
       }
-      #space .on {
-        color: #f6f1e6;
+      /* 같은 어근에서 온 단어 */
+      #space .kin {
+        color: #7fd8c4;
+      }
+      /* 맞힌 자리에서 터지는 반짝이(game/sparkle.web.ts). 글과 단추보다 앞에 */
+      #sparkle {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
       }
     </style>
     <!-- 글꼴: 나눔스퀘어라운드(네이버, OFL)에서 글자가 줄 가운데에 오게 줄 높이 값만 고친 것(fonts/OFL.txt).
@@ -120,7 +138,6 @@
     <link rel="preload" href="/app/space/moon.webp" as="image" fetchpriority="low" crossorigin />
     <link rel="preload" href="/app/space/moon-bump.webp" as="image" fetchpriority="low" crossorigin />
     <link rel="preload" href="/app/space/amber.webp" as="image" fetchpriority="low" crossorigin />
-    <link rel="preload" href="/app/space/mint.webp" as="image" fetchpriority="low" crossorigin />
     <style id="font">
       /* 획이 가는 편이라 한 단계씩 굵은 것을 씁니다(600 은 Bold, 700 부터는 ExtraBold) */
       @font-face {

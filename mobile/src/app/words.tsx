@@ -88,7 +88,7 @@ function Shelf() {
   );
 }
 
-// 단어 하나는 "담은 단어"에, 맨 아래 단추는 단어장을 통째로 내 단어장에 담고 첫 화면에 그 별자리를 띄웁니다
+// 단어 하나는 "담은 단어"에, 맨 아래 단추는 단어장을 통째로 내 단어장에 담고 첫 화면에 그 단어를 띄웁니다
 function Preview({ dir }: { dir: string }) {
   const db = useDb();
   const [lines, setLines] = useState<ParsedLine[]>([]);

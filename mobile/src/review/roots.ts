@@ -1,3 +1,4 @@
+import { type Piece, rootPieces } from "@/review/pieces";
 import { fetchAllRoots, type RootWord } from "@/web-api";
 
 // 내 단어와 어근 사전을 잇습니다.
@@ -59,6 +60,19 @@ export const whyOf = (root: RootWord, term: string) => {
   for (const word of words.flatMap(lemmas)) {
     const why = root.why?.[word];
     if (why) return { why, far: !!root.far?.includes(word) };
+  }
+  return null;
+};
+
+// 이으면 그 단어가 되는 어근 조각들(export → ex·port). 사전의 풀이로 나눌 수 없으면 null
+export const rootPiecesOf = (
+  index: Map<string, RootWord[]>,
+  term: string,
+): Piece[] | null => {
+  const word = term.toLowerCase();
+  for (const root of index.get(word) ?? []) {
+    const pieces = root.why?.[word] && rootPieces(word, root.why[word]);
+    if (pieces) return pieces;
   }
   return null;
 };

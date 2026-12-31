@@ -326,7 +326,7 @@ const chubby = (x, y, z) => {
   return geometry;
 };
 
-// 별불을 담은 등을 왼손에 들고 다니며 꺼진 별을 켭니다. 키는 약 2.9, 발밑이 y = -0.35 쯤.
+// 별불을 담은 등을 왼손에 듭니다. 키는 약 2.9, 발밑이 y = -0.35 쯤.
 // 귀 하나는 끝이 접혀, 작게 보여도 알아볼 수 있습니다
 export function rabbit() {
   const g = new THREE.Group();

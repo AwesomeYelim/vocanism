@@ -17,15 +17,15 @@ import { messageOf } from "@/error-message";
 import { space } from "@/game/space";
 import { preload } from "@/game/speech";
 import type { SpaceView } from "@/game/space-view";
-import { lightOf, loadSky, type Sky, starOf, type Step } from "@/review/sky";
+import { lightOf, loadSky, type Sky, type Step, wordOf } from "@/review/sky";
 import { sessionCards } from "@/review/session";
 import { finishRedirect } from "@/sync/login";
 import { useAccount, useSync } from "@/sync/use-sync";
 
-// 첫 화면. 작은 달 위의 달토끼와, 지금 할 단어들이 이룬 별자리 하나(안 배운 단어는 꺼진 별, 잊어 가는 단어는 흐려진 별).
-// 먼 하늘에는 그동안 배운 별자리가 모두 떠 있습니다. 아래 단추 하나가 지금 할 것을 바로 시작합니다.
+// 첫 화면. 작은 달에 앉아 낚시하는 달토끼와, 지금 할 단어들(안 배운 단어는 구름 밑에서 빛나고, 잊어 가는 단어는 빛을 잃고 떠 있음).
+// 먼 하늘에는 그동안 배운 단어가 별빛 하나씩으로 떠 있습니다. 아래 단추 하나가 지금 할 것을 바로 시작합니다.
 // 나머지(단어장 목록, 어근 사전, 기록, 계정)는 오른쪽 위의 메뉴에 있습니다(app/menu.tsx).
-// 주소에 deck 이 있으면(방금 넣거나 고른 단어장) 복습보다 먼저 그 단어장의 별자리를 띄웁니다
+// 주소에 deck 이 있으면(방금 넣거나 고른 단어장) 복습보다 먼저 그 단어장의 단어를 띄웁니다
 export default function Home() {
   const db = useDb();
   const { deck } = useLocalSearchParams<{ deck?: string }>();
@@ -69,7 +69,7 @@ export default function Home() {
         router.setParams({ deck: undefined });
       }
       reload().then((next) => {
-        // 배울 것이 남지 않았거나 뜻이 없는 단어뿐이면 별자리 대신 그 단어장을 엽니다
+        // 배울 것이 남지 않았거나 뜻이 없는 단어뿐이면 그 단어장을 엽니다
         if (deck && next && next.step?.lesson?.deckId !== deck)
           router.push({ pathname: "/deck/[id]", params: { id: deck } });
       });
@@ -87,10 +87,8 @@ export default function Home() {
   const view = useMemo<SpaceView>(
     () => ({
       stage: "home",
-      stars: (cards ?? []).map((c) => starOf(c, lightOf(c))),
-      past: (sky?.lessons ?? [])
-        .filter((l) => l.learned && l.stars.some((s) => s.light))
-        .map((l) => l.stars),
+      words: (cards ?? []).map((c) => wordOf(c, lightOf(c))),
+      past: (sky?.lessons ?? []).flatMap((l) => l.words).filter((w) => w.light),
     }),
     [cards, sky?.lessons],
   );
@@ -166,10 +164,10 @@ function Dock({ step, onStart }: { step: Step | null; onStart: () => void }) {
     <FadeIn style={[styles.dock, { paddingBottom: GAP + bottom }]}>
       <Text style={styles.now} numberOfLines={2}>
         {lesson
-          ? `${lesson.title} · ${lesson.index + 1}번째 별자리`
+          ? `${lesson.title} · ${lesson.index + 1}번째 묶음`
           : step
-          ? "잊어 가는 단어의 별이 흐려졌어요"
-          : "지금은 모든 별이 밝아요"}
+          ? "잊어 가는 단어들이 빛을 잃었어요"
+          : "지금은 모든 단어가 밝게 빛나요"}
       </Text>
       {step ? (
         <Button
@@ -209,7 +207,7 @@ function Start({
         <Text style={styles.now}>
           {receiving
             ? "내 단어와 기록을 받아 오고 있어요"
-            : "별이 꺼진 하늘이에요.\n단어를 외울 때마다 별이 하나씩 켜져요."}
+            : "구름 바다에 단어가 숨어 있어요.\n외울 때마다 하나씩 낚아 하늘로 올려요."}
         </Text>
       </View>
       {receiving ? (

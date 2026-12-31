@@ -397,7 +397,7 @@ export async function studyStreak(db: SQLiteDatabase) {
   return streak;
 }
 
-// 레슨: 단어장을 넣은 순서대로 10단어씩 나눈 것(review/sky.ts 의 별자리 하나)
+// 레슨: 단어장을 넣은 순서대로 10단어씩 나눈 것(review/sky.ts 의 묶음 하나)
 export const LESSON_SIZE = 10;
 
 // 단어장 안의 순서: 이미 배운 단어, 그다음 새 단어(각각 넣은 순서).

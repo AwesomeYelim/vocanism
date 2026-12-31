@@ -7,11 +7,16 @@ import {
   lessonCards,
   sameMeaningTerms,
 } from "@/db/repo";
+import { letterPieces, type Piece, sentenceOf } from "@/review/pieces";
+import { rootPiecesOf } from "@/review/roots";
 import { State } from "@/review/scheduler";
+import type { RootWord } from "@/web-api";
 
 // 카드가 익을수록 어려운 문제를 냅니다: 영→한 고르기 → 한→영 고르기 → 한→영 직접 쓰기.
 // 직접 써 내는 쪽이 고르기보다 오래 기억됩니다(생성 효과).
-// 같은 단계 안에서는 듣기·예문 빈칸·짝 맞추기를 섞어 같은 모양만 되풀이하지 않게 합니다
+// 같은 단계 안에서는 듣기·예문 빈칸·짝 맞추기를 섞어 같은 모양만 되풀이하지 않게 합니다.
+// 낱말 조립(build_word)과 문장 만들기(build_sentence)는 틀려도 다시 누르면 되는 연습이라 복습 일정에 넣지 않고,
+// 일정에 넣을 문제를 먼저 낸 단어에만 덧붙입니다
 export type ExerciseType =
   | "choose_meaning"
   | "listen_meaning"
@@ -19,7 +24,9 @@ export type ExerciseType =
   | "cloze"
   | "match"
   | "type_term"
-  | "listen_type";
+  | "listen_type"
+  | "build_word"
+  | "build_sentence";
 
 // 기억 안정도가 이 일수 이상인 카드는 직접 쓰게 합니다
 const TYPE_FROM_STABILITY = 7;
@@ -29,10 +36,10 @@ const TYPE_MAX_LENGTH = 30;
 const canType = ({ term }: CardRow) =>
   term.length <= TYPE_MAX_LENGTH && normalize(term) !== "";
 
-// learn 은 문제가 아니라 처음 보는 단어를 먼저 보여 주는 화면입니다(답이 없고 기록하지 않음)
+// learn(처음 보는 단어를 먼저 보여 줌)과 speak(방금 만든 문장을 듣고 따라 말함)는 문제가 아니라 답이 없고 기록하지 않습니다
 export type Question = {
   card: CardRow;
-  type: ExerciseType | "learn";
+  type: ExerciseType | "learn" | "speak";
   prompt: string;
   answer: string;
   options: string[];
@@ -48,6 +55,12 @@ const OPTION_COUNT = 4;
 const MATCH_SIZE = 4;
 // 새 단어를 한 번에 이만큼 보여 주고 바로 문제로 냅니다
 const LEARN_SIZE = 5;
+// 짝 맞추기로 낼 만한 가장 적은 카드 수
+const MATCH_LEAST = 3;
+// 복습 한 판에 덧붙이는 조립·문장 문제 수
+const EXTRA_BUILDS = 2;
+// 낱말 조립에서 고를 조각 수(폰 화면의 한 줄)
+const BANK_SIZE = 4;
 
 const shuffle = <T>(items: T[]) => {
   const out = [...items];
@@ -157,7 +170,11 @@ export async function buildQuestion(
       : toMeaning || type === "listen_type"
       ? card.term
       : card.meaning;
-  if (type === "listen_type")
+  if (
+    type === "listen_type" ||
+    type === "build_word" ||
+    type === "build_sentence"
+  )
     return { card, type, prompt, answer, options: [], answers: [answer] };
   if (type === "type_term") {
     const answers = [answer, ...(await sameMeaningTerms(db, card.meaning))];
@@ -184,6 +201,35 @@ export async function buildQuestion(
     answer,
     options: shuffle([answer, ...wrong]),
   };
+}
+
+// 조립 문제의 조각들. 낱말은 어근 사전(index)을 받았으면 어근으로, 아니면 소리 마디로 나누고
+// 다른 단어(others)의 조각을 섞습니다. 문장은 예문을 나눈 조각만 섞습니다
+export function piecesFor(
+  { type, card }: Question,
+  others: CardRow[],
+  index: Map<string, RootWord[]> | null,
+): { pieces: Piece[]; bank: Piece[] } {
+  if (type === "build_sentence") {
+    const pieces = sentenceOf(card)!.chunks.map((text) => ({ text }));
+    let bank = shuffle(pieces);
+    while (bank.every((p, i) => p.text === pieces[i].text))
+      bank = shuffle(pieces);
+    return { pieces, bank };
+  }
+  const roots = index && rootPiecesOf(index, card.term);
+  const split = (term: string) =>
+    roots ? rootPiecesOf(index, term) : letterPieces(term);
+  const pieces = split(card.term)!;
+  const bank = [...pieces];
+  for (const { term } of shuffle(others)) {
+    if (bank.length >= BANK_SIZE) break;
+    const extra = split(term)?.find((p) =>
+      bank.every((b) => b.text !== p.text),
+    );
+    if (extra) bank.push(extra);
+  }
+  return { pieces, bank: shuffle(bank) };
 }
 
 // 영어와 뜻을 짝짓는 한 문제. 보기는 영어·뜻을 따로 섞습니다
@@ -234,13 +280,38 @@ export const sessionCards = (
     ? lessonCards(db, lesson.deckId, lesson.index)
     : dueCards(db, SESSION_SIZE);
 
+// 단어와 뜻이 서로 다른 것만(같은 뜻이 둘이면 짝이 하나로 정해지지 않음)
+const distinct = (cards: CardRow[]) =>
+  cards.filter(
+    (c, i) =>
+      cards.findIndex((o) => o.meaning === c.meaning || o.term === c.term) ===
+      i,
+  );
+
+// 먼저 한 번 물은 단어에 덧붙일 문제. 이번 판에 덜 나온 모양부터 고릅니다
+function nextShape(
+  card: CardRow,
+  shapes: ExerciseType[],
+  used: ExerciseType[],
+) {
+  const times = (type: ExerciseType) => used.filter((u) => u === type).length;
+  const [type] = shapes
+    .filter(
+      (t) =>
+        (t !== "build_sentence" || sentenceOf(card)) &&
+        (t !== "build_word" || letterPieces(card.term)),
+    )
+    .sort((a, b) => times(a) - times(b));
+  if (type) used.push(type);
+  return type;
+}
+
 export async function buildSession(db: SQLiteDatabase, cards: CardRow[]) {
   // 막 복습 단계에 들어선 카드(단어와 뜻이 서로 다른 것)가 넉넉하면 몇 장을 짝 맞추기 한 문제로 묶습니다
-  const matchable = shuffle(cards).filter(
-    (c, i, all) =>
-      c.state === State.Review &&
-      c.stability < TYPE_FROM_STABILITY &&
-      all.findIndex((o) => o.meaning === c.meaning || o.term === c.term) === i,
+  const matchable = distinct(
+    shuffle(cards).filter(
+      (c) => c.state === State.Review && c.stability < TYPE_FROM_STABILITY,
+    ),
   );
   const grouped =
     matchable.length >= MATCH_SIZE ? matchable.slice(0, MATCH_SIZE) : [];
@@ -254,14 +325,38 @@ export async function buildSession(db: SQLiteDatabase, cards: CardRow[]) {
       0,
       matchQuestion(grouped),
     );
-  // 처음 보는 단어는 몇 개씩 뜻을 먼저 보여 준 뒤 묻습니다(모르는 단어를 찍게 하지 않음)
+  const used: ExerciseType[] = [];
+  for (const card of shuffle(cards.filter((c) => c.state !== State.New))) {
+    if (used.length === EXTRA_BUILDS) break;
+    const type = nextShape(card, ["build_sentence", "build_word"], used);
+    if (type) questions.push(await buildQuestion(db, card, type));
+  }
+  // 처음 보는 단어는 몇 개씩 뜻을 먼저 보여 준 뒤 묻습니다(모르는 단어를 찍게 하지 않음).
+  // 짝 맞추기로 한 번 알아보고, 단어마다 조립·문장·듣기·영어 고르기 중 하나로 한 번 더 떠올립니다
   const fresh = cards.filter((c) => c.state === State.New);
   for (let i = 0; i < fresh.length; i += LEARN_SIZE) {
     const part = fresh.slice(i, i + LEARN_SIZE);
     questions.push(learnQuestion(part));
+    const pairs = distinct(part);
+    const paired = pairs.length >= MATCH_LEAST ? pairs : [];
+    if (paired.length) questions.push(matchQuestion(paired));
     for (const card of shuffle(part))
-      questions.push(await buildQuestion(db, card));
+      if (!paired.includes(card)) questions.push(await buildQuestion(db, card));
+    for (const card of shuffle(part)) {
+      const shapes: ExerciseType[] = [
+        "build_sentence",
+        "build_word",
+        "listen_meaning",
+        "choose_term",
+      ];
+      const type = nextShape(card, shapes, used);
+      questions.push(await buildQuestion(db, card, type));
+    }
   }
+  // 마지막으로 만든 문장 하나는 이어서 소리 내어 말해 봅니다
+  const last = questions.findLastIndex((q) => q.type === "build_sentence");
+  if (last >= 0)
+    questions.splice(last + 1, 0, { ...questions[last], type: "speak" });
   return questions;
 }
 
