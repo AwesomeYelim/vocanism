@@ -1,3 +1,13 @@
+import { existsSync, readdirSync } from 'node:fs';
+
+// 앱을 내보낸 파일들의 이름에 든, 내용으로 만든 값(앱을 빌드하지 않았으면 없음)
+const APP = new URL('./public/app/', import.meta.url);
+const hashes = existsSync(APP)
+  ? readdirSync(APP, { recursive: true }).flatMap(
+      (file) => file.match(/[0-9a-f]{32}/) ?? [],
+    )
+  : [];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // reactStrictMode: true,
@@ -39,13 +49,21 @@ const nextConfig = {
         ],
       },
       // 앱의 코드와 딸린 파일은 내용이 바뀌면 이름도 바뀌므로 역시 다시 묻지 않습니다(파일마다 새것인지 묻느라 다시 열 때도 늦었음).
-      // 이름이 그대로인 그림(space/)과 효과음(sfx/)은 넣지 않습니다
-      ...['/app/_expo/static/:path*', '/app/assets/:path*'].map((source) => ({
-        source,
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
-      })),
+      // 이름이 그대로인 그림(space/)과 효과음(sfx/)은 넣지 않습니다.
+      // 있는 파일만 고르는 것은, Vercel 이 없는 파일의 404 에도 이 헤더를 붙여 브라우저가 404 를 1년 저장하기 때문입니다
+      ...(hashes.length
+        ? [
+            {
+              source: `/app/:path(.*(?:${hashes.join('|')}).*)`,
+              headers: [
+                {
+                  key: 'Cache-Control',
+                  value: 'public, max-age=31536000, immutable',
+                },
+              ],
+            },
+          ]
+        : []),
     ];
   },
   // 화면은 앱(/app) 하나로 통일합니다. 예전 웹 화면 주소는 같은 내용이 있는 앱 화면으로 보냅니다
