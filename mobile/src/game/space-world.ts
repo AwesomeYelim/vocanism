@@ -643,7 +643,8 @@ export function createWorld({ onLost }: { onLost: () => void }) {
     camera.position.copy(now.eye);
     moveHero(dt);
     lightStars(dt);
-    moon.ball.rotation.set(1.25, 0, 0);
+    // 무늬가 한 점으로 모이는 양 극이 화면 밖(달의 왼쪽·오른쪽 끝)에 오게 축을 눕힙니다
+    moon.ball.rotation.set(0, 0, Math.PI / 2);
     moon.ball.rotateY(1.3 + clock * 0.02);
     amber.ball.rotation.y = clock * 0.05;
     const home = now.eye.z > 11;
