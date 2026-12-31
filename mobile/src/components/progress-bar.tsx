@@ -10,7 +10,7 @@ import {
 
 import { colors } from "@/components/theme";
 
-// 진행 막대(ratio 0~1). 값이 바뀌면 그만큼 차오르고, 위쪽의 밝은 줄로 볼록해 보입니다
+// 진행 막대(ratio 0~1). 값이 바뀌면 그만큼 차오르고
 export function ProgressBar({
   ratio,
   color,
@@ -43,26 +43,17 @@ export function ProgressBar({
             }),
           },
         ]}
-      >
-        <View style={styles.shine} />
-      </Animated.View>
+      ></Animated.View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   track: {
-    height: 16,
-    borderRadius: 8,
+    height: 10,
+    borderRadius: 5,
     backgroundColor: colors.border,
     overflow: "hidden",
   },
-  fill: { height: "100%", borderRadius: 8 },
-  shine: {
-    height: 4,
-    marginTop: 3,
-    marginHorizontal: 6,
-    borderRadius: 2,
-    backgroundColor: "#ffffff59",
-  },
+  fill: { height: "100%", borderRadius: 5 },
 });

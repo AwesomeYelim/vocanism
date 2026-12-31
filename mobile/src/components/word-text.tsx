@@ -62,8 +62,8 @@ const styles = StyleSheet.create({
   on: { backgroundColor: colors.warnSoft },
   meaning: {
     fontSize: 14,
-    color: colors.surface,
-    backgroundColor: colors.text,
+    color: colors.optionText,
+    backgroundColor: colors.option,
     alignSelf: "flex-start",
     paddingHorizontal: 8,
     paddingVertical: 4,

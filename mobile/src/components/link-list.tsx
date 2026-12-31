@@ -51,8 +51,6 @@ const styles = StyleSheet.create({
   group: {
     backgroundColor: colors.surface,
     borderRadius: radius.box,
-    borderWidth: 2,
-    borderColor: colors.border,
     overflow: "hidden",
   },
   row: {
@@ -62,7 +60,7 @@ const styles = StyleSheet.create({
     minHeight: 56,
     paddingHorizontal: GAP,
   },
-  line: { borderTopWidth: 2, borderTopColor: colors.border },
+  line: { borderTopWidth: 1, borderTopColor: colors.border },
   pressed: { backgroundColor: colors.primarySoft },
   title: { flex: 1, fontSize: 17, fontWeight: "700", color: colors.text },
   note: { fontSize: 14, color: colors.muted },

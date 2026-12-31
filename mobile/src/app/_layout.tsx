@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { Stack, ThemeProvider } from "expo-router";
 import { openDatabaseAsync, type SQLiteDatabase } from "expo-sqlite";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
@@ -6,7 +6,7 @@ import { Platform, StyleSheet, Text, View } from "react-native";
 import { BackButton } from "@/components/back-button";
 import { Pressable } from "@/components/pressable";
 import { SelectionTranslate } from "@/components/selection-translate";
-import { colors } from "@/components/theme";
+import { colors, navigation } from "@/components/theme";
 import "@/db/leave";
 import { migrateDbIfNeeded } from "@/db/schema";
 import {
@@ -20,6 +20,7 @@ import {
   watchOwner,
 } from "@/db/shared-db";
 import { sound } from "@/game/sound";
+import { space } from "@/game/space";
 import { startupDatabase, switchAccount } from "@/sync/account-db";
 import { addWaitingGuestWords } from "@/sync/guest-words";
 import { supabase } from "@/sync/supabase";
@@ -140,6 +141,9 @@ function useAccountDatabase(owner: boolean, onError: (e: unknown) => void) {
   return file;
 }
 
+// 장면을 스스로 정하는 화면(components/space-zone.tsx 를 씀)
+const OWN_SCENE = new Set(["index", "review"]);
+
 // 화면을 주소로 바로 열거나 새로고침해도 그 아래에 첫 화면을 깔아 둡니다(뒤로 가기가 첫 화면으로)
 export const unstable_settings = { anchor: "index" };
 
@@ -206,7 +210,7 @@ export default function RootLayout() {
     };
   }, [shared, owner, borrowed]);
 
-  // 앱을 받는 동안 보이던 보카노(public/index.html)를 치웁니다
+  // 앱을 받는 동안 보이던 별(public/index.html)을 치웁니다
   const opening = !shared && !stuck && !dbError;
   useEffect(() => {
     if (Platform.OS === "web" && !opening)
@@ -251,43 +255,50 @@ export default function RootLayout() {
 
   return (
     <DbProvider key={file} value={shared.db}>
-      <SelectionTranslate />
-      <Stack
-        screenOptions={{
-          // iPhone 홈 막대 자리는 화면마다 내용 끝에서 비웁니다(useScreenFit). 여기서 비우면 화면 끝에 빈 띠가 남습니다
-          contentStyle: { backgroundColor: colors.background },
-          headerBackButtonDisplayMode: "minimal",
-          ...(Platform.OS === "web" && { headerLeft: () => <BackButton /> }),
-          headerTitleStyle: { fontWeight: "800", color: colors.text },
-        }}
-        screenListeners={{
-          state: (e) => {
-            const { length } = e.data.state.routes;
-            if (length < depth.current) sound.back();
-            depth.current = length;
-          },
-        }}
-      >
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="menu" options={{ title: "메뉴" }} />
-        <Stack.Screen name="decks" options={{ title: "내 단어장" }} />
-        <Stack.Screen name="import" options={{ title: "내 단어 넣기" }} />
-        <Stack.Screen name="words" options={{ title: "준비된 단어장" }} />
-        <Stack.Screen name="roots" options={{ title: "어근 사전" }} />
-        <Stack.Screen name="idiom" options={{ title: "오늘의 숙어" }} />
-        <Stack.Screen name="record" options={{ title: "공부 기록과 목표" }} />
-        <Stack.Screen name="login" options={{ title: "로그인" }} />
-        <Stack.Screen name="account" options={{ title: "계정" }} />
-        <Stack.Screen
-          name="boss"
-          options={{ title: "보스전", gestureEnabled: false }}
-        />
-        <Stack.Screen name="deck/[id]" options={{ title: "단어장" }} />
-        <Stack.Screen
-          name="review"
-          options={{ headerShown: false, gestureEnabled: false }}
-        />
-      </Stack>
+      <ThemeProvider value={navigation}>
+        <SelectionTranslate />
+        <Stack
+          screenOptions={{
+            // iPhone 홈 막대 자리는 화면마다 내용 끝에서 비웁니다(useScreenFit). 여기서 비우면 화면 끝에 빈 띠가 남습니다.
+            // 웹은 바탕을 비워 두어 뒤의 우주(game/space.web.ts)가 보입니다
+            contentStyle: {
+              backgroundColor:
+                Platform.OS === "web" ? "transparent" : colors.background,
+            },
+            headerShadowVisible: false,
+            headerTintColor: colors.text,
+            headerBackButtonDisplayMode: "minimal",
+            ...(Platform.OS === "web" && { headerLeft: () => <BackButton /> }),
+            headerTitleStyle: { fontWeight: "800", color: colors.text },
+          }}
+          screenListeners={{
+            state: (e) => {
+              const { routes, index } = e.data.state;
+              if (routes.length < depth.current) sound.back();
+              depth.current = routes.length;
+              // 첫 화면과 문제 화면은 스스로 장면을 정하고, 나머지는 하늘만 보입니다
+              if (!OWN_SCENE.has(routes[index].name))
+                space.show({ stage: "away" });
+            },
+          }}
+        >
+          <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen name="menu" options={{ title: "메뉴" }} />
+          <Stack.Screen name="decks" options={{ title: "내 단어장" }} />
+          <Stack.Screen name="import" options={{ title: "내 단어 넣기" }} />
+          <Stack.Screen name="words" options={{ title: "준비된 단어장" }} />
+          <Stack.Screen name="roots" options={{ title: "어근 사전" }} />
+          <Stack.Screen name="idiom" options={{ title: "오늘의 숙어" }} />
+          <Stack.Screen name="record" options={{ title: "공부 기록" }} />
+          <Stack.Screen name="login" options={{ title: "로그인" }} />
+          <Stack.Screen name="account" options={{ title: "계정" }} />
+          <Stack.Screen name="deck/[id]" options={{ title: "단어장" }} />
+          <Stack.Screen
+            name="review"
+            options={{ headerShown: false, gestureEnabled: false }}
+          />
+        </Stack>
+      </ThemeProvider>
     </DbProvider>
   );
 }
@@ -313,5 +324,5 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: colors.primary,
   },
-  retryText: { fontSize: 16, fontWeight: "600", color: "#fff" },
+  retryText: { fontSize: 16, fontWeight: "600", color: colors.onPrimary },
 });

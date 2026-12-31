@@ -74,7 +74,7 @@ function PasteForm() {
         sourceType: "paste",
         lines,
       });
-      // 넣자마자 외울 수 있게 길의 새 섬으로 갑니다. 고칠 단어가 있으면 단어 목록부터 보여 줍니다
+      // 넣자마자 외울 수 있게 첫 화면에 새 별자리로 띄웁니다. 고칠 단어가 있으면 단어 목록부터 보여 줍니다
       if (unsure) router.replace({ pathname: "/deck/[id]", params: { id } });
       else router.dismissTo({ pathname: "/", params: { deck: id } });
     } finally {
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
   page: { ...column, padding: GAP, gap: 10 },
   segment: {
     flexDirection: "row",
-    backgroundColor: colors.border,
+    backgroundColor: colors.surface,
     borderRadius: radius.input,
     padding: 3,
   },
@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  segmentOn: { backgroundColor: colors.surface },
+  segmentOn: { backgroundColor: colors.border },
   segmentText: { fontSize: 15, fontWeight: "600", color: colors.text },
   label: { fontSize: 15, fontWeight: "600", color: colors.text, marginTop: 6 },
   input: {

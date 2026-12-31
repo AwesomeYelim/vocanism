@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   },
   letterOn: { backgroundColor: colors.primary, borderColor: colors.primary },
   letterText: { fontSize: 16, fontWeight: "600", color: colors.text },
-  letterTextOn: { color: colors.surface },
+  letterTextOn: { color: colors.onPrimary },
   searchBar: { ...column, paddingHorizontal: GAP, paddingBottom: 8 },
   search: {
     backgroundColor: colors.surface,

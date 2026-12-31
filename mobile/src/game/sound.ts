@@ -7,9 +7,6 @@ export const sound = {
   load() {},
   ui(_name: UiSound) {},
   back() {},
-  hop() {},
-  rise() {},
-  answer(_correct: boolean, _combo: number, _hop: boolean) {},
-  strike(_correct: boolean, _combo: number) {},
+  answer(_correct: boolean, _combo: number) {},
   finish() {},
 };

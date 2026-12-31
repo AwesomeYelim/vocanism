@@ -31,7 +31,7 @@ export function MasteryRing({
             cx={size / 2}
             cy={size / 2}
             r={r}
-            stroke={filled >= 1 ? colors.correct : colors.primary}
+            stroke={colors.primary}
             strokeWidth={stroke}
             strokeLinecap="round"
             strokeDasharray={`${length * filled} ${length}`}

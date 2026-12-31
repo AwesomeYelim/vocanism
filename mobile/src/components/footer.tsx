@@ -17,9 +17,8 @@ export function Footer({ children }: { children: ReactNode }) {
 const styles = StyleSheet.create({
   footer: {
     paddingTop: 12,
-    backgroundColor: colors.surface,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
+    // 뒤로 지나가는 목록이 단추에 겹쳐 보이지 않게
+    backgroundColor: colors.background,
   },
   inner: { ...column, paddingHorizontal: GAP },
 });

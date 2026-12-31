@@ -1,7 +1,7 @@
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useEffect, useRef, useState } from "react";
 import { Animated, Platform, StyleSheet, Text, View } from "react-native";
 
-import { BrandIcon } from "@/components/brand-icon";
 import { Pressable } from "@/components/pressable";
 import { SpeakButton } from "@/components/speak-button";
 import { colors, GAP, radius } from "@/components/theme";
@@ -14,7 +14,7 @@ const MAX_DICT_WORDS = 6;
 const MASTERY_COLORS: Record<ReturnType<typeof masteryOf>, string> = {
   "새 단어": colors.muted,
   "배우는 중": colors.correct,
-  익힘: colors.gold,
+  익힘: colors.primary,
 };
 
 // 답을 낸 뒤 단어 아래에 어근 칩이 튀어나옵니다. 누르면 이 단어가 왜 이 어근인지, 어근 뜻·유래,
@@ -59,11 +59,10 @@ export function RootChips({
             onPress={() => setOpen(open === root.root ? null : root.root)}
             style={[styles.chip, open === root.root && styles.chipOn]}
           >
-            <BrandIcon
-              name="root"
+            <MaterialCommunityIcons
+              name="sprout"
               size={18}
-              color={open === root.root ? "#fff" : colors.primary}
-              accent={colors.accent}
+              color={open === root.root ? colors.onPrimary : colors.primary}
             />
             <Text
               style={[styles.chipText, open === root.root && styles.chipTextOn]}
@@ -207,9 +206,10 @@ const styles = StyleSheet.create({
   },
   chipOn: { backgroundColor: colors.primary },
   chipText: { fontSize: 15, fontWeight: "700", color: colors.primary },
-  chipTextOn: { color: "#fff" },
+  chipTextOn: { color: colors.onPrimary },
   panel: {
-    backgroundColor: colors.surface,
+    borderColor: colors.border,
+    borderWidth: 1,
     borderRadius: radius.item,
     padding: GAP,
     gap: 6,

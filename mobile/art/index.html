@@ -7,7 +7,8 @@
       body {
         margin: 24px;
         font-family: sans-serif;
-        background: #a3c0db;
+        color: #f6f1e6;
+        background: #2a3160;
       }
       figure {
         display: inline-block;
@@ -15,6 +16,9 @@
       }
       figcaption {
         text-align: center;
+      }
+      canvas {
+        max-width: 256px;
       }
     </style>
     <script type="importmap">
@@ -29,574 +33,310 @@
   <body>
     <p>
       mobile 폴더에서 <code>npx serve .</code> 로 연 뒤 /art/ 를 봅니다. 그림을
-      누르면 저장됩니다. 이름이 assets/images 아래의 자리입니다(public/ 으로
-      시작하는 것은 public 폴더).
+      누르면 저장됩니다. 이름이 mobile 폴더 아래의 자리입니다.
     </p>
     <script type="module">
-      // 앱의 그림을 한곳에서 뽑습니다: 섬 지도의 섬·다리·화산, 캐릭터 보카노(webp), 앱 아이콘(png). 모두 직접 만든 모양입니다.
-      // 섬을 보는 각도는 복습 장면(src/components/hop-scene.web.tsx)과 같고, 색은 src/components/theme.ts 의 새벽 바다입니다
+      // 앱의 그림을 한곳에서 뽑습니다: 행성 표면(3D 장면이 입힘), 보기의 행성, 달토끼, 앱 아이콘. 모두 직접 만든 모양입니다.
+      // 모양과 색은 우주 장면(src/game/space-world.ts)과 같은 src/game/models.js 를 씁니다
       import * as THREE from "three";
       import {
-        bushGeometry,
-        createVocano,
-        ITEMS,
-        palmGeometry,
+        glow,
+        hash,
+        lampRoom,
+        nebula,
+        planet,
+        rabbit,
+        starPoints,
       } from "../src/game/models.js";
 
-      // 화면 1px 기준으로 3D 1칸이 몇 px 인지, 그리고 고해상도 화면용으로 몇 배로 뽑는지
-      const UNIT = 46;
-      const SCALE = 3;
-      // 섬 지도에서 다음 섬까지의 거리(px). src/app/index.tsx 의 SWAY·ROW 와 같아야 다리가 맞습니다
-      const STEP_X = 64;
-      const STEP_Y = 168;
-
-      const GRASS = "#b3cfa3";
-      const SAND = "#f8e6c8";
-      const WOOD = "#a87b5d";
-      const CORAL = "#ff8d76";
-      const NAVY = "#26486f";
-      const HONEY = "#e8a23c";
-      // 복습의 발판 색(src/game/hop.ts)
-      const COLORS = ["#f4735a", "#e9a93a", "#4e8cc0", "#9479bd"];
-
-      const renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: true,
-        preserveDrawingBuffer: true,
-      });
-      renderer.setPixelRatio(1);
-      renderer.toneMapping = THREE.NoToneMapping;
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-      function add(
-        parent,
-        geometry,
-        color,
-        position = [0, 0, 0],
-        options = {},
-      ) {
-        const { basic, opacity, rotation, scale, flat } = options;
-        const Material = basic
-          ? THREE.MeshBasicMaterial
-          : THREE.MeshLambertMaterial;
-        const mesh = new THREE.Mesh(
-          geometry,
-          new Material({
-            color,
-            transparent: opacity !== undefined,
-            opacity: opacity ?? 1,
-            ...(flat && { flatShading: true }),
-          }),
-        );
-        mesh.position.set(...position);
-        if (rotation) mesh.rotation.set(...rotation);
-        if (scale) mesh.scale.set(...scale);
-        mesh.castShadow = !basic;
-        mesh.receiveShadow = !basic;
-        parent.add(mesh);
-        return mesh;
-      }
-      const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
-      const ball = (r) => new THREE.SphereGeometry(r, 24, 18);
-      const tube = (top, bottom, h, n = 24) =>
-        new THREE.CylinderGeometry(top, bottom, h, n);
-      const cone = (r, h, n = 24) => new THREE.ConeGeometry(r, h, n);
-
-      // 둘레가 살짝 울퉁불퉁한 원판(섬의 한 층)
-      function slab(top, bottom, height, seed) {
-        const g = new THREE.CylinderGeometry(1, 1, height, 120);
-        const p = g.attributes.position;
-        for (let i = 0; i < p.count; i++) {
-          const a = Math.atan2(p.getZ(i), p.getX(i));
-          const bump =
-            1 +
-            0.05 * Math.sin(3 * a + seed) +
-            0.03 * Math.sin(5 * a + seed * 2);
-          const k = (p.getY(i) > 0 ? top : bottom) * bump;
-          p.setXYZ(i, p.getX(i) * k, p.getY(i), p.getZ(i) * k);
-        }
-        g.computeVertexNormals();
-        return g;
-      }
-
-      // 섬의 땅. 윗면 높이가 0, 바다 높이가 -0.56
-      function land(scene, radius, seed, top) {
-        add(
-          scene,
-          slab(radius + 0.62, radius + 0.62, 0.01, seed),
-          "#dcebf6",
-          [0, -0.56, 0],
-          { basic: true, opacity: 0.55 },
-        );
-        add(
-          scene,
-          slab(radius + 0.4, radius + 0.4, 0.01, seed),
-          "#ffffff",
-          [0, -0.55, 0],
-          { basic: true, opacity: 0.85 },
-        );
-        add(
-          scene,
-          slab(radius + 0.2, radius + 0.28, 0.12, seed),
-          SAND,
-          [0, -0.49, 0],
-        );
-        add(
-          scene,
-          slab(radius, radius - 0.1, 0.24, seed),
-          "#d3a684",
-          [0, -0.36, 0],
-        );
-        add(scene, slab(radius, radius + 0.04, 0.26, seed), top, [0, -0.13, 0]);
-      }
-
-      const paint = new THREE.MeshLambertMaterial({ vertexColors: true });
-      const palmShape = palmGeometry();
-      const bushShape = bushGeometry();
-      // 야자나무와 덤불. turn 은 기우는 쪽
-      function plant(scene, shape, x, z, size, turn) {
-        const mesh = new THREE.Mesh(shape, paint);
-        mesh.position.set(x, 0, z);
-        mesh.scale.setScalar(size);
-        mesh.rotation.y = turn;
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-        scene.add(mesh);
-      }
-      const palm = (scene, x, z, size = 1, turn = 0) =>
-        plant(scene, palmShape, x, z, size, turn);
-      const bush = (scene, x, z, size = 1) =>
-        plant(scene, bushShape, x, z, size, 0);
-      function sprout(scene, x, z) {
-        add(scene, tube(0.03, 0.03, 0.22), "#5c9a78", [x, 0.11, z]);
-        for (const side of [-1, 1])
-          add(scene, ball(0.12), "#7dba93", [x + side * 0.12, 0.25, z], {
-            scale: [1, 0.4, 0.6],
-            rotation: [0, 0, side * 0.5],
-          });
-      }
-      function flower(scene, x, z, color) {
-        add(scene, tube(0.02, 0.02, 0.2), "#5c9a78", [x, 0.1, z]);
-        for (let i = 0; i < 5; i++) {
-          const a = (i / 5) * Math.PI * 2;
-          add(scene, ball(0.06), color, [
-            x + Math.cos(a) * 0.08,
-            0.22,
-            z + Math.sin(a) * 0.08,
-          ]);
-        }
-        add(scene, ball(0.05), "#ffe8cd", [x, 0.25, z]);
-      }
-      function rock(scene, x, z, size) {
-        add(
-          scene,
-          new THREE.IcosahedronGeometry(size, 0),
-          "#b9b3b0",
-          [x, size * 0.5, z],
-          { flat: true, rotation: [0.4, x, 0.2] },
-        );
-      }
-      function house(scene, x, z) {
-        add(scene, box(0.62, 0.46, 0.54), "#fffaf2", [x, 0.23, z]);
-        add(scene, cone(0.56, 0.42, 4), "#4a76a6", [x, 0.66, z], {
-          flat: true,
-          rotation: [0, Math.PI / 4, 0],
-        });
-        add(scene, box(0.16, 0.26, 0.02), WOOD, [x, 0.13, z + 0.28]);
-        add(scene, box(0.12, 0.12, 0.02), "#bcd3e6", [x + 0.2, 0.28, z + 0.28]);
-      }
-      function flag(scene, x, z, height, color) {
-        add(scene, tube(0.03, 0.03, height), WOOD, [x, height / 2, z]);
-        add(scene, box(0.36, 0.22, 0.03), color, [x + 0.19, height - 0.14, z]);
-      }
-
-      // 레슨 섬. 왕관이 늘수록 자랍니다: 갓 솟은 모래섬 → 풀과 꽃 → 나무 → 집과 깃발
-      function island(stage) {
-        return (scene) => {
-          const seed = 0.8;
-          land(scene, 1.7, seed, stage ? GRASS : SAND);
-          if (stage === 0) {
-            add(scene, slab(0.62, 0.62, 0.02, 2), GRASS, [-0.95, 0.005, -0.45]);
-            sprout(scene, -0.95, -0.5);
-            rock(scene, 1.05, -0.65, 0.24);
-            rock(scene, 0.72, -0.95, 0.15);
-            rock(scene, 1.2, 0.55, 0.13);
-            return;
-          }
-          flower(scene, 1.25, 0.35, CORAL);
-          flower(scene, -1.05, 0.85, "#ffffff");
-          flower(scene, 0.95, 0.85, "#f2b84b");
-          if (stage === 1) {
-            sprout(scene, -0.95, -0.6);
-            sprout(scene, 0.95, -0.7);
-            sprout(scene, 0.1, -1.15);
-            return;
-          }
-          palm(scene, -1.05, -0.65, 1, 2.6);
-          bush(scene, 1.05, -0.7);
-          if (stage === 2) {
-            bush(scene, 0.05, -1.2, 0.85);
-            return;
-          }
-          palm(scene, -0.5, -1.15, 0.85, 0.4);
-          house(scene, 0.25, -1.0);
-          flag(scene, -1.45, 0.25, 0.95, CORAL);
-        };
-      }
-
-      // 아직 바닷속에 잠긴 섬: 물 아래 그림자와 올라오는 공기 방울
-      function sunken(scene) {
-        const seed = 0.8;
-        add(scene, slab(1.75, 1.75, 0.01, seed), "#3f6d9c", [0, -0.6, 0], {
-          basic: true,
-          opacity: 0.28,
-        });
-        add(scene, slab(1.35, 1.35, 0.01, seed), "#2b5480", [0, -0.59, 0], {
-          basic: true,
-          opacity: 0.3,
-        });
-        for (const [x, z, r] of [
-          // 가운데 위쪽은 레슨 이름표 자리라 비워 둡니다
-          [-1.15, -0.2, 0.13],
-          [1.15, -0.3, 0.16],
-          [0.62, 0.62, 0.19],
-          [-0.15, 0.5, 0.1],
-          [-0.7, 0.66, 0.14],
-        ]) {
-          add(scene, ball(r), "#eaf3fa", [x, -0.5, z], {
-            basic: true,
-            opacity: 0.55,
-          });
-          add(
-            scene,
-            ball(r * 0.35),
-            "#ffffff",
-            [x - r * 0.3, -0.5 + r, z + r * 0.2],
-            { basic: true, opacity: 0.95 },
-          );
-        }
-      }
-
-      // 레슨 단추: 복습 장면의 발판과 같은 모양
-      function pad(color) {
-        return (scene) => {
-          add(
-            scene,
-            new THREE.CircleGeometry(0.8, 48),
-            "#3d5a48",
-            [0, -0.12, 0.04],
-            { basic: true, opacity: 0.18, rotation: [-Math.PI / 2, 0, 0] },
-          );
-          add(scene, tube(0.7, 0.7, 0.24, 64), color);
-          add(
-            scene,
-            new THREE.RingGeometry(0.52, 0.59, 64),
-            "#ffffff",
-            [0, 0.125, 0],
-            { basic: true, opacity: 0.6, rotation: [-Math.PI / 2, 0, 0] },
-          );
-        };
-      }
-
-      // 끝낸 레슨에서 다음 섬으로 놓이는 나무다리. 화면에서 오른쪽(side 1)이나 왼쪽(-1) 위로 올라갑니다
-      function bridge(side) {
-        return (scene, camera) => {
-          // 화면에서 옮겨 갈 거리(px)를 땅 위의 거리로 바꿉니다
-          const right = new THREE.Vector3(1, 0, 0).applyQuaternion(
-            camera.quaternion,
-          );
-          const up = new THREE.Vector3(0, 1, 0).applyQuaternion(
-            camera.quaternion,
-          );
-          const sx = (side * STEP_X) / UNIT;
-          const sy = STEP_Y / UNIT;
-          const det = right.x * up.z - right.z * up.x;
-          const dx = (sx * up.z - right.z * sy) / det;
-          const dz = (right.x * sy - sx * up.x) / det;
-          const length = Math.hypot(dx, dz);
-          const turn = Math.atan2(dx, dz);
-          const from = 1.5 / length;
-          const point = (t, across, y) => {
-            const s = from + (1 - 2 * from) * t;
-            return [
-              dx * s + Math.cos(turn) * across,
-              Math.sin(Math.PI * t) * 0.3 + y,
-              dz * s - Math.sin(turn) * across,
-            ];
-          };
-          const planks = 9;
-          for (let i = 0; i < planks; i++)
-            add(
-              scene,
-              box(1.0, 0.08, 0.2),
-              i % 2 ? "#ecc791" : "#f6dcb0",
-              point((i + 0.5) / planks, 0, 0.04),
-              { rotation: [0, turn, 0] },
-            );
-          for (const across of [-0.5, 0.5]) {
-            for (const t of [0.04, 0.35, 0.65, 0.96])
-              add(scene, tube(0.055, 0.055, 0.5), WOOD, point(t, across, 0.25));
-            const rope = new THREE.CatmullRomCurve3(
-              [0.04, 0.2, 0.35, 0.5, 0.65, 0.8, 0.96].map(
-                (t, i) =>
-                  new THREE.Vector3(...point(t, across, i % 2 ? 0.36 : 0.46)),
-              ),
-            );
-            add(scene, new THREE.TubeGeometry(rope, 48, 0.03, 8), WOOD);
-          }
-        };
-      }
-
-      // 길 끝의 화산은 잠든 큰 보카노이고, 왕관을 다 모으면(party) 깨어나 축포를 쏩니다
-      function volcano(party) {
-        return (scene) => {
-          land(scene, 2.5, 2.1, GRASS);
-          const big = createVocano(
-            party
-              ? { mood: "joy" }
-              : {
-                  mood: "sleep",
-                  colors: {
-                    body: "#b3a29d",
-                    lava: "#d9cdc3",
-                    crater: "#93847f",
-                    cheek: "#cdbab3",
-                  },
-                },
-          );
-          big.scale.setScalar(1.8);
-          big.position.z = -0.35;
-          // 보는 쪽을 바라봅니다
-          big.rotation.y = 0.29;
-          big.traverse((mesh) => (mesh.castShadow = true));
-          scene.add(big);
-          palm(scene, -1.95, 0.1, 1, 2.9);
-          palm(scene, 2.15, -0.5, 0.85, 0.2);
-          bush(scene, 1.8, 1.0);
-          flower(scene, -1.45, 1.35, CORAL);
-          flower(scene, 0.75, 1.95, "#ffffff");
-          if (!party) {
-            // 자는 동안에는 연기만 조금
-            for (const [x, y, r] of [
-              [0.05, 3.15, 0.2],
-              [0.26, 3.5, 0.27],
-              [0.1, 3.95, 0.2],
-            ])
-              add(scene, ball(r), "#ffffff", [x, y, -0.35], {
-                basic: true,
-                opacity: 0.75,
-              });
-            return;
-          }
-          for (let i = 0; i < 34; i++) {
-            const a = i * 2.4;
-            const k = 0.25 + ((i * 7) % 10) / 10;
-            add(
-              scene,
-              i % 3 ? ball(0.085) : box(0.17, 0.17, 0.05),
-              COLORS[i % 4],
-              [
-                Math.cos(a) * k * 1.9,
-                3.3 + (1.25 - k) * 1.1 + (i % 5) * 0.1,
-                -0.35 + Math.sin(a) * k * 0.6,
-              ],
-              { basic: true, rotation: [a, a, 0] },
-            );
-          }
-        };
-      }
-
-      // 그림 하나를 그려 화면에 붙입니다. 크기와 기준점(3D 의 가운데가 그림의 어디인지)은 화면 px 입니다
-      function draw(name, { width, height, x, y }, build) {
-        const scene = new THREE.Scene();
-        scene.add(new THREE.HemisphereLight("#ffffff", "#e9dccf", 2));
-        const sun = new THREE.DirectionalLight("#ffffff", 1.4);
-        // 왼쪽 앞에서 비춰 그림자가 오른쪽으로 보이게 떨어집니다
-        sun.position.set(-9, 13, 7);
-        sun.castShadow = true;
-        sun.shadow.mapSize.set(2048, 2048);
-        sun.shadow.radius = 5;
-        sun.shadow.bias = -0.002;
-        Object.assign(sun.shadow.camera, {
-          left: -7,
-          right: 7,
-          top: 7,
-          bottom: -7,
-          far: 40,
-        });
-        scene.add(sun);
-        const camera = new THREE.OrthographicCamera(
-          -x / UNIT,
-          (width - x) / UNIT,
-          y / UNIT,
-          -(height - y) / UNIT,
-          -50,
-          100,
-        );
-        // 복습 장면의 카메라와 같은 각도
-        camera.position.set(1.8, 7, 6);
-        camera.lookAt(0, 0, 0);
-        camera.updateMatrixWorld();
-        build(scene, camera);
-        renderer.setSize(width * SCALE, height * SCALE, false);
-        renderer.render(scene, camera);
-        const canvas = document.createElement("canvas");
-        canvas.width = width * SCALE;
-        canvas.height = height * SCALE;
-        canvas.getContext("2d").drawImage(renderer.domElement, 0, 0);
-        show(name, canvas, `기준점 ${x},${y}`);
-      }
-
-      // 화면에 붙이고, 누르면 저장하게 합니다. name 에 확장자가 없으면 webp 입니다
-      function show(name, canvas, note = "") {
-        const file = name.includes(".") ? name : `${name}.webp`;
-        canvas.style.width = `${canvas.width / SCALE}px`;
-        canvas.dataset.name = file;
-        canvas.onclick = () => {
-          const a = document.createElement("a");
-          a.href = canvas.toDataURL(
-            file.endsWith("png") ? "image/png" : "image/webp",
-            0.9,
-          );
-          a.download = file.split("/").pop();
-          a.click();
-        };
+      // window.art 에도 담아 두어 스크립트로 한 번에 저장할 수 있게 합니다
+      window.art = {};
+      function show(name, canvas, quality = 0.9) {
+        const type = name.endsWith(".png") ? "image/png" : "image/webp";
+        const url = (window.art[name] = canvas.toDataURL(type, quality));
         const figure = document.createElement("figure");
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = name.split("/").pop();
+        link.append(canvas);
         const caption = document.createElement("figcaption");
-        caption.textContent = `${file} ${canvas.width}×${canvas.height} ${note}`;
-        figure.append(canvas, caption);
+        caption.textContent = name;
+        figure.append(link, caption);
         document.body.append(figure);
       }
-
-      const ISLAND = { width: 224, height: 234, x: 112, y: 136 };
-      for (const stage of [0, 1, 2, 3])
-        draw(`map/island-${stage}`, ISLAND, island(stage));
-      draw("map/sunken", ISLAND, sunken);
-      const PAD = { width: 84, height: 70, x: 42, y: 34 };
-      draw("map/pad-open", PAD, pad(NAVY));
-      draw("map/pad-done", PAD, pad(HONEY));
-      draw(
-        "map/bridge-right",
-        { width: 168, height: 220, x: 52, y: 196 },
-        bridge(1),
-      );
-      draw(
-        "map/bridge-left",
-        { width: 168, height: 220, x: 116, y: 196 },
-        bridge(-1),
-      );
-      const VOLCANO = { width: 330, height: 350, x: 160, y: 218 };
-      draw("map/volcano", VOLCANO, volcano(false));
-      draw("map/volcano-party", VOLCANO, volcano(true));
-
-      // 보카노: 소품마다 웃는 얼굴과 활짝 웃는 얼굴(-joy). 발이 늘 같은 높이에 옵니다
-      const PICTURE = 320;
-      const PER_UNIT = 132;
-      for (const item of ITEMS)
-        for (const mood of ["smile", "joy"]) {
-          const scene = new THREE.Scene();
-          scene.add(new THREE.HemisphereLight("#ffffff", "#e9dccf", 2));
-          const sun = new THREE.DirectionalLight("#ffffff", 1.4);
-          sun.position.set(-3, 6, 6);
-          scene.add(sun);
-          const vocano = createVocano({ item, mood });
-          // 말풍선이 있는 오른쪽을 살짝 봅니다
-          vocano.rotation.y = 0.28;
-          scene.add(vocano);
-          const half = PICTURE / PER_UNIT / 2;
-          const camera = new THREE.OrthographicCamera(
-            -half,
-            half,
-            2 * half - 0.28,
-            -0.28,
-            -50,
-            100,
-          );
-          camera.position.set(0, 1.1, 6);
-          camera.lookAt(0, 0, 0);
-          renderer.setSize(PICTURE, PICTURE, false);
-          renderer.render(scene, camera);
-          const canvas = document.createElement("canvas");
-          canvas.width = canvas.height = PICTURE;
-          canvas.getContext("2d").drawImage(renderer.domElement, 0, 0);
-          show(`vocano/${item}${mood === "joy" ? "-joy" : ""}`, canvas);
-        }
-
-      // 앱 아이콘과 로고. 작게 보아도 얼굴이 보이게 3D 가 아니라 납작한 그림으로 그립니다(200×200 칸)
-      const FACE = `
-        <path d="M71 60C62 60 58 66 54 76C44 104 30 124 22 150C16 171 26 182 46 182H154C174 182 184 171 178 150C170 124 156 104 146 76C142 66 138 60 129 60Z" fill="${CORAL}"/>
-        <path d="M129 60C138 60 142 66 146 76C156 104 170 124 178 150C184 171 174 182 154 182H128C152 170 150 140 140 112C134 94 130 76 129 60Z" fill="#ec6e57" opacity=".55"/>
-        <path d="M57 69C60 58 66 52 76 52H124C134 52 140 58 143 69C146 79 139 85 131 81C126 78.5 122 81 119 86L107 105C103.5 110.5 96.5 110.5 93 105L81 86C78 81 74 78.5 69 81C61 85 54 79 57 69Z" fill="#ffe8cd"/>
-        <path d="M100 10C108 21 112 27 112 34C112 41 106.6 46 100 46C93.4 46 88 41 88 34C88 27 92 21 100 10Z" fill="#ffe8cd"/>
-        <circle cx="72" cy="34" r="6.5" fill="#ffe8cd"/><circle cx="128" cy="30" r="5" fill="#ffe8cd"/>
-        ${[72, 128]
-          .map(
-            (x) =>
-              `<ellipse cx="${x}" cy="121" rx="9.5" ry="12.5" fill="#16263f"/><circle cx="${
-                x + 3.4
-              }" cy="115.6" r="3.6" fill="#fff"/>`,
-          )
-          .join("")}
-        <path d="M90 140q10 9 20 0" fill="none" stroke="#16263f" stroke-width="5.5" stroke-linecap="round"/>
-        ${[54, 146]
-          .map(
-            (x) =>
-              `<ellipse cx="${x}" cy="140" rx="8.5" ry="5.5" fill="#ffc4b3" opacity=".9"/>`,
-          )
-          .join("")}`;
-      const NIGHT = `<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4d77"/><stop offset="1" stop-color="#152f4e"/></linearGradient>`;
-      const WAVES = `<path d="M-10 160C14 147 34 147 58 158C82 169 102 169 126 158C150 147 170 147 210 162V210H-10Z" fill="#7198bf"/><path d="M-10 178C14 165 34 165 58 176C82 187 102 187 126 176C150 165 170 165 210 180V210H-10Z" fill="#0e2340"/>`;
-      const mark = (corner) =>
-        `<defs>${NIGHT}<clipPath id="cut"><rect width="200" height="200" rx="${corner}"/></clipPath></defs><g clip-path="url(#cut)"><rect width="200" height="200" fill="url(#night)"/><g transform="translate(6 18) scale(.94)">${FACE}</g>${WAVES}</g>`;
-      // 안드로이드는 앞뒤 그림을 따로 받아 가운데 2/3 만 남기고 깎으므로 작게 그립니다
-      const front = (inside) =>
-        `<g transform="translate(42 38) scale(.58)">${inside}</g>`;
-      const ICONS = [
-        // 아이폰은 모서리를 스스로 깎습니다
-        ["icon.png", 1024, mark(0)],
-        ["public/apple-touch-icon.png", 180, mark(0)],
-        ["public/icon-192.png", 192, mark(0)],
-        ["public/icon-512.png", 512, mark(0)],
-        ["favicon.png", 48, mark(46)],
-        ["logo.png", 128, mark(46)],
-        ["splash-icon.png", 512, FACE],
-        ["android-icon-foreground.png", 512, front(FACE)],
-        [
-          "android-icon-background.png",
-          512,
-          `<defs>${NIGHT}</defs><rect width="200" height="200" fill="url(#night)"/><g transform="translate(0 -30)">${WAVES}<rect y="200" width="200" height="40" fill="#0e2340"/></g>`,
-        ],
-        // 한 색 아이콘: 용암과 얼굴을 몸통에서 뚫습니다
-        [
-          "android-icon-monochrome.png",
-          512,
-          `<defs><mask id="holes"><rect width="200" height="200" fill="#fff"/><path d="M57 72C70 86 74 78.5 81 86L93 105C96.5 110.5 103.5 110.5 107 105L119 86C126 78.5 130 86 143 72M90 143q10 9 20 0" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="72" cy="124" rx="9.5" ry="12.5"/><ellipse cx="128" cy="124" rx="9.5" ry="12.5"/></mask></defs>${front(
-            `<g fill="#fff"><path mask="url(#holes)" d="M76 52C62 52 58 66 54 76C44 104 30 124 22 150C16 171 26 182 46 182H154C174 182 184 171 178 150C170 124 156 104 146 76C142 66 138 52 124 52Z"/><path d="M100 10C108 21 112 27 112 34C112 41 106.6 46 100 46C93.4 46 88 41 88 34C88 27 92 21 100 10Z"/></g>`,
-          )}`,
-        ],
-      ];
-      const svgUrl = (size, inside) =>
-        `data:image/svg+xml,${encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200">${inside.replace(
-            /\n\s*/g,
-            "",
-          )}</svg>`,
-        )}`;
-      // 사이트 맨 위(저장소의 public/)에 두는 파비콘
-      const favicon = document.createElement("a");
-      favicon.href = svgUrl(200, mark(46));
-      favicon.download = favicon.textContent = "favicon.svg";
-      document.body.append(favicon);
-      for (const [name, size, inside] of ICONS) {
-        const image = new Image();
-        image.src = svgUrl(size, inside);
-        await image.decode();
+      const paper = (width, height = width) => {
         const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = size;
-        canvas.getContext("2d").drawImage(image, 0, 0);
-        show(name, canvas);
+        canvas.width = width;
+        canvas.height = height;
+        return canvas;
+      };
+
+      // ---- 행성 표면
+      const smooth = (t) => t * t * (3 - 2 * t);
+      const noise = (x, y, wrap, s) => {
+        const [xi, yi] = [Math.floor(x), Math.floor(y)];
+        const [u, v] = [smooth(x - xi), smooth(y - yi)];
+        const at = (i, j) => hash(((i % wrap) + wrap) % wrap, j, s);
+        const top = at(xi, yi) + (at(xi + 1, yi) - at(xi, yi)) * u;
+        const low =
+          at(xi, yi + 1) + (at(xi + 1, yi + 1) - at(xi, yi + 1)) * u;
+        return top + (low - top) * v;
+      };
+      const layered = (u, v, seed) => {
+        let [sum, weight, f] = [0, 0.5, 6];
+        for (let i = 0; i < 5; i++) {
+          sum += weight * noise(u * f, v * f * 0.5, f, seed + i);
+          f *= 2;
+          weight *= 0.5;
+        }
+        return sum;
+      };
+      // bands 는 줄무늬 수, craters 는 분화구 수
+      function surface(colors, seed, { bands = 0, craters = 0, width = 512 }) {
+        const height = width / 2;
+        const [map, bump] = [paper(width, height), paper(width, height)];
+        const [a, b] = [map, bump].map((c) => c.getContext("2d"));
+        const [paint, relief] = [a, b].map((c) =>
+          c.createImageData(width, height),
+        );
+        const palette = colors.map((c) =>
+          new THREE.Color(c).convertLinearToSRGB(),
+        );
+        const holes = Array.from({ length: craters }, (_, i) => ({
+          u: hash(i, 1, seed),
+          v: 0.1 + 0.8 * hash(i, 2, seed),
+          r: 0.014 + 0.055 * hash(i, 3, seed) ** 2,
+        }));
+        for (let y = 0; y < height; y++)
+          for (let x = 0; x < width; x++) {
+            const [u, v] = [x / width, y / height];
+            const n = layered(u, v, seed);
+            const k = bands
+              ? 0.5 + 0.5 * Math.sin((v * bands + n * 1.1) * Math.PI * 2)
+              : THREE.MathUtils.smoothstep(n, 0.32, 0.66);
+            let [level, shade] = [n * 0.6 + 0.2, 1];
+            for (const hole of holes) {
+              const side = Math.abs(u - hole.u);
+              const du =
+                Math.min(side, 1 - side) *
+                2 *
+                Math.sin(Math.PI * Math.max(0.08, v));
+              const d = Math.hypot(du, v - hole.v) / hole.r;
+              if (d < 1) {
+                level -= 0.35 * (1 - d * d);
+                shade *= 0.88;
+              } else if (d < 1.3) level += 0.2 * (1 - (d - 1) / 0.3);
+            }
+            const f = k * (palette.length - 1);
+            const i = Math.min(palette.length - 2, Math.floor(f));
+            const at = (y * width + x) * 4;
+            ["r", "g", "b"].forEach((c, n) => {
+              const [from, to] = [palette[i][c], palette[i + 1][c]];
+              paint.data[at + n] = (from + (to - from) * (f - i)) * shade * 255;
+              relief.data[at + n] =
+                THREE.MathUtils.clamp(level, 0, 1) * 255;
+            });
+            paint.data[at + 3] = relief.data[at + 3] = 255;
+          }
+        a.putImageData(paint, 0, 0);
+        b.putImageData(relief, 0, 0);
+        return { map, bump };
       }
+      const texture = (canvas, color) => {
+        const t = new THREE.CanvasTexture(canvas);
+        t.wrapS = THREE.RepeatWrapping;
+        t.anisotropy = 8;
+        if (color) t.colorSpace = THREE.SRGBColorSpace;
+        return t;
+      };
+
+      const moon = surface(["#39457e", "#5666a6", "#7f8fca"], 4, {
+        craters: 70,
+        width: 1024,
+      });
+      show("public/space/moon.webp", moon.map, 0.82);
+      show("public/space/moon-bump.webp", moon.bump, 0.82);
+      const amber = surface(["#8a4f3d", "#cf8a5a", "#f0c48c"], 9, { bands: 5 });
+      show("public/space/amber.webp", amber.map, 0.82);
+      const mint = surface(["#2f6f78", "#63b1a8"], 12, {});
+      show("public/space/mint.webp", mint.map, 0.82);
+
+      // ---- 투명한 바탕에 찍는 사진기
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        preserveDrawingBuffer: true,
+      });
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+      const studio = new THREE.Scene();
+      studio.environment = new THREE.PMREMGenerator(renderer).fromScene(
+        lampRoom(),
+        0.03,
+      ).texture;
+      studio.environmentIntensity = 0.55;
+      const sun = new THREE.DirectionalLight("#fff0d8", 2.6);
+      sun.position.set(-5, 7.5, 7);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048);
+      sun.shadow.radius = 5;
+      sun.shadow.bias = -0.0006;
+      sun.shadow.normalBias = 0.02;
+      const back = new THREE.DirectionalLight("#7fa2ff", 1.5);
+      back.position.set(6, 3, -8);
+      studio.add(sun, back);
+      // 두 배로 찍어 줄여 가장자리를 매끈하게 합니다
+      function shoot(things, camera, width, height = width) {
+        renderer.setSize(width * 2, height * 2, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        studio.add(...things);
+        renderer.render(studio, camera);
+        studio.remove(...things);
+        const canvas = paper(width, height);
+        canvas
+          .getContext("2d")
+          .drawImage(renderer.domElement, 0, 0, width, height);
+        return canvas;
+      }
+      const lens = (fov, x, y, z, atY = y) => {
+        const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 400);
+        camera.position.set(x, y, z);
+        camera.lookAt(0, atY, 0);
+        return camera;
+      };
+
+      // ---- 보기의 행성 넷. 색으로만 구별되지 않게 무늬도 다릅니다
+      const OPTIONS = [
+        [["#b5553f", "#e08a60", "#f4bd8c"], { craters: 8 }],
+        [["#c9a25c", "#efd9a2", "#b98046"], { bands: 4 }, "#f0dcb0"],
+        [["#2b6f7a", "#55a7a2", "#a5dccb"], {}],
+        [["#5a63a8", "#8e98d8", "#c7cdf4"], { bands: 3 }],
+      ];
+      OPTIONS.forEach(([colors, look, ring], i) => {
+        const { map, bump } = surface(colors, 20 + i * 3, look);
+        const ball = planet({
+          radius: ring ? 0.56 : 1,
+          map: texture(map, true),
+          bump: texture(bump),
+          rim: colors[2],
+          ring,
+        });
+        ball.ball.rotation.y = 0.6;
+        show(
+          `assets/images/space/planet-${i}.webp`,
+          shoot([ball], lens(20, 0, 0, 6.2), 168),
+        );
+      });
+
+      // ---- 달토끼
+      const pose = (turn, [left, right], tilt = 0) => {
+        const r = rabbit();
+        r.rotation.y = turn;
+        r.arms[0].rotation.z = -left;
+        r.arms[1].rotation.z = right;
+        r.lamp.rotation.z = left;
+        r.head.rotation.z = tilt;
+        return r;
+      };
+      show(
+        "assets/images/space/rabbit.webp",
+        shoot([pose(-0.28, [0.75, 2.35])], lens(28, 0, 1.36, 8.2), 480, 600),
+      );
+
+      // ---- 앱 아이콘: 밤하늘 앞의 달토끼 얼굴과 막 켜진 별
+      const bust = () => {
+        const r = pose(-0.2, [0.5, 0.5], 0.04);
+        r.lamp.visible = false;
+        return r;
+      };
+      // 귀가 비스듬해 얼굴 가운데보다 조금 위를 봅니다
+      const faceLens = (far) => lens(24, 0, 2.02, far);
+      const night = () => {
+        const N = 260;
+        const [positions, size, warm, light] = [3, 1, 1, 1].map(
+          (n) => new Float32Array(N * n),
+        );
+        for (let i = 0; i < N; i++) {
+          positions[i * 3] = (hash(i, 1, 3) - 0.5) * 40;
+          positions[i * 3 + 1] = (hash(i, 2, 3) - 0.5) * 40 + 2;
+          positions[i * 3 + 2] = -30;
+          size[i] = 5 + 14 * hash(i, 3, 3) ** 5;
+          warm[i] = hash(i, 4, 3);
+          light[i] = 0.7;
+        }
+        const sky = nebula();
+        sky.rotation.set(0.35, 0.5, 0);
+        // 아이콘은 작게 보이므로 장면의 하늘보다 밝게 합니다
+        const lit = new THREE.Mesh(
+          new THREE.SphereGeometry(90, 32, 24),
+          new THREE.MeshBasicMaterial({
+            color: "#1b2866",
+            side: THREE.BackSide,
+            transparent: true,
+            opacity: 0.62,
+            depthWrite: false,
+          }),
+        );
+        return [sky, lit, starPoints({ positions, size, warm, light })];
+      };
+      const star = () => {
+        const group = new THREE.Group();
+        const core = new THREE.Mesh(
+          new THREE.SphereGeometry(0.13, 32, 24),
+          new THREE.MeshBasicMaterial({
+            color: new THREE.Color("#ffe3a6").multiplyScalar(2.6),
+          }),
+        );
+        group.add(core, glow("#ffc868", 2.6, 1));
+        group.position.set(0.12, 3.16, 0);
+        return group;
+      };
+      const mark = shoot([...night(), bust(), star()], faceLens(8.4), 1024);
+      const icon = (name, size, corner = 0, source = mark) => {
+        const canvas = paper(size);
+        const ctx = canvas.getContext("2d");
+        if (corner) {
+          ctx.beginPath();
+          ctx.roundRect(0, 0, size, size, size * corner);
+          ctx.clip();
+        }
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(source, 0, 0, size, size);
+        show(name, canvas);
+      };
+      // 아이폰은 모서리를 스스로 깎습니다
+      icon("assets/images/icon.png", 1024);
+      icon("public/apple-touch-icon.png", 180);
+      icon("public/icon-192.png", 192);
+      icon("public/icon-512.png", 512);
+      icon("assets/images/favicon.png", 48, 0.23);
+      const alone = shoot([bust()], faceLens(8.4), 512);
+      icon("assets/images/splash-icon.png", 512, 0, alone);
+      // 안드로이드는 앞뒤 그림을 따로 받아 가운데 2/3 만 남기고 깎으므로 작게 그립니다
+      const small = shoot([bust()], faceLens(13), 512);
+      icon("assets/images/android-icon-foreground.png", 512, 0, small);
+      icon(
+        "assets/images/android-icon-background.png",
+        512,
+        0,
+        shoot(night(), faceLens(8.4), 512),
+      );
+      // 한 색 아이콘은 몸을 하얗게 채우고 얼굴의 눈·입 자리만 뚫습니다
+      const mono = paper(512);
+      const ctx = mono.getContext("2d");
+      ctx.drawImage(small, 0, 0);
+      const pixels = ctx.getImageData(0, 0, 512, 512);
+      const FACE_END = 512 * 345 * 4;
+      for (let i = 0; i < pixels.data.length; i += 4) {
+        const [r, g, b] = pixels.data.subarray(i, i + 3);
+        if (r + g + b < 200 && i < FACE_END) pixels.data[i + 3] = 0;
+        pixels.data.fill(255, i, i + 3);
+      }
+      ctx.putImageData(pixels, 0, 0);
+      show("assets/images/android-icon-monochrome.png", mono);
       window.done = true;
     </script>
   </body>

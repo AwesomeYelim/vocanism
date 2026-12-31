@@ -9,6 +9,7 @@ import { useCallback, useState } from "react";
 import { FlatList, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { Button } from "@/components/button";
+import { ChipBar } from "@/components/chip-bar";
 import { confirm } from "@/components/confirm";
 import { Footer } from "@/components/footer";
 import { Pressable } from "@/components/pressable";
@@ -16,10 +17,6 @@ import { SpeakButton } from "@/components/speak-button";
 import { colors, column, GAP, radius } from "@/components/theme";
 import { WordText } from "@/components/word-text";
 import { lookupMeaning } from "@/web-api";
-
-// 뜻을 찾아볼 수 있는 카드: 영어 단어는 있는데 뜻이 빈 것
-const canLookUp = (card: CardRow) =>
-  !card.meaning && !!card.term && !/[가-힣]/.test(card.term);
 import {
   type CardRow,
   deleteDeck,
@@ -29,9 +26,22 @@ import {
   updateCard,
 } from "@/db/repo";
 import { useDb } from "@/db/shared-db";
-import { type Lesson, loadJourney } from "@/review/journey";
+import { DIM } from "@/game/space-view";
+import { type Lesson, loadLessons } from "@/review/sky";
 
-// 단어장 하나: 단어 목록과, 다음 레슨을 바로 시작하는 단추. 단어를 누르면 고칩니다("확인 필요" 카드는 위에 모아 둠)
+// 뜻을 찾아볼 수 있는 카드: 영어 단어는 있는데 뜻이 빈 것
+const canLookUp = (card: CardRow) =>
+  !card.meaning && !!card.term && !/[가-힣]/.test(card.term);
+
+// 흐려지거나 꺼진 별이 가장 많은 레슨
+const faintest = (lessons: Lesson[]) => {
+  const light = (l: Lesson) =>
+    l.stars.reduce((sum, s) => sum + s.light, 0) / l.stars.length;
+  return lessons.reduce((a, b) => (light(b) < light(a) ? b : a));
+};
+
+// 단어장 하나: 맨 위에 배운 별자리(눌러서 다시 연습), 그 아래 단어 목록, 맨 아래에 다음 별자리를 배우는 단추.
+// 단어를 누르면 고칩니다("확인 필요" 카드는 위에 모아 둠)
 export default function DeckScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const db = useDb();
@@ -40,21 +50,16 @@ export default function DeckScreen() {
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState({ term: "", meaning: "" });
   const [filling, setFilling] = useState<string | null>(null);
-  // 이 단어장의 레슨들(뜻이 없는 단어뿐이면 비어 있음)
+  // 이 단어장의 별자리들(뜻이 없는 단어뿐이면 비어 있음)
   const [lessons, setLessons] = useState<Lesson[]>([]);
-  const next = lessons.find((l) => !l.locked && !l.crowns);
+  const next = lessons.find((l) => !l.locked && !l.learned);
+  const learned = lessons.filter((l) => l.learned);
 
   const load = useCallback(async () => {
     const deck = await getDeck(db, id);
     setTitle(deck?.title ?? "");
     setCards(await listCards(db, id));
-    const { sections } = await loadJourney(db);
-    setLessons(
-      sections
-        .flatMap((s) => s.islands)
-        .filter((i) => i.deckId === id)
-        .flatMap((i) => i.lessons),
-    );
+    setLessons((await loadLessons(db)).filter((l) => l.deckId === id));
   }, [db, id]);
 
   // 레슨을 하고 돌아오면 다음 레슨으로 바뀌어 있게 다시 읽습니다
@@ -109,6 +114,12 @@ export default function DeckScreen() {
       remove,
     );
 
+  const start = (lesson: Lesson) =>
+    router.push({
+      pathname: "/review",
+      params: { deck: id, lesson: String(lesson.index) },
+    });
+
   return (
     <>
       <Stack.Screen
@@ -135,19 +146,44 @@ export default function DeckScreen() {
         data={cards}
         keyExtractor={(c) => c.id}
         ListHeaderComponent={
-          emptyCount > 0 || filling ? (
-            <View style={styles.fill}>
-              {emptyCount > 0 && (
-                <Button
-                  title={`빈 뜻 ${emptyCount}개 채우기`}
-                  variant="plain"
-                  onPress={fillEmpty}
-                  disabled={!!filling?.startsWith("뜻 찾는 중")}
-                />
-              )}
-              {filling && <Text style={styles.note}>{filling}</Text>}
-            </View>
-          ) : undefined
+          <View style={styles.header}>
+            {learned.length > 0 && (
+              <>
+                <Text style={styles.note}>배운 별자리를 눌러 다시 연습</Text>
+                <ChipBar contentContainerStyle={styles.chips}>
+                  {learned.map((l) => (
+                    <Pressable
+                      key={l.index}
+                      sfx="start"
+                      onPress={() => start(l)}
+                      accessibilityLabel={`${l.index + 1}번째 별자리`}
+                      style={styles.chip}
+                    >
+                      <MaterialCommunityIcons
+                        name="star-four-points"
+                        size={18}
+                        color={
+                          l.stars.every((s) => s.light > DIM)
+                            ? colors.primary
+                            : colors.idle
+                        }
+                      />
+                      <Text style={styles.chipText}>{l.index + 1}</Text>
+                    </Pressable>
+                  ))}
+                </ChipBar>
+              </>
+            )}
+            {emptyCount > 0 && (
+              <Button
+                title={`빈 뜻 ${emptyCount}개 채우기`}
+                variant="plain"
+                onPress={fillEmpty}
+                disabled={!!filling?.startsWith("뜻 찾는 중")}
+              />
+            )}
+            {filling && <Text style={styles.note}>{filling}</Text>}
+          </View>
         }
         renderItem={({ item }) =>
           editing === item.id ? (
@@ -216,26 +252,13 @@ export default function DeckScreen() {
       />
       {lessons.length > 0 && (
         <Footer>
-          {next ? (
-            <Button
-              title={`레슨 ${next.index + 1} 시작`}
-              icon="play"
-              sfx="start"
-              onPress={() =>
-                router.push({
-                  pathname: "/review",
-                  params: { deck: id, lesson: String(next.index) },
-                })
-              }
-            />
-          ) : (
-            <Button
-              title="다시 연습하기"
-              onPress={() =>
-                router.dismissTo({ pathname: "/", params: { deck: id } })
-              }
-            />
-          )}
+          <Button
+            title={
+              next ? `${next.index + 1}번째 별자리 배우기` : "다시 연습하기"
+            }
+            sfx="start"
+            onPress={() => start(next ?? faintest(lessons))}
+          />
         </Footer>
       )}
     </>
@@ -269,5 +292,16 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: "row", gap: 8, marginTop: 4 },
   flex: { flex: 1 },
-  fill: { gap: 6, marginBottom: 4 },
+  header: { gap: 10 },
+  chips: { gap: 8 },
+  chip: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    minHeight: 44,
+    paddingHorizontal: 14,
+    borderRadius: 22,
+    backgroundColor: colors.surface,
+  },
+  chipText: { fontSize: 16, fontWeight: "700", color: colors.text },
 });

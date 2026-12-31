@@ -8,7 +8,6 @@ type Kit = ReturnType<typeof createSfx>;
 const BASE = `${process.env.EXPO_BASE_URL ?? ""}/sfx/`;
 // 전체 크기. 0.3 이던 때는 가장 큰 순간도 -20~-30dBFS 라 폰에서 잘 안 들렸습니다
 const VOLUME = 1.2;
-const HOP_S = 0.22;
 // 콤보가 쌓일수록 정답 벨을 한 음씩 올립니다(이 칸까지)
 const TOP_NOTE = 9;
 const tonic = keyHz("C");
@@ -86,13 +85,6 @@ function now() {
   return ctx.currentTime + 0.01;
 }
 
-// 정답 벨(콤보만큼 높게)
-const bell = (kit: Kit, combo: number, t: number) =>
-  kit.bell(note(tonic, Math.min(combo, TOP_NOTE)) * 2, t, {
-    vol: 0.35,
-    dur: 0.9,
-  });
-
 export const sound = {
   load,
   // 단추를 누른 소리(components/pressable.tsx)
@@ -104,45 +96,21 @@ export const sound = {
   back() {
     if (performance.now() - pressedAt > CLOSED_BY_PRESS_MS) sound.ui("tap");
   },
-  // 보카노를 누르면 폴짝 뛰었다가 내려앉습니다(components/vocano.tsx 의 움직임과 같은 때)
-  hop() {
+  // 답을 낸 순간. 맞으면 별이 켜지는 벨(콤보만큼 높게), 틀리면 딸깍하고 낮게 쿵
+  answer(correct: boolean, combo: number) {
     const t = now();
     if (!kit) return;
-    kit.step(t + 0.12, { vol: 0.5 });
-    kit.play("thud", t + 0.52, { vol: 0.3 });
-  },
-  // 섬 지도에서 섬이 솟아오르는 물소리(낮고 작게). 누르지 않아도 나는 소리라 소리가 켜져 있을 때만 냅니다
-  rise() {
-    if (ctx?.state === "running")
-      kit?.play("splash", ctx.currentTime + 0.25, { vol: 0.3, rate: 0.75 });
-  },
-  // 3D 건너기 화면에서 답을 낸 순간. hop 이면 발판으로 뛰는 소리부터, 맞으면 벨, 틀리면 물에 빠지는 소리
-  answer(correct: boolean, combo: number, hop: boolean) {
-    const t = now();
-    if (!kit) return;
-    if (hop) {
-      kit.step(t, { vol: 0.5 });
-      kit.play("thud", t + HOP_S, { vol: 0.25 });
-    }
-    const at = hop ? t + HOP_S : t;
-    if (correct) {
-      bell(kit, combo, at);
-      if (hop) kit.step(at + HOP_S, { vol: 0.4 });
-    } else kit.play("splash", at + 0.12, { vol: 0.7 });
-  },
-  // 물이 없는 화면(보스전, 3D 를 못 그린 복습)에서 답을 낸 순간. 맞으면 퍽 치고 벨, 틀리면 딸깍하고 낮게 쿵
-  strike(correct: boolean, combo: number) {
-    const t = now();
-    if (!kit) return;
-    if (correct) {
-      kit.play("thud", t, { vol: 0.4 });
-      bell(kit, combo, t + 0.05);
-    } else {
+    if (correct)
+      kit.bell(note(tonic, Math.min(combo, TOP_NOTE)) * 2, t, {
+        vol: 0.35,
+        dur: 0.9,
+      });
+    else {
       kit.play("click", t, { vol: 0.5 });
       kit.play("thud", t + 0.08, { vol: 0.4, rate: 0.8 });
     }
   },
-  // 판을 다 끝냈을 때, 보스를 물리쳤을 때
+  // 판을 다 끝냈을 때
   finish() {
     const t = now();
     kit?.play("chime", t, { vol: 0.5 });

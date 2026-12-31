@@ -26,7 +26,9 @@
     <!-- 숫자·날짜·이메일이 전화·달력·메일 링크로 바뀌지 않게 -->
     <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
     <title>%WEB_TITLE%</title>
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#070a1c" />
+    <!-- 글 쓰는 칸·스크롤 막대도 어두운 색으로 -->
+    <meta name="color-scheme" content="dark" />
     <!-- iPhone 홈 화면에 추가했을 때 아이콘·이름 -->
     <link rel="apple-touch-icon" href="/app/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="vocanism" />
@@ -50,6 +52,50 @@
         height: 100%;
         flex: 1;
         zoom: var(--fit, 1);
+        /* 뒤에 깔린 우주(#space)보다 앞에 */
+        position: relative;
+        z-index: 1;
+      }
+      /* 우주 장면과 별 이름(game/space-world.ts). 첫 장면을 그리면 서서히 나타납니다 */
+      #space {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity 0.8s;
+      }
+      #space[data-ready] {
+        opacity: 1;
+      }
+      /* 맨 위 띠(#top-edge)와 하늘이 이어져 보이게, 그리고 시계·메뉴 뒤가 어둡게 */
+      #space::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 110px;
+        background: linear-gradient(#070a1c 12px, transparent);
+      }
+      #space canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #space span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        white-space: nowrap;
+        font-size: calc(14px * var(--fit, 1));
+        font-weight: 600;
+        line-height: 1.4;
+        color: #a7b0d3;
+        text-shadow: 0 0 6px #070a1c, 0 0 2px #070a1c;
+      }
+      #space .labels {
+        transition: opacity 0.3s;
+      }
+      #space .on {
+        color: #f6f1e6;
       }
     </style>
     <!-- 글꼴: 나눔스퀘어라운드(네이버, OFL)에서 글자가 줄 가운데에 오게 줄 높이 값만 고친 것(fonts/OFL.txt).
@@ -118,10 +164,10 @@
         word-break: keep-all;
         text-wrap: pretty;
       }
-      /* 글을 쓰는 칸의 테두리를 브라우저의 검은색 대신 앱의 바다색으로(components/theme.ts 의 primary) */
+      /* 글을 쓰는 칸의 테두리를 브라우저의 검은색 대신 앱의 별빛 노랑으로(components/theme.ts 의 primary) */
       input:focus,
       textarea:focus {
-        outline: 2px solid #26486f;
+        outline: 2px solid #ffd069;
       }
       /* 단추·탭·머리 제목·그림은 길게 눌러도 글자 선택이나 미리보기 창이 뜨지 않게.
          단추 안에서도 <Text selectable> 로 만든 글은 길게 눌러 뜻을 볼 수 있습니다 */
@@ -137,9 +183,9 @@
     <style>
       body,
       #splash {
-        background: #f6f4f0;
+        background: #070a1c;
       }
-      /* 맨 위 흰 띠(#top-edge)보다 앞에 그려 띠를 가립니다. 화면에 고정(fixed)하지 않는 것은,
+      /* 맨 위 띠(#top-edge)보다 앞에 그려 띠를 가립니다. 화면에 고정(fixed)하지 않는 것은,
          고정해 두면 iPhone 이 시계 줄을 이 화면의 색으로 먼저 칠하기 때문입니다 */
       #splash {
         position: absolute;
@@ -149,18 +195,20 @@
         align-items: center;
         justify-content: center;
       }
-      #splash .spark {
-        animation: spark 0.7s ease-out infinite alternate;
+      #splash path {
+        transform-origin: center;
+        animation: twinkle 0.9s ease-in-out infinite alternate;
       }
-      @keyframes spark {
-        to {
-          transform: translateY(-9px);
+      @keyframes twinkle {
+        from {
+          opacity: 0.35;
+          transform: scale(0.8);
         }
       }
       /* iPhone(iOS 26 부터)은 홈 화면 앱의 맨 위 내용을 뿌옇게 덮습니다(로고 윗부분이 흐려짐).
          맨 위 가운데에 화면에 고정된(fixed) 불투명한 것이 있으면 뿌옇게 덮지 않고 시계 줄을 그 색으로 칠합니다.
-         화면을 그리는 쪽(머리 줄)은 고정된 것이 아니라서, 머리 줄과 같은 흰 띠를 맨 위에 고정해 둡니다.
-         높이는 10px 을 넘어야 색을 읽습니다. 그래서 어느 화면이든 맨 위 줄은 흰색이고, 위에서 12px 까지는 아무것도 두지 않습니다.
+         화면을 그리는 쪽(머리 줄)은 고정된 것이 아니라서, 하늘과 같은 색의 띠를 맨 위에 고정해 둡니다.
+         높이는 10px 을 넘어야 색을 읽습니다. 그래서 어느 화면이든 위에서 12px 까지는 아무것도 두지 않습니다.
          실제 폰에서는 확인하지 못했습니다: https://github.com/rexdotsh/ios-pwa-top-blur */
       #top-edge {
         position: fixed;
@@ -170,7 +218,7 @@
         height: 12px;
         z-index: 2147483647;
         pointer-events: none;
-        background-color: #ffffff;
+        background-color: #070a1c;
       }
     </style>
     <script>
@@ -186,41 +234,19 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <div id="top-edge" aria-hidden="true"></div>
     <div id="root"></div>
-    <!-- 앱을 받고 저장소를 여는 동안 보이는 보카노(로고와 같은 얼굴). 열리면 app/_layout.tsx 가 지웁니다 -->
+    <!-- 앱을 받고 저장소를 여는 동안 보이는 별(로고의 i 위에 있는 별). 열리면 app/_layout.tsx 가 지웁니다 -->
     <div id="splash">
       <svg
-        width="132"
-        height="132"
-        viewBox="0 0 200 200"
+        width="72"
+        height="72"
+        viewBox="0 0 100 100"
         role="img"
         aria-label="여는 중"
       >
         <path
-          d="M71 60C62 60 58 66 54 76C44 104 30 124 22 150C16 171 26 182 46 182H154C174 182 184 171 178 150C170 124 156 104 146 76C142 66 138 60 129 60Z"
-          fill="#ff8d76"
+          d="M50 6Q56 44 94 50Q56 56 50 94Q44 56 6 50Q44 44 50 6Z"
+          fill="#ffd069"
         />
-        <path
-          d="M57 69C60 58 66 52 76 52H124C134 52 140 58 143 69C146 79 139 85 131 81C126 78.5 122 81 119 86L107 105C103.5 110.5 96.5 110.5 93 105L81 86C78 81 74 78.5 69 81C61 85 54 79 57 69Z"
-          fill="#ffe8cd"
-        />
-        <path
-          class="spark"
-          d="M100 10C108 21 112 27 112 34C112 41 106.6 46 100 46C93.4 46 88 41 88 34C88 27 92 21 100 10Z"
-          fill="#ffb38a"
-        />
-        <ellipse cx="72" cy="121" rx="9.5" ry="12.5" fill="#16263f" />
-        <ellipse cx="128" cy="121" rx="9.5" ry="12.5" fill="#16263f" />
-        <circle cx="75.4" cy="115.6" r="3.6" fill="#fff" />
-        <circle cx="131.4" cy="115.6" r="3.6" fill="#fff" />
-        <path
-          d="M90 140q10 9 20 0"
-          fill="none"
-          stroke="#16263f"
-          stroke-width="5.5"
-          stroke-linecap="round"
-        />
-        <ellipse cx="54" cy="140" rx="8.5" ry="5.5" fill="#ffc4b3" />
-        <ellipse cx="146" cy="140" rx="8.5" ry="5.5" fill="#ffc4b3" />
       </svg>
     </div>
   </body>

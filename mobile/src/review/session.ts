@@ -4,7 +4,6 @@ import {
   type CardRow,
   distractorPool,
   dueCards,
-  leechCards,
   lessonCards,
   sameMeaningTerms,
 } from "@/db/repo";
@@ -226,15 +225,6 @@ export const isTypedCorrect = (typed: string, answers: string[]) =>
     .flatMap((answer) => [answer, answer.replace(/[()]/g, "")])
     .some((right) => normalize(right) === normalize(typed));
 
-// 보스전에서 쓸 단어와 맞다고 볼 답들. 쓰기 문제처럼 긴 문장과 영어가 없는 단어는 뺍니다
-export const bossCards = async (db: SQLiteDatabase) =>
-  Promise.all(
-    (await leechCards(db)).filter(canType).map(async (card) => ({
-      ...card,
-      answers: [card.term, ...(await sameMeaningTerms(db, card.meaning))],
-    })),
-  );
-
 // 복습(lesson 없음) 또는 단어장의 레슨 하나에서 볼 카드
 export const sessionCards = (
   db: SQLiteDatabase,
@@ -276,6 +266,6 @@ export async function buildSession(db: SQLiteDatabase, cards: CardRow[]) {
 }
 
 // 레슨에서 복습할 때가 아직 안 된 카드는 연습으로만 풉니다.
-// 복습 일정과 XP 에 넣지 않아야 쉬운 레슨을 되풀이해 XP 를 쌓는 일이 없습니다
+// 일찍 다시 맞힌 것까지 넣으면 다음 복습이 실제 기억보다 멀리 잡힙니다
 export const countsForReview = (card: CardRow) =>
   card.state === State.New || card.due <= new Date().toISOString();

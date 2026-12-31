@@ -8,7 +8,6 @@ import {
   type ScheduleColumns,
   State,
 } from "@/review/scheduler";
-import { getMySetting, setMySetting } from "@/sync/account-db";
 
 export type SourceType = "paste" | "notion" | "csv" | "builtin" | "extension";
 
@@ -238,34 +237,6 @@ export async function updateCard(
 const IN_LIVE_DECK =
   "deck_id IN (SELECT id FROM decks WHERE deleted_at IS NULL)";
 
-// 자주 잊는 단어(보스전): 두 번 이상 잊은 카드, 많이 잊은 순
-export const LEECH_LAPSES = 2;
-export async function leechCards(db: SQLiteDatabase, limit = 8) {
-  return db.getAllAsync<CardRow>(
-    `SELECT * FROM cards
-     WHERE deleted_at IS NULL AND ${IN_LIVE_DECK}
-       AND lapses >= ? AND meaning != '' AND term != ''
-     ORDER BY lapses DESC, last_review DESC LIMIT ?`,
-    LEECH_LAPSES,
-    limit,
-  );
-}
-
-// 내가 만든 연상을 메모 끝에 붙입니다. 앱에서 고친 카드로 표시해 Notion 동기화가 메모를 덮어쓰지 않게 합니다
-export async function addMnemonic(
-  db: SQLiteDatabase,
-  card: CardRow,
-  text: string,
-) {
-  const line = `연상: ${text.trim()}`;
-  await db.runAsync(
-    "UPDATE cards SET note = ?, edited_locally = 1, updated_at = ? WHERE id = ?",
-    card.note ? `${card.note}\n${line}` : line,
-    new Date().toISOString(),
-    card.id,
-  );
-}
-
 // 최근 days 일의 날짜(기기 시간대)별 복습 수(히트맵)
 export async function dailyCounts(db: SQLiteDatabase, days: number) {
   const since = new Date();
@@ -406,30 +377,6 @@ export async function recordAnswer(
   return next;
 }
 
-// XP 는 떠올려 맞힌 답(복습 기록의 correct)에만 줍니다. 본 횟수로는 주지 않습니다
-export const XP_PER_CORRECT = 10;
-
-// 레벨 n 이 되려면 누적 50·(n-1)² XP. 레벨이 오를수록 조금씩 더 필요합니다
-export async function xpStats(db: SQLiteDatabase) {
-  const row = await db.getFirstAsync<{ correct: number }>(
-    "SELECT COUNT(*) AS correct FROM review_logs WHERE correct = 1",
-  );
-  const xp = (row?.correct ?? 0) * XP_PER_CORRECT;
-  const level = Math.floor(Math.sqrt(xp / 50)) + 1;
-  const from = 50 * (level - 1) ** 2;
-  const to = 50 * level ** 2;
-  return { xp, level, progress: (xp - from) / (to - from), toNext: to - xp };
-}
-
-export async function todayStats(db: SQLiteDatabase) {
-  const row = await db.getFirstAsync<{ answered: number; correct: number }>(
-    `SELECT COUNT(*) AS answered, COALESCE(SUM(correct), 0) AS correct
-     FROM review_logs WHERE reviewed_at >= ?`,
-    startOfToday(),
-  );
-  return { answered: row?.answered ?? 0, correct: row?.correct ?? 0 };
-}
-
 // 날짜(기기 시간대 기준) "YYYY-MM-DD"
 export const localDay = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
@@ -437,79 +384,32 @@ export const localDay = (date: Date) =>
     "0",
   )}-${String(date.getDate()).padStart(2, "0")}`;
 
-// 연속 보호권: 공부한 날 7일마다 1개(최대 2개). 빠진 하루를 1개로 메워 연속을 잇습니다.
-// 따로 저장하지 않고 복습 기록에서 매번 계산하므로 다른 기기와도 같은 값이 나옵니다
-const FREEZE_EVERY_DAYS = 7;
-const MAX_FREEZES = 2;
-
-// 연속 일수: 처음 공부한 날부터 오늘까지 하루씩 따라가며 셉니다. 보호권으로 메운 날은 세지 않습니다
+// 연속 일수: 오늘(아직 안 했으면 어제)부터 거꾸로, 빠진 날이 나올 때까지 셉니다
 export async function studyStreak(db: SQLiteDatabase) {
-  const since = new Date();
-  since.setDate(since.getDate() - 400);
   const rows = await db.getAllAsync<{ reviewed_at: string }>(
-    "SELECT reviewed_at FROM review_logs WHERE reviewed_at >= ?",
-    since.toISOString(),
+    "SELECT reviewed_at FROM review_logs",
   );
-  return streakFromDays(
-    new Set(rows.map((r) => localDay(new Date(r.reviewed_at)))),
-    new Date(),
-  );
-}
-
-// 공부한 날짜("YYYY-MM-DD") 모음으로 오늘 기준 연속 일수와 남은 보호권을 셉니다
-export function streakFromDays(days: Set<string>, now: Date) {
-  const today = localDay(now);
+  const days = new Set(rows.map((r) => localDay(new Date(r.reviewed_at))));
+  const day = new Date();
+  if (!days.has(localDay(day))) day.setDate(day.getDate() - 1);
   let streak = 0;
-  let freezes = 0;
-  let towardFreeze = 0;
-  let frozenDays: string[] = [];
-  const first = [...days].sort()[0];
-  if (first) {
-    const [y, m, d] = first.split("-").map(Number);
-    const day = new Date(y, m - 1, d);
-    for (; localDay(day) <= today; day.setDate(day.getDate() + 1)) {
-      const key = localDay(day);
-      if (days.has(key)) {
-        streak++;
-        if (++towardFreeze === FREEZE_EVERY_DAYS) {
-          freezes = Math.min(MAX_FREEZES, freezes + 1);
-          towardFreeze = 0;
-        }
-      } else if (key === today) {
-        // 오늘은 아직 끝나지 않았으니 빠진 날로 치지 않습니다
-      } else if (streak > 0 && freezes > 0) {
-        freezes--;
-        frozenDays.push(key);
-      } else {
-        streak = 0;
-        towardFreeze = 0;
-        frozenDays = [];
-      }
-    }
-  }
-  return { streak, doneToday: days.has(today), freezes, frozenDays };
+  for (; days.has(localDay(day)); day.setDate(day.getDate() - 1)) streak++;
+  return streak;
 }
 
-// 하루 목표 XP(이 기기에 계정마다 저장)
-export const DAILY_GOALS = [50, 100, 200];
-const GOAL_KEY = "dailyGoalXp";
-export const getDailyGoal = () =>
-  Number(getMySetting(GOAL_KEY)) || DAILY_GOALS[0];
-export const setDailyGoal = (xp: number) => setMySetting(GOAL_KEY, String(xp));
-
-// 레슨: 단어장을 넣은 순서대로 10단어씩 나눈 것. 섬·구간으로 묶는 것은 review/journey.ts
+// 레슨: 단어장을 넣은 순서대로 10단어씩 나눈 것(review/sky.ts 의 별자리 하나)
 export const LESSON_SIZE = 10;
 
 // 단어장 안의 순서: 이미 배운 단어, 그다음 새 단어(각각 넣은 순서).
 // 넣은 순서로만 두면, 뜻이 없어 빠져 있던 단어를 채울 때 끝낸 레슨 사이에 새 단어가 끼어 그 뒤가 다시 잠깁니다
 const LESSON_ORDER = `c.state = ${State.New}, c.created_at, c.id`;
 
-// 섬 지도의 길에 놓을 카드 전부. 먼저 만든 단어장부터
-export const journeyCards = (db: SQLiteDatabase) =>
+// 하늘에 놓을 카드 전부(뜻이 없는 것 빼고). 먼저 만든 단어장부터
+export const skyCards = (db: SQLiteDatabase) =>
   db.getAllAsync<
-    Pick<CardRow, "id" | "deck_id" | "state" | "stability"> & { title: string }
+    Pick<CardRow, "id" | "deck_id" | "state" | "due"> & { title: string }
   >(
-    `SELECT c.id, c.deck_id, c.state, c.stability, d.title
+    `SELECT c.id, c.deck_id, c.state, c.due, d.title
      FROM cards c JOIN decks d ON d.id = c.deck_id
      WHERE c.deleted_at IS NULL AND d.deleted_at IS NULL AND c.needs_check = 0
      ORDER BY d.created_at, d.id, ${LESSON_ORDER}`,
@@ -525,7 +425,7 @@ export async function lastLearnedCard(db: SQLiteDatabase) {
   return row?.card_id ?? null;
 }
 
-// 단어장의 index 번째 레슨 단어(journeyCards 와 같은 순서)
+// 단어장의 index 번째 레슨 단어(skyCards 와 같은 순서)
 export const lessonCards = (
   db: SQLiteDatabase,
   deckId: string,

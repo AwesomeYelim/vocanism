@@ -386,7 +386,7 @@ export function oneTabAtATime<T>(name: string, task: () => Promise<T>) {
   return navigator.locks.request(`vocanism-${name}`, task) as Promise<T>;
 }
 
-// 다른 탭이 저장소를 바꿨으면 이 탭으로 돌아왔을 때 reload 를 부릅니다(첫 화면·섬의 숫자)
+// 다른 탭이 저장소를 바꿨으면 이 탭으로 돌아왔을 때 reload 를 부릅니다(첫 화면의 별자리)
 export function useOtherTabWrites(reload: () => void) {
   useEffect(() => {
     if (!multiTab) return;

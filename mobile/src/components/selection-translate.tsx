@@ -13,7 +13,7 @@ const HAS_HANGUL = /[가-힣]/;
 const TOUCH_DELAY_MS = 700;
 // 스피커 아이콘(Material Design Icons 의 volume-high)
 const SPEAKER_SVG =
-  '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z"/></svg>';
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z"/></svg>';
 
 const removeTooltips = () =>
   document.querySelectorAll(".vocanism-tooltip").forEach((el) => el.remove());
@@ -55,8 +55,8 @@ async function showFor(selection: Selection, touch: boolean) {
         },
     {
       zIndex: "1000",
-      backgroundColor: colors.text,
-      color: "#fff",
+      backgroundColor: colors.option,
+      color: colors.optionText,
       display: "flex",
       alignItems: "center",
       gap: "8px",
@@ -70,6 +70,7 @@ async function showFor(selection: Selection, touch: boolean) {
   again.innerHTML = SPEAKER_SVG;
   Object.assign(again.style, {
     background: "transparent",
+    color: "inherit",
     border: "0",
     padding: "4px",
     cursor: "pointer",

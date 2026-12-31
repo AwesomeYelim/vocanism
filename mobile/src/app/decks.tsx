@@ -138,7 +138,7 @@ export default function Decks() {
             style={({ pressed }) => [
               styles.deck,
               picked?.has(item.id) && styles.deckPicked,
-              pressed && styles.deckPressed,
+              pressed && styles.pressed,
             ]}
             onPress={() =>
               picked
@@ -193,28 +193,22 @@ const styles = StyleSheet.create({
   editText: { fontSize: 16, fontWeight: "700", color: colors.text },
   page: { ...column, padding: GAP, gap: 10 },
   header: { gap: 6, marginBottom: 4 },
-  // 누를 수 있는 칸은 아래 테두리를 두껍게 해 도톰하게 보이고, 누르면 그만큼 내려앉습니다
   deck: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
     backgroundColor: colors.surface,
     borderRadius: radius.box,
-    borderWidth: 2,
-    borderBottomWidth: 5,
-    borderColor: colors.border,
+    borderWidth: 1,
+    borderColor: "transparent",
     padding: GAP,
   },
-  deckPressed: {
-    borderBottomWidth: 2,
-    marginBottom: 3,
-    transform: [{ translateY: 3 }],
-  },
+  pressed: { transform: [{ scale: 0.98 }] },
   deckPicked: {
     backgroundColor: colors.primarySoft,
     borderColor: colors.primary,
   },
-  // 숙련도 링과 같은 폭이라 고르는 중에도 제목이 움직이지 않습니다
+  // 배운 만큼 차는 링과 같은 폭이라 고르는 중에도 제목이 움직이지 않습니다
   check: { width: 48, height: 48, lineHeight: 48, textAlign: "center" },
   deckText: { flex: 1, gap: 2 },
   empty: { marginTop: 24, textAlign: "center", color: colors.muted },
